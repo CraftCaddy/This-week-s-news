@@ -6,7 +6,9 @@
   "instagram": "@cellarmakerbrewing",
   "store": "",
   "guild_member": false,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Russian River Brewing",
@@ -15,7 +17,9 @@
   "instagram": "@russianriverbrewingofficial",
   "store": "",
   "guild_member": false,
-  "notes": ""
+  "notes": "",
+  "logo": "https://www.russianriverbrewing.com/wp-content/uploads/2024/02/RRBC-logo-favicon-300x300.png",
+  "logo_dark": false
  },
  {
   "name": "Ghost Town Brewing",
@@ -24,7 +28,9 @@
   "instagram": "@ghosttownbrewing",
   "store": "",
   "guild_member": false,
-  "notes": ""
+  "notes": "",
+  "logo": "https://www.ghosttownbrewing.com/logo-white.png",
+  "logo_dark": true
  },
  {
   "name": "Tenma Beer Project",
@@ -33,7 +39,9 @@
   "instagram": "@tenmabeerproject",
   "store": "",
   "guild_member": false,
-  "notes": ""
+  "notes": "",
+  "logo": "https://i0.wp.com/tenmabeer.com/wp-content/uploads/2023/03/cropped-owl-skull-color.png?fit=270%2C270&ssl=1",
+  "logo_dark": false
  },
  {
   "name": "Wondrous Brewing",
@@ -42,7 +50,9 @@
   "instagram": "@wondrousbrewing",
   "store": "",
   "guild_member": false,
-  "notes": ""
+  "notes": "",
+  "logo": "https://wondrousbrewing.com/wp-content/uploads/2020/05/cropped-Wondrous_Wdark-270x270.png",
+  "logo_dark": false
  },
  {
   "name": "Old Caz Beer",
@@ -51,7 +61,9 @@
   "instagram": "@oldcazbeer",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Humble Sea Brewing",
@@ -60,7 +72,9 @@
   "instagram": "@humblesea",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://humblesea.com/cdn/shop/files/Humble-Sea_SharkLogo_blue-on-green_2.jpg?v=1670364139",
+  "logo_dark": false
  },
  {
   "name": "Alvarado Street Brewery",
@@ -69,7 +83,9 @@
   "instagram": "@alvaradostreetbrewery",
   "store": "asb.beer/collections/latest-releases",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://asb.beer/cdn/shop/files/goldbear_0c45627a-da70-4b96-ad75-1ae0825809f5.png?v=1613667346",
+  "logo_dark": false
  },
  {
   "name": "Sante Adairius Rustic Ales",
@@ -78,7 +94,9 @@
   "instagram": "@rusticales",
   "store": "",
   "guild_member": true,
-  "notes": "Tony listed as Rustic Ales"
+  "notes": "Tony listed as Rustic Ales",
+  "logo": "https://rusticales.com/images/rustic-ales-logo.png",
+  "logo_dark": false
  },
  {
   "name": "Pond Farm Brewing",
@@ -87,7 +105,9 @@
   "instagram": "@pondfarmbrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://static.wixstatic.com/media/12c011_cabac38a9e994f93a81d5b3e1a5f534c~mv2.png/v1/fill/w_272,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Pond%20Farm%20Wordmark_Navy%20(1).png",
+  "logo_dark": false
  },
  {
   "name": "Fieldwork Brewing",
@@ -96,7 +116,9 @@
   "instagram": "@fieldworkbrewingco",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://fieldworkbrewing.com/wp-content/themes/wordplate/img/logo.svg",
+  "logo_dark": false
  },
  {
   "name": "Narrative Fermentations",
@@ -105,7 +127,9 @@
   "instagram": "@narrative_fermentations",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/5e66f6198c0e8f34aee6236c/1591025974291-D19K7J3TU6RZEAVOG19E/IMG_0015.JPG?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "East Brother Beer",
@@ -114,7 +138,9 @@
   "instagram": "@eastbrotherbeer",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Del Cielo Brewing",
@@ -123,7 +149,9 @@
   "instagram": "@delcielobrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/699cc1d22772616d7aa09438/ec3603f6-c821-4579-9c8e-297f1afa9719/Del+Cielo_Logo_H_1.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Headlands Brewing",
@@ -132,7 +160,9 @@
   "instagram": "@headlandsbrew",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/64d4150df7ab2121e50e2483/707a9acf-890b-42df-9038-71eedd70a666/Headlands-Brewing_Logos_Final_V2_Headlands_Logomark_Dark_Primary_Deep-Sea+%281%29.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Original Pattern Brewing",
@@ -141,7 +171,9 @@
   "instagram": "@originalpattern",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://static1.squarespace.com/static/59b6bc4c59cc681cdd8056bd/t/66b13e9d18265909b359c109/1736271244468/BW+Logo.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Temescal Brewing",
@@ -150,7 +182,9 @@
   "instagram": "@temescalbeer",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://static1.squarespace.com/static/5d2632cd67e9df0001316884/t/5d3e52d78fe703000134797a/1564365531195/CoinLogo-Outline.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Faction Brewing",
@@ -159,7 +193,9 @@
   "instagram": "@factionbrewing",
   "store": "",
   "guild_member": false,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Moonlight Brewing",
@@ -168,7 +204,9 @@
   "instagram": "@moonlightbrewing",
   "store": "store.moonlightbrewing.com",
   "guild_member": false,
-  "notes": "store: store.moonlightbrewing.com"
+  "notes": "store: store.moonlightbrewing.com",
+  "logo": "https://moonlightbrewing.com/cdn/shop/files/Moonlight_Vector_Logo-Horiz-Registered.png?v=1659717521",
+  "logo_dark": false
  },
  {
   "name": "Altamont Beer Works",
@@ -177,7 +215,9 @@
   "instagram": "@altamontbeerworks",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://www.altamontbeerworks.com/uploads/b/3039cee0-86f5-11ed-ae00-a949a068fe0c/icon_180x180_ios_OTQ4MD.png?width=144",
+  "logo_dark": false
  },
  {
   "name": "Other Brother Beer Co.",
@@ -186,7 +226,9 @@
   "instagram": "@otherbrotherbeer",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/6524c609d982b10bbfe9f1fc/2b1e406c-33ff-49fd-89f1-725094e50abc/Untitled-2.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Sugoi Brewing Co.",
@@ -195,7 +237,9 @@
   "instagram": "@sugoibrewing",
   "store": "",
   "guild_member": true,
-  "notes": "no taproom; buy direct by email/DM"
+  "notes": "no taproom; buy direct by email/DM",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Unreal Brewing Co.",
@@ -204,7 +248,9 @@
   "instagram": "@unrealbrewing",
   "store": "",
   "guild_member": true,
-  "notes": "distribution only"
+  "notes": "distribution only",
+  "logo": "https://static.wixstatic.com/media/587fd8_3a878df83387467ebe3040d138bcdc6e~mv2.jpg/v1/fill/w_147,h_77,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/UnrealBrewing_SocialMedia_1200x628_1-Whi.jpg",
+  "logo_dark": false
  },
  {
   "name": "Discretion Brewing",
@@ -213,7 +259,9 @@
   "instagram": "@discretionbrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://www.discretionbrewing.com/images/discretion-brewing-logo.png",
+  "logo_dark": false
  },
  {
   "name": "Bartlett Brewing Co. / Bartlett Hall",
@@ -222,7 +270,9 @@
   "instagram": "@bartletthallsf",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.getbento.com/accounts/ce8973f0b73df6edc2d4664a6529696c/media/images/57677logo.svg",
+  "logo_dark": false
  },
  {
   "name": "Laughing Monk Brewing",
@@ -231,7 +281,9 @@
   "instagram": "@laughingmonkbrewing",
   "store": "goodeggs.com/laughingmonksfbay",
   "guild_member": true,
-  "notes": "Good Eggs storefront"
+  "notes": "Good Eggs storefront",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Shapeshifters Cinema & Brewery",
@@ -240,7 +292,9 @@
   "instagram": "@shapeshifterscinema",
   "store": "",
   "guild_member": true,
-  "notes": "microcinema with brewery; no beer webstore"
+  "notes": "microcinema with brewery; no beer webstore",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Origin Brewer",
@@ -249,7 +303,9 @@
   "instagram": "@origin.brewer",
   "store": "",
   "guild_member": true,
-  "notes": "nano-brewery; no public taproom"
+  "notes": "nano-brewery; no public taproom",
+  "logo": "https://images.squarespace-cdn.com/content/v1/5a68117daeb625c6dfc4f745/1517795263212-Q2RYW0PTJ96PX2FD8UFP/origin_brewers_logo_final_notagline1.jpg",
+  "logo_dark": false
  },
  {
   "name": "Rockaway Beach Brewery",
@@ -258,7 +314,9 @@
   "instagram": "@rockawaybeachbrewery",
   "store": "toast.app/r/rockaway-beach-brewery-4627-ca-1/order",
   "guild_member": true,
-  "notes": "store: Toast"
+  "notes": "store: Toast",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Alameda Brewing Co.",
@@ -267,7 +325,9 @@
   "instagram": "@alamedabrewingco",
   "store": "alamedabrewingco.square.site",
   "guild_member": true,
-  "notes": "formerly Alameda Island Brewing"
+  "notes": "formerly Alameda Island Brewing",
+  "logo": "https://images.squarespace-cdn.com/content/v1/664cf971cbcd8541865042ca/0b9386eb-a26b-4a78-ab01-825fd64c264f/A+logo+red+and+white_website-01.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Gilman Brewing Co.",
@@ -276,7 +336,9 @@
   "instagram": "@gilmanbrewing",
   "store": "toasttab.com/gilmanberkeley",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://cooler-images.arryved.com/gilman-brewing/android-icon-192x192-1.png?width=300&height=300",
+  "logo_dark": false
  },
  {
   "name": "Standard Deviant Brewing",
@@ -285,7 +347,9 @@
   "instagram": "@standarddeviantbrewing",
   "store": "standarddeviantbrewing.square.site",
   "guild_member": true,
-  "notes": "Mission + Pier 70"
+  "notes": "Mission + Pier 70",
+  "logo": "https://images.squarespace-cdn.com/content/v1/67fd5a573f4039637aaee674/162ffe28-37ec-4c7c-ac61-2dad6fbf610e/SDBLogo_SDBsigmaYellowRed.png",
+  "logo_dark": false
  },
  {
   "name": "San Francisco Brewing Co.",
@@ -294,7 +358,9 @@
   "instagram": "@sfbrewingco",
   "store": "order.toasttab.com/online/sfbrewingco",
   "guild_member": true,
-  "notes": "Ghirardelli + Mission Bay"
+  "notes": "Ghirardelli + Mission Bay",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Santa Cruz Mountain Brewing",
@@ -303,7 +369,9 @@
   "instagram": "@scmbrew",
   "store": "",
   "guild_member": true,
-  "notes": "website looks out of date"
+  "notes": "website looks out of date",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Fruition Brewing",
@@ -312,7 +380,9 @@
   "instagram": "@fruitionbrewing",
   "store": "fruitionbrewing.com/thestore",
   "guild_member": true,
-  "notes": "store: fruitionbrewing.com/thestore"
+  "notes": "store: fruitionbrewing.com/thestore",
+  "logo": "https://static1.squarespace.com/static/5becefe045776ee2da6bcd3a/t/5d003e2e2ba3a400010218dc/1560297008109/Fruition-main-logo-summit.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Fox Tale Fermentation Project",
@@ -321,7 +391,9 @@
   "instagram": "@foxtalefermentationproject",
   "store": "foxtalefermentationproject.com/shop",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/5ea36b60653b5520b7e1eb69/5be7429a-07b2-4bee-b7fb-e9c81d07565b/Fox_Tale_Embellished_Text_blacktext_color+%281%29.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Clandestine Brewing",
@@ -330,7 +402,9 @@
   "instagram": "@clandestinebrewing",
   "store": "clandestine-brewing.square.site",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://static.clandestinebrewing.com/static/web/images/clandestine_seal_nav.webp",
+  "logo_dark": false
  },
  {
   "name": "Otherwise Brewing",
@@ -339,7 +413,9 @@
   "instagram": "@otherwisebrewing",
   "store": "otherwisebrewing.com/webstore",
   "guild_member": true,
-  "notes": "gluten-free; ships nationally"
+  "notes": "gluten-free; ships nationally",
+  "logo": "https://www.otherwisebrewing.com/core/otherwise-web-logo-lightmode.png",
+  "logo_dark": false
  },
  {
   "name": "Half Moon Bay Brewing Co.",
@@ -348,7 +424,9 @@
   "instagram": "@hmbbrewingco",
   "store": "hmbbrewingco.com/beer",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/68e7357467131920cb42bce6/4e10db6b-1669-448a-a77d-9b077bcc35ea/Half+Moon+Bay+Brewing+Logo.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Sonoma Springs Brewing Co.",
@@ -357,7 +435,9 @@
   "instagram": "@sonomaspringsbrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://static1.squarespace.com/static/56f01745c2ea5144e9b7ed31/t/6730c70b8d78d777a558301b/1731249931889/ALT+LOGO+%5BFULL+COLOR%5D.jpeg?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Parliament Brewing Co.",
@@ -366,7 +446,9 @@
   "instagram": "@parliamentbeer",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Hop Dogma Brewing Co.",
@@ -375,7 +457,9 @@
   "instagram": "@hopdogma",
   "store": "hopdogma.com/shop",
   "guild_member": true,
-  "notes": "store: hopdogma.com/shop"
+  "notes": "store: hopdogma.com/shop",
+  "logo": "https://static1.squarespace.com/static/57e585f3be659429851445ba/t/5cb1f3808165f55d35d0089b/1555166085968/Hop-Dogma-Logo-2018-FINAL.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Enterprise Brewing Co.",
@@ -384,7 +468,9 @@
   "instagram": "@enterprisebrewingco",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/6487811e173e8f6006352e76/47f929dc-a5af-4036-bc86-980ab14281a1/Enterprise+Logo+Yellow.png?format=1500w",
+  "logo_dark": true
  },
  {
   "name": "Private Press Brewing",
@@ -393,7 +479,9 @@
   "instagram": "@privatepressbrewing",
   "store": "shop.privatepressbrewing.com",
   "guild_member": true,
-  "notes": "members-only"
+  "notes": "members-only",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Headyworks",
@@ -402,7 +490,9 @@
   "instagram": "@headyworksbrew",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Morgan Territory Brewing",
@@ -411,7 +501,9 @@
   "instagram": "@morganterritorybrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://static01.sh-websites.com/uploads/sites/136/2025/05/cropped-web-app-manifest-512x512-1-270x270.png",
+  "logo_dark": false
  },
  {
   "name": "Five Suns Brewing",
@@ -420,7 +512,9 @@
   "instagram": "@fivesunsbrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Berryessa Brewing Co.",
@@ -429,7 +523,9 @@
   "instagram": "@berryessabrewingco",
   "store": "berryessabrewingco.com/category/all-products",
   "guild_member": true,
-  "notes": "ships within CA"
+  "notes": "ships within CA",
+  "logo": "https://static.wixstatic.com/media/2134d9_b6dc00e400424845a6fa7428b2a367df~mv2.png/v1/fill/w_49,h_34,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Untitled-1.png",
+  "logo_dark": false
  },
  {
   "name": "Harmonic - Thrive City",
@@ -438,7 +534,9 @@
   "instagram": "@harmonic_thrivecity",
   "store": "",
   "guild_member": true,
-  "notes": "Dogpatch taproom closed 2023"
+  "notes": "Dogpatch taproom closed 2023",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Brix Factory Brewing Co.",
@@ -447,7 +545,9 @@
   "instagram": "@brixfactory",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Hidden Splendor Fine Beer Co.",
@@ -456,7 +556,9 @@
   "instagram": "@hidden.splendor.beer",
   "store": "",
   "guild_member": true,
-  "notes": "new; Excelsior Pub opening"
+  "notes": "new; Excelsior Pub opening",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Magnolia SF",
@@ -465,7 +567,9 @@
   "instagram": "@magnoliahaight",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/672d36e15bf9bb1e07579429/8cb000ad-8613-4f4c-b7ab-3c70969565eb/MAGNOLIA_LOGO_01.png",
+  "logo_dark": false
  },
  {
   "name": "Fort Point Beer Co.",
@@ -474,7 +578,9 @@
   "instagram": "@fortpointbeer",
   "store": "fortpointbeer.com/collections/beer",
   "guild_member": true,
-  "notes": "store: fortpointbeer.com/collections/beer"
+  "notes": "store: fortpointbeer.com/collections/beer",
+  "logo": "https://fortpointbeer.com/cdn/shop/files/Logo.png?v=1614352555",
+  "logo_dark": false
  },
  {
   "name": "Woodhouse Blending & Brewing",
@@ -483,7 +589,9 @@
   "instagram": "@woodhousebrews",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "28 States Brewing",
@@ -492,7 +600,9 @@
   "instagram": "@28statesbrewing",
   "store": "",
   "guild_member": true,
-  "notes": "no taproom yet"
+  "notes": "no taproom yet",
+  "logo": "https://28statesbrewing.com/assets/Logos/28_SBC_Logo_Horizontal.png",
+  "logo_dark": false
  },
  {
   "name": "Blue Oak Brewing Co.",
@@ -501,7 +611,9 @@
   "instagram": "@blueoakbrewingcompany",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Alpha Acid Brewing Co.",
@@ -510,7 +622,9 @@
   "instagram": "@alphaacidbrewingco",
   "store": "alphaacidbrewing.com/online-store",
   "guild_member": true,
-  "notes": "store: alphaacidbrewing.com/online-store"
+  "notes": "store: alphaacidbrewing.com/online-store",
+  "logo": "https://static.wixstatic.com/media/71eb2a_ff04c5805a274c6fbe12f068071e6d53~mv2.png/v1/fill/w_96,h_54,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/71eb2a_ff04c5805a274c6fbe12f068071e6d53~mv2.png",
+  "logo_dark": false
  },
  {
   "name": "Balefire Brewing Co.",
@@ -519,7 +633,9 @@
   "instagram": "@balefirebrewingco",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Hapa's Brewing Co.",
@@ -528,7 +644,9 @@
   "instagram": "@hapasbrewing",
   "store": "hapasbrewing.square.site",
   "guild_member": true,
-  "notes": "store: hapasbrewing.square.site"
+  "notes": "store: hapasbrewing.square.site",
+  "logo": "https://hapasbrewing.com/wp-content/uploads/2020/12/logo-retina-180px-height.png",
+  "logo_dark": false
  },
  {
   "name": "Kelly Brewing Co.",
@@ -537,7 +655,9 @@
   "instagram": "@kellybrewco",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Armistice Brewing Co.",
@@ -546,7 +666,9 @@
   "instagram": "@armisticebeer",
   "store": "order.toasttab.com/online/armisticebeer",
   "guild_member": true,
-  "notes": "store: Toast"
+  "notes": "store: Toast",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Western Flyer Brewing",
@@ -555,7 +677,9 @@
   "instagram": "@westernflyerbrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "CUVER Belgian Brewers",
@@ -564,7 +688,9 @@
   "instagram": "@cuver_belgian_brewers",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://www.cuverbrewing.com/uploads/b/73723b10-81ba-11eb-992d-c9519458bb93/icon_180x180_ios_NzY4Mz.png?width=144",
+  "logo_dark": false
  },
  {
   "name": "HenHouse Brewing Co.",
@@ -573,7 +699,9 @@
   "instagram": "@henhousebrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://henhousebrewing.com/wp-content/uploads/2022/03/cropped-index-270x270.png",
+  "logo_dark": false
  },
  {
   "name": "Drake's Brewing Co.",
@@ -582,7 +710,9 @@
   "instagram": "@drakesbeer",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://drinkdrakes.com/wp-content/uploads/2026/03/Site-Icon.png",
+  "logo_dark": false
  },
  {
   "name": "The Leopard Mark Brewing Co.",
@@ -591,7 +721,9 @@
   "instagram": "@theleopardmark",
   "store": "",
   "guild_member": true,
-  "notes": "no taproom or website found"
+  "notes": "no taproom or website found",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Beach Chalet",
@@ -600,7 +732,9 @@
   "instagram": "@beachchalet",
   "store": "",
   "guild_member": true,
-  "notes": "brewpub restaurant"
+  "notes": "brewpub restaurant",
+  "logo": "https://images.squarespace-cdn.com/content/v1/696931a1c482a73528bb95fd/1768501723663-JPZFJBNN464IC9H4O7BU/Beach%40HR-fish.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Mad Fritz Brewing Co",
@@ -609,7 +743,9 @@
   "instagram": "@madfritzcoffee",
   "store": "purchasemadfritz.com",
   "guild_member": true,
-  "notes": "store: purchasemadfritz.com; membership"
+  "notes": "store: purchasemadfritz.com; membership",
+  "logo": "https://static1.squarespace.com/static/53d2f04ae4b0b3ab148545f3/t/53fa1b78e4b017241945e52c/1408899960405/MF-Logo-stacked.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Canyon Club Brewery",
@@ -618,7 +754,9 @@
   "instagram": "@canyonclubbrewery",
   "store": "order.toasttab.com/online/canyon-club-brewery-moraga-1558-canyon-road",
   "guild_member": true,
-  "notes": "Danville IG @canyonclubdanville"
+  "notes": "Danville IG @canyonclubdanville",
+  "logo": "https://canyonclub.works/wp-content/uploads/2025/05/CC_IconTree01A_Horizontal-300x300.jpg",
+  "logo_dark": false
  },
  {
   "name": "Canyon Lakes Brewery",
@@ -627,7 +765,9 @@
   "instagram": "@canyonlakesgolfbrew",
   "store": "canyonlakesbrewery.com/store/",
   "guild_member": true,
-  "notes": "store: canyonlakesbrewery.com/store/"
+  "notes": "store: canyonlakesbrewery.com/store/",
+  "logo": "https://images.getbento.com/4xqqf2YDQ7ibZKPq6NM0_CanyonLakes_Black.png",
+  "logo_dark": false
  },
  {
   "name": "Fifty Vara",
@@ -636,7 +776,9 @@
   "instagram": "@fiftyvarasf",
   "store": "toasttab.com/local/order/fifty-vara-1735-noriega-street",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/674f8115ce16dd4264903f64/545dabb2-db5e-4be3-b415-a26efac3f9ef/Asset+35sm4.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Fathers Brewing",
@@ -645,7 +787,9 @@
   "instagram": "@fathersbrewing",
   "store": "",
   "guild_member": true,
-  "notes": "contract-brewed; no taproom"
+  "notes": "contract-brewed; no taproom",
+  "logo": "",
+  "logo_dark": false
  },
  {
   "name": "Barebottle Brewing Co.",
@@ -654,7 +798,9 @@
   "instagram": "@barebottle",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/63eea2ea0e3dd74b10da809e/e34fb3a4-64b9-4a6b-adca-4e5918f4d95d/Barebottle+Horizontal+Logo+White.png?format=1500w",
+  "logo_dark": true
  },
  {
   "name": "Steel Bonnet Brewing Co.",
@@ -663,7 +809,9 @@
   "instagram": "@steelbonnetbrewing",
   "store": "steelbonnet.square.site",
   "guild_member": true,
-  "notes": "store: steelbonnet.square.site"
+  "notes": "store: steelbonnet.square.site",
+  "logo": "https://static1.squarespace.com/static/547ac836e4b09bed66b36212/t/549ddaeae4b092556f9eaaed/1419631347425/steelbonnetlogo_h2_5000x1900.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Cooperage Brewing Co.",
@@ -672,7 +820,9 @@
   "instagram": "@cooperagebrewing",
   "store": "cooperagebrewing.square.site",
   "guild_member": true,
-  "notes": "store: cooperagebrewing.square.site"
+  "notes": "store: cooperagebrewing.square.site",
+  "logo": "https://cooperagebrewing.com/wp-content/uploads/2025/01/Cooperage-Brewing-Company-Logo-Full-Color-White-Outline.png",
+  "logo_dark": false
  },
  {
   "name": "Taplands",
@@ -681,7 +831,9 @@
   "instagram": "@taplandssantaclara",
   "store": "",
   "guild_member": true,
-  "notes": "tap and bottle shop"
+  "notes": "tap and bottle shop",
+  "logo": "https://static1.squarespace.com/static/568edecf2399a3c2fba63090/t/56aad3f3cbced6c7e8d4a28f/1454035955527/Taplands_w_fill_350x350.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Danville Brewing Co.",
@@ -690,7 +842,9 @@
   "instagram": "@danvillebrewingco",
   "store": "order.toasttab.com/online/danville-brewing-company",
   "guild_member": true,
-  "notes": "store: Toast"
+  "notes": "store: Toast",
+  "logo": "https://static.spotapps.co/website_images/ab_websites/163086_website_v2/logo.png",
+  "logo_dark": false
  },
  {
   "name": "Tannery Bend Beerworks",
@@ -699,7 +853,9 @@
   "instagram": "@tannerybendbeer",
   "store": "",
   "guild_member": true,
-  "notes": "guild list says Petaluma; actually Napa"
+  "notes": "guild list says Petaluma; actually Napa",
+  "logo": "https://images.getbento.com/accounts/2c488e53ae64ca6d6856efa3e6dbc7ae/media/images/94256logofinal.png",
+  "logo_dark": false
  },
  {
   "name": "Match Point Brewing",
@@ -708,7 +864,9 @@
   "instagram": "@matchpointbrewing",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://images.squarespace-cdn.com/content/v1/624539c7345d9b583e060a1b/4abb7d7a-389d-4587-b95a-a628debb8f2e/Match+Point+Brewing+Logo+1000px.png?format=1500w",
+  "logo_dark": false
  },
  {
   "name": "Brewing With Brothas",
@@ -717,6 +875,8 @@
   "instagram": "@brewing.with.brothas",
   "store": "",
   "guild_member": true,
-  "notes": ""
+  "notes": "",
+  "logo": "https://static.wixstatic.com/media/63ef98_4ae9bbd726334b88922f43034a33e640~mv2.png/v1/fill/w_54,h_56,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/BwB%20Logo%20Icon%20Black.png",
+  "logo_dark": false
  }
 ]

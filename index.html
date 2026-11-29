@@ -70,6 +70,13 @@ table.dir td.name{font-weight:700}
 table.dir td.links a{margin-right:10px;white-space:nowrap}
 table.dir tr:last-child td{border-bottom:0}
 .tag{font:700 11px "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-left:6px}
+.blogo{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:var(--sz,44px);height:var(--sz,44px);border-radius:12px;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.blogo img{width:100%;height:100%;object-fit:contain;padding:3px;display:block}
+.blogo.dark{background:var(--ink)}
+.blogo.init{background:var(--ink);color:#fff;font:900 calc(var(--sz,44px)*.36) "Archivo",sans-serif;letter-spacing:.02em}
+.card .head{display:flex;align-items:center;gap:12px}
+.event .who{display:flex;align-items:center;gap:8px;margin-bottom:4px;font:700 13px "Archivo",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.dir td.name{display:flex;align-items:center;gap:12px}
 footer{margin-top:40px;background:var(--ink);color:#d8dbe1;padding:26px 0;font-size:14px}
 footer a{color:#fff}
 @media (max-width:640px){
@@ -142,6 +149,10 @@ const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const parseDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
 const longDate = d => d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+const initials = n => String(n||'').replace(/[^A-Za-z0-9\s\/&-]/g,'').replace(/\b(Brewing|Brewery|Co\.?|Company|Beer|Beerworks|The)\b/gi,'').trim().split(/[\s/&-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase() || '?';
+const logo = (b, name, sz) => { const u = url(b && b.logo); const n = esc(name); const st = sz ? ` style="--sz:${sz}px"` : '';
+  return u ? `<span class="blogo${b && b.logo_dark ? ' dark' : ''}"${st}><img src="${u}" alt="${n} logo" loading="lazy" referrerpolicy="no-referrer" data-init="${esc(initials(name))}"></span>` : `<span class="blogo init"${st} aria-hidden="true">${esc(initials(name))}</span>`; };
+document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && t.dataset.init !== undefined) { const s = t.parentElement; s.classList.add('init'); s.textContent = t.dataset.init; } }, true);
 let breweries = [];
 const brewByName = n => breweries.find(b => b.name.toLowerCase() === String(n||'').toLowerCase());
 
@@ -156,7 +167,7 @@ function renderReleases(list) {
     const bits = [r.style, r.abv ? r.abv + (String(r.abv).includes('%') ? '' : '% ABV') : '', r.city || b.city].filter(Boolean).map(esc).join(' · ');
     const buy = url(r.buy_url), src = url(r.source_url);
     return `<article class="card">
-      <div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}</div>
+      <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}</div></div>
       <h3>${esc(r.beer)}</h3>
       <div class="meta">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${bits ? `<span>${bits}</span>` : ''}</div>
       ${r.description ? `<p>${esc(r.description)}</p>` : ''}
@@ -180,8 +191,9 @@ function renderEvents(list) {
     return `<article class="event">
       <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
       <div>
+        <div class="who">${logo(brewByName(e.brewery), e.brewery, 28)}<span>${esc(e.brewery)}</span></div>
         <h3>${esc(e.title)}</h3>
-        <div class="where">${[e.brewery, e.time, (e.location && e.brewery && e.location.toLowerCase().startsWith(String(e.brewery).toLowerCase())) ? e.location.slice(e.brewery.length).replace(/^[,\s]+/, '') : e.location].filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="where">${[e.time, (e.location && e.brewery && e.location.toLowerCase().startsWith(String(e.brewery).toLowerCase())) ? e.location.slice(e.brewery.length).replace(/^[,\s]+/, '') : e.location].filter(Boolean).map(esc).join(' · ')}</div>
         ${e.description ? `<p>${esc(e.description)}</p>` : ''}
         ${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}
       </div>
@@ -199,7 +211,7 @@ function renderBreweries() {
       ig(b.instagram) && `<a href="${ig(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
       url(b.store) && `<a href="${url(b.store)}" target="_blank" rel="noopener">Shop</a>`
     ].filter(Boolean).join('');
-    return `<tr><td class="name">${esc(b.name)}</td><td>${esc(b.city)}</td><td class="links">${links}</td></tr>`;
+    return `<tr><td class="name">${logo(b, b.name, 36)}<span>${esc(b.name)}</span></td><td>${esc(b.city)}</td><td class="links">${links}</td></tr>`;
   }).join('') || '<tr><td colspan="3">No breweries match.</td></tr>';
 }
 
