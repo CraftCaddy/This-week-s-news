@@ -150,8 +150,8 @@
   "store": "",
   "guild_member": true,
   "notes": "",
-  "logo": "https://images.squarespace-cdn.com/content/v1/699cc1d22772616d7aa09438/ec3603f6-c821-4579-9c8e-297f1afa9719/Del+Cielo_Logo_H_1.png?format=1500w",
-  "logo_dark": false
+  "logo": "logos/delcielo.png",
+  "logo_dark": true
  },
  {
   "name": "Headlands Brewing",
