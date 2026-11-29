@@ -370,8 +370,8 @@
   "store": "",
   "guild_member": true,
   "notes": "website looks out of date",
-  "logo": "",
-  "logo_dark": false
+  "logo": "logos/santacruzmountain.png",
+  "logo_dark": true
  },
  {
   "name": "Fruition Brewing",
