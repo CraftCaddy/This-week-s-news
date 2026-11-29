@@ -634,8 +634,8 @@
   "store": "",
   "guild_member": true,
   "notes": "",
-  "logo": "",
-  "logo_dark": false
+  "logo": "logos/balefire.png",
+  "logo_dark": true
  },
  {
   "name": "Hapa's Brewing Co.",
