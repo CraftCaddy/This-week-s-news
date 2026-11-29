@@ -28,7 +28,7 @@
  },
  {
   "name": "Tenma Beer Project",
-  "city": "",
+  "city": "Oakland",
   "website": "tenmabeer.com/on-tap/",
   "instagram": "@tenmabeerproject",
   "store": "",
@@ -37,7 +37,7 @@
  },
  {
   "name": "Wondrous Brewing",
-  "city": "",
+  "city": "Emeryville",
   "website": "wondrousbrewing.com",
   "instagram": "@wondrousbrewing",
   "store": "",
@@ -67,7 +67,7 @@
   "city": "",
   "website": "asb.beer",
   "instagram": "@alvaradostreetbrewery",
-  "store": "",
+  "store": "asb.beer/collections/latest-releases",
   "guild_member": true,
   "notes": ""
  },
@@ -118,7 +118,7 @@
  },
  {
   "name": "Del Cielo Brewing",
-  "city": "",
+  "city": "Martinez (+Livermore)",
   "website": "delcielobrewing.com",
   "instagram": "@delcielobrewing",
   "store": "",
@@ -127,7 +127,7 @@
  },
  {
   "name": "Headlands Brewing",
-  "city": "",
+  "city": "Lafayette (+Berkeley, Walnut Creek)",
   "website": "headlandsbrewing.com",
   "instagram": "@headlandsbrew",
   "store": "",
@@ -634,7 +634,7 @@
   "city": "San Francisco",
   "website": "fiftyvarasf.com",
   "instagram": "@fiftyvarasf",
-  "store": "",
+  "store": "toasttab.com/local/order/fifty-vara-1735-noriega-street",
   "guild_member": true,
   "notes": ""
  },
@@ -713,7 +713,7 @@
  {
   "name": "Brewing With Brothas",
   "city": "Belmont",
-  "website": "",
+  "website": "bwbbrewing.com",
   "instagram": "@brewing.with.brothas",
   "store": "",
   "guild_member": true,

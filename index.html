@@ -160,7 +160,7 @@ function renderReleases(list) {
       <h3>${esc(r.beer)}</h3>
       <div class="meta">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${bits ? `<span>${bits}</span>` : ''}</div>
       ${r.description ? `<p>${esc(r.description)}</p>` : ''}
-      ${r.release_date ? `<div class="meta">Released ${esc(longDate(parseDate(r.release_date) || new Date(r.release_date)))}</div>` : ''}
+      ${r.release_date && parseDate(r.release_date) ? `<div class="meta">${parseDate(r.release_date) > new Date() ? 'Releases' : 'Released'} ${esc(longDate(parseDate(r.release_date)))}</div>` : ''}
       <div class="actions">
         ${buy ? `<a class="btn buy" href="${buy}" target="_blank" rel="noopener">Buy direct</a>` : ''}
         ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">${buy ? 'Details' : 'Details & where to get it'}</a>` : ''}
@@ -181,7 +181,7 @@ function renderEvents(list) {
       <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
       <div>
         <h3>${esc(e.title)}</h3>
-        <div class="where">${[e.brewery, e.time, e.location].filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="where">${[e.brewery, e.time, (e.location && e.brewery && e.location.toLowerCase().startsWith(String(e.brewery).toLowerCase())) ? e.location.slice(e.brewery.length).replace(/^[,\s]+/, '') : e.location].filter(Boolean).map(esc).join(' · ')}</div>
         ${e.description ? `<p>${esc(e.description)}</p>` : ''}
         ${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}
       </div>
