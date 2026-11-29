@@ -513,8 +513,8 @@
   "store": "",
   "guild_member": true,
   "notes": "",
-  "logo": "",
-  "logo_dark": false
+  "logo": "logos/fivesuns.png",
+  "logo_dark": true
  },
  {
   "name": "Berryessa Brewing Co.",
