@@ -150,7 +150,7 @@ const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const parseDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
 const longDate = d => d.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
 const initials = n => String(n||'').replace(/[^A-Za-z0-9\s\/&-]/g,'').replace(/\b(Brewing|Brewery|Co\.?|Company|Beer|Beerworks|The)\b/gi,'').trim().split(/[\s/&-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase() || '?';
-const logo = (b, name, sz) => { const u = url(b && b.logo); const n = esc(name); const st = sz ? ` style="--sz:${sz}px"` : '';
+const logo = (b, name, sz) => { const raw = b && b.logo; const u = /^logos\/[\w.-]+\.(png|jpe?g|webp|svg)$/i.test(raw || '') ? raw : url(raw); const n = esc(name); const st = sz ? ` style="--sz:${sz}px"` : '';
   return u ? `<span class="blogo${b && b.logo_dark ? ' dark' : ''}"${st}><img src="${u}" alt="${n} logo" loading="lazy" referrerpolicy="no-referrer" data-init="${esc(initials(name))}"></span>` : `<span class="blogo init"${st} aria-hidden="true">${esc(initials(name))}</span>`; };
 document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && t.dataset.init !== undefined) { const s = t.parentElement; s.classList.add('init'); s.textContent = t.dataset.init; } }, true);
 let breweries = [];
