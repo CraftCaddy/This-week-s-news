@@ -293,8 +293,8 @@
   "store": "",
   "guild_member": true,
   "notes": "microcinema with brewery; no beer webstore",
-  "logo": "",
-  "logo_dark": false
+  "logo": "logos/shapeshifters.png",
+  "logo_dark": true
  },
  {
   "name": "Origin Brewer",
