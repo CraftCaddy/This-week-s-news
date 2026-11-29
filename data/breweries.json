@@ -1,0 +1,722 @@
+[
+ {
+  "name": "Cellarmaker Brewing",
+  "city": "",
+  "website": "cellarmakerbrewing.com",
+  "instagram": "@cellarmakerbrewing",
+  "store": "",
+  "guild_member": false,
+  "notes": ""
+ },
+ {
+  "name": "Russian River Brewing",
+  "city": "",
+  "website": "russianriverbrewing.com",
+  "instagram": "@russianriverbrewingofficial",
+  "store": "",
+  "guild_member": false,
+  "notes": ""
+ },
+ {
+  "name": "Ghost Town Brewing",
+  "city": "",
+  "website": "ghosttownbrewing.com",
+  "instagram": "@ghosttownbrewing",
+  "store": "",
+  "guild_member": false,
+  "notes": ""
+ },
+ {
+  "name": "Tenma Beer Project",
+  "city": "",
+  "website": "tenmabeer.com/on-tap/",
+  "instagram": "@tenmabeerproject",
+  "store": "",
+  "guild_member": false,
+  "notes": ""
+ },
+ {
+  "name": "Wondrous Brewing",
+  "city": "",
+  "website": "wondrousbrewing.com",
+  "instagram": "@wondrousbrewing",
+  "store": "",
+  "guild_member": false,
+  "notes": ""
+ },
+ {
+  "name": "Old Caz Beer",
+  "city": "Rohnert Park",
+  "website": "oldcaz.com",
+  "instagram": "@oldcazbeer",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Humble Sea Brewing",
+  "city": "",
+  "website": "humblesea.com",
+  "instagram": "@humblesea",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Alvarado Street Brewery",
+  "city": "",
+  "website": "asb.beer",
+  "instagram": "@alvaradostreetbrewery",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Sante Adairius Rustic Ales",
+  "city": "Capitola",
+  "website": "rusticales.com",
+  "instagram": "@rusticales",
+  "store": "",
+  "guild_member": true,
+  "notes": "Tony listed as Rustic Ales"
+ },
+ {
+  "name": "Pond Farm Brewing",
+  "city": "San Rafael",
+  "website": "pondfarmbrewing.com",
+  "instagram": "@pondfarmbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Fieldwork Brewing",
+  "city": "",
+  "website": "fieldworkbrewing.com",
+  "instagram": "@fieldworkbrewingco",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Narrative Fermentations",
+  "city": "San Jose",
+  "website": "narrativefermentations.com",
+  "instagram": "@narrative_fermentations",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "East Brother Beer",
+  "city": "",
+  "website": "eastbrotherbeer.com",
+  "instagram": "@eastbrotherbeer",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Del Cielo Brewing",
+  "city": "",
+  "website": "delcielobrewing.com",
+  "instagram": "@delcielobrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Headlands Brewing",
+  "city": "",
+  "website": "headlandsbrewing.com",
+  "instagram": "@headlandsbrew",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Original Pattern Brewing",
+  "city": "Oakland",
+  "website": "originalpatternbeer.com",
+  "instagram": "@originalpattern",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Temescal Brewing",
+  "city": "Oakland",
+  "website": "temescalbrewing.com",
+  "instagram": "@temescalbeer",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Faction Brewing",
+  "city": "",
+  "website": "factionbrewing.com/beer",
+  "instagram": "@factionbrewing",
+  "store": "",
+  "guild_member": false,
+  "notes": ""
+ },
+ {
+  "name": "Moonlight Brewing",
+  "city": "Santa Rosa",
+  "website": "moonlightbrewing.com",
+  "instagram": "@moonlightbrewing",
+  "store": "store.moonlightbrewing.com",
+  "guild_member": false,
+  "notes": "store: store.moonlightbrewing.com"
+ },
+ {
+  "name": "Altamont Beer Works",
+  "city": "Livermore",
+  "website": "altamontbeerworks.com",
+  "instagram": "@altamontbeerworks",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Other Brother Beer Co.",
+  "city": "Seaside / Aptos",
+  "website": "otherbrotherbeer.com",
+  "instagram": "@otherbrotherbeer",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Sugoi Brewing Co.",
+  "city": "San Francisco",
+  "website": "",
+  "instagram": "@sugoibrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": "no taproom; buy direct by email/DM"
+ },
+ {
+  "name": "Unreal Brewing Co.",
+  "city": "San Jose",
+  "website": "unrealbrewing.com",
+  "instagram": "@unrealbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": "distribution only"
+ },
+ {
+  "name": "Discretion Brewing",
+  "city": "Soquel",
+  "website": "discretionbrewing.com",
+  "instagram": "@discretionbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Bartlett Brewing Co. / Bartlett Hall",
+  "city": "San Francisco",
+  "website": "bartletthall.com",
+  "instagram": "@bartletthallsf",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Laughing Monk Brewing",
+  "city": "San Francisco",
+  "website": "laughingmonkbrewing.com",
+  "instagram": "@laughingmonkbrewing",
+  "store": "goodeggs.com/laughingmonksfbay",
+  "guild_member": true,
+  "notes": "Good Eggs storefront"
+ },
+ {
+  "name": "Shapeshifters Cinema & Brewery",
+  "city": "Oakland",
+  "website": "shapeshifterscinema.com",
+  "instagram": "@shapeshifterscinema",
+  "store": "",
+  "guild_member": true,
+  "notes": "microcinema with brewery; no beer webstore"
+ },
+ {
+  "name": "Origin Brewer",
+  "city": "Richmond",
+  "website": "originbrewer.com",
+  "instagram": "@origin.brewer",
+  "store": "",
+  "guild_member": true,
+  "notes": "nano-brewery; no public taproom"
+ },
+ {
+  "name": "Rockaway Beach Brewery",
+  "city": "Pacifica",
+  "website": "rockawaybeachbrewery.com",
+  "instagram": "@rockawaybeachbrewery",
+  "store": "toast.app/r/rockaway-beach-brewery-4627-ca-1/order",
+  "guild_member": true,
+  "notes": "store: Toast"
+ },
+ {
+  "name": "Alameda Brewing Co.",
+  "city": "Alameda",
+  "website": "alamedabrewing.co",
+  "instagram": "@alamedabrewingco",
+  "store": "alamedabrewingco.square.site",
+  "guild_member": true,
+  "notes": "formerly Alameda Island Brewing"
+ },
+ {
+  "name": "Gilman Brewing Co.",
+  "city": "Berkeley (+Santa Cruz)",
+  "website": "gilmanbrew.com",
+  "instagram": "@gilmanbrewing",
+  "store": "toasttab.com/gilmanberkeley",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Standard Deviant Brewing",
+  "city": "San Francisco",
+  "website": "standarddeviantbrewing.com",
+  "instagram": "@standarddeviantbrewing",
+  "store": "standarddeviantbrewing.square.site",
+  "guild_member": true,
+  "notes": "Mission + Pier 70"
+ },
+ {
+  "name": "San Francisco Brewing Co.",
+  "city": "San Francisco",
+  "website": "sfbrewingco.com",
+  "instagram": "@sfbrewingco",
+  "store": "order.toasttab.com/online/sfbrewingco",
+  "guild_member": true,
+  "notes": "Ghirardelli + Mission Bay"
+ },
+ {
+  "name": "Santa Cruz Mountain Brewing",
+  "city": "Santa Cruz",
+  "website": "scmbrew.com",
+  "instagram": "@scmbrew",
+  "store": "",
+  "guild_member": true,
+  "notes": "website looks out of date"
+ },
+ {
+  "name": "Fruition Brewing",
+  "city": "Watsonville",
+  "website": "fruitionbrewing.com",
+  "instagram": "@fruitionbrewing",
+  "store": "fruitionbrewing.com/thestore",
+  "guild_member": true,
+  "notes": "store: fruitionbrewing.com/thestore"
+ },
+ {
+  "name": "Fox Tale Fermentation Project",
+  "city": "San Jose",
+  "website": "foxtalefermentationproject.com",
+  "instagram": "@foxtalefermentationproject",
+  "store": "foxtalefermentationproject.com/shop",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Clandestine Brewing",
+  "city": "San Jose",
+  "website": "clandestinebrewing.com",
+  "instagram": "@clandestinebrewing",
+  "store": "clandestine-brewing.square.site",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Otherwise Brewing",
+  "city": "San Francisco",
+  "website": "otherwisebrewing.com",
+  "instagram": "@otherwisebrewing",
+  "store": "otherwisebrewing.com/webstore",
+  "guild_member": true,
+  "notes": "gluten-free; ships nationally"
+ },
+ {
+  "name": "Half Moon Bay Brewing Co.",
+  "city": "Half Moon Bay",
+  "website": "hmbbrewingco.com",
+  "instagram": "@hmbbrewingco",
+  "store": "hmbbrewingco.com/beer",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Sonoma Springs Brewing Co.",
+  "city": "Sonoma",
+  "website": "sonomaspringsbrewing.com",
+  "instagram": "@sonomaspringsbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Parliament Brewing Co.",
+  "city": "Rohnert Park",
+  "website": "parliamentbrewing.com",
+  "instagram": "@parliamentbeer",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Hop Dogma Brewing Co.",
+  "city": "Half Moon Bay",
+  "website": "hopdogma.com",
+  "instagram": "@hopdogma",
+  "store": "hopdogma.com/shop",
+  "guild_member": true,
+  "notes": "store: hopdogma.com/shop"
+ },
+ {
+  "name": "Enterprise Brewing Co.",
+  "city": "San Francisco",
+  "website": "enterprisebeer.com",
+  "instagram": "@enterprisebrewingco",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Private Press Brewing",
+  "city": "Santa Cruz",
+  "website": "privatepressbrewing.com",
+  "instagram": "@privatepressbrewing",
+  "store": "shop.privatepressbrewing.com",
+  "guild_member": true,
+  "notes": "members-only"
+ },
+ {
+  "name": "Headyworks",
+  "city": "Livermore",
+  "website": "headyworks.com",
+  "instagram": "@headyworksbrew",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Morgan Territory Brewing",
+  "city": "Tracy (+Pleasant Hill)",
+  "website": "morganterritorybrewing.com",
+  "instagram": "@morganterritorybrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Five Suns Brewing",
+  "city": "Martinez",
+  "website": "fivesunsbrewing.com",
+  "instagram": "@fivesunsbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Berryessa Brewing Co.",
+  "city": "Winters",
+  "website": "berryessabrewingco.com",
+  "instagram": "@berryessabrewingco",
+  "store": "berryessabrewingco.com/category/all-products",
+  "guild_member": true,
+  "notes": "ships within CA"
+ },
+ {
+  "name": "Harmonic - Thrive City",
+  "city": "San Francisco",
+  "website": "harmonicbrewing.com",
+  "instagram": "@harmonic_thrivecity",
+  "store": "",
+  "guild_member": true,
+  "notes": "Dogpatch taproom closed 2023"
+ },
+ {
+  "name": "Brix Factory Brewing Co.",
+  "city": "Oakland",
+  "website": "brixfactorybrewing.com",
+  "instagram": "@brixfactory",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Hidden Splendor Fine Beer Co.",
+  "city": "San Anselmo / San Rafael",
+  "website": "",
+  "instagram": "@hidden.splendor.beer",
+  "store": "",
+  "guild_member": true,
+  "notes": "new; Excelsior Pub opening"
+ },
+ {
+  "name": "Magnolia SF",
+  "city": "San Francisco",
+  "website": "magnoliahaight.com",
+  "instagram": "@magnoliahaight",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Fort Point Beer Co.",
+  "city": "San Francisco",
+  "website": "fortpointbeer.com",
+  "instagram": "@fortpointbeer",
+  "store": "fortpointbeer.com/collections/beer",
+  "guild_member": true,
+  "notes": "store: fortpointbeer.com/collections/beer"
+ },
+ {
+  "name": "Woodhouse Blending & Brewing",
+  "city": "Santa Cruz",
+  "website": "woodhousebrews.com",
+  "instagram": "@woodhousebrews",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "28 States Brewing",
+  "city": "San Francisco",
+  "website": "28statesbrewing.com",
+  "instagram": "@28statesbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": "no taproom yet"
+ },
+ {
+  "name": "Blue Oak Brewing Co.",
+  "city": "San Carlos",
+  "website": "blueoakbrewing.com",
+  "instagram": "@blueoakbrewingcompany",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Alpha Acid Brewing Co.",
+  "city": "Belmont",
+  "website": "alphaacidbrewing.com",
+  "instagram": "@alphaacidbrewingco",
+  "store": "alphaacidbrewing.com/online-store",
+  "guild_member": true,
+  "notes": "store: alphaacidbrewing.com/online-store"
+ },
+ {
+  "name": "Balefire Brewing Co.",
+  "city": "Santa Cruz",
+  "website": "balefirebrewing.com",
+  "instagram": "@balefirebrewingco",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Hapa's Brewing Co.",
+  "city": "San Jose (+San Carlos, Los Gatos)",
+  "website": "hapasbrewing.com",
+  "instagram": "@hapasbrewing",
+  "store": "hapasbrewing.square.site",
+  "guild_member": true,
+  "notes": "store: hapasbrewing.square.site"
+ },
+ {
+  "name": "Kelly Brewing Co.",
+  "city": "Morgan Hill",
+  "website": "",
+  "instagram": "@kellybrewco",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Armistice Brewing Co.",
+  "city": "Richmond (+Napa)",
+  "website": "armisticebrewing.com",
+  "instagram": "@armisticebeer",
+  "store": "order.toasttab.com/online/armisticebeer",
+  "guild_member": true,
+  "notes": "store: Toast"
+ },
+ {
+  "name": "Western Flyer Brewing",
+  "city": "Lafayette",
+  "website": "wfbrewing.com",
+  "instagram": "@westernflyerbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "CUVER Belgian Brewers",
+  "city": "Windsor",
+  "website": "cuverbrewing.com",
+  "instagram": "@cuver_belgian_brewers",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "HenHouse Brewing Co.",
+  "city": "Santa Rosa (+Petaluma, Novato)",
+  "website": "henhousebrewing.com",
+  "instagram": "@henhousebrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Drake's Brewing Co.",
+  "city": "San Leandro (+Oakland)",
+  "website": "drinkdrakes.com",
+  "instagram": "@drakesbeer",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "The Leopard Mark Brewing Co.",
+  "city": "Richmond",
+  "website": "",
+  "instagram": "@theleopardmark",
+  "store": "",
+  "guild_member": true,
+  "notes": "no taproom or website found"
+ },
+ {
+  "name": "Beach Chalet",
+  "city": "San Francisco",
+  "website": "beachchalet.com",
+  "instagram": "@beachchalet",
+  "store": "",
+  "guild_member": true,
+  "notes": "brewpub restaurant"
+ },
+ {
+  "name": "Mad Fritz Brewing Co",
+  "city": "St. Helena (+Yountville)",
+  "website": "madfritz.com",
+  "instagram": "@madfritzcoffee",
+  "store": "purchasemadfritz.com",
+  "guild_member": true,
+  "notes": "store: purchasemadfritz.com; membership"
+ },
+ {
+  "name": "Canyon Club Brewery",
+  "city": "Moraga (+Danville)",
+  "website": "canyonclub.works",
+  "instagram": "@canyonclubbrewery",
+  "store": "order.toasttab.com/online/canyon-club-brewery-moraga-1558-canyon-road",
+  "guild_member": true,
+  "notes": "Danville IG @canyonclubdanville"
+ },
+ {
+  "name": "Canyon Lakes Brewery",
+  "city": "San Ramon",
+  "website": "canyonlakesbrewery.com",
+  "instagram": "@canyonlakesgolfbrew",
+  "store": "canyonlakesbrewery.com/store/",
+  "guild_member": true,
+  "notes": "store: canyonlakesbrewery.com/store/"
+ },
+ {
+  "name": "Fifty Vara",
+  "city": "San Francisco",
+  "website": "fiftyvarasf.com",
+  "instagram": "@fiftyvarasf",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Fathers Brewing",
+  "city": "Lafayette",
+  "website": "fathersbrewing.com",
+  "instagram": "@fathersbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": "contract-brewed; no taproom"
+ },
+ {
+  "name": "Barebottle Brewing Co.",
+  "city": "San Francisco (+Menlo Park + Santa Clara + Walnut Creek)",
+  "website": "barebottle.com",
+  "instagram": "@barebottle",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Steel Bonnet Brewing Co.",
+  "city": "Scotts Valley",
+  "website": "steelbon.net",
+  "instagram": "@steelbonnetbrewing",
+  "store": "steelbonnet.square.site",
+  "guild_member": true,
+  "notes": "store: steelbonnet.square.site"
+ },
+ {
+  "name": "Cooperage Brewing Co.",
+  "city": "Santa Rosa",
+  "website": "cooperagebrewing.com",
+  "instagram": "@cooperagebrewing",
+  "store": "cooperagebrewing.square.site",
+  "guild_member": true,
+  "notes": "store: cooperagebrewing.square.site"
+ },
+ {
+  "name": "Taplands",
+  "city": "Santa Clara",
+  "website": "taplands.com",
+  "instagram": "@taplandssantaclara",
+  "store": "",
+  "guild_member": true,
+  "notes": "tap and bottle shop"
+ },
+ {
+  "name": "Danville Brewing Co.",
+  "city": "Danville",
+  "website": "danvillebrewing.com",
+  "instagram": "@danvillebrewingco",
+  "store": "order.toasttab.com/online/danville-brewing-company",
+  "guild_member": true,
+  "notes": "store: Toast"
+ },
+ {
+  "name": "Tannery Bend Beerworks",
+  "city": "Napa",
+  "website": "tannerybendbeerworks.com",
+  "instagram": "@tannerybendbeer",
+  "store": "",
+  "guild_member": true,
+  "notes": "guild list says Petaluma; actually Napa"
+ },
+ {
+  "name": "Match Point Brewing",
+  "city": "Albany",
+  "website": "matchpointbrewing.com",
+  "instagram": "@matchpointbrewing",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ },
+ {
+  "name": "Brewing With Brothas",
+  "city": "Belmont",
+  "website": "",
+  "instagram": "@brewing.with.brothas",
+  "store": "",
+  "guild_member": true,
+  "notes": ""
+ }
+]
