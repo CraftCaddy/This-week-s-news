@@ -2,10 +2,12 @@ name: Fetch brewery Instagram posts
 
 on:
   schedule:
-    # Times are UTC. These run shortly before the Craft Caddy searches:
-    # Monday and Wednesday 2:50 pm Pacific, Friday 9:30 am Pacific (standard time).
-    - cron: "50 22 * * 1,3"
-    - cron: "30 17 * * 5"
+    # Times are UTC and do not follow daylight saving time. Each runs before
+    # the Craft Caddy search/publish run in both winter and summer:
+    # Mon/Wed 1:50 pm PST / 2:50 pm PDT (searches run 3:41 pm Pacific)
+    # Fri     8:40 am PST / 9:40 am PDT (publish runs 10:23 am Pacific)
+    - cron: "50 21 * * 1,3"
+    - cron: "40 16 * * 5"
   workflow_dispatch: {}
 
 permissions:
