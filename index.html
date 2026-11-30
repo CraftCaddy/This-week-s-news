@@ -29,6 +29,8 @@ header.top .region-name{font:900 15px/1 "Archivo",sans-serif;letter-spacing:.22e
 header.top{background:#fff;border-bottom:3px solid var(--ink)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap}
 .logo{height:100px;width:auto;display:block}
+.brand .powered{font:700 12px/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 0 14px}
+.brand .logo{margin-top:-10px}
 .stamp{text-align:right}
 .stamp .label{font:700 12px/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .stamp .week{font:900 26px/1.15 "Archivo",sans-serif;margin-top:6px}
@@ -135,7 +137,7 @@ footer p{margin:0 0 8px}
  footer .wrap{grid-template-columns:1fr}
 }
 @media (max-width:640px){
- .logo{height:72px}.stamp{text-align:left}.stamp .week{font-size:22px}
+ .logo{height:72px}.brand .logo{margin-top:-7px}.brand .powered{margin-left:10px}.stamp{text-align:left}.stamp .week{font-size:22px}
  h2.sec{font-size:25px}
  html{scroll-padding-top:70px}
  .bar .wrap{flex-wrap:nowrap;gap:8px;padding:8px 12px}
@@ -166,7 +168,10 @@ footer p{margin:0 0 8px}
 <header class="top">
   <div class="region-name">Bay Area Craft Beer</div>
   <div class="wrap">
-    <img class="logo" src="logo.png" alt="Craft Caddy: Fresh and new to you" width="1200" height="498">
+    <div class="brand">
+      <div class="powered">Powered by</div>
+      <img class="logo" src="logo.png" alt="Craft Caddy: Fresh and new to you" width="1200" height="498">
+    </div>
     <div class="stamp">
       <div class="label">This week's news</div>
       <div class="week" id="week">Bay Area craft beer</div>
