@@ -8,7 +8,11 @@
 <meta property="og:title" content="Craft Caddy: This Week's News">
 <meta property="og:description" content="New releases, buy-direct links and taproom events from Bay Area craft breweries, updated every Friday.">
 <meta property="og:image" content="logo.png">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#141a24">
+<meta name="apple-mobile-web-app-title" content="Craft Caddy">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -238,6 +242,7 @@ footer p{margin:0 0 8px}
   </div>
 </footer>
 
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/cc.js"></script>
 <script>
