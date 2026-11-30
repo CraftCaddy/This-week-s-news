@@ -1,0 +1,39 @@
+name: Fetch brewery Instagram posts
+
+on:
+  schedule:
+    # Times are UTC. These run shortly before the Craft Caddy searches:
+    # Monday and Wednesday 2:50 pm Pacific, Friday 9:30 am Pacific (standard time).
+    - cron: "50 22 * * 1,3"
+    - cron: "30 17 * * 5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch posts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: "17841457406074388"
+        run: python scripts/fetch_instagram.py
+      - name: Save to repository
+        run: |
+          git config user.name "Craft Caddy bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/instagram.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Instagram posts"
+          git pull --rebase origin main
+          git push origin main
