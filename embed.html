@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft Caddy: this week's releases and events</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Small module for other sites. Options in the address: area=sf|eb|nb|sb|sc, members=1, show=releases|events|both, limit=1-12, bg=none */
+:root{--ink:#141a24;--muted:#5d6470;--line:#e3dfd6;--accent:#d9822b;--accent-soft:#fbeedd;--can:#2f6fb5;--bottle:#7a4b9e;--draft:#2e8a57}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 "Quicksand",system-ui,-apple-system,sans-serif;font-weight:500}
+body.clear{background:transparent}
+a{color:inherit}
+.box{padding:14px 2px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.top h2{font:900 20px/1.1 "Archivo",sans-serif;margin:0}
+.top .wk{font-size:13px;color:var(--muted)}
+h3{font:700 12px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.blogo{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:2px solid var(--ink);background:#fff;overflow:hidden}
+.blogo img{width:100%;height:100%;object-fit:contain;padding:2px;display:block}
+.blogo.dark{background:var(--ink)}
+.blogo.init{background:var(--ink);color:#fff;font:900 13px "Archivo",sans-serif}
+.dt{flex:0 0 auto;width:44px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:var(--accent-soft);padding:2px 0}
+.dt .m{font:700 10px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.dt .d{font:900 18px/1 "Archivo",sans-serif}
+.tx{min-width:0;flex:1}
+.tx .b{font:700 11px "Archivo",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tx .n{font:900 16px/1.2 "Archivo",sans-serif}
+.tx .n a{text-decoration:none}
+.tx .n a:hover{text-decoration:underline}
+.tx .s{font-size:13px;color:var(--muted)}
+.pill{font:700 10px "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:999px;color:#fff;background:var(--muted);margin-right:4px;vertical-align:1px}
+.pill.can{background:var(--can)}.pill.bottle{background:var(--bottle)}.pill.draft{background:var(--draft)}
+.buy{flex:0 0 auto;align-self:center;text-decoration:none;font:700 12px "Archivo",sans-serif;padding:5px 9px;border-radius:8px;background:var(--ink);color:#fff;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:2px solid var(--ink);font-size:13px;flex-wrap:wrap}
+.foot a.all{font:700 13px "Archivo",sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:8px;padding:5px 10px}
+.foot .via{display:flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none}
+.foot .via img{height:22px;width:auto}
+.none{color:var(--muted);padding:8px 0}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top"><h2 id="title">Fresh this week</h2><span class="wk" id="wk"></span></div>
+  <div id="out"></div>
+  <div class="foot">
+    <a class="all" id="all" href="./" target="_blank" rel="noopener">See everything on Craft Caddy</a>
+    <a class="via" href="./" target="_blank" rel="noopener"><span>via</span><img src="logo.png" alt="Craft Caddy"></a>
+  </div>
+</div>
+<script src="assets/cc.js"></script>
+<script>
+const {esc, url, MONTHS, parseDate, addDays, REGIONS, regionName, logo, refDate, upcoming, cleanLoc} = CC;
+const P = new URL(location.href).searchParams;
+const area = REGIONS.some(r => r.id === P.get('area')) ? P.get('area') : '';
+const members = P.get('members') === '1';
+const show = ['releases', 'events', 'both'].includes(P.get('show')) ? P.get('show') : 'both';
+const limit = Math.min(12, Math.max(1, parseInt(P.get('limit'), 10) || 5));
+if (P.get('bg') === 'none') document.body.classList.add('clear');
+
+// Tell the page around the frame how tall this module is, so it can size the frame
+const sendHeight = () => parent !== window && parent.postMessage({craftCaddyHeight: document.documentElement.scrollHeight}, '*');
+new ResizeObserver(sendHeight).observe(document.body);
+
+(async () => {
+  const {edition, brew} = await CC.load();
+  const ok = name => { const b = brew(name); return (!area || (b && b.region === area)) && (!members || (b && b.guild_member)); };
+  const d = parseDate(edition.date);
+  document.getElementById('wk').textContent = [d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) : '', regionName(area)].filter(Boolean).join(' · ');
+  if (members) document.getElementById('title').textContent = 'Fresh from Guild members';
+  const all = new URL('./', location.href); if (area) all.searchParams.set('area', area);
+  document.getElementById('all').href = all.href; document.querySelector('.foot .via').href = all.href;
+
+  let h = '';
+  if (show !== 'events') {
+    const rel = (edition.releases || []).filter(r => ok(r.brewery))
+      .sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || String(b.release_date || '').localeCompare(String(a.release_date || ''))).slice(0, limit);
+    h += `<h3>New releases</h3>` + (rel.length ? `<ul>${rel.map(r => { const link = url(r.source_url) || url(r.buy_url); const fmt = String(r.format || '').toLowerCase();
+      return `<li>${logo(brew(r.brewery), r.brewery)}<div class="tx"><div class="b">${esc(r.brewery)}</div><div class="n">${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(r.beer)}</a>` : esc(r.beer)}</div><div class="s">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${esc(r.style || '')}</div></div>${url(r.buy_url) ? `<a class="buy" href="${url(r.buy_url)}" target="_blank" rel="noopener">Buy direct</a>` : ''}</li>`; }).join('')}</ul>` : `<div class="none">No new releases listed this week.</div>`);
+  }
+  if (show !== 'releases') {
+    const ref = refDate(edition);
+    const ev = upcoming(edition.events || [], ref).filter(e => ok(e.brewery) && parseDate(e.date) < addDays(ref, 7)).slice(0, limit);
+    h += `<h3>Events this week</h3>` + (ev.length ? `<ul>${ev.map(e => { const dd = parseDate(e.date), link = url(e.url);
+      return `<li><div class="dt">${dd ? `<div class="m">${MONTHS[dd.getMonth()]}</div><div class="d">${dd.getDate()}</div>` : '<div class="d">?</div>'}</div><div class="tx"><div class="b">${esc(e.brewery)}</div><div class="n">${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</div><div class="s">${[e.time, cleanLoc(e)].filter(Boolean).map(esc).join(' · ')}</div></div></li>`; }).join('')}</ul>` : `<div class="none">No events in the next 7 days.</div>`);
+  }
+  document.getElementById('out').innerHTML = h;
+  sendHeight();
+})();
+</script>
+</body>
+</html>

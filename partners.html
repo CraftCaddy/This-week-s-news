@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft Caddy for your site or newsletter</title>
+<meta name="description" content="Add this week's Bay Area craft beer releases and events to your website or email newsletter.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141a24;--paper:#f7f5f0;--line:#e3dfd6;--muted:#5d6470;--accent:#d9822b;--accent-soft:#fbeedd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Quicksand",system-ui,sans-serif;font-weight:500}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:3px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-top:16px;padding-bottom:14px;flex-wrap:wrap;justify-content:space-between}
+header img{height:72px;display:block}
+header a.back{font:700 14px "Archivo",sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:10px;padding:7px 12px}
+h1{font:900 34px/1.1 "Archivo",sans-serif;margin:30px 0 6px}
+.lead{color:var(--muted);max-width:760px;margin:0 0 10px}
+section{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 22px;margin:22px 0}
+h2{font:900 24px/1.15 "Archivo",sans-serif;margin:0 0 4px}
+h2 .n{display:inline-block;width:30px;height:30px;border-radius:999px;background:var(--ink);color:#fff;text-align:center;font-size:16px;line-height:30px;margin-right:8px;vertical-align:3px}
+.sub{color:var(--muted);margin:0 0 16px}
+.cols{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opts label{display:flex;flex-direction:column;gap:4px;font:700 12px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.opts label.cb{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 15px "Quicksand",sans-serif;color:var(--ink)}
+.opts select{font:600 15px "Quicksand",sans-serif;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.frame{border:2px dashed #b9b3a7;border-radius:14px;padding:10px 14px;background:#fff}
+.frame iframe{width:100%;border:0;display:block;height:420px}
+.frame .cap{font:700 11px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a9385;margin-bottom:4px}
+textarea{width:100%;height:120px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;border:2px solid var(--ink);border-radius:10px;padding:10px;background:#faf9f6;resize:vertical}
+.btn{display:inline-block;font:700 14px "Archivo",sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+.ok{color:#2e8a57;font-weight:700;font-size:14px}
+ol{margin:6px 0 0;padding-left:20px}
+ol li{margin:4px 0}
+code{font:13px ui-monospace,Menlo,monospace;background:#f1eee7;padding:1px 5px;border-radius:5px}
+.emailprev{border:2px dashed #b9b3a7;border-radius:14px;padding:16px;background:#f4f4f4;overflow:auto;max-height:620px}
+table.feeds{border-collapse:collapse;width:100%}
+table.feeds td{padding:8px 10px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
+footer{margin-top:30px;background:var(--ink);color:#d8dbe1;padding:22px 0;font-size:14px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./"><img src="logo.png" alt="Craft Caddy: Fresh and new to you"></a><a class="back" href="./">Back to this week's news</a></div></header>
+<main class="wrap">
+  <h1>Craft Caddy for your site or newsletter</h1>
+  <p class="lead">Show this week's Bay Area craft beer releases and taproom events on your own website or in your email newsletter. It updates every Friday, links straight to each brewery, and can be narrowed to one area or to Bay Area Brewers Guild members.</p>
+
+  <section id="website">
+    <h2><span class="n">1</span>On your website</h2>
+    <p class="sub">A small module that refreshes itself every Friday. Choose the options, check the preview, then copy the code into your site (for example a home page "Fresh this week" box or a sidebar).</p>
+    <div class="cols">
+      <div class="opts">
+        <label>Area<select id="o-area"><option value="">All Bay Area</option></select></label>
+        <label>Show<select id="o-show"><option value="both">Releases and events</option><option value="releases">Releases only</option><option value="events">Events only</option></select></label>
+        <label>How many of each<select id="o-limit"><option>3</option><option selected>5</option><option>8</option><option>12</option></select></label>
+        <label class="cb"><input type="checkbox" id="o-members"> Guild members only</label>
+        <label class="cb"><input type="checkbox" id="o-bg"> See-through background</label>
+      </div>
+      <div>
+        <div class="frame"><div class="cap">Preview</div><iframe id="prev" title="Craft Caddy preview"></iframe></div>
+        <p style="margin:14px 0 6px;font-weight:700">Code to paste into your site</p>
+        <textarea id="code" readonly aria-label="Embed code"></textarea>
+        <div class="row"><button class="btn" data-copy="code">Copy code</button><span class="ok" id="ok-code" hidden>Copied</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter">
+    <h2><span class="n">2</span>In your email newsletter</h2>
+    <p class="sub">Email programs don't run live modules, so this is a ready-made block of this week's releases and events. Copy it fresh for each issue.</p>
+    <div class="cols">
+      <div class="opts">
+        <label>Area<select id="n-area"><option value="">All Bay Area</option></select></label>
+        <label>Releases to include<select id="n-limit"><option>4</option><option selected>6</option><option>10</option></select></label>
+        <label>Events to include<select id="n-elimit"><option>4</option><option selected>6</option><option>10</option></select></label>
+        <label class="cb"><input type="checkbox" id="n-members" checked> Guild members only</label>
+        <div>
+          <p style="margin:6px 0 4px;font-weight:700">In a Ghost newsletter</p>
+          <ol>
+            <li>Click <b>Copy email HTML</b>.</li>
+            <li>In the Ghost editor, type <code>/html</code> and press Enter to add an HTML card.</li>
+            <li>Paste, then click outside the card.</li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <div class="emailprev" id="email"></div>
+        <div class="row"><button class="btn" data-copy="email-src">Copy email HTML</button><span class="ok" id="ok-email-src" hidden>Copied</span></div>
+        <textarea id="email-src" readonly hidden></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2><span class="n">3</span>Data files</h2>
+    <p class="sub">For developers: the same information as plain data files, updated every Friday.</p>
+    <table class="feeds">
+      <tr><td><b>Breweries</b></td><td><a id="f-br" href="data/breweries.json">data/breweries.json</a><br>Name, city, area, website, Instagram, online store, Guild membership.</td></tr>
+      <tr><td><b>Editions</b></td><td><a id="f-ed" href="data/editions.json">data/editions.json</a><br>List of weekly editions, newest first. Each edition file has <code>releases</code> and <code>events</code>.</td></tr>
+    </table>
+  </section>
+</main>
+<footer><div class="wrap">Craft Caddy gathers news from brewery websites, online stores and Instagram. Releases sell out and plans change, so check with the brewery before you go.</div></footer>
+
+<script src="assets/cc.js"></script>
+<script>
+const {esc, url, MONTHS, DAYS, parseDate, addDays, REGIONS, regionName, initials, logoSrc, refDate, upcoming, cleanLoc} = CC;
+const $ = s => document.querySelector(s);
+const BASE = new URL('./', location.href).href;
+['#o-area', '#n-area'].forEach(s => $(s).insertAdjacentHTML('beforeend', REGIONS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('')));
+$('#f-br').textContent = BASE + 'data/breweries.json'; $('#f-ed').textContent = BASE + 'data/editions.json';
+
+// 1. Website module
+function updateEmbed() {
+  const u = new URL('embed.html', BASE);
+  if ($('#o-area').value) u.searchParams.set('area', $('#o-area').value);
+  if ($('#o-members').checked) u.searchParams.set('members', '1');
+  if ($('#o-show').value !== 'both') u.searchParams.set('show', $('#o-show').value);
+  u.searchParams.set('limit', $('#o-limit').value);
+  if ($('#o-bg').checked) u.searchParams.set('bg', 'none');
+  $('#prev').src = u.href;
+  $('#code').value =
+`<iframe src="${u.href}" title="Craft Caddy: this week's Bay Area craft beer" style="width:100%;max-width:640px;height:520px;border:0" loading="lazy"></iframe>
+<script>
+/* Optional: lets the Craft Caddy box grow or shrink to fit */
+window.addEventListener("message",function(e){if(e.origin==="${new URL(BASE).origin}"&&e.data&&e.data.craftCaddyHeight){document.querySelectorAll('iframe[src^="${BASE}embed.html"]').forEach(function(f){f.style.height=e.data.craftCaddyHeight+"px"})}});
+<\/script>`;
+}
+window.addEventListener('message', e => { if (e.source === $('#prev').contentWindow && e.data && e.data.craftCaddyHeight) $('#prev').style.height = e.data.craftCaddyHeight + 'px'; });
+['#o-area', '#o-show', '#o-limit', '#o-members', '#o-bg'].forEach(s => $(s).addEventListener('change', updateEmbed));
+updateEmbed();
+
+// 2. Email block: tables and inline styles only, absolute links, no scripts
+let DATA;
+const F = 'font-family:Helvetica,Arial,sans-serif;';
+function emailLogo(b, name) {
+  const raw = (b && b.logo) || ''; const abs = /^logos\/[\w.-]+\.(png|jpe?g)$/i.test(raw) ? new URL(raw, BASE).href : '';
+  return abs ? `<img src="${esc(abs)}" width="40" height="40" alt="${esc(name)}" style="display:block;width:40px;height:40px;border:2px solid #141a24;border-radius:8px;background:${b && b.logo_dark ? '#141a24' : '#ffffff'};object-fit:contain">`
+    : `<div style="width:40px;height:40px;line-height:40px;border-radius:8px;background:#141a24;color:#ffffff;text-align:center;${F}font-weight:bold;font-size:14px">${esc(initials(name))}</div>`;
+}
+function buildEmail() {
+  if (!DATA) return;
+  const {edition, brew} = DATA, area = $('#n-area').value, members = $('#n-members').checked;
+  const ok = n => { const b = brew(n); return (!area || (b && b.region === area)) && (!members || (b && b.guild_member)); };
+  const rel = (edition.releases || []).filter(r => ok(r.brewery)).sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || String(b.release_date || '').localeCompare(String(a.release_date || ''))).slice(0, +$('#n-limit').value);
+  const ref = refDate(edition);
+  const ev = upcoming(edition.events || [], ref).filter(e => ok(e.brewery) && parseDate(e.date) < addDays(ref, 7)).slice(0, +$('#n-elimit').value);
+  const site = new URL('./', BASE); if (area) site.searchParams.set('area', area);
+  const d = parseDate(edition.date);
+  const head = (t) => `<tr><td colspan="3" style="padding:18px 0 6px;${F}font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#5d6470;border-bottom:2px solid #141a24">${t}</td></tr>`;
+  const relRows = rel.map(r => { const b = brew(r.brewery); const link = url(r.source_url) || url(r.buy_url);
+    return `<tr><td width="52" valign="top" style="padding:10px 12px 10px 0;border-bottom:1px solid #e3dfd6">${emailLogo(b, r.brewery)}</td>
+<td valign="top" style="padding:10px 0;border-bottom:1px solid #e3dfd6;${F}"><div style="font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5d6470">${esc(r.brewery)}</div>
+<div style="font-size:17px;font-weight:bold;color:#141a24;margin:2px 0">${link ? `<a href="${esc(link)}" style="color:#141a24;text-decoration:none">${esc(r.beer)}</a>` : esc(r.beer)}</div>
+<div style="font-size:13px;color:#5d6470">${esc([r.format, r.style].filter(Boolean).join(' · '))}</div></td>
+<td width="96" align="right" valign="middle" style="padding:10px 0 10px 8px;border-bottom:1px solid #e3dfd6">${url(r.buy_url) ? `<a href="${esc(url(r.buy_url))}" style="display:inline-block;background:#141a24;color:#ffffff;${F}font-size:12px;font-weight:bold;text-decoration:none;padding:7px 10px;border-radius:6px">Buy direct</a>` : ''}</td></tr>`; }).join('');
+  const evRows = ev.map(e => { const dd = parseDate(e.date), link = url(e.url);
+    return `<tr><td width="52" valign="top" style="padding:10px 12px 10px 0;border-bottom:1px solid #e3dfd6"><div style="width:44px;border:2px solid #141a24;border-radius:8px;background:#fbeedd;text-align:center;${F}padding:2px 0"><div style="font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase">${dd ? MONTHS[dd.getMonth()] : ''}</div><div style="font-size:18px;font-weight:bold;line-height:20px">${dd ? dd.getDate() : '?'}</div></div></td>
+<td colspan="2" valign="top" style="padding:10px 0;border-bottom:1px solid #e3dfd6;${F}"><div style="font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#5d6470">${esc(e.brewery)}${dd ? ' · ' + DAYS[dd.getDay()] : ''}${e.time ? ' ' + esc(e.time) : ''}</div>
+<div style="font-size:16px;font-weight:bold;color:#141a24;margin:2px 0">${link ? `<a href="${esc(link)}" style="color:#141a24;text-decoration:none">${esc(e.title)}</a>` : esc(e.title)}</div>
+<div style="font-size:13px;color:#5d6470">${esc(cleanLoc(e))}</div></td></tr>`; }).join('');
+  const html = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:2px solid #141a24;border-radius:12px">
+<tr><td style="padding:16px 18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td colspan="2" style="${F}font-size:22px;font-weight:bold;color:#141a24">${members ? 'Fresh from Guild members' : 'Fresh this week'}</td><td align="right" style="${F}font-size:12px;color:#5d6470">${esc([d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) : '', regionName(area)].filter(Boolean).join(' · '))}</td></tr>
+${head('New releases')}${relRows || `<tr><td colspan="3" style="padding:10px 0;${F}font-size:14px;color:#5d6470">No new releases listed this week.</td></tr>`}
+${head('Events this week')}${evRows || `<tr><td colspan="3" style="padding:10px 0;${F}font-size:14px;color:#5d6470">No events in the next 7 days.</td></tr>`}
+<tr><td colspan="3" style="padding:16px 0 0;${F}font-size:13px;color:#5d6470"><a href="${esc(site.href)}" style="color:#141a24;font-weight:bold">See every release and event on Craft Caddy</a></td></tr>
+</table></td></tr></table>`;
+  $('#email').innerHTML = html; $('#email-src').value = html;
+}
+['#n-area', '#n-limit', '#n-elimit', '#n-members'].forEach(s => $(s).addEventListener('change', buildEmail));
+CC.load().then(d => { DATA = d; buildEmail(); });
+
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const id = b.dataset.copy, t = $('#' + id).value;
+  try { await navigator.clipboard.writeText(t); } catch (e) { const ta = $('#' + id); ta.hidden = false; ta.select(); document.execCommand('copy'); if (id === 'email-src') ta.hidden = true; }
+  const ok = $('#ok-' + id); ok.hidden = false; setTimeout(() => ok.hidden = true, 1800);
+}));
+</script>
+</body>
+</html>
