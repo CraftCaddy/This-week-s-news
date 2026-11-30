@@ -132,9 +132,25 @@ footer p{margin:0 0 8px}
 @media (max-width:640px){
  .logo{height:72px}.stamp{text-align:left}.stamp .week{font-size:22px}
  h2.sec{font-size:25px}
- html{scroll-padding-top:150px}
- .bar nav a{padding:5px 10px;font-size:13px}
- table.dir th:nth-child(2),table.dir td:nth-child(2){display:none}
+ html{scroll-padding-top:70px}
+ .bar .wrap{flex-wrap:nowrap;gap:8px;padding:8px 12px}
+ .bar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;min-width:0}
+ .bar nav::-webkit-scrollbar{display:none}
+ .bar nav a{padding:5px 9px;font-size:13px;white-space:nowrap}
+ .region .lbl{display:none}
+ .region select{max-width:118px;padding:5px 6px;font-size:13px}
+ table.dir thead{display:none}
+ table.dir,table.dir tbody,table.dir tr,table.dir td{display:block;width:100%}
+ table.dir tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+ table.dir tr:last-child{border-bottom:0}
+ table.dir td{padding:0;border:0}
+ table.dir td:nth-child(2){padding:4px 0 0 48px;font-size:14px}
+ table.dir td:nth-child(2) .rg{display:inline;margin-left:6px}
+ table.dir td.links{padding:6px 0 0 48px}
+ table.dir td.links a{display:inline-block;margin:0 14px 0 0;padding:4px 0}
+ .tools input[type=search]{min-width:0;width:100%;flex-basis:100%}
+ .card h3{font-size:20px}
+ .std{grid-template-columns:1fr}
  #map{height:320px}
  .event{grid-template-columns:64px 1fr;gap:12px}
  .date .d{font-size:24px}
@@ -159,7 +175,7 @@ footer p{margin:0 0 8px}
       <a href="#events">Events<span class="count" id="c-ev"></span></a>
       <a href="#breweries">Breweries<span class="count" id="c-br"></span></a>
     </nav>
-    <label class="region">Area
+    <label class="region"><span class="lbl">Area</span>
       <select id="region" aria-label="Choose an area">
         <option value="">All Bay Area</option>
       </select>
@@ -204,6 +220,7 @@ footer p{margin:0 0 8px}
       <thead><tr><th>Brewery</th><th>City</th><th>Links</th></tr></thead>
       <tbody id="br-list"></tbody>
     </table>
+    <div class="more" id="br-more"></div>
   </section>
 </main>
 
@@ -331,7 +348,10 @@ function renderBreweries() {
   const n = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#br-count').textContent = n ? n + ' breweries' + areaLabel() : '';
   $('#c-br').textContent = n ? ' ' + n : '';
-  $('#br-list').innerHTML = rows.map(b => {
+  const LIM = 20, filtered = q || shopOnly || guildOnly, shown = (S.showAllBr || filtered) ? rows : rows.slice(0, LIM);
+  $('#br-more').innerHTML = (!filtered && rows.length > LIM) ? `<button class="btn" id="br-btn">${S.showAllBr ? 'Show fewer' : 'Show all ' + rows.length + ' breweries'}</button>` : '';
+  const bb = $('#br-btn'); if (bb) bb.onclick = () => { S.showAllBr = !S.showAllBr; renderBreweries(); if (!S.showAllBr) $('#breweries').scrollIntoView(); };
+  $('#br-list').innerHTML = shown.map(b => {
     const links = [
       url(b.website) && `<a href="${url(b.website)}" target="_blank" rel="noopener">Website</a>`,
       ig(b.instagram) && `<a href="${ig(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
