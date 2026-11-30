@@ -108,6 +108,8 @@ h2.sec small{font:600 15px "Quicksand",sans-serif;color:var(--muted)}
 
 #map{height:420px;border:2px solid var(--ink);border-radius:14px;margin-bottom:8px;background:#e9eef2;z-index:0}
 .mapnote{font-size:13px;color:var(--muted);margin:0 0 16px}
+.touchnote{display:none}
+@media (pointer:coarse){.touchnote{display:inline}}
 .leaflet-popup-content{font:500 14px/1.45 "Quicksand",sans-serif;margin:12px 14px}
 .leaflet-popup-content b{font:900 15px "Archivo",sans-serif}
 .leaflet-popup-content ul{margin:6px 0 0;padding-left:18px}
@@ -140,12 +142,26 @@ footer p{margin:0 0 8px}
  .logo{height:72px}.brand .logo{margin-top:-7px}.brand .powered{margin-left:10px}.stamp{text-align:left}.stamp .week{font-size:22px}
  h2.sec{font-size:25px}
  html{scroll-padding-top:70px}
- .bar .wrap{flex-wrap:nowrap;gap:8px;padding:8px 12px}
- .bar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:5px;min-width:0}
- .bar nav::-webkit-scrollbar{display:none}
- .bar nav a{padding:5px 9px;font-size:13px;white-space:nowrap}
+ /* Sticky bar: all three section tabs fit on screen, equal width, easy to tap */
+ .bar .wrap{flex-wrap:nowrap;gap:6px;padding:7px 12px}
+ .bar nav{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;min-width:0}
+ .bar nav a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 4px;font-size:13px;white-space:nowrap;letter-spacing:0}
+ .bar .count{display:none}
  .region .lbl{display:none}
- .region select{max-width:118px;padding:5px 6px;font-size:13px}
+ .region select{width:104px;min-height:40px;padding:0 4px 0 8px;text-overflow:ellipsis;font-weight:600}
+ /* 16px text in inputs stops iPhones zooming in when you tap them */
+ select,input[type=search],.stamp select,.region select,.tools input[type=search]{font-size:16px}
+ /* Bigger tap targets (about 40px tall) */
+ .chip{min-height:40px;padding:0 16px;font-size:14px}
+ .tools{gap:8px 8px}
+ .tools label{min-height:40px;margin-left:0;font-size:15px}
+ .tools input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+ .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
+ .actions .btn{flex:1}
+ .glance a{padding:12px}
+ .std .row{padding:10px 0}
+ .std .row a{display:inline-block;padding:2px 0}
+ .stamp select{min-height:40px}
  table.dir thead{display:none}
  table.dir,table.dir tbody,table.dir tr,table.dir td{display:block;width:100%}
  table.dir tr{padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -154,7 +170,8 @@ footer p{margin:0 0 8px}
  table.dir td:nth-child(2){padding:4px 0 0 48px;font-size:14px}
  table.dir td:nth-child(2) .rg{display:inline;margin-left:6px}
  table.dir td.links{padding:6px 0 0 48px}
- table.dir td.links a{display:inline-block;margin:0 14px 0 0;padding:4px 0}
+ table.dir td.links{display:flex;flex-wrap:wrap;gap:6px}
+ table.dir td.links a{display:inline-flex;align-items:center;min-height:38px;margin:0;padding:0 9px;border:2px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700;font-size:13px}
  .tools input[type=search]{min-width:0;width:100%;flex-basis:100%}
  .card h3{font-size:20px}
  .std{grid-template-columns:1fr}
@@ -188,7 +205,7 @@ footer p{margin:0 0 8px}
     </nav>
     <label class="region"><span class="lbl">Area</span>
       <select id="region" aria-label="Choose an area">
-        <option value="">All Bay Area</option>
+        <option value="">All areas</option>
       </select>
     </label>
   </div>
@@ -221,7 +238,7 @@ footer p{margin:0 0 8px}
     <h2 class="sec">Breweries <small id="br-count"></small></h2>
     <p class="sub">Every brewery Craft Caddy follows, with its website, Instagram and online store where it has one.</p>
     <div id="map" role="region" aria-label="Map of breweries"></div>
-    <p class="mapnote">Pins mark each brewery's home city, not its street address. Tap a pin to see the breweries there.</p>
+    <p class="mapnote">Pins mark each brewery's home city, not its street address. Tap a pin to see the breweries there.<span class="touchnote"> Pinch or use the + and − buttons to zoom.</span></p>
     <div class="tools">
       <input id="q" type="search" placeholder="Search by brewery or city" aria-label="Search breweries">
       <label><input type="checkbox" id="shop"> Has an online store</label>
@@ -378,7 +395,9 @@ let map, layer;
 function renderMap(rows) {
   if (!window.L) { $('#map').hidden = true; return; }
   if (!map) {
-    map = L.map('map', {scrollWheelZoom: false}).setView([37.75, -122.25], 8);
+    // On phones, one finger scrolls the page instead of getting stuck on the map; pinch or +/- to zoom
+    const touch = L.Browser.mobile || matchMedia('(pointer: coarse)').matches;
+    map = L.map('map', {scrollWheelZoom: false, dragging: !touch, tap: !touch}).setView([37.75, -122.25], 8);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
     layer = L.layerGroup().addTo(map);
   }
