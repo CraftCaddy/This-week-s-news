@@ -31,7 +31,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .logo{height:100px;width:auto;display:block}
 .brand .powered{font:700 12px/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 0 14px}
 .brand .logo{margin-top:-10px}
-.stamp{text-align:right}
+.stamp{text-align:left}
+.brand{margin-left:auto}
 .stamp .label{font:700 12px/1 "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .stamp .week{font:900 26px/1.15 "Archivo",sans-serif;margin-top:6px}
 .stamp select{margin-top:8px;font:600 14px "Quicksand",sans-serif;padding:6px 8px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
@@ -139,7 +140,7 @@ footer p{margin:0 0 8px}
  footer .wrap{grid-template-columns:1fr}
 }
 @media (max-width:640px){
- .logo{height:72px}.brand .logo{margin-top:-7px}.brand .powered{margin-left:10px}.stamp{text-align:left}.stamp .week{font-size:22px}
+ header.top .wrap{flex-wrap:nowrap;gap:10px;padding-left:16px;padding-right:12px}.logo{height:54px}.brand .logo{margin-top:-5px}.brand .powered{margin-left:8px;font-size:10px}.stamp .label{font-size:10px}.stamp .week{font-size:18px}.stamp{min-width:0;flex:1 1 auto}.stamp select{max-width:100%;width:100%}.brand{flex:0 0 auto}
  h2.sec{font-size:25px}
  html{scroll-padding-top:70px}
  /* Sticky bar: all three section tabs fit on screen, equal width, easy to tap */
@@ -179,20 +180,21 @@ footer p{margin:0 0 8px}
  .event{grid-template-columns:64px 1fr;gap:12px}
  .date .d{font-size:24px}
 }
+@media (max-width:360px){.logo{height:44px}.brand .powered{font-size:9px}.stamp .week{font-size:16px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="region-name">Bay Area Craft Beer</div>
   <div class="wrap">
-    <div class="brand">
-      <div class="powered">Powered by</div>
-      <img class="logo" src="logo.png" alt="Craft Caddy: Fresh and new to you" width="1200" height="498">
-    </div>
     <div class="stamp">
       <div class="label">This week's news</div>
       <div class="week" id="week">Bay Area craft beer</div>
       <select id="edition" aria-label="Choose a week" hidden></select>
+    </div>
+    <div class="brand">
+      <div class="powered">Powered by</div>
+      <img class="logo" src="logo.png" alt="Craft Caddy: Fresh and new to you" width="1200" height="498">
     </div>
   </div>
 </header>
