@@ -306,6 +306,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 <script src="assets/leaflet/leaflet.js"></script>
 <script src="assets/cc.js"></script>
+<script src="assets/track.js"></script>
 <script>
 const {esc, url, ig, MONTHS, DAYS, parseDate, longDate, addDays, REGIONS, regionName, logo, refDate, upcoming, cleanLoc, abv} = CC;
 const $ = s => document.querySelector(s);
@@ -373,7 +374,7 @@ function renderReleases() {
 
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  return `<article class="event">
+  return `<article class="event" data-brewery="${esc(e.brewery)}">
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>
       <div class="who">${logo(S.brew(e.brewery), e.brewery, 28)}<span>${esc(e.brewery)}</span></div>
@@ -385,7 +386,7 @@ function eventCard(e) {
   </article>`;
 }
 const stdRow = e => { const d = parseDate(e.date), link = url(e.url);
-  return `<div class="row"><b>${d ? MONTHS[d.getMonth()] + ' ' + d.getDate() : '?'}</b><div>${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(e.title)}</a>` : `<strong>${esc(e.title)}</strong>`}<br><span>${esc(e.brewery)}${e.time ? ' · ' + esc(e.time) : ''}</span></div></div>`; };
+  return `<div class="row" data-brewery="${esc(e.brewery)}"><b>${d ? MONTHS[d.getMonth()] + ' ' + d.getDate() : '?'}</b><div>${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(e.title)}</a>` : `<strong>${esc(e.title)}</strong>`}<br><span>${esc(e.brewery)}${e.time ? ' · ' + esc(e.time) : ''}</span></div></div>`; };
 
 function renderEvents() {
   const ref = refDate(S.edition);
