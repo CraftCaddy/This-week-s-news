@@ -273,7 +273,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 
   <section class="block" id="breweries">
     <h2 class="sec">Breweries <small id="br-count"></small></h2>
-    <p class="sub">Every brewery Craft Caddy follows, with its website, Instagram and online store where it has one.</p>
+    <p class="sub">Every brewery Craft Caddy follows, with its website, social accounts and online store where it has them.</p>
     <div id="map" role="region" aria-label="Map of breweries"></div>
     <p class="mapnote">Pins mark each brewery's home city, not its street address. Tap a pin to see the breweries there.<span class="touchnote"> Pinch or use the + and − buttons to zoom.</span></p>
     <div class="tools">
@@ -426,6 +426,9 @@ function renderBreweries() {
     const links = [
       url(b.website) && `<a href="${url(b.website)}" target="_blank" rel="noopener">Website</a>`,
       ig(b.instagram) && `<a href="${ig(b.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
+      url(b.facebook) && `<a href="${url(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`,
+      url(b.threads) && `<a href="${url(b.threads)}" target="_blank" rel="noopener">Threads</a>`,
+      url(b.x) && `<a href="${url(b.x)}" target="_blank" rel="noopener">X</a>`,
       url(b.store) && `<a href="${url(b.store)}" target="_blank" rel="noopener">Shop</a>`
     ].filter(Boolean).join('');
     return `<tr><td class="name"><div>${logo(b, b.name, 36)}<span>${esc(b.name)}${b.guild_member ? '<span class="tag">Guild member</span>' : ''}</span></div></td><td>${esc(b.city)}<span class="rg">${esc(regionName(b.region))}</span></td><td class="links">${links}</td></tr>`;
