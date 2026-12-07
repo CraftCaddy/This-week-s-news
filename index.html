@@ -59,6 +59,14 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .glance .t{font:700 15px/1.25 "Quicksand",sans-serif;color:#d8dbe1;margin-top:8px}
 .glance a.hot .t{color:#fff}
 .glance .ico{position:absolute;top:14px;right:14px;width:28px;height:28px;opacity:.9}
+.glance a{-webkit-tap-highlight-color:transparent;cursor:pointer}
+.glance .go{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:2px solid rgba(255,255,255,.22);font:800 15px "Archivo",sans-serif;color:#fff}
+.glance .go .arr{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;background:#fff;color:var(--ink);font:900 17px/1 "Archivo",sans-serif;transition:transform .15s}
+.glance a:hover .go .arr,.glance a:focus-visible .go .arr{transform:translateX(4px)}
+.glance a.hot .go{border-top-color:rgba(20,26,36,.25)}
+.glance a.hot .go .arr{background:var(--ink);color:#fff}
+.glance a.tap{background:#2c3648}
+.glance a.hot.tap{background:#c06f1f}
 
 section.block{padding:34px 0 6px}
 h2.sec{font:900 30px/1.1 "Archivo",sans-serif;margin:0 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -165,7 +173,7 @@ footer p{margin:0 0 8px}
  .tools input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ink)}
  .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
  .actions .btn{flex:1}
- .glance a{padding:12px 12px 12px 14px;min-height:104px}.glance .n{font-size:42px}.glance .t{font-size:14px}.glance .ico{width:22px;height:22px;top:12px;right:12px}.glance{gap:14px}
+ .glance a{padding:12px 12px 12px 14px;min-height:104px}.glance .n{font-size:42px}.glance .t{font-size:14px}.glance .go{font-size:13px;gap:4px}.glance .go .arr{width:24px;height:24px;flex:none}.glance .go .arr svg{width:14px;height:14px}.glance .ico{width:22px;height:22px;top:12px;right:12px}.glance{gap:14px}
  .std .row{padding:10px 0}
  .std .row a{display:inline-block;padding:2px 0}
  .stamp select{min-height:40px}
@@ -291,11 +299,11 @@ function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
   const brs = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#glance').innerHTML = [
-    ['#releases', rel.length, 'new releases', ICO.rel, ''],
-    ['#releases', buy, 'you can buy direct', ICO.buy, 'hot'],
-    ['#events', ev7, 'events in the next 7 days', ICO.ev, ''],
-    ['#breweries', brs, 'breweries followed', ICO.br, ''],
-  ].map(([h, n, t, i, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}>${i}<div class="n">${n}</div><div class="t">${t}</div></a>`).join('');
+    ['#releases', rel.length, 'new releases', ICO.rel, '', 'See releases', 'all'],
+    ['#releases', buy, 'you can buy direct', ICO.buy, 'hot', 'Shop now', 'buy'],
+    ['#events', ev7, 'events in the next 7 days', ICO.ev, '', 'See events', ''],
+    ['#breweries', brs, 'breweries followed', ICO.br, '', 'See breweries', ''],
+  ].map(([h, n, t, i, c, go, f]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${f ? ` data-filter="${f}"` : ''} aria-label="${go}: ${n} ${t}">${i}<div class="n">${n}</div><div class="t">${t}</div><div class="go" aria-hidden="true"><span>${go}</span><span class="arr"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>`).join('');
 }
 
 function releaseCard(r) {
@@ -455,6 +463,13 @@ function setRegion(r, push) {
     S.fmt = c.dataset.fmt; document.querySelectorAll('#rel-tools .chip').forEach(x => x.setAttribute('aria-pressed', String(x === c))); renderReleases();
   }));
   $('#buyonly').addEventListener('change', e => { S.buyOnly = e.target.checked; renderReleases(); });
+  $('#glance').addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    a.classList.add('tap'); setTimeout(() => a.classList.remove('tap'), 180);
+    const f = a.dataset.filter; if (!f) return;
+    const want = f === 'buy';
+    if (S.buyOnly !== want) { S.buyOnly = want; $('#buyonly').checked = want; S.showAllRel = false; renderReleases(); }
+  });
   ['#q', '#shop', '#guild'].forEach(s => $(s).addEventListener(s === '#q' ? 'input' : 'change', renderBreweries));
   $('#region').addEventListener('change', e => setRegion(e.target.value, true));
   let start = new URL(location.href).searchParams.get('area');
