@@ -161,9 +161,9 @@ footer p{margin:0 0 8px}
  header.top .wrap{flex-wrap:nowrap;gap:10px;padding-left:16px;padding-right:12px}.logo{height:54px}.brand .logo{margin-top:-5px}.brand .powered{margin-left:8px;font-size:10px}.stamp .label{font-size:10px}.stamp .week{font-size:18px}.stamp{min-width:0;flex:1 1 auto}.stamp select{max-width:100%;width:100%}.brand{flex:0 0 auto}
  h2.sec{font-size:25px}
  html{scroll-padding-top:70px}
- /* Sticky bar: all three section tabs fit on screen, equal width, easy to tap */
+ /* Sticky bar: all four section tabs fit on screen, easy to tap */
  .bar .wrap{flex-wrap:nowrap;gap:6px;padding:7px 12px}
- .bar nav{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;min-width:0}
+ .bar nav{flex:1;display:grid;grid-template-columns:repeat(4,auto);gap:4px;min-width:0}
  .bar nav a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 4px;font-size:13px;white-space:nowrap;letter-spacing:0}
  .bar .count{display:none}
  .region .lbl{display:none}
@@ -199,6 +199,20 @@ footer p{margin:0 0 8px}
  .date .d{font-size:24px}
 }
 @media (max-width:360px){.logo{height:44px}.brand .powered{font-size:9px}.stamp .week{font-size:16px}}
+/* Header: week on the left, logo in the center, region on the right */
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.brand{margin:0;display:flex;flex-direction:column;align-items:center}
+.brand .powered{margin:0}.brand .logo{margin-top:-4px}
+.stamp select{width:220px;max-width:100%}
+.stamp.area{justify-self:end;width:290px;max-width:100%}
+@media (max-width:900px){.stamp .week{font-size:22px}.logo{height:84px}}
+@media (max-width:640px){header.top .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-items:end;padding-right:16px}
+.brand{grid-column:1/-1;grid-row:1;justify-self:center}.brand .powered{margin:0}.logo{height:72px}
+.stamp,.stamp.area{width:auto;justify-self:stretch;align-self:end}.stamp .week{font-size:17px}.stamp select{width:100%}}
+@media (max-width:430px){.stamp .week{font-size:15px}}
+@media (max-width:380px){.stamp .week{font-size:14px}}
+@media (max-width:360px){.bar nav a{font-size:12px}}
+@media (max-width:350px){.stamp .week{font-size:13px}}
 </style>
 </head>
 <body>
@@ -214,20 +228,23 @@ footer p{margin:0 0 8px}
       <div class="powered">Powered by</div>
       <img class="logo" src="logo.png" alt="Craft Caddy: Fresh and new to you" width="1200" height="498">
     </div>
+    <div class="stamp area">
+      <div class="label">Choose a region</div>
+      <div class="week" id="area-name">Bay Area</div>
+      <select id="region" aria-label="Choose a region">
+        <option value="">All regions</option>
+      </select>
+    </div>
   </div>
 </header>
 <div class="bar">
   <div class="wrap">
     <nav aria-label="Sections">
-      <a href="#releases">New releases<span class="count" id="c-rel"></span></a>
+      <a href="#releases" data-filter="all">New releases<span class="count" id="c-rel"></span></a>
+      <a href="#releases" data-filter="buy">Buy direct<span class="count" id="c-buy"></span></a>
       <a href="#events">Events<span class="count" id="c-ev"></span></a>
       <a href="#breweries">Breweries<span class="count" id="c-br"></span></a>
     </nav>
-    <label class="region"><span class="lbl">Area</span>
-      <select id="region" aria-label="Choose an area">
-        <option value="">All areas</option>
-      </select>
-    </label>
   </div>
 </div>
 
@@ -301,6 +318,10 @@ const areaLabel = () => S.region ? ' in ' + regionName(S.region) : '';
 const ICO = {"rel": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 3h8l-1 3v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M9 10h6\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", "buy": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h11L21 7H6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/></svg>", "ev": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "br": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\" fill=\"currentColor\"/></svg>"};
 function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
+  $('#c-buy').textContent = buy ? ' ' + buy : '';
+  $('#releases h2').firstChild.textContent = S.buyOnly ? 'Buy direct ' : 'New releases ';
+  if (S.buyOnly) $('#rel-note').textContent = buy + ' this week' + areaLabel();
+  document.querySelectorAll('.bar nav a').forEach(a => { const f = a.dataset.filter, on = a.getAttribute('href') === '#' + S.view && (!f || (f === 'buy') === S.buyOnly); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const brs = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#glance').innerHTML = [
     ['#releases', rel.length, 'New releases', 'this week', ICO.rel, S.view === 'releases' && !S.buyOnly ? 'on' : '', 'See releases', 'all'],
@@ -457,7 +478,7 @@ function renderAll() {
 
 function setRegion(r, push) {
   S.region = REGIONS.some(x => x.id === r) ? r : '';
-  $('#region').value = S.region;
+  $('#region').value = S.region; $('#area-name').textContent = S.region ? regionName(S.region) : 'Bay Area';
   if (push) { const u = new URL(location.href); if (S.region) u.searchParams.set('area', S.region); else u.searchParams.delete('area'); history.replaceState(null, '', u); }
   try { localStorage.setItem('cc-area', S.region); } catch (e) {}
   renderAll();
@@ -488,7 +509,7 @@ function setRegion(r, push) {
     showView(a.getAttribute('href').slice(1), true);
   });
   $('#buyonly').addEventListener('change', () => renderGlance(S.lastRel || [], S.lastEv7 || 0));
-  document.querySelectorAll('.bar nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showView(a.getAttribute('href').slice(1), true); }));
+  document.querySelectorAll('.bar nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const f = a.dataset.filter; if (f) { const want = f === 'buy'; if (S.buyOnly !== want) { S.buyOnly = want; $('#buyonly').checked = want; renderReleases(); } } showView(a.getAttribute('href').slice(1), true); }));
   window.addEventListener('hashchange', () => showView(location.hash.slice(1), true));
   ['#q', '#shop', '#guild'].forEach(s => $(s).addEventListener(s === '#q' ? 'input' : 'change', renderBreweries));
   $('#region').addEventListener('change', e => setRegion(e.target.value, true));
