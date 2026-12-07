@@ -58,8 +58,9 @@ section.block[hidden]{display:none}
 .glance a.on{background:var(--accent);box-shadow:5px 5px 0 var(--ink)}
 .glance a.on:hover{box-shadow:7px 7px 0 var(--ink)}
 .glance a.on:active{box-shadow:2px 2px 0 var(--ink)}
-.glance .n{font:900 52px/.95 "Archivo",sans-serif;letter-spacing:-.02em}
-.glance .t{font:700 15px/1.25 "Quicksand",sans-serif;color:#d8dbe1;margin-top:8px}
+.glance .h{font:900 26px/1.05 "Archivo",sans-serif;letter-spacing:-.015em;padding-right:30px}
+.glance .t{font:600 15px/1.3 "Quicksand",sans-serif;color:#d8dbe1;margin-top:6px}
+.glance .t b{font:900 18px "Archivo",sans-serif;color:#fff;margin-right:3px}
 .glance a.on .t{color:#fff}
 .glance .ico{position:absolute;top:14px;right:14px;width:28px;height:28px;opacity:.9}
 .glance a{-webkit-tap-highlight-color:transparent;cursor:pointer}
@@ -176,7 +177,7 @@ footer p{margin:0 0 8px}
  .tools input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ink)}
  .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
  .actions .btn{flex:1}
- .glance a{padding:12px 12px 12px 14px;min-height:104px}.glance .n{font-size:42px}.glance .t{font-size:14px}.glance .go{font-size:13px;gap:4px}.glance .go .arr{width:24px;height:24px;flex:none}.glance .go .arr svg{width:14px;height:14px}.glance .ico{width:22px;height:22px;top:12px;right:12px}.glance{gap:14px}
+ .glance a{padding:12px 12px 12px 14px;min-height:104px}.glance .h{font-size:21px;padding-right:26px}.glance .t{font-size:13px}.glance .t b{font-size:15px}.glance .go{font-size:13px;gap:4px}.glance .go .arr{width:24px;height:24px;flex:none}.glance .go .arr svg{width:14px;height:14px}.glance .ico{width:22px;height:22px;top:12px;right:12px}.glance{gap:14px}
  .std .row{padding:10px 0}
  .std .row a{display:inline-block;padding:2px 0}
  .stamp select{min-height:40px}
@@ -302,11 +303,11 @@ function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
   const brs = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#glance').innerHTML = [
-    ['#releases', rel.length, 'new releases', ICO.rel, S.view === 'releases' && !S.buyOnly ? 'on' : '', 'See releases', 'all'],
-    ['#releases', buy, 'you can buy direct', ICO.buy, S.view === 'releases' && S.buyOnly ? 'on' : '', 'Shop now', 'buy'],
-    ['#events', ev7, 'events in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
-    ['#breweries', brs, 'breweries followed', ICO.br, S.view === 'breweries' ? 'on' : '', 'See breweries', ''],
-  ].map(([h, n, t, i, c, go, f]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${f ? ` data-filter="${f}"` : ''} aria-label="${go}: ${n} ${t}"${c === 'on' ? ' aria-current="page"' : ''}>${i}<div class="n">${n}</div><div class="t">${t}</div><div class="go" aria-hidden="true"><span>${go}</span><span class="arr"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>`).join('');
+    ['#releases', rel.length, 'New releases', 'this week', ICO.rel, S.view === 'releases' && !S.buyOnly ? 'on' : '', 'See releases', 'all'],
+    ['#releases', buy, 'Buy direct', 'from the brewery', ICO.buy, S.view === 'releases' && S.buyOnly ? 'on' : '', 'Shop now', 'buy'],
+    ['#events', ev7, 'Events', 'in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
+    ['#breweries', brs, 'Breweries', 'followed', ICO.br, S.view === 'breweries' ? 'on' : '', 'See breweries', ''],
+  ].map(([h, n, t, sub, i, c, go, f]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${f ? ` data-filter="${f}"` : ''} aria-label="${go}: ${t}, ${n} ${sub}"${c === 'on' ? ' aria-current="page"' : ''}>${i}<div class="h">${t}</div><div class="t"><b>${n}</b> ${sub}</div><div class="go" aria-hidden="true"><span>${go}</span><span class="arr"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>`).join('');
 }
 
 function releaseCard(r) {
