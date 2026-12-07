@@ -48,11 +48,17 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .region select{font:600 14px "Quicksand",sans-serif;letter-spacing:0;text-transform:none;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:#232c3b;color:#fff}
 
 .intro{padding:24px 0 0;color:var(--muted);max-width:740px;margin:0}
-.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 0}
-.glance a{display:block;text-decoration:none;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
-.glance a:hover{background:var(--accent-soft)}
-.glance .n{font:900 30px/1 "Archivo",sans-serif}
-.glance .t{font-size:14px;color:var(--muted);margin-top:4px}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 6px}
+.glance a{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:118px;text-decoration:none;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:5px 5px 0 var(--accent);transition:transform .12s,box-shadow .12s}
+.glance a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--accent)}
+.glance a:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--accent)}
+.glance a.hot{background:var(--accent);box-shadow:5px 5px 0 var(--ink)}
+.glance a.hot:hover{box-shadow:7px 7px 0 var(--ink)}
+.glance a.hot:active{box-shadow:2px 2px 0 var(--ink)}
+.glance .n{font:900 52px/.95 "Archivo",sans-serif;letter-spacing:-.02em}
+.glance .t{font:700 15px/1.25 "Quicksand",sans-serif;color:#d8dbe1;margin-top:8px}
+.glance a.hot .t{color:#fff}
+.glance .ico{position:absolute;top:14px;right:14px;width:28px;height:28px;opacity:.9}
 
 section.block{padding:34px 0 6px}
 h2.sec{font:900 30px/1.1 "Archivo",sans-serif;margin:0 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -159,7 +165,7 @@ footer p{margin:0 0 8px}
  .tools input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ink)}
  .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
  .actions .btn{flex:1}
- .glance a{padding:12px}
+ .glance a{padding:12px 12px 12px 14px;min-height:104px}.glance .n{font-size:42px}.glance .t{font-size:14px}.glance .ico{width:22px;height:22px;top:12px;right:12px}.glance{gap:14px}
  .std .row{padding:10px 0}
  .std .row a{display:inline-block;padding:2px 0}
  .stamp select{min-height:40px}
@@ -280,15 +286,16 @@ const FIRST = 'The first edition publishes Friday, December 4.';
 const inRegion = name => { if (!S.region) return true; const b = S.brew(name); return !!b && b.region === S.region; };
 const areaLabel = () => S.region ? ' in ' + regionName(S.region) : '';
 
+const ICO = {"rel": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 3h8l-1 3v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M9 10h6\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", "buy": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h11L21 7H6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/></svg>", "ev": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "br": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\" fill=\"currentColor\"/></svg>"};
 function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
   const brs = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#glance').innerHTML = [
-    ['#releases', rel.length, 'new releases'],
-    ['#releases', buy, 'you can buy direct'],
-    ['#events', ev7, 'events in the next 7 days'],
-    ['#breweries', brs, 'breweries followed'],
-  ].map(([h, n, t]) => `<a href="${h}"><div class="n">${n}</div><div class="t">${t}</div></a>`).join('');
+    ['#releases', rel.length, 'new releases', ICO.rel, ''],
+    ['#releases', buy, 'you can buy direct', ICO.buy, 'hot'],
+    ['#events', ev7, 'events in the next 7 days', ICO.ev, ''],
+    ['#breweries', brs, 'breweries followed', ICO.br, ''],
+  ].map(([h, n, t, i, c]) => `<a href="${h}"${c ? ` class="${c}"` : ''}>${i}<div class="n">${n}</div><div class="t">${t}</div></a>`).join('');
 }
 
 function releaseCard(r) {
