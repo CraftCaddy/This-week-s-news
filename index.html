@@ -354,6 +354,9 @@ function renderReleases() {
   const list = all.filter(r => (!S.fmt || String(r.format || '').toLowerCase() === S.fmt) && (!S.buyOnly || url(r.buy_url)))
     // buy-direct releases first, then newest release date
     .sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || String(b.release_date || '').localeCompare(String(a.release_date || '')));
+  // then take turns: every brewery's first beer comes before anyone's second, within each group
+  const seen = {}, turn = new Map(list.map(r => { const k = (url(r.buy_url) ? 'buy|' : '|') + r.brewery; return [r, seen[k] = (seen[k] || 0) + 1]; }));
+  list.sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || turn.get(a) - turn.get(b));
   $('#c-rel').textContent = all.length ? ' ' + all.length : '';
   $('#rel-note').textContent = all.length ? all.length + ' this week' + areaLabel() : '';
   $('#rel-tools').hidden = !(S.edition.releases || []).length;

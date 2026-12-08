@@ -1065,7 +1065,7 @@ function renderGlance(rel, ev7, evAll) {
     ['#releases', rel.length, 'New releases', 'this week', ICO.rel, S.view === 'releases' && !S.buyOnly ? 'on' : '', 'See releases', 'all'],
     ['#releases', buy, 'Buy direct', 'from the brewery', ICO.buy, S.view === 'releases' && S.buyOnly ? 'on' : '', 'Shop now', 'buy'],
     ['#events', ev7, 'Events', 'in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
-    ['#breweries', brs, 'Breweries', 'followed', ICO.br, S.view === 'breweries' ? 'on' : '', 'See breweries', ''],
+    ['#breweries', brs, 'Breweries', 'Guild members', ICO.br, S.view === 'breweries' ? 'on' : '', 'See breweries', ''],
   ].map(([h, n, t, sub, i, c, go, f]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${f ? ` data-filter="${f}"` : ''} aria-label="${go}: ${t}, ${n} ${sub}"${c === 'on' ? ' aria-current="page"' : ''}>${i}<div class="h">${t}</div><div class="t"><b>${n}</b> ${sub}</div><div class="go" aria-hidden="true"><span>${go}</span><span class="arr"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>`).join('');
 }
 
@@ -1095,6 +1095,9 @@ function renderReleases() {
   const list = all.filter(r => (!S.fmt || String(r.format || '').toLowerCase() === S.fmt) && (!S.buyOnly || url(r.buy_url)))
     // buy-direct releases first, then newest release date
     .sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || String(b.release_date || '').localeCompare(String(a.release_date || '')));
+  // then take turns: every brewery's first beer comes before anyone's second, within each group
+  const seen = {}, turn = new Map(list.map(r => { const k = (url(r.buy_url) ? 'buy|' : '|') + r.brewery; return [r, seen[k] = (seen[k] || 0) + 1]; }));
+  list.sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || turn.get(a) - turn.get(b));
   $('#c-rel').textContent = all.length ? ' ' + all.length : '';
   $('#rel-note').textContent = all.length ? all.length + ' this week' + areaLabel() : '';
   $('#rel-tools').hidden = !(S.edition.releases || []).length;
