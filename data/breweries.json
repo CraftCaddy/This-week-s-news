@@ -952,6 +952,23 @@
   "lng": -122.2605
  },
  {
+  "name": "Devil's Canyon Brewing Co.",
+  "city": "San Carlos",
+  "website": "www.devilscanyon.com",
+  "instagram": "@devilscanyon",
+  "facebook": "https://www.facebook.com/devilscanyon",
+  "threads": "",
+  "x": "https://x.com/devilscanyon",
+  "store": "devilscanyon.square.site",
+  "guild_member": false,
+  "notes": "open to the public Fridays from 4 pm; events: www.devilscanyon.com/public-events.html",
+  "logo": "https://www.devilscanyon.com/uploads/9/1/7/1/91713086/published/dcbc-primary-logo.png",
+  "logo_dark": false,
+  "region": "sb",
+  "lat": 37.5072,
+  "lng": -122.2605
+ },
+ {
   "name": "Alpha Acid Brewing Co.",
   "city": "Belmont",
   "website": "alphaacidbrewing.com",
@@ -1103,23 +1120,6 @@
   "region": "eb",
   "lat": 37.7249,
   "lng": -122.1561
- },
- {
-  "name": "The Leopard Mark Brewing Co.",
-  "city": "Richmond",
-  "website": "",
-  "instagram": "@theleopardmark",
-  "facebook": "",
-  "threads": "",
-  "x": "",
-  "store": "",
-  "guild_member": true,
-  "notes": "no taproom or website found",
-  "logo": "logos/leopardmark.png",
-  "logo_dark": false,
-  "region": "eb",
-  "lat": 37.9358,
-  "lng": -122.3477
  },
  {
   "name": "Beach Chalet",
@@ -1358,5 +1358,22 @@
   "region": "sb",
   "lat": 37.5202,
   "lng": -122.2758
+ },
+ {
+  "name": "The Leopard Mark Brewing Co.",
+  "city": "Richmond",
+  "website": "",
+  "instagram": "@theleopardmark",
+  "facebook": "",
+  "threads": "",
+  "x": "",
+  "store": "",
+  "guild_member": true,
+  "notes": "no taproom or website found",
+  "logo": "logos/leopardmark.png",
+  "logo_dark": false,
+  "region": "eb",
+  "lat": 37.9358,
+  "lng": -122.3477
  }
 ]
