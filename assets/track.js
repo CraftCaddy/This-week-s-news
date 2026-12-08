@@ -20,6 +20,7 @@
   function describe(a) {
     const t = a.textContent.trim();
     let box;
+    if (a.classList.contains('guild-link')) return ['Guild website', ''];
     if ((box = a.closest('.card'))) return [a.classList.contains('buy') ? 'Buy direct' : a.closest('.brew') ? 'Website' : 'Release details', own(box.querySelector('.brew'))];
     if ((box = a.closest('table.dir tr'))) return [t, own(box.querySelector('td.name > div > span:last-child'))];
     if ((box = a.closest('.event'))) return ['Event', box.dataset.brewery || ''];
