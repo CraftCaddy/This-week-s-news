@@ -363,6 +363,17 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgdcEmPBP4Y/"
+  },
+  {
+   "brewery": "Danville Brewing Co.",
+   "beer": "Oatmeal Raisin Cookie",
+   "style": "",
+   "abv": "",
+   "format": "Can",
+   "description": "A dessert-friendly beer with notes of cinnamon, brown sugar and raisin. Available in cans to go at the brewery.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DgiZoZLv2w5/"
   }
  ],
  "events": [
@@ -698,6 +709,15 @@
    "location": "Temescal Brewing, Oakland",
    "description": "An emo-themed market from CG Mercadito.",
    "url": "https://www.instagram.com/p/DgawrnVPSpL/"
+  },
+  {
+   "brewery": "Fox Tale Fermentation Project",
+   "title": "Local Artists Art Night",
+   "date": "2026-12-11",
+   "time": "",
+   "location": "Fox Tale Fermentation Project, San Jose",
+   "description": "Meet Bay Area artists and buy their work at the taproom.",
+   "url": "https://www.instagram.com/p/Dgiq_vBEkVM/"
   },
   {
    "brewery": "Alameda Brewing Co.",

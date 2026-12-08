@@ -3145,6 +3145,20 @@
    "url": "https://shapeshifterscinema.com/",
    "found": "2026-12-07",
    "status": "candidate"
+  },
+  {
+   "brewery": "Danville Brewing Co.",
+   "beer": "Oatmeal Raisin Cookie",
+   "style": "",
+   "abv": "",
+   "format": "Can",
+   "description": "A dessert-friendly beer with notes of cinnamon, brown sugar and raisin. Available in cans to go at the brewery.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DgiZoZLv2w5/",
+   "type": "release",
+   "found": "2026-12-08",
+   "status": "published"
   }
  ]
 }
