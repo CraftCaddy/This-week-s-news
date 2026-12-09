@@ -5,7 +5,7 @@ website, store and logo. Writes links-report.md. Exits 1 if any link is clearly
 broken (page not found, site gone). Sites that block automatic checks (403, 429,
 timeouts) are listed separately as "couldn't check", not as broken.
 """
-import json, re, sys, concurrent.futures, urllib.request, urllib.error, ssl, socket
+import json, sys, re, concurrent.futures, urllib.request, urllib.error, ssl, socket
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CraftCaddyLinkCheck"
 SKIP = re.compile(r"instagram\.com|facebook\.com", re.I)  # these block automated checks
@@ -19,7 +19,15 @@ def norm(u):
 
 
 targets = {}
-breweries = json.load(open("data/breweries.json"))
+def load(path):
+    try:
+        return json.load(open(path))
+    except Exception as e:
+        open("links-report.md", "w").write(f"# Craft Caddy link check\n\n**Could not run**: `{path}` could not be read ({e}). Fix that file first.\n")
+        print(f"Could not read {path}: {e}")
+        sys.exit(1)
+
+breweries = load("data/breweries.json")
 for b in breweries:
     for key in ("website", "store"):
         u = norm(b.get(key))
@@ -28,8 +36,8 @@ for b in breweries:
     logo = b.get("logo") or ""
     if logo.startswith("http"):
         targets.setdefault(logo, []).append(f"{b['name']} – logo")
-newest = json.load(open("data/editions.json"))["editions"][0]
-ed = json.load(open(newest["file"]))
+newest = load("data/editions.json")["editions"][0]
+ed = load(newest["file"])
 for r in ed.get("releases", []):
     for key in ("buy_url", "source_url"):
         u = norm(r.get(key))
