@@ -307,7 +307,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 const {esc, url, ig, MONTHS, DAYS, parseDate, longDate, addDays, REGIONS, regionName, logo, refDate, upcoming, cleanLoc, abv} = CC;
 const $ = s => document.querySelector(s);
 const S = {view: 'releases', breweries: [], edition: {releases: [], events: []}, brew: () => null, region: '', fmt: '', buyOnly: false, showAllRel: false, showLater: false};
-const FIRST = 'The first edition publishes Friday, December 4.';
+const FIRST = 'New items are added every morning.';
 
 const inRegion = name => { if (!S.region) return true; const b = S.brew(name); return !!b && b.region === S.region; };
 const areaLabel = () => S.region ? ' in ' + regionName(S.region) : '';
