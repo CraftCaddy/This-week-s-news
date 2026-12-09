@@ -1,3 +1,41 @@
 {
- "Humble Sea Brewing|Honey I Shrunk the Squids": {"file": "demo-photos/releases/humble-sea-honey-i-shrunk-the-squids.jpg", "permalink": "https://humblesea.com/collections/beer", "site": "humblesea.com"}
+ "Humble Sea Brewing|Honey I Shrunk the Squids": {
+  "file": "demo-photos/releases/humble-sea-honey-i-shrunk-the-squids.jpg",
+  "permalink": "https://humblesea.com/collections/beer",
+  "site": "humblesea.com"
+ },
+ "Sante Adairius Rustic Ales|Recency Effect": {
+  "slide": 2
+ },
+ "Humble Sea Brewing|So Far So Güd": {
+  "slide": 2
+ },
+ "Barebottle Brewing Co.|Terpy Slurpy": {
+  "slide": 2
+ },
+ "Other Brother Beer Co.|Pycno Pils": {
+  "override": true,
+  "file": null,
+  "note": "Instagram picture shows something else"
+ },
+ "Parliament Brewing Co.|Kaleidoscope": {
+  "override": true,
+  "file": null,
+  "note": "Instagram picture shows something else"
+ },
+ "Parliament Brewing Co.|Sleeping Car Porter": {
+  "override": true,
+  "file": null,
+  "note": "Instagram picture shows something else"
+ },
+ "Rockaway Beach Brewery|Rockaway Rustica": {
+  "override": true,
+  "file": null,
+  "note": "Instagram picture shows something else"
+ },
+ "Headlands Brewing|Yippee Ki-Yay": {
+  "override": true,
+  "file": null,
+  "note": "Instagram picture shows something else"
+ }
 }
