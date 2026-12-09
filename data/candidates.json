@@ -158,7 +158,10 @@
    "url": "https://drinkdrakes.com/event-hub/chris-lorenzo/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Gilman Brewing Co.",
@@ -170,7 +173,10 @@
    "url": "https://gilmanbrew.com/event/beast-crawl-present-1st-annual-book-fair-2026-12-06/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "brewery": "San Francisco Brewing Co.",
@@ -182,7 +188,10 @@
    "url": "https://ghirardelli.sfbrewingco.com/events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Shapeshifters Cinema & Brewery",
@@ -218,7 +227,10 @@
    "url": "https://drinkdrakes.com/event-hub/to-drakes-beyond/2026-12-07/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -230,7 +242,10 @@
    "url": "https://drinkdrakes.com/event-hub/beers-blunders/2026-12-07/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's Dealership"
+   ]
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -266,7 +281,10 @@
    "url": "https://drinkdrakes.com/event-hub/queer-speed-friending-261208/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -278,7 +296,10 @@
    "url": "https://drinkdrakes.com/event-hub/trivia-night-drakes-dealership/2026-12-08/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's Dealership"
+   ]
   },
   {
    "brewery": "HenHouse Brewing Co.",
@@ -290,7 +311,10 @@
    "url": "https://henhousebrewing.com/events/artxcursion-brushes-brew/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Petaluma (Palace of Barrels)"
+   ]
   },
   {
    "brewery": "Morgan Territory Brewing",
@@ -302,7 +326,10 @@
    "url": "https://www.morganterritorybrewing.com/events/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Tracy brewery"
+   ]
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -314,7 +341,10 @@
    "url": "https://www.delcielobrewing.com/livermore-events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -350,7 +380,10 @@
    "url": "https://drinkdrakes.com/event-hub/spent-grain-breadmaking-class-261210/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "San Leandro brewery (Barrel House)"
+   ]
   },
   {
    "brewery": "Hop Dogma Brewing Co.",
@@ -398,7 +431,10 @@
    "url": "https://gilmanbrew.com/event/winter-wonder-market-2026-12-11/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -446,7 +482,10 @@
    "url": "https://www.delcielobrewing.com/martinez-events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -458,7 +497,10 @@
    "url": "https://www.delcielobrewing.com/livermore-events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "brewery": "Discretion Brewing",
@@ -482,7 +524,10 @@
    "url": "https://drinkdrakes.com/event-hub/hella-good-market-261212/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -506,7 +551,10 @@
    "url": "https://henhousebrewing.com/events/locally-brewed-comedy-night/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Novato (Record Room)"
+   ]
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -578,7 +626,10 @@
    "url": "https://ghirardelli.sfbrewingco.com/events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Shapeshifters Cinema & Brewery",
@@ -614,7 +665,11 @@
    "url": "https://www.delcielobrewing.com/martinez-events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez",
+    "Livermore"
+   ]
   },
   {
    "brewery": "Tannery Bend Beerworks",
@@ -662,7 +717,10 @@
    "url": "https://www.headlandsbrewing.com/events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Lafayette"
+   ]
   },
   {
    "brewery": "San Francisco Brewing Co.",
@@ -674,7 +732,10 @@
    "url": "https://ghirardelli.sfbrewingco.com/events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -722,7 +783,10 @@
    "url": "https://www.delcielobrewing.com/martinez-events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -794,7 +858,10 @@
    "url": "https://www.delcielobrewing.com/martinez-events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Headlands Brewing",
@@ -806,7 +873,10 @@
    "url": "https://www.headlandsbrewing.com/events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Walnut Creek"
+   ]
   },
   {
    "brewery": "San Francisco Brewing Co.",
@@ -818,7 +888,10 @@
    "url": "https://ghirardelli.sfbrewingco.com/events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -830,7 +903,10 @@
    "url": "https://www.delcielobrewing.com/martinez-events",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Tannery Bend Beerworks",
@@ -1134,7 +1210,10 @@
    "url": "https://www.instagram.com/p/DgLVJyIS6eC/",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "brewery": "Altamont Beer Works",
@@ -1704,7 +1783,11 @@
    "description": "Both taprooms open early for the Niners game, with sound on.",
    "url": "https://www.instagram.com/reel/Dgf0VbWPcmJ/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Bernal Heights brewery & taproom",
+    "Walnut Creek"
+   ]
   },
   {
    "type": "event",
@@ -1848,7 +1931,10 @@
    "description": "Fundraiser pint night with a paint party, seafood special, silent auction results, and the debut of Pycno Pils.",
    "url": "https://www.instagram.com/p/DggOA2IveZA/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Seaside brewery & taproom"
+   ]
   },
   {
    "type": "event",
@@ -1884,7 +1970,10 @@
    "description": "Holiday Bar Jeopardy with a prize bundle for the final-round winner.",
    "url": "https://www.instagram.com/p/Dgd-OPNG65F/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "UC Berkeley campus"
+   ]
   },
   {
    "type": "event",
@@ -1920,7 +2009,10 @@
    "description": "Monthly open mic for music and comedy; sign up in person or online.",
    "url": "https://www.instagram.com/p/DgeGEcjGGC8/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "type": "event",
@@ -1932,7 +2024,10 @@
    "description": "$1 from every pint supports local trail building and maintenance.",
    "url": "https://www.instagram.com/p/DggOA2IveZA/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "type": "event",
@@ -1956,7 +2051,10 @@
    "description": "Opening of the Monterey County Nostalgia photo show and raffle benefiting The Weston Collective.",
    "url": "https://www.instagram.com/p/DggOA2IveZA/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Seaside brewery & taproom"
+   ]
   },
   {
    "type": "event",
@@ -1968,7 +2066,8 @@
    "description": "Other Brother pours at the museum's closing celebration for the Illuminado show.",
    "url": "https://www.instagram.com/p/DggOA2IveZA/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": []
   },
   {
    "type": "event",
@@ -1980,7 +2079,10 @@
    "description": "Chicago-style thin-crust pizza out front.",
    "url": "https://www.instagram.com/p/DggOA2IveZA/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "type": "event",
@@ -2004,7 +2106,10 @@
    "description": "All-day happy hour to mark the Aptos taproom's first year.",
    "url": "https://www.instagram.com/p/DggOA2IveZA/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "type": "event",
@@ -2040,7 +2145,10 @@
    "description": "The stars of the TV show Kenny vs. Spenny perform live. Tickets on sale Dec 4.",
    "url": "https://www.instagram.com/p/DgdSodtE4kK/",
    "found": "2026-12-04",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "type": "release",
@@ -2724,7 +2832,10 @@
    "description": "A ticketed variety show with armored knight combat, comedy roasts, pro wrestling and burlesque.",
    "url": "https://gilmanbrew.com/event/saturday-knight-live-battle-for-the-bay-2027-01-23/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "type": "event",
@@ -2784,7 +2895,10 @@
    "description": "A holiday pop-up shop from Just Cacao.",
    "url": "https://www.instagram.com/p/Dgqb4zbH7kg/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Moraga"
+   ]
   },
   {
    "type": "event",
@@ -2820,7 +2934,11 @@
    "description": "Weekly team trivia at both taprooms.",
    "url": "https://www.delcielobrewing.com/martinez-events/trivia-night-dec8",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez",
+    "Livermore"
+   ]
   },
   {
    "type": "event",
@@ -2832,7 +2950,11 @@
    "description": "Weekly team trivia at both taprooms.",
    "url": "https://www.delcielobrewing.com/martinez-events/trivia-night-dec22",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez",
+    "Livermore"
+   ]
   },
   {
    "type": "event",
@@ -2844,7 +2966,11 @@
    "description": "Weekly team trivia at both taprooms.",
    "url": "https://www.delcielobrewing.com/martinez-events/trivia-night-dec29",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez",
+    "Livermore"
+   ]
   },
   {
    "type": "event",
@@ -2856,7 +2982,10 @@
    "description": "A family bingo night.",
    "url": "https://www.delcielobrewing.com/livermore-events/family-bingo-dec13",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "type": "event",
@@ -2868,7 +2997,10 @@
    "description": "Ticketed stand-up with Brian Maggi and Jacob Parnell; doors at 6 pm.",
    "url": "https://www.delcielobrewing.com/livermore-events/laughs-on-draft-comedy-show",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "type": "event",
@@ -2880,7 +3012,10 @@
    "description": "A DJ night at the taproom.",
    "url": "https://www.delcielobrewing.com/martinez-events/friday-dj-night-ft-dj-valmonster",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "type": "event",
@@ -2892,7 +3027,10 @@
    "description": "A live classic rock show.",
    "url": "https://www.delcielobrewing.com/livermore-events/live-classic-rock-ft-kid-dynamite",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "type": "event",
@@ -2904,7 +3042,10 @@
    "description": "Live norteño music.",
    "url": "https://www.delcielobrewing.com/livermore-events/live-msica-nortea-ft-mentados-de-richmond",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "type": "event",

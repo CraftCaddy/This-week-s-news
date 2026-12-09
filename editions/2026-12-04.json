@@ -411,7 +411,11 @@
    "time": "10:00 AM kickoff",
    "location": "Barebottle Bernal Heights and Walnut Creek",
    "description": "Both taprooms open early for the Niners game, with sound on.",
-   "url": "https://www.instagram.com/reel/Dgf0VbWPcmJ/"
+   "url": "https://www.instagram.com/reel/Dgf0VbWPcmJ/",
+   "location_names": [
+    "Bernal Heights brewery & taproom",
+    "Walnut Creek"
+   ]
   },
   {
    "brewery": "Bartlett Brewing Co. / Bartlett Hall",
@@ -438,7 +442,10 @@
    "time": "4:00-10:00 pm",
    "location": "Drake's: The Barn",
    "description": "A winter dance party hosted by All Day All Night.",
-   "url": "https://drinkdrakes.com/event-hub/chris-lorenzo/"
+   "url": "https://drinkdrakes.com/event-hub/chris-lorenzo/",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Gilman Brewing Co.",
@@ -447,7 +454,10 @@
    "time": "12:00–4:00pm",
    "location": "Gilman Brewing, 912 Gilman St, Berkeley",
    "description": "East Bay indie authors, bookstores and publishers at a fundraiser for the Beast Crawl Literary Festival.",
-   "url": "https://gilmanbrew.com/event/beast-crawl-present-1st-annual-book-fair-2026-12-06/"
+   "url": "https://gilmanbrew.com/event/beast-crawl-present-1st-annual-book-fair-2026-12-06/",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "brewery": "Other Brother Beer Co.",
@@ -456,7 +466,10 @@
    "time": "11 am - 3 pm",
    "location": "Aptos taproom",
    "description": "Annual market with local artists and makers.",
-   "url": "https://www.instagram.com/p/DgLVJyIS6eC/"
+   "url": "https://www.instagram.com/p/DgLVJyIS6eC/",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "brewery": "Otherwise Brewing",
@@ -483,7 +496,10 @@
    "time": "10:00am–1:30pm",
    "location": "San Francisco Brewing Co., Ghirardelli Square",
    "description": "Opens early for the game: bar at 10am, kitchen at 11am.",
-   "url": "https://ghirardelli.sfbrewingco.com/events"
+   "url": "https://ghirardelli.sfbrewingco.com/events",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Shapeshifters Cinema & Brewery",
@@ -528,7 +544,10 @@
    "time": "10:00 am-1:00 pm",
    "location": "Drake's: The Barn and nearby outdoor areas",
    "description": "A community cleanup, with beer for volunteers.",
-   "url": "https://drinkdrakes.com/event-hub/to-drakes-beyond/2026-12-07/"
+   "url": "https://drinkdrakes.com/event-hub/to-drakes-beyond/2026-12-07/",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -537,7 +556,10 @@
    "time": "6:00-8:00 pm",
    "location": "Drake's Dealership",
    "description": "A free weekly chess meetup with food and beer.",
-   "url": "https://drinkdrakes.com/event-hub/beers-blunders/2026-12-07/"
+   "url": "https://drinkdrakes.com/event-hub/beers-blunders/2026-12-07/",
+   "location_names": [
+    "Drake's Dealership"
+   ]
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -564,7 +586,10 @@
    "time": "6:00-8:00 pm",
    "location": "Drake's: The Barn",
    "description": "A relaxed evening to help LGBTQ+ youth make new friends.",
-   "url": "https://drinkdrakes.com/event-hub/queer-speed-friending-261208/"
+   "url": "https://drinkdrakes.com/event-hub/queer-speed-friending-261208/",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -573,7 +598,10 @@
    "time": "7:00-9:00 pm",
    "location": "Drake's Dealership",
    "description": "Weekly trivia night hosted by King Trivia.",
-   "url": "https://drinkdrakes.com/event-hub/trivia-night-drakes-dealership/2026-12-08/"
+   "url": "https://drinkdrakes.com/event-hub/trivia-night-drakes-dealership/2026-12-08/",
+   "location_names": [
+    "Drake's Dealership"
+   ]
   },
   {
    "brewery": "Faction Brewing",
@@ -591,7 +619,10 @@
    "time": "6:00-8:00 pm",
    "location": "HenHouse Petaluma",
    "description": "A guided painting night with a Charlie Brown Christmas theme.",
-   "url": "https://henhousebrewing.com/events/artxcursion-brushes-brew/"
+   "url": "https://henhousebrewing.com/events/artxcursion-brushes-brew/",
+   "location_names": [
+    "Petaluma (Palace of Barrels)"
+   ]
   },
   {
    "brewery": "Morgan Territory Brewing",
@@ -600,7 +631,10 @@
    "time": "6 - 8 pm",
    "location": "Morgan Territory Brewing, Tracy",
    "description": "A ticketed hands-on class making holiday breads such as stollen; ages 14 and up.",
-   "url": "https://www.morganterritorybrewing.com/events/"
+   "url": "https://www.morganterritorybrewing.com/events/",
+   "location_names": [
+    "Tracy brewery"
+   ]
   },
   {
    "brewery": "Temescal Brewing",
@@ -618,7 +652,10 @@
    "time": "6 - 9 pm",
    "location": "Del Cielo Livermore",
    "description": "Holiday karaoke in your ugliest sweater.",
-   "url": "https://www.delcielobrewing.com/livermore-events"
+   "url": "https://www.delcielobrewing.com/livermore-events",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -645,7 +682,10 @@
    "time": "6:30-8:00 pm",
    "location": "Drake's Barrel House",
    "description": "A guided holiday class on baking bread with spent brewing grain, hosted by Grainbakers.",
-   "url": "https://drinkdrakes.com/event-hub/spent-grain-breadmaking-class-261210/"
+   "url": "https://drinkdrakes.com/event-hub/spent-grain-breadmaking-class-261210/",
+   "location_names": [
+    "San Leandro brewery (Barrel House)"
+   ]
   },
   {
    "brewery": "Hop Dogma Brewing Co.",
@@ -690,7 +730,10 @@
    "time": "5:00–9:00pm",
    "location": "Gilman Brewing, 912 Gilman St, Berkeley",
    "description": "A free winter market with 20+ local artists, live music and block printing, benefiting Centro Legal de La Raza.",
-   "url": "https://gilmanbrew.com/event/winter-wonder-market-2026-12-11/"
+   "url": "https://gilmanbrew.com/event/winter-wonder-market-2026-12-11/",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -762,7 +805,10 @@
    "time": "6 - 9 pm",
    "location": "Del Cielo Martinez",
    "description": "Live cumbia music and dancing.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -771,7 +817,10 @@
    "time": "6 - 9 pm",
    "location": "Del Cielo Livermore",
    "description": "A live blues-rock show.",
-   "url": "https://www.delcielobrewing.com/livermore-events"
+   "url": "https://www.delcielobrewing.com/livermore-events",
+   "location_names": [
+    "Livermore"
+   ]
   },
   {
    "brewery": "Discretion Brewing",
@@ -789,7 +838,10 @@
    "time": "12:00-4:00 pm",
    "location": "Drake's: The Barn",
    "description": "A community market with classic cars, local makers, live music and beer.",
-   "url": "https://drinkdrakes.com/event-hub/hella-good-market-261212/"
+   "url": "https://drinkdrakes.com/event-hub/hella-good-market-261212/",
+   "location_names": [
+    "Drake's: The Barn"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -807,7 +859,10 @@
    "time": "6:00-8:00 pm",
    "location": "HenHouse Novato",
    "description": "A monthly stand-up show with Bay Area comedians.",
-   "url": "https://henhousebrewing.com/events/locally-brewed-comedy-night/"
+   "url": "https://henhousebrewing.com/events/locally-brewed-comedy-night/",
+   "location_names": [
+    "Novato (Record Room)"
+   ]
   },
   {
    "brewery": "Other Brother Beer Co.",
@@ -816,7 +871,10 @@
    "time": "3:00–10:00 PM",
    "location": "Other Brother Seaside taproom",
    "description": "Fundraiser pint night with a paint party, seafood special, silent auction results, and the debut of Pycno Pils.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
+   "url": "https://www.instagram.com/p/DggOA2IveZA/",
+   "location_names": [
+    "Seaside brewery & taproom"
+   ]
   },
   {
    "brewery": "Parliament Brewing Co.",
@@ -933,7 +991,10 @@
    "time": "1:30–5:00pm",
    "location": "San Francisco Brewing Co., Ghirardelli Square",
    "description": "The 49ers game with the sound on.",
-   "url": "https://ghirardelli.sfbrewingco.com/events"
+   "url": "https://ghirardelli.sfbrewingco.com/events",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Shapeshifters Cinema & Brewery",
@@ -960,7 +1021,11 @@
    "time": "6:30 - 8:30 pm",
    "location": "Del Cielo Martinez and Livermore",
    "description": "Trivia about holiday films.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "location_names": [
+    "Martinez",
+    "Livermore"
+   ]
   },
   {
    "brewery": "Headlands Brewing",
@@ -969,7 +1034,10 @@
    "time": "7:00 PM",
    "location": "Headlands on the UC Berkeley campus",
    "description": "Holiday Bar Jeopardy with a prize bundle for the final-round winner.",
-   "url": "https://www.instagram.com/p/Dgd-OPNG65F/"
+   "url": "https://www.instagram.com/p/Dgd-OPNG65F/",
+   "location_names": [
+    "UC Berkeley campus"
+   ]
   },
   {
    "brewery": "Parliament Brewing Co.",
@@ -1023,7 +1091,10 @@
    "time": "6 - 8 pm",
    "location": "Lafayette brewery",
    "description": "Free bingo with prizes every round.",
-   "url": "https://www.headlandsbrewing.com/events"
+   "url": "https://www.headlandsbrewing.com/events",
+   "location_names": [
+    "Lafayette"
+   ]
   },
   {
    "brewery": "San Francisco Brewing Co.",
@@ -1032,7 +1103,10 @@
    "time": "5:00–8:30pm",
    "location": "San Francisco Brewing Co., Ghirardelli Square",
    "description": "The 49ers game with the sound on.",
-   "url": "https://ghirardelli.sfbrewingco.com/events"
+   "url": "https://ghirardelli.sfbrewingco.com/events",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -1059,7 +1133,10 @@
    "time": "6:00–9:30 PM",
    "location": "Gilman Brewing, 912 Gilman St, Berkeley",
    "description": "Monthly open mic for music and comedy; sign up in person or online.",
-   "url": "https://www.instagram.com/p/DgeGEcjGGC8/"
+   "url": "https://www.instagram.com/p/DgeGEcjGGC8/",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   },
   {
    "brewery": "Other Brother Beer Co.",
@@ -1068,7 +1145,10 @@
    "time": "5:00–9:00 PM",
    "location": "Other Brother Aptos taproom",
    "description": "$1 from every pint supports local trail building and maintenance.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
+   "url": "https://www.instagram.com/p/DggOA2IveZA/",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "brewery": "Parliament Brewing Co.",
@@ -1104,7 +1184,10 @@
    "time": "7:30 - 9:30 pm",
    "location": "Del Cielo Martinez",
    "description": "Live mariachi music.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Drake's Brewing Co.",
@@ -1131,7 +1214,10 @@
    "time": "6:00–10:00 PM",
    "location": "Other Brother Seaside taproom",
    "description": "Opening of the Monterey County Nostalgia photo show and raffle benefiting The Weston Collective.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
+   "url": "https://www.instagram.com/p/DggOA2IveZA/",
+   "location_names": [
+    "Seaside brewery & taproom"
+   ]
   },
   {
    "brewery": "Other Brother Beer Co.",
@@ -1140,7 +1226,8 @@
    "time": "6:30–8:30 PM",
    "location": "Monterey Museum of Art, Pacific St",
    "description": "Other Brother pours at the museum's closing celebration for the Illuminado show.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
+   "url": "https://www.instagram.com/p/DggOA2IveZA/",
+   "location_names": []
   },
   {
    "brewery": "Other Brother Beer Co.",
@@ -1149,7 +1236,10 @@
    "time": "3:00–8:00 PM",
    "location": "Other Brother Aptos taproom",
    "description": "Chicago-style thin-crust pizza out front.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
+   "url": "https://www.instagram.com/p/DggOA2IveZA/",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -1185,7 +1275,10 @@
    "time": "11:30 AM–8:00 PM",
    "location": "Other Brother Aptos taproom",
    "description": "All-day happy hour to mark the Aptos taproom's first year.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
+   "url": "https://www.instagram.com/p/DggOA2IveZA/",
+   "location_names": [
+    "Aptos taproom"
+   ]
   },
   {
    "brewery": "Otherwise Brewing",
@@ -1221,7 +1314,10 @@
    "time": "6 - 9 pm",
    "location": "Del Cielo Martinez",
    "description": "Live salsa music and dancing.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Headlands Brewing",
@@ -1230,7 +1326,10 @@
    "time": "12 - 2:30 pm",
    "location": "Walnut Creek taproom",
    "description": "A dog adoption day at the beer garden.",
-   "url": "https://www.headlandsbrewing.com/events"
+   "url": "https://www.headlandsbrewing.com/events",
+   "location_names": [
+    "Walnut Creek"
+   ]
   },
   {
    "brewery": "Otherwise Brewing",
@@ -1248,7 +1347,10 @@
    "time": "1:30–5:00pm",
    "location": "San Francisco Brewing Co., Ghirardelli Square",
    "description": "The 49ers game with the sound on.",
-   "url": "https://ghirardelli.sfbrewingco.com/events"
+   "url": "https://ghirardelli.sfbrewingco.com/events",
+   "location_names": [
+    "Ghirardelli Square"
+   ]
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -1257,7 +1359,10 @@
    "time": "6 - 9 pm",
    "location": "Del Cielo Martinez",
    "description": "A holiday-themed karaoke night.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "location_names": [
+    "Martinez"
+   ]
   },
   {
    "brewery": "Tannery Bend Beerworks",
@@ -1275,7 +1380,10 @@
    "time": "",
    "location": "Gilman Brewing, Berkeley",
    "description": "The stars of the TV show Kenny vs. Spenny perform live. Tickets on sale Dec 4.",
-   "url": "https://www.instagram.com/p/DgdSodtE4kK/"
+   "url": "https://www.instagram.com/p/DgdSodtE4kK/",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ]
   }
  ]
 }

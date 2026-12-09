@@ -31,7 +31,23 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.4405,
-  "lng": -122.7144
+  "lng": -122.7144,
+  "locations": [
+   {
+    "name": "Santa Rosa brewpub",
+    "address": "725 4th St, Santa Rosa, CA 95404",
+    "aliases": [
+     "downtown Santa Rosa"
+    ]
+   },
+   {
+    "name": "Windsor brewery & pub",
+    "address": "700 Mitchell Ln, Windsor, CA 95492",
+    "aliases": [
+     "Windsor"
+    ]
+   }
+  ]
  },
  {
   "name": "Ghost Town Brewing",
@@ -116,7 +132,55 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.9741,
-  "lng": -122.0308
+  "lng": -122.0308,
+  "locations": [
+   {
+    "name": "Santa Cruz (Swift St)",
+    "address": "820 Swift St, Santa Cruz, CA 95060",
+    "aliases": [
+     "Swift Street",
+     "Westside"
+    ]
+   },
+   {
+    "name": "Santa Cruz Wharf beer garden",
+    "address": "45 Municipal Wharf, Santa Cruz, CA",
+    "aliases": [
+     "Wharf"
+    ]
+   },
+   {
+    "name": "Felton (Humble Sea Tavern)",
+    "address": "6256 Highway 9, Felton, CA",
+    "aliases": [
+     "Felton",
+     "Tavern",
+     "Cremer House"
+    ]
+   },
+   {
+    "name": "Pacifica",
+    "address": "5560 Pacific Coast Hwy, Pacifica, CA 94044",
+    "aliases": [
+     "Pacifica"
+    ]
+   },
+   {
+    "name": "Alameda",
+    "address": "2350 Saratoga St #164, Alameda, CA",
+    "aliases": [
+     "Alameda",
+     "Alameda Point"
+    ]
+   },
+   {
+    "name": "San Francisco (Pier 39)",
+    "address": "Pier 39, San Francisco, CA",
+    "aliases": [
+     "Pier 39"
+    ]
+   }
+  ]
  },
  {
   "name": "Alvarado Street Brewery",
@@ -133,7 +197,39 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.6002,
-  "lng": -121.8947
+  "lng": -121.8947,
+  "locations": [
+   {
+    "name": "Monterey (Brewery & Grill)",
+    "address": "426 Alvarado St, Monterey, CA 93940",
+    "aliases": [
+     "Monterey"
+    ]
+   },
+   {
+    "name": "Carmel (Brewery & Bistro)",
+    "address": "Carmel Plaza, Suite 112, Ocean Ave & Mission St, Carmel-by-the-Sea, CA",
+    "aliases": [
+     "Carmel",
+     "Bistro"
+    ]
+   },
+   {
+    "name": "Salinas (Alvarado on Main)",
+    "address": "301 Main St, Salinas, CA 93901",
+    "aliases": [
+     "Alvarado on Main",
+     "Oldtown Salinas"
+    ]
+   },
+   {
+    "name": "Salinas production brewery & tasting room",
+    "address": "1315 Dayton St, Salinas, CA",
+    "aliases": [
+     "Dayton"
+    ]
+   }
+  ]
  },
  {
   "name": "Sante Adairius Rustic Ales",
@@ -235,7 +331,25 @@
   "logo_dark": true,
   "region": "eb",
   "lat": 38.0194,
-  "lng": -122.1341
+  "lng": -122.1341,
+  "locations": [
+   {
+    "name": "Martinez",
+    "address": "701 Escobar St, Suite A, Martinez, CA",
+    "aliases": [
+     "Martinez",
+     "MTZ"
+    ]
+   },
+   {
+    "name": "Livermore",
+    "address": "4771 Arroyo Vista, Suite B, Livermore, CA",
+    "aliases": [
+     "Livermore",
+     "LVM"
+    ]
+   }
+  ]
  },
  {
   "name": "Headlands Brewing",
@@ -252,7 +366,39 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8858,
-  "lng": -122.118
+  "lng": -122.118,
+  "locations": [
+   {
+    "name": "Lafayette",
+    "address": "3420 Mt Diablo Blvd, Suite A, Lafayette, CA 94549",
+    "aliases": [
+     "Lafayette"
+    ]
+   },
+   {
+    "name": "Walnut Creek",
+    "address": "2999 Oak Rd, Suite A, Walnut Creek, CA 94597",
+    "aliases": [
+     "Walnut Creek"
+    ]
+   },
+   {
+    "name": "Berkeley beer garden",
+    "address": "1280 Gilman St, Albany, CA 94706",
+    "aliases": [
+     "Gilman St"
+    ]
+   },
+   {
+    "name": "UC Berkeley campus",
+    "address": "2465 Bancroft Way, Berkeley, CA",
+    "aliases": [
+     "UC Berkeley",
+     "campus",
+     "Bancroft"
+    ]
+   }
+  ]
  },
  {
   "name": "Original Pattern Brewing",
@@ -354,7 +500,24 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.6111,
-  "lng": -121.8516
+  "lng": -121.8516,
+  "locations": [
+   {
+    "name": "Seaside brewery & taproom",
+    "address": "877 Broadway Ave, Seaside, CA 93955",
+    "aliases": [
+     "Seaside"
+    ]
+   },
+   {
+    "name": "Aptos taproom",
+    "address": "10 Parade St, Suite B, Aptos, CA",
+    "aliases": [
+     "Aptos",
+     "Aptos Village"
+    ]
+   }
+  ]
  },
  {
   "name": "Sugoi Brewing Co.",
@@ -524,7 +687,32 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8715,
-  "lng": -122.273
+  "lng": -122.273,
+  "locations": [
+   {
+    "name": "Berkeley brewery & taproom",
+    "address": "912 Gilman St, Berkeley, CA 94710",
+    "aliases": [
+     "Berkeley",
+     "West Berkeley"
+    ]
+   },
+   {
+    "name": "Pleasanton",
+    "address": "706 Main St, Pleasanton, CA 94566",
+    "aliases": [
+     "Pleasanton"
+    ]
+   },
+   {
+    "name": "Santa Cruz",
+    "address": "817 Soquel Ave, Santa Cruz, CA 95062",
+    "aliases": [
+     "Santa Cruz",
+     "Soquel Ave"
+    ]
+   }
+  ]
  },
  {
   "name": "Standard Deviant Brewing",
@@ -541,7 +729,26 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Mission",
+    "address": "280 14th St, San Francisco, CA 94103",
+    "aliases": [
+     "Mission",
+     "14th St"
+    ]
+   },
+   {
+    "name": "Pier 70",
+    "address": "1070 Maryland St, Suite 195, San Francisco, CA",
+    "aliases": [
+     "Pier 70",
+     "Dogpatch",
+     "Building 12"
+    ]
+   }
+  ]
  },
  {
   "name": "San Francisco Brewing Co.",
@@ -558,7 +765,24 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Ghirardelli Square",
+    "address": "3150 Polk St, San Francisco, CA 94109",
+    "aliases": [
+     "Ghirardelli"
+    ]
+   },
+   {
+    "name": "Mission Bay",
+    "address": "100 Hooper St, San Francisco, CA 94107",
+    "aliases": [
+     "Mission Bay",
+     "Hooper"
+    ]
+   }
+  ]
  },
  {
   "name": "Santa Cruz Mountain Brewing",
@@ -779,7 +1003,23 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.7397,
-  "lng": -121.4252
+  "lng": -121.4252,
+  "locations": [
+   {
+    "name": "Tracy brewery",
+    "address": "1885 N MacArthur Dr, Tracy, CA 95376",
+    "aliases": [
+     "Tracy"
+    ]
+   },
+   {
+    "name": "Pleasant Hill",
+    "address": "40 Crescent Dr, Suite A, Pleasant Hill, CA 94523",
+    "aliases": [
+     "Pleasant Hill"
+    ]
+   }
+  ]
  },
  {
   "name": "Five Suns Brewing",
@@ -1017,7 +1257,31 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.3382,
-  "lng": -121.8863
+  "lng": -121.8863,
+  "locations": [
+   {
+    "name": "San Jose brewery & taproom",
+    "address": "460 Lincoln Ave #90, San Jose, CA 95126",
+    "aliases": [
+     "San Jose",
+     "Lincoln Ave"
+    ]
+   },
+   {
+    "name": "Los Gatos",
+    "address": "114 S Santa Cruz Ave, Los Gatos, CA",
+    "aliases": [
+     "Los Gatos"
+    ]
+   },
+   {
+    "name": "San Carlos",
+    "address": "722 Laurel St, San Carlos, CA 94070",
+    "aliases": [
+     "San Carlos"
+    ]
+   }
+  ]
  },
  {
   "name": "Kelly Brewing Co.",
@@ -1051,7 +1315,24 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.9358,
-  "lng": -122.3477
+  "lng": -122.3477,
+  "locations": [
+   {
+    "name": "Richmond",
+    "address": "845 Marina Bay Pkwy, Suite 1, Richmond, CA 94804",
+    "aliases": [
+     "Richmond",
+     "Marina Bay"
+    ]
+   },
+   {
+    "name": "Napa",
+    "address": "1040 Clinton St, Napa, CA 94559",
+    "aliases": [
+     "Napa"
+    ]
+   }
+  ]
  },
  {
   "name": "Western Flyer Brewing",
@@ -1102,7 +1383,32 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.4405,
-  "lng": -122.7144
+  "lng": -122.7144,
+  "locations": [
+   {
+    "name": "Santa Rosa brewery",
+    "address": "322 Bellevue Ave, Santa Rosa, CA 95407",
+    "aliases": [
+     "Santa Rosa"
+    ]
+   },
+   {
+    "name": "Petaluma (Palace of Barrels)",
+    "address": "1333 N McDowell Blvd, Suite A, Petaluma, CA 94954",
+    "aliases": [
+     "Petaluma",
+     "Palace of Barrels"
+    ]
+   },
+   {
+    "name": "Novato (Record Room)",
+    "address": "1301 Grant Ave, Novato, CA 94945",
+    "aliases": [
+     "Novato",
+     "Record Room"
+    ]
+   }
+  ]
  },
  {
   "name": "Drake's Brewing Co.",
@@ -1119,7 +1425,34 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.7249,
-  "lng": -122.1561
+  "lng": -122.1561,
+  "locations": [
+   {
+    "name": "San Leandro brewery (Barrel House)",
+    "address": "1933 Davis St, Suite 177, San Leandro, CA 94577",
+    "aliases": [
+     "San Leandro",
+     "Barrel House"
+    ]
+   },
+   {
+    "name": "Drake's Dealership",
+    "address": "2325 Broadway, Oakland, CA 94612",
+    "aliases": [
+     "Dealership",
+     "Oakland"
+    ]
+   },
+   {
+    "name": "Drake's: The Barn",
+    "address": "985 Riverfront St, West Sacramento, CA 95691",
+    "aliases": [
+     "The Barn",
+     "Barn",
+     "West Sacramento"
+    ]
+   }
+  ]
  },
  {
   "name": "Beach Chalet",
@@ -1170,7 +1503,24 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8349,
-  "lng": -122.1297
+  "lng": -122.1297,
+  "locations": [
+   {
+    "name": "Moraga",
+    "address": "",
+    "aliases": [
+     "Moraga"
+    ]
+   },
+   {
+    "name": "Danville (Danville Livery)",
+    "address": "206 Sycamore Valley Rd, Danville, CA 94526",
+    "aliases": [
+     "Danville",
+     "Livery"
+    ]
+   }
+  ]
  },
  {
   "name": "Canyon Lakes Brewery",
@@ -1238,7 +1588,46 @@
   "logo_dark": true,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Bernal Heights brewery & taproom",
+    "address": "1525 Cortland Ave, San Francisco, CA",
+    "aliases": [
+     "Bernal Heights",
+     "Bernal",
+     "Cortland"
+    ]
+   },
+   {
+    "name": "Salesforce Park beer garden",
+    "address": "Salesforce Park, San Francisco, CA",
+    "aliases": [
+     "Salesforce"
+    ]
+   },
+   {
+    "name": "Santa Clara",
+    "address": "2520 Augustine Dr, Santa Clara, CA",
+    "aliases": [
+     "Santa Clara"
+    ]
+   },
+   {
+    "name": "Menlo Park",
+    "address": "550 Oak Grove Ave, Suite B, Menlo Park, CA 94025",
+    "aliases": [
+     "Menlo Park"
+    ]
+   },
+   {
+    "name": "Walnut Creek",
+    "address": "1375 S California Blvd, Walnut Creek, CA 94596",
+    "aliases": [
+     "Walnut Creek"
+    ]
+   }
+  ]
  },
  {
   "name": "Steel Bonnet Brewing Co.",

@@ -71,6 +71,7 @@ for p in sorted(glob.glob("data/*.json") + glob.glob("editions/*.json")):
 # 3. Brewery list
 breweries = load_json("data/breweries.json") or []
 names = set()
+LOCS = {}
 if not isinstance(breweries, list) or not breweries:
     err("`data/breweries.json` must be a non-empty list")
     breweries = []
@@ -82,6 +83,14 @@ for i, b in enumerate(breweries):
     if n.lower() in names:
         warn(f"Brewery listed twice: {n}")
     names.add(n.lower())
+    if b.get("locations") is not None:
+        if not isinstance(b["locations"], list) or any(not isinstance(l, dict) or not str(l.get("name", "")).strip() for l in b["locations"]):
+            err(f"{n}: every entry in \"locations\" needs a name")
+        else:
+            LOCS[n.lower()] = b["locations"]
+            ln = [l["name"] for l in b["locations"]]
+            if len(set(ln)) != len(ln):
+                err(f"{n}: two locations have the same name")
     logo = b.get("logo") or ""
     if logo.startswith("logos/") and not os.path.exists(logo):
         err(f"{n}: logo file `{logo}` is missing")
@@ -166,6 +175,14 @@ for idx, e in enumerate(editions):
             if ev["brewery"].lower() not in names:
                 warn(f"{where}: brewery isn't in the brewery list")
             check_url(ev.get("url"), where + " link")
+            # breweries with more than one taproom: which one is this event at?
+            locs = [l.get("name") for l in (LOCS.get(ev["brewery"].lower()) or [])]
+            if len(locs) > 1:
+                tagged = ev.get("location_names")
+                if tagged is not None and (not isinstance(tagged, list) or any(t not in locs for t in tagged)):
+                    warn(f"{where}: location_names {tagged!r} don't match this brewery's locations ({', '.join(locs)})")
+                elif tagged is None:
+                    warn(f"{where}: this brewery has {len(locs)} locations but the event isn't tagged with one; use [] if it's somewhere else (location: {ev.get('location') or 'blank'})")
         key = (ev["brewery"].lower(), ev["title"].lower(), ev.get("date"))
         if key in seen:
             warn(f"{where}: listed twice")

@@ -968,6 +968,23 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
 /* keep button labels on one line; let buttons wrap to a second row instead */
 .actions .btn{white-space:nowrap;text-align:center}
 @media (max-width:700px){.actions .btn{flex:1 1 auto;padding:0 12px;font-size:14px}}
+
+/* Find a taproom / Get directions chooser for breweries with several locations */
+.dirpick{position:relative}
+.dirpick summary{list-style:none;cursor:pointer;white-space:nowrap}
+.dirpick summary::-webkit-details-marker{display:none}
+.dirpick summary::after{content:" \25BE"}
+.dirpick[open] summary::after{content:" \25B4"}
+.actions .dirpick[open]{flex-basis:100%}
+.dirmenu{display:grid;gap:6px;margin-top:8px;padding:8px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.dirmenu a{display:block;text-decoration:none;color:inherit;padding:6px 8px;border-radius:8px}
+.dirmenu a:hover,.dirmenu a:focus{background:var(--accent-soft)}
+.dirmenu b{display:block;font-size:14px}
+.dirmenu span{display:block;font-size:13px;color:var(--muted)}
+.dirpick.inline{display:inline-block}
+.dirpick.inline summary{color:var(--accent);font-weight:600;text-decoration:underline}
+.dirpick.inline .dirmenu{position:absolute;z-index:500;min-width:240px;right:0;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.leaflet-popup .dirpick.inline .dirmenu{position:static;box-shadow:none;min-width:0}
 </style></head>
 <body>
 <div class="concept">Concept for discussion. Not an official Guild page. Unlisted preview, not announced to the public.</div>
@@ -1154,6 +1171,27 @@ const dirEvent = e => {
 };
 const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" href="${href}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}">Get directions</a>`;
 
+// Breweries with more than one taproom: data/breweries.json "locations"; events carry "location_names"
+const locsOf = name => ((S.brew(name) || {}).locations || []).filter(l => l && l.name);
+const locLink = (brewery, l) => mapsLink(l.address ? brewery + ', ' + l.address : [brewery, l.name, cityOf(S.brew(brewery)), 'CA'].filter(Boolean).join(', '));
+const matchLocs = (brewery, text) => {
+  const t = String(text || '').toLowerCase(); if (!t) return [];
+  const hits = [];
+  locsOf(brewery).forEach(l => { const c = [l.name, ...(l.aliases || [])].filter(Boolean).map(x => x.toLowerCase()).sort((a, b) => b.length - a.length).find(x => t.includes(x)); if (c) hits.push([l.name, c]); });
+  return hits.filter(h => !hits.some(o => o !== h && o[1] !== h[1] && o[1].includes(h[1]))).map(h => h[0]);
+};
+const eventLocs = e => { const L = locsOf(e.brewery); if (L.length < 2) return null; const names = Array.isArray(e.location_names) ? e.location_names : matchLocs(e.brewery, e.location); return names.map(n => L.find(l => l.name === n)).filter(Boolean); };
+const dirChooser = (brewery, locs, label, inline) => `<details class="dirpick${inline ? ' inline' : ''}"><summary${inline ? '' : ' class="btn ghost"'}>${esc(label)}</summary><div class="dirmenu">${locs.map(l => `<a class="dir" href="${locLink(brewery, l)}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}"><b>${esc(l.name)}</b>${l.address ? `<span>${esc(l.address)}</span>` : ''}</a>`).join('')}</div></details>`;
+const releaseDir = brewery => { const L = locsOf(brewery); return L.length > 1 ? dirChooser(brewery, L, 'Find a taproom') : dirBtn(dirBrewery(brewery), brewery); };
+const eventDir = e => {
+  const L = eventLocs(e);
+  if (L === null) return dirBtn(dirEvent(e), e.brewery);
+  if (L.length === 1) return dirBtn(locLink(e.brewery, L[0]), e.brewery);
+  if (L.length > 1) return dirChooser(e.brewery, L, 'Get directions');
+  if (String(e.location || '').trim()) return dirBtn(mapsLink(e.location + ', CA'), e.brewery);
+  return dirChooser(e.brewery, locsOf(e.brewery), 'Find a taproom');
+};
+
 const ICO = {"rel": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 3h8l-1 3v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M9 10h6\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", "buy": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h11L21 7H6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/></svg>", "ev": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "br": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\" fill=\"currentColor\"/></svg>"};
 function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
@@ -1187,7 +1225,7 @@ function releaseCard(r) {
     <div class="actions">
       ${buy ? `<a class="btn buy" href="${buy}" target="_blank" rel="noopener">Buy direct</a>` : ''}
       ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">Details</a>` : ''}
-      ${dirBtn(dirBrewery(r.brewery), r.brewery)}
+      ${releaseDir(r.brewery)}
     </div>
   </article>`;
 }
@@ -1223,7 +1261,7 @@ function eventCard(e) {
       <h4>${esc(e.title)}</h4>
       <div class="where">${[e.time, cleanLoc(e)].filter(Boolean).map(esc).join(' · ')}</div>
       ${e.description ? `<p>${esc(e.description)}</p>` : ''}
-      <div class="actions">${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}${dirBtn(dirEvent(e), e.brewery)}</div>
+      <div class="actions">${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}${eventDir(e)}</div>
     </div>
   </article>`;
 }
@@ -1273,7 +1311,7 @@ function renderBreweries() {
       url(b.threads) && `<a href="${url(b.threads)}" target="_blank" rel="noopener">Threads</a>`,
       url(b.x) && `<a href="${url(b.x)}" target="_blank" rel="noopener">X</a>`,
       url(b.store) && `<a href="${url(b.store)}" target="_blank" rel="noopener">Shop</a>`,
-      `<a class="dir" href="${dirBrewery(b.name)}" target="_blank" rel="noopener" data-brewery="${esc(b.name)}">Directions</a>`
+      locsOf(b.name).length > 1 ? dirChooser(b.name, locsOf(b.name), 'Directions (' + locsOf(b.name).length + ')', true) : `<a class="dir" href="${dirBrewery(b.name)}" target="_blank" rel="noopener" data-brewery="${esc(b.name)}">Directions</a>`
     ].filter(Boolean).join('');
     return `<tr><td class="name"><div>${logo(b, b.name, 36)}<span>${esc(b.name)}</span></div></td><td>${esc(b.city)}<span class="rg">${esc(regionName(b.region))}</span></td><td class="links">${links}</td></tr>`;
   }).join('') || '<tr><td colspan="3">No breweries match.</td></tr>';
@@ -1299,7 +1337,7 @@ function renderMap(rows) {
     const sz = list.length > 9 ? 30 : 24;
     const icon = L.divIcon({className: '', html: `<div class="pin" style="width:${sz}px;height:${sz}px;line-height:${sz - 4}px">${list.length}</div>`, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2]});
     const city = String(list[0].city).replace(/\s*[(/].*$/, '');
-    L.marker([lat, lng], {icon, title: city}).bindPopup(`<b>${esc(city)}</b><ul>${list.map(b => `<li>${url(b.website) ? `<a href="${url(b.website)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)} · <a class="dir dirlink" href="${dirBrewery(b.name)}" target="_blank" rel="noopener" data-brewery="${esc(b.name)}">Directions</a></li>`).join('')}</ul>`).addTo(layer);
+    L.marker([lat, lng], {icon, title: city}).bindPopup(`<b>${esc(city)}</b><ul>${list.map(b => `<li>${url(b.website) ? `<a href="${url(b.website)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)} · ${locsOf(b.name).length > 1 ? dirChooser(b.name, locsOf(b.name), locsOf(b.name).length + ' locations', true) : `<a class="dir dirlink" href="${dirBrewery(b.name)}" target="_blank" rel="noopener" data-brewery="${esc(b.name)}">Directions</a>`}</li>`).join('')}</ul>`).addTo(layer);
   });
   if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 11}); else if (pts.length) map.setView(pts[0], 11);
 }

@@ -21,7 +21,7 @@
     const t = a.textContent.trim();
     let box;
     if (a.classList.contains('guild-link')) return ['Guild website', ''];
-    if (a.classList.contains('dir')) return ['Directions', a.dataset.brewery || ''];
+    if (a.classList.contains('dir')) return ['Directions', a.dataset.brewery || '', (a.querySelector('b') || {}).textContent || ''];
     if ((box = a.closest('.card'))) return [a.classList.contains('buy') ? 'Buy direct' : a.closest('.brew') ? 'Website' : 'Release details', own(box.querySelector('.brew'))];
     if ((box = a.closest('table.dir tr'))) return [t, own(box.querySelector('td.name > div > span:last-child'))];
     if ((box = a.closest('.event'))) return ['Event', box.dataset.brewery || ''];
@@ -35,7 +35,7 @@
     if (e.type === 'auxclick' && e.button !== 1) return;
     const a = e.target.closest && e.target.closest('a[href^="http"]');
     const d = a && describe(a);
-    if (d && d[0] && window.umami) window.umami.track(d[0], d[1] ? {brewery: d[1]} : {});
+    if (d && d[0] && window.umami) window.umami.track(d[0], Object.assign(d[1] ? {brewery: d[1]} : {}, d[2] ? {location: d[2]} : {}));
   };
   document.addEventListener('click', count, true);
   document.addEventListener('auxclick', count, true);
