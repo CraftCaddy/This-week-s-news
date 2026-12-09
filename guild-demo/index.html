@@ -1296,7 +1296,7 @@ function renderReleases() {
 
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  const pic = photoFor(e.url, e.brewery) || taproomPhoto(e.brewery);
+  const pic = taproomPhoto(e.brewery) || photoFor(e.url, e.brewery);  // taproom picture first (event posts are often flyers)
   return `<article class="event${pic ? ' has-photo' : ''}" data-brewery="${esc(e.brewery)}">
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>
