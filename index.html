@@ -236,6 +236,9 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 .dirpick.inline summary{color:var(--accent);font-weight:600;text-decoration:underline}
 .dirpick.inline .dirmenu{position:absolute;z-index:500;min-width:240px;right:0;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .leaflet-popup .dirpick.inline .dirmenu{position:static;box-shadow:none;min-width:0}
+.ptitle{font:900 27px/1.1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:22px 0 0}
+@media (max-width:900px){.ptitle{font-size:23px}}
+@media (max-width:640px){.ptitle{font-size:19px;margin-top:16px}}
 </style>
 </head>
 <body>
@@ -272,6 +275,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 </div>
 
 <main class="wrap">
+  <h1 class="ptitle">This Week - Events &amp; Releases</h1>
   <p class="intro">What's happening in the taprooms of Bay Area craft breweries, plus their new cans, bottles and draft releases and where to buy them straight from the brewery. Updated every morning.</p>
   <div class="glance" id="glance"></div>
 
