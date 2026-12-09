@@ -1,6 +1,10 @@
 name: Taproom photo candidates (Guild demo, manual)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "instagram or websites"
+        default: instagram
 permissions:
   contents: write
 jobs:
@@ -11,11 +15,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet pillow && python scripts/taproom_candidates.py
+      - run: pip install --quiet pillow
+      - if: inputs.source != 'websites'
+        run: python scripts/taproom_candidates.py
+      - if: inputs.source == 'websites'
+        run: python scripts/site_photo_candidates.py
       - name: Save to the taproom-candidates branch (not the live site)
         run: |
           git config user.name "Craft Caddy bot"; git config user.email "actions@users.noreply.github.com"
           git checkout --orphan taproom-candidates
-          git rm -rq --cached . && git add candidates sheets
+          git rm -rq --cached . && git add sheets $(ls -d candidates site 2>/dev/null)
           git commit -qm "Taproom photo candidates"
           git push -f origin taproom-candidates
