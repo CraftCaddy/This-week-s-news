@@ -1,0 +1,21 @@
+name: Taproom photo candidates (Guild demo, manual)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow && python scripts/taproom_candidates.py
+      - name: Save to the taproom-candidates branch (not the live site)
+        run: |
+          git config user.name "Craft Caddy bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout --orphan taproom-candidates
+          git rm -rq --cached . && git add candidates sheets
+          git commit -qm "Taproom photo candidates"
+          git push -f origin taproom-candidates
