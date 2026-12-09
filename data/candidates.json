@@ -113,225 +113,6 @@
    "status": "published"
   },
   {
-   "brewery": "Alameda Brewing Co.",
-   "title": "SF Gameday: 49ers vs Giants",
-   "date": "2026-12-06",
-   "time": "",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Watch the 49ers game on the big screens.",
-   "url": "https://www.alamedabrewing.co/events/sf-gameday-49ers-vs-giants-dec-6th",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "Modern Calligraphy & Ornament Lettering",
-   "date": "2026-12-06",
-   "time": "3:30–5:00pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "A lettering workshop with supplies included; register in advance.",
-   "url": "https://www.alamedabrewing.co/events/modern-calligraphy",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Live music: The Back Porch Boys",
-   "date": "2026-12-06",
-   "time": "3:00–5:00pm",
-   "location": "Discretion Brewing beer garden, Soquel",
-   "description": "A duo plays American roots music in the beer garden.",
-   "url": "https://www.discretionbrewing.com/events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Drake's Brewing Co.",
-   "title": "Chris Lorenzo (BRRR winter music series)",
-   "date": "2026-12-06",
-   "time": "4:00-10:00 pm",
-   "location": "Drake's: The Barn",
-   "description": "A winter dance party hosted by All Day All Night.",
-   "url": "https://drinkdrakes.com/event-hub/chris-lorenzo/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Drake's: The Barn"
-   ]
-  },
-  {
-   "brewery": "Gilman Brewing Co.",
-   "title": "Beast Crawl 1st Annual Holiday Book Fair",
-   "date": "2026-12-06",
-   "time": "12:00–4:00pm",
-   "location": "Gilman Brewing, 912 Gilman St, Berkeley",
-   "description": "East Bay indie authors, bookstores and publishers at a fundraiser for the Beast Crawl Literary Festival.",
-   "url": "https://gilmanbrew.com/event/beast-crawl-present-1st-annual-book-fair-2026-12-06/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Berkeley brewery & taproom"
-   ]
-  },
-  {
-   "brewery": "San Francisco Brewing Co.",
-   "title": "49ers Watch Party",
-   "date": "2026-12-06",
-   "time": "10:00am–1:30pm",
-   "location": "San Francisco Brewing Co., Ghirardelli Square",
-   "description": "Opens early for the game: bar at 10am, kitchen at 11am.",
-   "url": "https://ghirardelli.sfbrewingco.com/events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Ghirardelli Square"
-   ]
-  },
-  {
-   "brewery": "Shapeshifters Cinema & Brewery",
-   "title": "Film screening: London (Sebastian Brameshuber)",
-   "date": "2026-12-06",
-   "time": "2:00pm",
-   "location": "Shapeshifters Cinema & Brewery, Oakland",
-   "description": "A German-language film with English subtitles; $15.",
-   "url": "https://buytickets.at/shapeshifterscinema/2373647",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Woodhouse Blending & Brewing",
-   "title": "Horse Feathers concert",
-   "date": "2026-12-06",
-   "time": "5 pm",
-   "location": "Woodhouse, Santa Cruz",
-   "description": "The band Horse Feathers plays at the brewery.",
-   "url": "https://www.eventworld.com/horse-feathers-santa-cruz-tickets-12-06-2026/event/559117",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Drake's Brewing Co.",
-   "title": "To Drake's & Beyond",
-   "date": "2026-12-07",
-   "time": "10:00 am-1:00 pm",
-   "location": "Drake's: The Barn and nearby outdoor areas",
-   "description": "A community cleanup, with beer for volunteers.",
-   "url": "https://drinkdrakes.com/event-hub/to-drakes-beyond/2026-12-07/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Drake's: The Barn"
-   ]
-  },
-  {
-   "brewery": "Drake's Brewing Co.",
-   "title": "Beers & Blunders",
-   "date": "2026-12-07",
-   "time": "6:00-8:00 pm",
-   "location": "Drake's Dealership",
-   "description": "A free weekly chess meetup with food and beer.",
-   "url": "https://drinkdrakes.com/event-hub/beers-blunders/2026-12-07/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Drake's Dealership"
-   ]
-  },
-  {
-   "brewery": "Steel Bonnet Brewing Co.",
-   "title": "Celtic Circle w/ Jay Salter",
-   "date": "2026-12-07",
-   "time": "6:30-8:30 pm",
-   "location": "Steel Bonnet taproom, Scotts Valley",
-   "description": "A traditional Celtic music circle led by piper Jay Salter.",
-   "url": "https://www.steelbon.net/events/2026/12/7/celtic-circle-w-jay-salter",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "Trivia Tuesday",
-   "date": "2026-12-08",
-   "time": "7–9 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Weekly trivia night.",
-   "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-8th",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Drake's Brewing Co.",
-   "title": "Queer Speed Friending",
-   "date": "2026-12-08",
-   "time": "6:00-8:00 pm",
-   "location": "Drake's: The Barn",
-   "description": "A relaxed evening to help LGBTQ+ youth make new friends.",
-   "url": "https://drinkdrakes.com/event-hub/queer-speed-friending-261208/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Drake's: The Barn"
-   ]
-  },
-  {
-   "brewery": "Drake's Brewing Co.",
-   "title": "Trivia Night at Drake's Dealership",
-   "date": "2026-12-08",
-   "time": "7:00-9:00 pm",
-   "location": "Drake's Dealership",
-   "description": "Weekly trivia night hosted by King Trivia.",
-   "url": "https://drinkdrakes.com/event-hub/trivia-night-drakes-dealership/2026-12-08/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Drake's Dealership"
-   ]
-  },
-  {
-   "brewery": "HenHouse Brewing Co.",
-   "title": "Brushes & Brews \"A Charlie Brown Christmas\" Paint Night",
-   "date": "2026-12-08",
-   "time": "6:00-8:00 pm",
-   "location": "HenHouse Petaluma",
-   "description": "A guided painting night with a Charlie Brown Christmas theme.",
-   "url": "https://henhousebrewing.com/events/artxcursion-brushes-brew/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Petaluma (Palace of Barrels)"
-   ]
-  },
-  {
-   "brewery": "Morgan Territory Brewing",
-   "title": "Holiday Breads of the World class",
-   "date": "2026-12-08",
-   "time": "6 - 8 pm",
-   "location": "Morgan Territory Brewing, Tracy",
-   "description": "A ticketed hands-on class making holiday breads such as stollen; ages 14 and up.",
-   "url": "https://www.morganterritorybrewing.com/events/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Tracy brewery"
-   ]
-  },
-  {
    "brewery": "Del Cielo Brewing",
    "title": "Ugly Sweater Karaoke Party",
    "date": "2026-12-09",
@@ -1204,45 +985,6 @@
    "status": "published"
   },
   {
-   "brewery": "Other Brother Beer Co.",
-   "title": "Winter Market (Aptos)",
-   "date": "2026-12-06",
-   "time": "11 am - 3 pm",
-   "location": "Aptos taproom",
-   "description": "Annual market with local artists and makers.",
-   "url": "https://www.instagram.com/p/DgLVJyIS6eC/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Aptos taproom"
-   ]
-  },
-  {
-   "brewery": "Altamont Beer Works",
-   "title": "Chili Cook-Off",
-   "date": "2026-12-06",
-   "time": "",
-   "location": "Livermore",
-   "description": "Ticketed tasting of chilis from local vendors, with a vote for the winner.",
-   "url": "https://www.instagram.com/p/DgDUnzcKP-f/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Alpha Acid Brewing Co.",
-   "title": "Live music: 1 Dollar Beers",
-   "date": "2026-12-07",
-   "time": "",
-   "location": "Belmont",
-   "description": "The band 1 Dollar Beers plays at the brewery.",
-   "url": "https://www.instagram.com/reel/DgMUV4JAnQE/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
    "brewery": "Pond Farm Brewing",
    "title": "San Rafael Holiday Pub Crawl (\"Santa Crawl\")",
    "date": "2026-12-12",
@@ -1766,94 +1508,6 @@
   },
   {
    "type": "event",
-   "brewery": "Otherwise Brewing",
-   "title": "Marissa McLain Jazz",
-   "date": "2026-12-06",
-   "time": "6:00–8:00 PM",
-   "location": "Otherwise Brewing, North Beach, SF",
-   "description": "Live jazz in the taproom.",
-   "url": "https://www.instagram.com/p/Dgad0LOIo5n/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Barebottle Brewing Co.",
-   "title": "49ers vs Giants: early opening",
-   "date": "2026-12-06",
-   "time": "10:00 AM kickoff",
-   "location": "Barebottle Bernal Heights and Walnut Creek",
-   "description": "Both taprooms open early for the Niners game, with sound on.",
-   "url": "https://www.instagram.com/reel/Dgf0VbWPcmJ/",
-   "found": "2026-12-04",
-   "status": "candidate",
-   "location_names": [
-    "Bernal Heights brewery & taproom",
-    "Walnut Creek"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Bartlett Brewing Co. / Bartlett Hall",
-   "title": "49ers vs Giants",
-   "date": "2026-12-06",
-   "time": "10:00 AM",
-   "location": "Bartlett Hall, Union Square, SF",
-   "description": "Game-day watch party. (Closed Sat Dec 5 for a private event.)",
-   "url": "https://www.instagram.com/p/DggOxpOvGRS/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Taplands",
-   "title": "Football Sunday: 49ers vs Giants",
-   "date": "2026-12-06",
-   "time": "Opens 9:45 AM",
-   "location": "Taplands, Santa Clara",
-   "description": "Opening early for the 10 AM kickoff.",
-   "url": "https://www.instagram.com/p/DgddW0lBm4Y/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Rockaway Beach Brewery",
-   "title": "Bottomless Mimosas & 49ers",
-   "date": "2026-12-06",
-   "time": "10:00 AM",
-   "location": "Rockaway Beach Brewery, Pacifica",
-   "description": "Sunday bottomless mimosas ($25, 10 AM–noon) with the Niners game.",
-   "url": "https://www.instagram.com/reel/DgYNDLtSZDf/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Faction Brewing",
-   "title": "Lord of the Rings Trivia",
-   "date": "2026-12-08",
-   "time": "7:00 PM",
-   "location": "Faction Brewing, Alameda",
-   "description": "A special Tuesday opening for free LOTR trivia, with prizes for top teams.",
-   "url": "https://www.instagram.com/p/DgdshfEkWoG/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Temescal Brewing",
-   "title": "Silent Book Club",
-   "date": "2026-12-08",
-   "time": "6:30 PM",
-   "location": "Temescal Brewing, Oakland",
-   "description": "Bring a book and read with Silent Book Club Oakland.",
-   "url": "https://www.instagram.com/p/DgawrnVPSpL/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
    "brewery": "Temescal Brewing",
    "title": "Chess Night",
    "date": "2026-12-10",
@@ -2165,7 +1819,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgihaRPDfuN/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2179,7 +1833,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgihaRPDfuN/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2193,7 +1847,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgihaRPDfuN/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2207,7 +1861,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgihaRPDfuN/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2221,7 +1875,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/Dgnjk7tjHIf/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2235,7 +1889,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgisFABPVPd/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2249,7 +1903,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgisFABPVPd/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2263,7 +1917,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DgjFuxQPevl/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2277,7 +1931,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/reel/DgqPNWzBIfk/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2291,7 +1945,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DglFf0ySxGT/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2305,7 +1959,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/reel/DgmW1d5tNry/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2319,7 +1973,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/reel/Dgi0BlmhnpP/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2333,7 +1987,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/reel/DgqHrFwPb0J/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2347,7 +2001,7 @@
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DggOA2IveZA/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2361,7 +2015,7 @@
    "buy_url": "https://moonlightbrewing.com/products/9-5-16-p",
    "source_url": "https://moonlightbrewing.com/products/9-5-16-p",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2375,7 +2029,7 @@
    "buy_url": "https://moonlightbrewing.com/products/toast",
    "source_url": "https://moonlightbrewing.com/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2389,7 +2043,7 @@
    "buy_url": "https://moonlightbrewing.com/products/14-p-special-reality-czeck-style-pilsner",
    "source_url": "https://moonlightbrewing.com/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "release",
@@ -2403,7 +2057,7 @@
    "buy_url": "",
    "source_url": "https://moonlightbrewing.com/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "published"
   },
   {
    "type": "event",
@@ -2708,18 +2362,6 @@
   {
    "type": "event",
    "brewery": "Discretion Brewing",
-   "title": "Trivia Tuesday",
-   "date": "2026-12-08",
-   "time": "",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Weekly trivia hosted by Michael Cahalan.",
-   "url": "https://www.discretionbrewing.com/events/",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Discretion Brewing",
    "title": "Holiday Movie Night: Elf",
    "date": "2026-12-09",
    "time": "5:45 pm",
@@ -2854,18 +2496,6 @@
   },
   {
    "type": "event",
-   "brewery": "Brix Factory Brewing Co.",
-   "title": "Magic Trivia Night",
-   "date": "2026-12-08",
-   "time": "6:30 pm",
-   "location": "Brix Factory Brewing, Oakland",
-   "description": "Four rounds of magic-themed trivia with prizes.",
-   "url": "https://www.instagram.com/p/DglcGYRPxcI/",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
    "brewery": "Woodhouse Blending & Brewing",
    "title": "Holiday Market x Wine Down",
    "date": "2026-12-13",
@@ -2873,18 +2503,6 @@
    "location": "Woodhouse, Santa Cruz",
    "description": "Local vendors, wine tasting, a special food menu and live jazz; $20 tickets at the door only.",
    "url": "https://www.instagram.com/p/Dgng_l8mAgU/",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Parliament Brewing Co.",
-   "title": "Trivia to Tap Out Hunger",
-   "date": "2026-12-07",
-   "time": "",
-   "location": "Parliament Brewing, Rohnert Park",
-   "description": "Trivia hosted by the Redwood Empire Food Bank.",
-   "url": "https://www.instagram.com/reel/DgqHrFwPb0J/",
    "found": "2026-12-07",
    "status": "candidate"
   },
@@ -2938,22 +2556,6 @@
    "url": "https://www.instagram.com/reel/DgqSNitg2M2/",
    "found": "2026-12-07",
    "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Del Cielo Brewing",
-   "title": "Trivia Night",
-   "date": "2026-12-08",
-   "time": "6:30–8:30 pm",
-   "location": "Del Cielo Martinez and Livermore",
-   "description": "Weekly team trivia at both taprooms.",
-   "url": "https://www.delcielobrewing.com/martinez-events/trivia-night-dec8",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
-    "Martinez",
-    "Livermore"
-   ]
   },
   {
    "type": "event",
@@ -3321,6 +2923,196 @@
    "type": "release",
    "found": "2026-12-08",
    "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Sante Adairius Rustic Ales",
+   "beer": "Particular Places",
+   "style": "Mixed-fermentation ale (stainless aged)",
+   "abv": "",
+   "format": "Bottle",
+   "description": "A collaboration with Highland Park Brewery made with Pilsner malt, malted wheat and NZ Cascade hops, aged in stainless steel.",
+   "release_date": "2026-12-11",
+   "buy_url": "https://shop.rusticales.com/",
+   "source_url": "https://www.instagram.com/p/DgtPb95H8ec/",
+   "found": "2026-12-09",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Sante Adairius Rustic Ales",
+   "beer": "Recency Effect",
+   "style": "Gin barrel-aged ale",
+   "abv": "",
+   "format": "Bottle",
+   "description": "The return of the beer that started the brewery's use of Venus Spirits gin barrels, with a botanical character.",
+   "release_date": "2026-12-11",
+   "buy_url": "https://shop.rusticales.com/",
+   "source_url": "https://www.instagram.com/p/DgtPb95H8ec/",
+   "found": "2026-12-09",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "East Brother Beer",
+   "beer": "Munich Dunkel",
+   "style": "Munich Dunkel lager",
+   "abv": "",
+   "format": "Draft",
+   "description": "A dark, malty lager with toasted bread and caramel notes and a clean finish, on tap in Richmond and at the Rec Room in SF.",
+   "release_date": "2026-12-08",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dgs1sE_EreV/",
+   "found": "2026-12-09",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Rockaway Beach Brewery",
+   "beer": "Xoco Loco",
+   "style": "Mexican chocolate imperial porter",
+   "abv": "9.0",
+   "format": "",
+   "description": "A winter seasonal porter brewed with cacao, vanilla, almonds, cinnamon and a little guajillo chili (contains tree nuts).",
+   "release_date": "2026-12-07",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DgrLSIfFpEx/",
+   "found": "2026-12-09",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Rockaway Beach Brewery",
+   "beer": "Rockaway Rustica",
+   "style": "German-style rustic lager",
+   "abv": "5.3",
+   "format": "",
+   "description": "An unfiltered lager with wildflower and citrus aromas.",
+   "release_date": "2026-12-07",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DgrLSIfFpEx/",
+   "found": "2026-12-09",
+   "status": "published"
+  },
+  {
+   "type": "event",
+   "brewery": "Faction Brewing",
+   "title": "Pasko Night Market",
+   "date": "2026-12-11",
+   "time": "5–9 pm",
+   "location": "Faction Brewing, Alameda",
+   "description": "A Filipino holiday market and concert presented by Malaya; market entry is free, concert tickets sold separately.",
+   "url": "https://www.instagram.com/p/DgtYj9jm58o/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Devil's Canyon Brewing Co.",
+   "title": "Holiday Hootenanny",
+   "date": "2026-12-11",
+   "time": "4–10 pm",
+   "location": "Devil's Canyon Brewing, San Carlos",
+   "description": "An all-ages holiday music night with two stages, live bands, food trucks and a visit from Santa; free admission.",
+   "url": "https://www.instagram.com/p/Dgf1I7jtIA1/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Headyworks",
+   "title": "Music Bingo",
+   "date": "2026-12-09",
+   "time": "6 pm",
+   "location": "Headyworks, Livermore",
+   "description": "Music bingo night in the taproom.",
+   "url": "https://www.instagram.com/p/DgsqSuTT-G2/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Morgan Territory Brewing",
+   "title": "Trivia with Brain Beasts",
+   "date": "2026-12-09",
+   "time": "6–8 pm",
+   "location": "Morgan Territory Brewing, Tracy",
+   "location_names": [
+    "Tracy brewery"
+   ],
+   "description": "Trivia night at the Tracy tasting room, with a food truck from 4 pm.",
+   "url": "https://www.instagram.com/p/Dgs2G5Ln6nq/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Morgan Territory Brewing",
+   "title": "Live music: Serrano Kix",
+   "date": "2026-12-11",
+   "time": "5–8 pm",
+   "location": "Morgan Territory Brewing, Tracy",
+   "location_names": [
+    "Tracy brewery"
+   ],
+   "description": "Live music at the Tracy tasting room, with a food truck on site.",
+   "url": "https://www.instagram.com/p/Dgs2G5Ln6nq/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Romance Trivia Night & Bookstore Pop-up",
+   "date": "2026-12-10",
+   "time": "6:30 pm",
+   "location": "Steel Bonnet Brewing, Scotts Valley",
+   "description": "Burning Ember Books hosts a book pop-up and romance-themed trivia, with pizza from 5 pm.",
+   "url": "https://www.instagram.com/p/DgtpMf8iV3g/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Fieldwork Brewing",
+   "title": "Holiday Beer & Cookie Pairing",
+   "date": "2026-12-21",
+   "time": "",
+   "location": "Fieldwork Sacramento",
+   "location_names": [
+    "Sacramento"
+   ],
+   "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
+   "url": "https://www.instagram.com/p/DgisH58jUO4/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Parliament Brewing Co.",
+   "title": "Trivia Wednesday",
+   "date": "2026-12-09",
+   "time": "",
+   "location": "Parliament Brewing, Rohnert Park",
+   "description": "Weekly trivia night in the taproom.",
+   "url": "https://www.instagram.com/p/Dgs55AyBCnS/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "49ers vs. Rams watch party",
+   "date": "2026-12-13",
+   "time": "1:25 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "The 49ers game on the taproom screens.",
+   "url": "https://www.instagram.com/p/DgpwaOsD4na/",
+   "found": "2026-12-09",
+   "status": "candidate"
   }
  ]
 }
