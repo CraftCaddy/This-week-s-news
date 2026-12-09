@@ -336,14 +336,14 @@
   "locations": [
    {
     "name": "Berkeley (main brewery)",
-    "address": "",
+    "address": "1160 Sixth St, Berkeley, CA 94710",
     "aliases": [
      "Berkeley"
     ]
    },
    {
     "name": "San Francisco (Mission Rock)",
-    "address": "300 Toni Stone Xing, Suite B, San Francisco, CA",
+    "address": "300 Toni Stone Xing, Suite B, San Francisco, CA 94158",
     "aliases": [
      "Mission Rock",
      "Toni Stone"
@@ -351,56 +351,56 @@
    },
    {
     "name": "San Francisco (China Basin Park)",
-    "address": "1 China Basin Park Pathway, San Francisco, CA",
+    "address": "1 China Basin Park Pathway, San Francisco, CA 94107",
     "aliases": [
      "China Basin"
     ]
    },
    {
     "name": "San Mateo",
-    "address": "",
+    "address": "3030 S Delaware St, San Mateo, CA 94403",
     "aliases": [
      "San Mateo"
     ]
    },
    {
     "name": "San Leandro",
-    "address": "",
+    "address": "100A W Juana Ave, San Leandro, CA 94577",
     "aliases": [
      "San Leandro"
     ]
    },
    {
     "name": "Corte Madera",
-    "address": "",
+    "address": "107 Corte Madera Town Center, Corte Madera, CA 94925",
     "aliases": [
      "Corte Madera"
     ]
    },
    {
     "name": "San Ramon",
-    "address": "",
+    "address": "6000 Bollinger Canyon Rd, Suite 1206, San Ramon, CA 94583",
     "aliases": [
      "San Ramon"
     ]
    },
    {
     "name": "Napa",
-    "address": "",
+    "address": "1046 McKinstry St, Napa, CA 94559",
     "aliases": [
      "Napa"
     ]
    },
    {
     "name": "Santa Rosa",
-    "address": "",
+    "address": "2400 Midway Dr, Santa Rosa, CA 95405",
     "aliases": [
      "Santa Rosa"
     ]
    },
    {
     "name": "Sacramento",
-    "address": "",
+    "address": "1809 Capitol Ave, Sacramento, CA 95811",
     "aliases": [
      "Sacramento"
     ]
