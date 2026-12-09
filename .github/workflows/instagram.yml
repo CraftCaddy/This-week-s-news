@@ -2,10 +2,7 @@ name: Fetch brewery Instagram posts
 
 on:
   schedule:
-    # Times are UTC and do not follow daylight saving time. Each runs before
-    # the Craft Caddy search/publish run in both winter and summer:
-    # Mon/Wed 1:50 pm PST / 2:50 pm PDT (searches run 3:41 pm Pacific)
-    # Fri     8:40 am PST / 9:40 am PDT (publish runs 10:23 am Pacific)
+    # Times are UTC and do not follow daylight saving time.
     - cron: "17 12 * * *"   # every day, 4:17 am PST / 5:17 am PDT (before the 5:41 am daily update)
   workflow_dispatch: {}
 
@@ -30,11 +27,14 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: "17841457406074388"
         run: python scripts/fetch_instagram.py
+      - name: Pictures for the Guild demo
+        continue-on-error: true
+        run: pip install --quiet pillow && python scripts/demo_photos.py
       - name: Save to repository
         run: |
           git config user.name "Craft Caddy bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/instagram.json
+          git add data/instagram.json demo-photos
           git diff --cached --quiet && exit 0
           git commit -m "Update Instagram posts"
           git pull --rebase origin main

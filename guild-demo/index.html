@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Craft Caddy: This Week's News</title>
 <meta name="description" content="New releases, buy-direct links and taproom events from Bay Area craft breweries, updated every morning.">
 
@@ -985,6 +986,13 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
 .dirpick.inline summary{color:var(--accent);font-weight:600;text-decoration:underline}
 .dirpick.inline .dirmenu{position:absolute;z-index:500;min-width:240px;right:0;box-shadow:0 6px 18px rgba(0,0,0,.15)}
 .leaflet-popup .dirpick.inline .dirmenu{position:static;box-shadow:none;min-width:0}
+
+/* Demo photos */
+.card .photo,.event .photo{display:block;position:relative;margin:-16px -18px 4px;border-radius:12px 12px 0 0;overflow:hidden;background:#eee}
+.event .photo{grid-column:1/-1;margin:-14px -16px 0}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.event .photo img{aspect-ratio:16/9}
+.photo .credit{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
 </style></head>
 <body>
 <div class="concept">Concept for discussion. Not an official Guild page. Unlisted preview, not announced to the public.</div>
@@ -1172,6 +1180,10 @@ const dirEvent = e => {
 const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" href="${href}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}">Get directions</a>`;
 
 // Breweries with more than one taproom: data/breweries.json "locations"; events carry "location_names"
+// Demo only: pictures from the brewery's own Instagram post (saved by scripts/demo_photos.py)
+const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
+const photoFor = (u, brewery) => { const c = igCode(u), f = c && S.photos && S.photos[c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
+  return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
 const locsOf = name => ((S.brew(name) || {}).locations || []).filter(l => l && l.name);
 const locLink = (brewery, l) => mapsLink(l.address ? brewery + ', ' + l.address : brewery + ', ' + l.name.replace(/\s*\(.*\)/, '') + ', CA');
 const matchLocs = (brewery, text) => {
@@ -1216,7 +1228,7 @@ function releaseCard(r) {
   const buy = url(r.buy_url), src = url(r.source_url);
   const rd = parseDate(r.release_date);
   const where = [r.city || b.city, regionName(b.region)].filter(Boolean)[0];
-  return `<article class="card">
+  return `<article class="card${photoFor(r.source_url, r.brewery) ? ' has-photo' : ''}">${photoFor(r.source_url, r.brewery)}
     <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}${where ? `<span class="rg">${esc(String(where).replace(/\s*\(.*\)/, ''))}</span>` : ''}</div></div>
     <h3>${esc(r.beer)}</h3>
     <div class="meta">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${bits ? `<span>${bits}</span>` : ''}</div>
@@ -1254,7 +1266,8 @@ function renderReleases() {
 
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  return `<article class="event" data-brewery="${esc(e.brewery)}">
+  const pic = photoFor(e.url, e.brewery);
+  return `<article class="event${pic ? ' has-photo' : ''}" data-brewery="${esc(e.brewery)}">${pic}
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>
       <div class="who">${logo(S.brew(e.brewery), e.brewery, 28)}<span>${esc(e.brewery)}</span></div>
@@ -1372,6 +1385,7 @@ function setRegion(r, push) {
 
 (async function init() {
   $('#region').insertAdjacentHTML('beforeend', REGIONS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(''));
+  S.photos = await fetch('../demo-photos/index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
