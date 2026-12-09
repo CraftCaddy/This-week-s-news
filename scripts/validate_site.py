@@ -19,7 +19,8 @@ MAX_AGE_DAYS = int(os.environ.get("MAX_EDITION_AGE_DAYS", "8"))
 TODAY = datetime.now(timezone(timedelta(hours=-8))).date()  # Pacific (standard) date
 
 
-def err(msg): errors.append(msg)
+def err(msg):
+    if msg not in errors: errors.append(msg)
 def warn(msg): warnings.append(msg)
 
 
