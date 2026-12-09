@@ -3237,7 +3237,10 @@
    "description": "A pop-up shop selling holiday wreaths.",
    "url": "https://www.oldcaz.com/old-caz-brewpub-events/crane-creek-growers-wreath-pop-up-shop-brewpub-dec-10",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Rohnert Park brewpub (SOMO Village)"
+   ]
   },
   {
    "type": "event",
@@ -3249,7 +3252,10 @@
    "description": "A pop-up shop selling holiday wreaths.",
    "url": "https://www.oldcaz.com/old-caz-brewpub-events/crane-creek-growers-wreath-pop-up-shop-brewpub-dec-17",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Rohnert Park brewpub (SOMO Village)"
+   ]
   },
   {
    "type": "event",

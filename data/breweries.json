@@ -91,7 +91,25 @@
   "logo_dark": true,
   "region": "eb",
   "lat": 37.8044,
-  "lng": -122.2712
+  "lng": -122.2712,
+  "locations": [
+   {
+    "name": "West Oakland brewery & taproom",
+    "address": "1960 Adeline St, Oakland, CA 94607",
+    "aliases": [
+     "West Oakland",
+     "Adeline"
+    ]
+   },
+   {
+    "name": "Laurel biergarten & kitchen",
+    "address": "3506 MacArthur Blvd, Oakland, CA 94619",
+    "aliases": [
+     "Laurel",
+     "MacArthur"
+    ]
+   }
+  ]
  },
  {
   "name": "Tenma Beer Project",
@@ -125,7 +143,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8313,
-  "lng": -122.2852
+  "lng": -122.2852,
+  "locations": [
+   {
+    "name": "Emeryville",
+    "address": "1306 65th St, Emeryville, CA 94608"
+   }
+  ]
  },
  {
   "name": "Old Caz Beer",
@@ -142,7 +166,25 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.3396,
-  "lng": -122.7011
+  "lng": -122.7011,
+  "locations": [
+   {
+    "name": "Rohnert Park brewpub (SOMO Village)",
+    "address": "1500 Valley House Dr, Suite 110, Rohnert Park, CA 94928",
+    "aliases": [
+     "Rohnert Park",
+     "SOMO"
+    ]
+   },
+   {
+    "name": "Petaluma (Old Caz Backyard)",
+    "address": "20 Grey St, Petaluma, CA 94952",
+    "aliases": [
+     "Petaluma",
+     "Backyard"
+    ]
+   }
+  ]
  },
  {
   "name": "Humble Sea Brewing",
@@ -277,14 +319,14 @@
   "locations": [
    {
     "name": "Capitola (the original)",
-    "address": "",
+    "address": "103 Kennedy Dr, Capitola, CA 95010",
     "aliases": [
      "Capitola"
     ]
    },
    {
     "name": "Santa Cruz Portal",
-    "address": "",
+    "address": "1315 Water St, Santa Cruz, CA 95062",
     "aliases": [
      "Santa Cruz",
      "Portal"
@@ -292,7 +334,7 @@
    },
    {
     "name": "Oakland Arbor",
-    "address": "",
+    "address": "460 8th St, Oakland, CA 94607",
     "aliases": [
      "Oakland",
      "Arbor"
@@ -315,7 +357,13 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 37.9735,
-  "lng": -122.5311
+  "lng": -122.5311,
+  "locations": [
+   {
+    "name": "San Rafael",
+    "address": "1848 Fourth St, San Rafael, CA"
+   }
+  ]
  },
  {
   "name": "Fieldwork Brewing",
@@ -422,7 +470,13 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.3382,
-  "lng": -121.8863
+  "lng": -121.8863,
+  "locations": [
+   {
+    "name": "San Jose",
+    "address": "101 E Alma Ave, San Jose, CA 95112"
+   }
+  ]
  },
  {
   "name": "East Brother Beer",
@@ -460,7 +514,7 @@
   "locations": [
    {
     "name": "Martinez",
-    "address": "701 Escobar St, Suite A, Martinez, CA",
+    "address": "701 Escobar St, Suite A, Martinez, CA 94553",
     "aliases": [
      "Martinez",
      "MTZ"
@@ -468,7 +522,7 @@
    },
    {
     "name": "Livermore",
-    "address": "4771 Arroyo Vista, Suite B, Livermore, CA",
+    "address": "4771 Arroyo Vista, Suite B, Livermore, CA 94551",
     "aliases": [
      "Livermore",
      "LVM"
@@ -540,7 +594,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8044,
-  "lng": -122.2712
+  "lng": -122.2712,
+  "locations": [
+   {
+    "name": "Oakland",
+    "address": "292 4th St, Oakland, CA 94607"
+   }
+  ]
  },
  {
   "name": "Temescal Brewing",
@@ -557,7 +617,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8044,
-  "lng": -122.2712
+  "lng": -122.2712,
+  "locations": [
+   {
+    "name": "Oakland",
+    "address": "4115 Telegraph Ave, Oakland, CA 94609"
+   }
+  ]
  },
  {
   "name": "Faction Brewing",
@@ -574,7 +640,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.7652,
-  "lng": -122.2416
+  "lng": -122.2416,
+  "locations": [
+   {
+    "name": "Alameda",
+    "address": "2501 Monarch St, Alameda, CA 94501"
+   }
+  ]
  },
  {
   "name": "Moonlight Brewing",
@@ -591,7 +663,13 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.4405,
-  "lng": -122.7144
+  "lng": -122.7144,
+  "locations": [
+   {
+    "name": "Santa Rosa taproom",
+    "address": "3350 Coffey Ln, Suite D, Santa Rosa, CA 95403"
+   }
+  ]
  },
  {
   "name": "Altamont Beer Works",
@@ -693,7 +771,13 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.988,
-  "lng": -121.9566
+  "lng": -121.9566,
+  "locations": [
+   {
+    "name": "Soquel",
+    "address": "2703 41st Ave, Suite A, Soquel, CA 95073"
+   }
+  ]
  },
  {
   "name": "Bartlett Brewing Co. / Bartlett Hall",
@@ -744,7 +828,13 @@
   "logo_dark": true,
   "region": "eb",
   "lat": 37.8044,
-  "lng": -122.2712
+  "lng": -122.2712,
+  "locations": [
+   {
+    "name": "Oakland",
+    "address": "567 5th St, Oakland, CA 94607"
+   }
+  ]
  },
  {
   "name": "Origin Brewer",
@@ -795,7 +885,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.7652,
-  "lng": -122.2416
+  "lng": -122.2416,
+  "locations": [
+   {
+    "name": "Alameda",
+    "address": "1716 Park St, Alameda, CA 94501"
+   }
+  ]
  },
  {
   "name": "Gilman Brewing Co.",
@@ -941,7 +1037,13 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.9102,
-  "lng": -121.7569
+  "lng": -121.7569,
+  "locations": [
+   {
+    "name": "Watsonville",
+    "address": "918 E Lake Ave, Watsonville, CA 95076"
+   }
+  ]
  },
  {
   "name": "Fox Tale Fermentation Project",
@@ -958,7 +1060,13 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.3382,
-  "lng": -121.8863
+  "lng": -121.8863,
+  "locations": [
+   {
+    "name": "San Jose",
+    "address": "30 E Santa Clara St, Suite 120, San Jose, CA 95113"
+   }
+  ]
  },
  {
   "name": "Clandestine Brewing",
@@ -992,7 +1100,16 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "North Beach",
+    "address": "1402 Grant Ave, San Francisco, CA 94133",
+    "aliases": [
+     "North Beach"
+    ]
+   }
+  ]
  },
  {
   "name": "Half Moon Bay Brewing Co.",
@@ -1009,7 +1126,26 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.4636,
-  "lng": -122.4286
+  "lng": -122.4286,
+  "locations": [
+   {
+    "name": "Brew Pub (Pillar Point Harbor)",
+    "address": "390 Capistrano Rd, Half Moon Bay, CA 94019",
+    "aliases": [
+     "Capistrano",
+     "Harbor",
+     "Brew Pub"
+    ]
+   },
+   {
+    "name": "HMB On Main",
+    "address": "730 Main St, Half Moon Bay, CA",
+    "aliases": [
+     "Main St",
+     "On Main"
+    ]
+   }
+  ]
  },
  {
   "name": "Sonoma Springs Brewing Co.",
@@ -1026,7 +1162,13 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.2919,
-  "lng": -122.458
+  "lng": -122.458,
+  "locations": [
+   {
+    "name": "Sonoma",
+    "address": "19449 Riverside Dr, Suite 101, Sonoma, CA 95476"
+   }
+  ]
  },
  {
   "name": "Parliament Brewing Co.",
@@ -1043,7 +1185,13 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.3396,
-  "lng": -122.7011
+  "lng": -122.7011,
+  "locations": [
+   {
+    "name": "Rohnert Park",
+    "address": "5865 Labath Ave, Unit 9, Rohnert Park, CA 94928"
+   }
+  ]
  },
  {
   "name": "Hop Dogma Brewing Co.",
@@ -1077,7 +1225,13 @@
   "logo_dark": true,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Tap Room",
+    "address": "1150 Howard St, San Francisco, CA 94103"
+   }
+  ]
  },
  {
   "name": "Private Press Brewing",
@@ -1111,7 +1265,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.6819,
-  "lng": -121.768
+  "lng": -121.768,
+  "locations": [
+   {
+    "name": "Livermore",
+    "address": "468 Franklin Ln, Unit B, Livermore, CA 94551"
+   }
+  ]
  },
  {
   "name": "Morgan Territory Brewing",
@@ -1161,7 +1321,13 @@
   "logo_dark": true,
   "region": "eb",
   "lat": 38.0194,
-  "lng": -122.1341
+  "lng": -122.1341,
+  "locations": [
+   {
+    "name": "Martinez",
+    "address": "626 Main St, Martinez, CA 94553"
+   }
+  ]
  },
  {
   "name": "Berryessa Brewing Co.",
@@ -1178,7 +1344,13 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.525,
-  "lng": -121.9708
+  "lng": -121.9708,
+  "locations": [
+   {
+    "name": "Winters",
+    "address": "27260 State Highway 128, Winters, CA 95694"
+   }
+  ]
  },
  {
   "name": "Harmonic - Thrive City",
@@ -1246,7 +1418,13 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Haight",
+    "address": "1398 Haight St, San Francisco, CA 94117"
+   }
+  ]
  },
  {
   "name": "Fort Point Beer Co.",
@@ -1280,7 +1458,13 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.9741,
-  "lng": -122.0308
+  "lng": -122.0308,
+  "locations": [
+   {
+    "name": "Santa Cruz",
+    "address": "119 Madrone St, Santa Cruz, CA 95060"
+   }
+  ]
  },
  {
   "name": "28 States Brewing",
@@ -1331,7 +1515,13 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.5072,
-  "lng": -122.2605
+  "lng": -122.2605,
+  "locations": [
+   {
+    "name": "San Carlos",
+    "address": "935 Washington St, San Carlos, CA 94070"
+   }
+  ]
  },
  {
   "name": "Alpha Acid Brewing Co.",
@@ -1348,7 +1538,13 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.5202,
-  "lng": -122.2758
+  "lng": -122.2758,
+  "locations": [
+   {
+    "name": "Belmont",
+    "address": "121 Industrial Rd, Suite 11, Belmont, CA 94002"
+   }
+  ]
  },
  {
   "name": "Balefire Brewing Co.",
@@ -1365,7 +1561,13 @@
   "logo_dark": true,
   "region": "sc",
   "lat": 36.9741,
-  "lng": -122.0308
+  "lng": -122.0308,
+  "locations": [
+   {
+    "name": "Santa Cruz (East Cliff Village)",
+    "address": "21517 East Cliff Dr, Santa Cruz, CA 95062"
+   }
+  ]
  },
  {
   "name": "Hapa's Brewing Co.",
@@ -1404,6 +1606,15 @@
     "address": "722 Laurel St, San Carlos, CA 94070",
     "aliases": [
      "San Carlos"
+    ]
+   },
+   {
+    "name": "San Jose beer garden (Creekside)",
+    "address": "59 Barack Obama Blvd, San Jose, CA",
+    "aliases": [
+     "Creekside",
+     "beer garden",
+     "Barack Obama"
     ]
    }
   ]
@@ -1474,7 +1685,13 @@
   "logo_dark": true,
   "region": "eb",
   "lat": 37.8858,
-  "lng": -122.118
+  "lng": -122.118,
+  "locations": [
+   {
+    "name": "Lafayette",
+    "address": "3660 Mt Diablo Blvd, Lafayette, CA"
+   }
+  ]
  },
  {
   "name": "CUVER Belgian Brewers",
@@ -1594,7 +1811,13 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Ocean Beach",
+    "address": "1000 Great Hwy, San Francisco, CA 94121"
+   }
+  ]
  },
  {
   "name": "Mad Fritz Brewing Co",
@@ -1673,7 +1896,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.7799,
-  "lng": -121.978
+  "lng": -121.978,
+  "locations": [
+   {
+    "name": "San Ramon",
+    "address": "640 Bollinger Canyon Way, San Ramon, CA 94582"
+   }
+  ]
  },
  {
   "name": "Fifty Vara",
@@ -1690,7 +1919,13 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Outer Sunset",
+    "address": "1735 Noriega St, San Francisco, CA 94122"
+   }
+  ]
  },
  {
   "name": "Fathers Brewing",
@@ -1780,7 +2015,13 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 37.0511,
-  "lng": -122.0147
+  "lng": -122.0147,
+  "locations": [
+   {
+    "name": "Scotts Valley",
+    "address": "20 Victor Square, Scotts Valley, CA 95066"
+   }
+  ]
  },
  {
   "name": "Cooperage Brewing Co.",
@@ -1797,7 +2038,25 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.4405,
-  "lng": -122.7144
+  "lng": -122.7144,
+  "locations": [
+   {
+    "name": "Brewery & beer garden (Airway Ct)",
+    "address": "981 Airway Ct, Suite G, Santa Rosa, CA 95403",
+    "aliases": [
+     "Airway",
+     "beer garden"
+    ]
+   },
+   {
+    "name": "Downtown Santa Rosa",
+    "address": "575 Ross St, Santa Rosa, CA 95401",
+    "aliases": [
+     "Downtown",
+     "Ross St"
+    ]
+   }
+  ]
  },
  {
   "name": "Taplands",
@@ -1814,7 +2073,13 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.3541,
-  "lng": -121.9552
+  "lng": -121.9552,
+  "locations": [
+   {
+    "name": "Santa Clara",
+    "address": "1171 Homestead Rd, Santa Clara, CA 95050"
+   }
+  ]
  },
  {
   "name": "Danville Brewing Co.",
@@ -1831,7 +2096,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8216,
-  "lng": -121.9999
+  "lng": -121.9999,
+  "locations": [
+   {
+    "name": "Danville",
+    "address": "200A Railroad Ave, Danville, CA 94526"
+   }
+  ]
  },
  {
   "name": "Tannery Bend Beerworks",
@@ -1865,7 +2136,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8869,
-  "lng": -122.2978
+  "lng": -122.2978,
+  "locations": [
+   {
+    "name": "Albany",
+    "address": "745 San Pablo Ave, Albany, CA"
+   }
+  ]
  },
  {
   "name": "Brewing With Brothas",
