@@ -50,6 +50,18 @@
       "name": "London Market",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -101,6 +113,18 @@
       "name": "London Market",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -151,6 +175,12 @@
       "name": "London Market",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -180,7 +210,21 @@
     "name": "Oakland",
     "address": "6510 San Pablo Ave, Oakland, CA 94608"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Wondrous Brewing",
@@ -386,7 +430,25 @@
   "retailers": {
    "source": "https://asb.beer/pages/findourbeer",
    "checked": "2026-12-09",
-   "finder": "https://asb.beer/pages/findourbeer"
+   "finder": "https://asb.beer/pages/findourbeer",
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
   }
  },
  {
@@ -433,7 +495,25 @@
   "retailers": {
    "source": "https://rusticales.com/find-or-sell-our-beer/",
    "checked": "2026-12-09",
-   "finder": "https://rusticales.com/find-or-sell-our-beer/"
+   "finder": "https://rusticales.com/find-or-sell-our-beer/",
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
   }
  },
  {
@@ -562,7 +642,21 @@
      "Sacramento"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Narrative Fermentations",
@@ -668,7 +762,21 @@
      "LVM"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Headlands Brewing",
@@ -767,6 +875,18 @@
       "name": "London Market",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -796,7 +916,21 @@
     "name": "Oakland",
     "address": "4115 Telegraph Ave, Oakland, CA 94609"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Faction Brewing",
@@ -819,7 +953,27 @@
     "name": "Alameda",
     "address": "2501 Monarch St, Alameda, CA 94501"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Moonlight Brewing",
@@ -842,7 +996,21 @@
     "name": "Santa Rosa taproom",
     "address": "3350 Coffey Ln, Suite D, Santa Rosa, CA 95403"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Altamont Beer Works",
@@ -1004,6 +1172,12 @@
      {
       "name": "London Market",
       "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
       "type": "shop"
      }
     ],
@@ -1855,7 +2029,19 @@
   "retailers": {
    "source": "https://www.morganterritorybrewing.com/beer-finder",
    "checked": "2026-12-09",
-   "finder": "https://www.morganterritorybrewing.com/beer-finder"
+   "finder": "https://www.morganterritorybrewing.com/beer-finder",
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
   }
  },
  {
@@ -1902,7 +2088,21 @@
     "name": "Winters",
     "address": "27260 State Highway 128, Winters, CA 95694"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Harmonic - Thrive City",
@@ -2256,7 +2456,27 @@
      "Napa"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Liquid Gold",
+      "address": "1040 Hyde St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Western Flyer Brewing",
@@ -2668,7 +2888,21 @@
      "Walnut Creek"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Steel Bonnet Brewing Co.",
@@ -2726,7 +2960,21 @@
      "Ross St"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Taplands",
