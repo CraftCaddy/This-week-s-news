@@ -28,6 +28,8 @@ members = {b["name"] for b in B if b.get("guild_member")}
 rels = [r for r in ed.get("releases", []) if r.get("brewery") in members]  # the demo shows Guild members only
 def has_picture(r):
     hand = by_hand.get(f"{r.get('brewery')}|{r.get('beer')}")
+    if hand and hand.get("slide"):
+        return f"{code(r.get('source_url'))}-{hand['slide']}" in saved or code(r.get("source_url")) in known
     if hand and hand.get("override"):
         return bool(hand.get("file"))
     return code(r.get("source_url")) in saved | known or bool(hand and hand.get("file"))

@@ -42,9 +42,12 @@ for b in breweries:
     if not handle or not all(c.isalnum() or c in "._" for c in handle):
         continue
     fields = (f"business_discovery.username({handle})"
-              f"{{username,name,media.limit({POSTS_PER_ACCOUNT}){{caption,timestamp,permalink,media_type,media_url,thumbnail_url}}}}")
+              f"{{username,name,media.limit({POSTS_PER_ACCOUNT}){{caption,timestamp,permalink,media_type,media_url,thumbnail_url,children{{media_url,media_type}}}}}}")
     data, err = get({"fields": fields})
-    if err and err.get("code") == 100:  # field refused: try without video covers, then without pictures
+    if err and err.get("code") == 100:  # field refused: try without carousel slides, video covers, then pictures
+        fields = fields.replace(",children{media_url,media_type}", "")
+        data, err = get({"fields": fields})
+    if err and err.get("code") == 100:
         fields = fields.replace(",thumbnail_url", "")
         data, err = get({"fields": fields})
         if err and err.get("code") == 100:
@@ -72,7 +75,10 @@ for b in breweries:
                       # picture address for the Guild demo (Instagram's links expire after a few days)
                       # (for videos/reels: the cover picture)
                       "media_url": m.get("media_url", "") if m.get("media_type") in ("IMAGE", "CAROUSEL_ALBUM")
-                                   else m.get("thumbnail_url", "") if m.get("media_type") == "VIDEO" else ""})
+                                   else m.get("thumbnail_url", "") if m.get("media_type") == "VIDEO" else "",
+                      # carousel slides (pictures only), so the demo can show the slide that matches each beer
+                      "slides": [c.get("media_url", "") for c in (m.get("children") or {}).get("data", [])
+                                 if c.get("media_type") == "IMAGE" and c.get("media_url")][:10]})
     out["accounts"][handle] = {"brewery": b["name"], "posts": posts}
     time.sleep(1)
 

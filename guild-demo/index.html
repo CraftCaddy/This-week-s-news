@@ -1187,7 +1187,7 @@ const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" hre
 // Breweries with more than one taproom: data/breweries.json "locations"; events carry "location_names"
 // Demo only: pictures from the brewery's own Instagram post (saved by scripts/demo_photos.py)
 const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
-const photoFor = (u, brewery) => { const c = igCode(u), f = c && S.photos && S.photos[c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
+const photoFor = (u, brewery, slide) => { const c = igCode(u), f = c && S.photos && S.photos[slide > 1 ? c + '-' + slide : c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
 // Demo only: a taproom picture from the brewery's Instagram or website, used when the event post has no picture
 const taproomPhoto = brewery => sitePhoto(S.taprooms && S.taprooms[brewery], brewery);
@@ -1260,7 +1260,9 @@ function releaseCard(r) {
   const where = [r.city || b.city, regionName(b.region)].filter(Boolean)[0];
   // demo-photos/releases.json: a hand-picked picture; with "override": true it replaces the Instagram one ("file": null = no picture)
   const hand = S.releasePhotos && S.releasePhotos[r.brewery + '|' + r.beer];
-  const pic = hand && hand.override ? (hand.file ? sitePhoto(hand, r.brewery) : '') : (photoFor(r.source_url, r.brewery) || sitePhoto(hand, r.brewery));
+  // "slide": n = use slide n of the Instagram post (for posts that show several beers)
+  const pic = hand && hand.slide ? photoFor(r.source_url, r.brewery, hand.slide)
+    : hand && hand.override ? (hand.file ? sitePhoto(hand, r.brewery) : '') : (photoFor(r.source_url, r.brewery) || sitePhoto(hand, r.brewery));
   return `<article class="card${pic ? ' has-photo' : ''}">${pic}
     <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}${where ? `<span class="rg">${esc(String(where).replace(/\s*\(.*\)/, ''))}</span>` : ''}</div></div>
     <h3>${esc(r.beer)}</h3>

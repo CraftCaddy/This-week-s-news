@@ -26,6 +26,8 @@ for acct in ig.get("accounts", {}).values():
         c = code(p.get("permalink"))
         if c and p.get("media_url"):
             pics[c] = p["media_url"]
+        for n, u in enumerate(p.get("slides") or [], 1):  # carousel slides: <post id>-<n>.jpg
+            if c and n > 1: pics[f"{c}-{n}"] = u
 
 eds = json.load(open("data/editions.json")).get("editions", [])[:2]
 wanted = set()
@@ -40,6 +42,9 @@ for e in eds:
     for ev in ed.get("events", []):
         c = code(ev.get("url"))
         if c: wanted.add(c)
+
+# also every carousel slide of the wanted posts (the first slide is the post's own picture)
+wanted |= {k for k in pics if "-" in k[11:] and k.rsplit("-", 1)[0] in wanted}
 
 saved = got = missing = 0
 for c in sorted(wanted):
