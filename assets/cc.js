@@ -26,14 +26,16 @@ const CC = (() => {
   const getJSON = async (p, base = '') => (await fetch(base + p, {cache: 'no-cache'})).json();
   // Loads breweries, the edition list and one edition (the newest unless a file is given)
   async function load(base = '', file) {
-    let breweries = [], editions = [], edition = {releases: [], events: []};
-    try { breweries = await getJSON('data/breweries.json', base); } catch (e) {}
-    try { editions = (await getJSON('data/editions.json', base)).editions || []; } catch (e) {}
+    let breweries = [], editions = [], edition = {releases: [], events: []}, failed = false;
+    try { breweries = await getJSON('data/breweries.json', base); } catch (e) { failed = true; }
+    try { editions = (await getJSON('data/editions.json', base)).editions || []; } catch (e) { failed = true; }
     const f = file || (editions[0] && editions[0].file);
-    if (f) { try { edition = await getJSON(f, base); } catch (e) {} }
-    const byName = new Map(breweries.map(b => [b.name.toLowerCase(), b]));
+    if (f) { try { edition = await getJSON(f, base); if (!edition || !Array.isArray(edition.releases) || !Array.isArray(edition.events)) throw new Error('bad edition'); } catch (e) { failed = true; edition = {releases: [], events: []}; } }
+    else failed = true;
+    if (failed && typeof console !== 'undefined') console.warn('Craft Caddy: this week\'s data could not be loaded');
+    const byName = new Map((Array.isArray(breweries) ? breweries : []).map(b => [String(b.name || '').toLowerCase(), b]));
     const brew = n => byName.get(String(n || '').toLowerCase()) || null;
-    return {breweries, editions, edition, brew};
+    return {breweries: Array.isArray(breweries) ? breweries : [], editions, edition, brew, failed};
   }
   // Start date for event windows: the edition date, or today if the edition is older
   const refDate = ed => { const d = parseDate(ed && ed.date) || today(); const t = today(); return d < t ? t : d; };

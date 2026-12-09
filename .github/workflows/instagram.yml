@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: instagram
@@ -39,3 +40,13 @@ jobs:
           git commit -m "Update Instagram posts"
           git pull --rebase origin main
           git push origin main
+      - name: Alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py open "Instagram job failed" "The Instagram fetch did not finish. If the log mentions an expired or invalid token, renew the key - Graph API Explorer, Generate Access Token, Open in Access Token Tool, Extend Access Token, then paste it into the IG_ACCESS_TOKEN secret."
+      - name: Clear alert
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Instagram job failed" "the Instagram job ran successfully again."

@@ -1,0 +1,86 @@
+name: Check and publish site
+
+# Every change to the site is checked first. If the check fails, the change is NOT
+# published (visitors keep seeing the last good version) and an alert issue is opened,
+# which GitHub emails to the account owner. After publishing, the live site is opened
+# in a real browser on a phone and desktop screen to make sure it works.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SITE: https://craftcaddy.github.io/This-week-s-news/
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site data
+        run: python3 scripts/validate_site.py
+      - name: Alert - update blocked
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py open "Site check failed - this update was NOT published" report.md
+      - name: Clear alert
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Site check failed - this update was NOT published" "the latest update passed the check and was published."
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  live-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Open the live site on phone and desktop
+        run: sleep 45 && node scripts/browser_test.mjs
+      - name: Alert - live site problem
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py open "Live site test failed" browser-report.md
+      - name: Clear alert
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Live site test failed" "the live site passed the browser test again."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/
+          retention-days: 14

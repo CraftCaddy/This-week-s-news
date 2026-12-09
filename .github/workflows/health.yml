@@ -1,0 +1,84 @@
+name: Site health checks
+
+# Daily: is the site up to date, and is the Instagram key still working?
+# Weekly (Saturday morning, after Friday's edition): are links and logos still working,
+# and does the live site still work on a phone and a desktop screen?
+# Any problem opens an alert issue, which GitHub emails to the account owner.
+
+on:
+  schedule:
+    - cron: "17 17 * * *"   # every day, 9:17 am PST / 10:17 am PDT
+    - cron: "37 16 * * 6"   # Saturdays, 8:37 am PST / 9:37 am PDT
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  SITE: https://craftcaddy.github.io/This-week-s-news/
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is the site up to date?
+        run: python3 scripts/validate_site.py --freshness
+      - name: Alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py open "Daily check - Craft Caddy needs attention" report.md
+      - name: Clear alert
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Daily check - Craft Caddy needs attention" "the daily check passed again."
+
+  links:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 16 * * 6'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links and logos
+        run: python3 scripts/check_links.py
+      - name: Alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py open "Weekly check - broken links or logos" links-report.md
+      - name: Clear alert
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Weekly check - broken links or logos" "no broken links this week."
+
+  browser:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 16 * * 6'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Open the live site on phone and desktop
+        run: node scripts/browser_test.mjs
+      - name: Alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py open "Live site test failed" browser-report.md
+      - name: Clear alert
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Live site test failed" "the live site passed the browser test again."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/
+          retention-days: 14
