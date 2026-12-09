@@ -2,10 +2,10 @@
 scripts/site_photo_urls.txt as 'brewery|page|image url') so a person can pick one per brewery.
 Writes site/<n>/<i>.jpg (640 px wide), site/index.json and sheets/site-XX.jpg contact sheets.
 Runs on GitHub Actions; results go to the 'taproom-candidates' branch, not the site."""
-import io, json, os, urllib.request
+import io, json, os, sys, urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
-rows = [l.rstrip("\n").split("|", 2) for l in open("scripts/site_photo_urls.txt") if l.count("|") >= 2]
+rows = [l.rstrip("\n").split("|", 2) for l in open(sys.argv[1] if len(sys.argv) > 1 else "scripts/site_photo_urls.txt") if l.count("|") >= 2]
 names = list(dict.fromkeys(r[0] for r in rows))
 os.makedirs("site", exist_ok=True); os.makedirs("sheets", exist_ok=True)
 try:

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "instagram or websites"
+        description: "instagram, websites or releases"
         default: instagram
 permissions:
   contents: write
@@ -20,6 +20,8 @@ jobs:
         run: python scripts/taproom_candidates.py
       - if: inputs.source == 'websites'
         run: python scripts/site_photo_candidates.py
+      - if: inputs.source == 'releases'
+        run: python scripts/site_photo_candidates.py scripts/release_photo_urls.txt
       - name: Save to the taproom-candidates branch (not the live site)
         run: |
           git config user.name "Craft Caddy bot"; git config user.email "actions@users.noreply.github.com"
