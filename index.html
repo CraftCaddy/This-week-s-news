@@ -401,7 +401,7 @@ const retailerList = brewery => {
   const place = p => { const where = [p.address, p.city].filter(Boolean).join(', ');
     return `<a class="shop" href="${mapsLink([p.name, where].filter(Boolean).join(', ') + ', CA')}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}" data-shop="${esc(p.name)}"><b>${esc(p.name)}</b>${where ? `<span>${esc(where)}</span>` : ''}</a>`; };
   const more = (list, n) => list.length > n ? `<a href="${esc(rt.source)}" target="_blank" rel="noopener"><b>See all ${list.length}</b><span>on ${esc(host)}</span></a>` : '';
-  const loc = rt.local || {}, lp = loc.places || [], lc = loc.chains || [];  // shops Craft Caddy itself knows carry the brewery
+  const loc = rt.local || {}, lp = (loc.places || []).filter(p => !p.demo_only), lc = loc.chains || [];  // demo_only: found through Untappd, which the public page doesn't use  // shops Craft Caddy itself knows carry the brewery
   return [
     lp.length || lc.length ? `<h5>Shops we know carry ${esc(brewery)}</h5>${lp.map(place).join('')}${lc.length ? `<p class="chains">${lc.map(esc).join(' · ')}</p>` : ''}` : '',
     shops.length ? `<h5>Shops that carry ${esc(brewery)}</h5>${shops.slice(0, 8).map(place).join('')}${more(shops, 8)}` : '',
