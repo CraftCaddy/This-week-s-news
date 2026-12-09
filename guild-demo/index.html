@@ -1258,7 +1258,9 @@ function releaseCard(r) {
   const buy = url(r.buy_url), src = url(r.source_url);
   const rd = parseDate(r.release_date);
   const where = [r.city || b.city, regionName(b.region)].filter(Boolean)[0];
-  const pic = photoFor(r.source_url, r.brewery) || sitePhoto(S.releasePhotos && S.releasePhotos[r.brewery + '|' + r.beer], r.brewery);
+  // demo-photos/releases.json: a hand-picked picture; with "override": true it replaces the Instagram one ("file": null = no picture)
+  const hand = S.releasePhotos && S.releasePhotos[r.brewery + '|' + r.beer];
+  const pic = hand && hand.override ? (hand.file ? sitePhoto(hand, r.brewery) : '') : (photoFor(r.source_url, r.brewery) || sitePhoto(hand, r.brewery));
   return `<article class="card${pic ? ' has-photo' : ''}">${pic}
     <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}${where ? `<span class="rg">${esc(String(where).replace(/\s*\(.*\)/, ''))}</span>` : ''}</div></div>
     <h3>${esc(r.beer)}</h3>

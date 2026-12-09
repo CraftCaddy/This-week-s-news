@@ -50,6 +50,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Guild demo only: save the Instagram pictures for releases/events added since the morning fetch,
+      # so a release added by the daily update gets its picture right away. Never blocks publishing.
+      - name: Pictures for the Guild demo
+        continue-on-error: true
+        run: pip install --quiet pillow && python scripts/demo_photos.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
