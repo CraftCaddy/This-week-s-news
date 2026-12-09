@@ -931,6 +931,11 @@ header.top .wrap{grid-template-columns:auto minmax(0,1fr) auto;gap:20px 36px}
 .gmenu a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:640px){.gmenu{gap:0 20px;padding:6px 12px}.gmenu a{font-size:14px;padding:9px 0 5px}}
 @media (min-width:761px) and (max-width:900px){.glance .h{font-size:21px}.glance .t{font-size:14px}}
+/* The small section bar repeats the four boxes, so it only appears once they have scrolled away */
+html{scroll-padding-top:54px}
+.bar{position:fixed;left:0;right:0;visibility:hidden;transform:translateY(-100%);transition:transform .18s,visibility .18s}
+.bar.show{visibility:visible;transform:none}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style></head>
 <body>
 <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1311,6 +1316,13 @@ function setRegion(r, push) {
   S.view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'releases';
   setRegion(start, false);
   showView(S.view, false);
+})();
+</script>
+<script>
+(() => {
+  const bar = document.querySelector('.bar'), boxes = document.getElementById('glance');
+  const check = () => bar.classList.toggle('show', boxes.getBoundingClientRect().bottom < 60);
+  addEventListener('scroll', check, {passive: true}); addEventListener('resize', check); check();
 })();
 </script>
 </body>
