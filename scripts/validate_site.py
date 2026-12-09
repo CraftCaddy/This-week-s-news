@@ -105,11 +105,16 @@ for i, b in enumerate(breweries):
         else:
             for key in ("source", "finder"):
                 if rt.get(key): check_url(rt[key], f"{n} (retailers {key})")
-            if not rt.get("source"):
-                err(f"{n}: \"retailers\" needs a \"source\" (the brewery page the list comes from)")
-            if not parse_date(rt.get("checked")):
-                err(f"{n}: \"retailers\" needs a \"checked\" date (YYYY-MM-DD)")
-            for pl in rt.get("places") or []:
+            # "local": shops Craft Caddy itself knows carry the brewery (no website source)
+            loc = rt.get("local")
+            if loc is not None and (not isinstance(loc, dict) or not parse_date(loc.get("checked"))):
+                err(f"{n}: \"retailers\" \"local\" needs a \"checked\" date (YYYY-MM-DD)")
+            if set(rt) - {"local"}:
+                if not rt.get("source"):
+                    err(f"{n}: \"retailers\" needs a \"source\" (the brewery page the list comes from)")
+                if not parse_date(rt.get("checked")):
+                    err(f"{n}: \"retailers\" needs a \"checked\" date (YYYY-MM-DD)")
+            for pl in (rt.get("places") or []) + ((loc or {}).get("places") or [] if isinstance(loc, dict) else []):
                 if not isinstance(pl, dict) or not str(pl.get("name") or "").strip() or pl.get("type") not in ("shop", "bar"):
                     err(f"{n}: every retailer in \"places\" needs a name and a type (\"shop\" or \"bar\")")
                     break

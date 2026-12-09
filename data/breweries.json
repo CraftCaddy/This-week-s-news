@@ -41,7 +41,22 @@
      "Parker"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
+  }
  },
  {
   "name": "Russian River Brewing",
@@ -78,7 +93,20 @@
   "retailers": {
    "source": "https://www.russianriverbrewing.com/find-our-beer/",
    "checked": "2026-12-09",
-   "finder": "https://www.russianriverbrewing.com/find-our-beer/"
+   "finder": "https://www.russianriverbrewing.com/find-our-beer/",
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
   }
  },
  {
@@ -114,7 +142,22 @@
      "MacArthur"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
+  }
  },
  {
   "name": "Tenma Beer Project",
@@ -195,7 +238,22 @@
      "Backyard"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
+  }
  },
  {
   "name": "Humble Sea Brewing",
@@ -260,7 +318,22 @@
      "Pier 39"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
+  }
  },
  {
   "name": "Alvarado Street Brewery",
@@ -384,7 +457,22 @@
     "name": "San Rafael",
     "address": "1848 Fourth St, San Rafael, CA"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
+  }
  },
  {
   "name": "Fieldwork Brewing",
@@ -633,7 +721,20 @@
   "retailers": {
    "source": "https://www.headlandsbrewing.com/beer-finder",
    "checked": "2026-12-09",
-   "finder": "https://www.headlandsbrewing.com/beer-finder"
+   "finder": "https://www.headlandsbrewing.com/beer-finder",
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
   }
  },
  {
@@ -657,7 +758,22 @@
     "name": "Oakland",
     "address": "292 4th St, Oakland, CA 94607"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
+  }
  },
  {
   "name": "Temescal Brewing",
@@ -880,7 +996,22 @@
     "name": "San Francisco (Bayview)",
     "address": "1439 Egbert Ave, Unit A, San Francisco, CA 94124"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "London Market",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ]
+   }
+  }
  },
  {
   "name": "Shapeshifters Cinema & Brewery",
