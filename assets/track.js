@@ -21,6 +21,7 @@
     const t = a.textContent.trim();
     let box;
     if (a.classList.contains('guild-link')) return ['Guild website', ''];
+    if (a.classList.contains('shop')) return ['Shop directions', a.dataset.brewery || '', a.dataset.shop || ''];
     if (a.classList.contains('dir')) return ['Directions', a.dataset.brewery || '', (a.querySelector('b') || {}).textContent || ''];
     if ((box = a.closest('.card'))) return [a.classList.contains('buy') ? 'Buy direct' : a.closest('.brew') ? 'Website' : 'Release details', own(box.querySelector('.brew'))];
     if ((box = a.closest('table.dir tr'))) return [t, own(box.querySelector('td.name > div > span:last-child'))];

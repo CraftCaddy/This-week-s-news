@@ -993,6 +993,11 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
 .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .event .photo img{aspect-ratio:16/9}
 .photo .credit{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
+
+/* Details & where to find (demo) */
+.dirmenu h5{margin:6px 8px 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dirmenu h5:first-child{margin-top:0}
+.actions .dirpick.wtf{flex:1 1 auto}
 </style></head>
 <body>
 <div class="concept">Concept for discussion. Not an official Guild page. Unlisted preview, not announced to the public.</div>
@@ -1184,6 +1189,27 @@ const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" hre
 const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
 const photoFor = (u, brewery) => { const c = igCode(u), f = c && S.photos && S.photos[c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
+// Demo only: "Details & where to find" (brewery post, shops' published beer lists, taprooms)
+const normBeer = x => String(x || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
+const shortDate = d => { const x = parseDate(d); return x ? x.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : ''; };
+const whereToFind = (r, src) => {
+  const shops = (S.wtf && S.wtf.shops) || [], here = [], other = [];
+  shops.forEach(sh => {
+    const mine = (sh.beers || []).filter(b => b.brewery === r.brewery);
+    const exact = mine.filter(b => normBeer(b.beer) === normBeer(r.beer));
+    if (exact.length) here.push([sh, exact]); else if (mine.length) other.push([sh, mine]);
+  });
+  const shopLine = (sh, list, label) => `<a class="shop" href="${mapsLink(sh.name + ', ' + sh.address)}" target="_blank" rel="noopener" data-brewery="${esc(r.brewery)}" data-shop="${esc(sh.name)}"><b>${esc(sh.name)} · ${esc(sh.city)}</b><span>${label} ${list.map(b => esc(b.beer)).join(', ')} · ${esc(sh.source || '')}${sh.checked ? ', checked ' + shortDate(sh.checked) : ''}</span></a>`;
+  const L = locsOf(r.brewery), b = S.brew(r.brewery) || {};
+  const taps = L.length ? L.map(l => `<a class="dir" href="${locLink(r.brewery, l)}" target="_blank" rel="noopener" data-brewery="${esc(r.brewery)}"><b>${esc(l.name)}</b>${l.address ? `<span>${esc(l.address)}</span>` : ''}</a>`).join('')
+    : `<a class="dir" href="${dirBrewery(r.brewery)}" target="_blank" rel="noopener" data-brewery="${esc(r.brewery)}"><b>${esc(r.brewery)}</b><span>${esc(cityOf(b))}</span></a>`;
+  return `<details class="dirpick wtf"><summary class="btn ghost">Details &amp; where to find</summary><div class="dirmenu">
+    ${src ? `<h5>About this beer</h5><a href="${src}" target="_blank" rel="noopener"><b>See the brewery's post</b><span>Release details from ${esc(r.brewery)}</span></a>` : ''}
+    ${here.length ? `<h5>In shops now</h5>${here.map(([sh, l]) => shopLine(sh, l, 'Has')).join('')}` : ''}
+    <h5>At the brewery</h5>${taps}
+    ${other.length ? `<h5>Other ${esc(r.brewery)} beers in shops</h5>${other.map(([sh, l]) => shopLine(sh, l, l.length > 1 ? l.length + ' on tap:' : 'On tap:')).join('')}` : ''}
+  </div></details>`;
+};
 const locsOf = name => ((S.brew(name) || {}).locations || []).filter(l => l && l.name);
 const locLink = (brewery, l) => mapsLink(l.address ? brewery + ', ' + l.address : brewery + ', ' + l.name.replace(/\s*\(.*\)/, '') + ', CA');
 const matchLocs = (brewery, text) => {
@@ -1236,8 +1262,7 @@ function releaseCard(r) {
     ${rd ? `<div class="meta">${rd > new Date() ? 'Releases' : 'Released'} ${esc(longDate(rd))}</div>` : ''}
     <div class="actions">
       ${buy ? `<a class="btn buy" href="${buy}" target="_blank" rel="noopener">Buy direct</a>` : ''}
-      ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">Details</a>` : ''}
-      ${releaseDir(r.brewery)}
+      ${whereToFind(r, src)}
     </div>
   </article>`;
 }
@@ -1385,6 +1410,7 @@ function setRegion(r, push) {
 
 (async function init() {
   $('#region').insertAdjacentHTML('beforeend', REGIONS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(''));
+  S.wtf = await fetch('../data/where_to_find.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.photos = await fetch('../demo-photos/index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});

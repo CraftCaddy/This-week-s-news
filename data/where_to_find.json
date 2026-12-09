@@ -1,0 +1,111 @@
+{
+ "note": "Guild demo only. Shops' published beer lists; refreshed by the daily update task.",
+ "shops": [
+  {
+   "name": "Liquid Gold",
+   "city": "San Francisco",
+   "address": "1040 Hyde St, San Francisco, CA 94109",
+   "kind": "Bottle shop & tap room",
+   "source": "Untappd (live draft menu)",
+   "source_url": "https://untappd.com/v/liquid-gold/2213105",
+   "checked": "2026-12-08",
+   "beers": [
+    {
+     "brewery": "Sante Adairius Rustic Ales",
+     "beer": "Calabasas Road Wit",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Cellarmaker Brewing",
+     "beer": "Midnight Silk",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Russian River Brewing",
+     "beer": "Perdition",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Alvarado Street Brewery",
+     "beer": "Cynara",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Moonlight Brewing",
+     "beer": "Tipple",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Moonlight Brewing",
+     "beer": "Provocative Whisper",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Tenma Beer Project",
+     "beer": "Anchors of Fate",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Sante Adairius Rustic Ales",
+     "beer": "Analog Clock",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Russian River Brewing",
+     "beer": "Temptation",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Original Pattern Brewing",
+     "beer": "Sheeeeeeesh!",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Cellarmaker Brewing",
+     "beer": "West Coast Offense",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Faction Brewing",
+     "beer": "Blitzen (2026)",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Russian River Brewing",
+     "beer": "Russian River 110",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Alvarado Street Brewery",
+     "beer": "Give Thanks",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Russian River Brewing",
+     "beer": "Pliny the Elder",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Alvarado Street Brewery",
+     "beer": "Nelson, Baby!",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Russian River Brewing",
+     "beer": "Shadow of a Doubt",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Cellarmaker Brewing",
+     "beer": "Split the C (Nitro)",
+     "format": "Draft"
+    },
+    {
+     "brewery": "Armistice Brewing Co.",
+     "beer": "Niced Tea (hard seltzer)",
+     "format": "Draft"
+    }
+   ]
+  }
+ ]
+}
