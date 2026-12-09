@@ -74,7 +74,12 @@
      "Windsor"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.russianriverbrewing.com/find-our-beer/",
+   "checked": "2026-12-09",
+   "finder": "https://www.russianriverbrewing.com/find-our-beer/"
+  }
  },
  {
   "name": "Ghost Town Brewing",
@@ -304,7 +309,12 @@
      "Dayton"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://asb.beer/pages/findourbeer",
+   "checked": "2026-12-09",
+   "finder": "https://asb.beer/pages/findourbeer"
+  }
  },
  {
   "name": "Sante Adairius Rustic Ales",
@@ -346,7 +356,12 @@
      "Arbor"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://rusticales.com/find-or-sell-our-beer/",
+   "checked": "2026-12-09",
+   "finder": "https://rusticales.com/find-or-sell-our-beer/"
+  }
  },
  {
   "name": "Pond Farm Brewing",
@@ -525,7 +540,12 @@
      "Mill Valley"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.eastbrotherbeer.com/find-our-beer",
+   "checked": "2026-12-09",
+   "finder": "https://www.eastbrotherbeer.com/find-our-beer"
+  }
  },
  {
   "name": "Del Cielo Brewing",
@@ -609,7 +629,12 @@
      "Bancroft"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.headlandsbrewing.com/beer-finder",
+   "checked": "2026-12-09",
+   "finder": "https://www.headlandsbrewing.com/beer-finder"
+  }
  },
  {
   "name": "Original Pattern Brewing",
@@ -895,7 +920,43 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.9358,
-  "lng": -122.3477
+  "lng": -122.3477,
+  "retailers": {
+   "source": "https://www.originbrewer.com/stockists",
+   "checked": "2026-12-09",
+   "places": [
+    {
+     "name": "The Galileo Club",
+     "type": "bar",
+     "city": "Richmond",
+     "address": "371 S 23rd St"
+    },
+    {
+     "name": "Empress M",
+     "type": "bar",
+     "city": "Napa",
+     "address": "221 Silverado Trail"
+    },
+    {
+     "name": "Shapeshifters Cafe",
+     "type": "bar",
+     "city": "Oakland",
+     "address": "571 5th St"
+    },
+    {
+     "name": "The Factory Bar",
+     "type": "bar",
+     "city": "Richmond",
+     "address": "12517 San Pablo Ave"
+    },
+    {
+     "name": "The Rake",
+     "type": "bar",
+     "city": "Alameda",
+     "address": "651A W Tower Ave"
+    }
+   ]
+  }
  },
  {
   "name": "Rockaway Beach Brewery",
@@ -1087,7 +1148,308 @@
     "name": "Watsonville",
     "address": "918 E Lake Ave, Watsonville, CA 95076"
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.fruitionbrewing.com/where-to-find-fruition",
+   "checked": "2026-12-09",
+   "places": [
+    {
+     "name": "AJ's Market",
+     "type": "shop",
+     "city": "Soquel"
+    },
+    {
+     "name": "Crow's Nest Beach Market",
+     "type": "shop",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Deer Park Wine & Spirits",
+     "type": "shop",
+     "city": "Aptos"
+    },
+    {
+     "name": "Verruti's Felton Liquors",
+     "type": "shop",
+     "city": "Felton"
+    },
+    {
+     "name": "Gayle's Bakery & Rosticceria",
+     "type": "shop",
+     "city": "Capitola"
+    },
+    {
+     "name": "Harbor Liquors",
+     "type": "shop",
+     "city": "Live Oak"
+    },
+    {
+     "name": "Lito's Cafe & Market",
+     "type": "shop",
+     "city": "Corralitos"
+    },
+    {
+     "name": "KOA Express",
+     "type": "shop",
+     "city": "Moss Landing"
+    },
+    {
+     "name": "Staff of Life",
+     "type": "shop",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Verruti's Liquor",
+     "type": "shop",
+     "city": "Capitola"
+    },
+    {
+     "name": "Vertigo Coffee Roasters",
+     "type": "shop",
+     "city": "San Juan Bautista"
+    },
+    {
+     "name": "11th Hour Coffee",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Ambrosia",
+     "type": "bar",
+     "city": "Aptos"
+    },
+    {
+     "name": "Bad Animal Books",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Bantam",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Boardwalk Grille",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Cantine Wine Pub",
+     "type": "bar",
+     "city": "Aptos"
+    },
+    {
+     "name": "Coyote Call",
+     "type": "bar",
+     "city": "San Juan Bautista"
+    },
+    {
+     "name": "Circle & Square Bistro",
+     "type": "bar",
+     "city": "Corralitos"
+    },
+    {
+     "name": "Davenport Roadhouse",
+     "type": "bar",
+     "city": "Davenport"
+    },
+    {
+     "name": "East Side Eatery",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Fortino Winery",
+     "type": "bar",
+     "city": "Gilroy"
+    },
+    {
+     "name": "Haute Enchilada",
+     "type": "bar",
+     "city": "Moss Landing"
+    },
+    {
+     "name": "The Hideaway",
+     "type": "bar",
+     "city": "San Juan Bautista"
+    },
+    {
+     "name": "The Hideout",
+     "type": "bar",
+     "city": "Aptos"
+    },
+    {
+     "name": "Hog's Breath Inn",
+     "type": "bar",
+     "city": "Carmel"
+    },
+    {
+     "name": "Home Restaurant",
+     "type": "bar",
+     "city": "Soquel"
+    },
+    {
+     "name": "Hook & Line",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Ideal Bar & Grill",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Carmel Burger Bar",
+     "type": "bar",
+     "city": "Carmel"
+    },
+    {
+     "name": "Key Klub",
+     "type": "bar",
+     "city": "San Francisco"
+    },
+    {
+     "name": "Lillian's Italian Kitchen",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "L\u00fapulo Craft Beer House",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Miyuki",
+     "type": "bar",
+     "city": "Watsonville"
+    },
+    {
+     "name": "Moe's Alley",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Out of the Barrel",
+     "type": "bar",
+     "city": "Campbell"
+    },
+    {
+     "name": "Oystertown",
+     "type": "bar",
+     "city": "Carmel"
+    },
+    {
+     "name": "Ozzy's Pizzeria",
+     "type": "bar",
+     "city": "Watsonville"
+    },
+    {
+     "name": "Solaire Restaurant & Bar",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "The Picnic Basket",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Persephone",
+     "type": "bar",
+     "city": "Aptos"
+    },
+    {
+     "name": "Pono Hawaiian Kitchen & Tap",
+     "type": "bar",
+     "city": "Capitola"
+    },
+    {
+     "name": "The Landing at Power Plant Coffee",
+     "type": "bar",
+     "city": "Moss Landing"
+    },
+    {
+     "name": "The Rake at Admiral Maltings",
+     "type": "bar",
+     "city": "Alameda"
+    },
+    {
+     "name": "Rise + Roam",
+     "type": "bar",
+     "city": "Carmel"
+    },
+    {
+     "name": "Running Shop & Hops",
+     "type": "bar",
+     "city": "Morgan Hill"
+    },
+    {
+     "name": "Slice Project Pizza",
+     "type": "bar",
+     "city": "Watsonville"
+    },
+    {
+     "name": "The Smokepoint BBQ",
+     "type": "bar",
+     "city": "San Juan Bautista"
+    },
+    {
+     "name": "S\u00fcda",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Taplands",
+     "type": "bar",
+     "city": "Santa Clara"
+    },
+    {
+     "name": "Trailside Cafe",
+     "type": "bar",
+     "city": "Carmel Valley"
+    },
+    {
+     "name": "VIM Dining & Desserts",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Vines & Pints",
+     "type": "bar",
+     "city": "Gilroy"
+    },
+    {
+     "name": "Venus Spirits Cocktails & Kitchen",
+     "type": "bar",
+     "city": "Santa Cruz"
+    },
+    {
+     "name": "Venus Spirits Beachside",
+     "type": "bar",
+     "city": "Aptos"
+    },
+    {
+     "name": "Wild Fish",
+     "type": "bar",
+     "city": "Pacific Grove"
+    },
+    {
+     "name": "Winters Tavern",
+     "type": "bar",
+     "city": "Pacifica"
+    },
+    {
+     "name": "Woodward Marine Market",
+     "type": "bar",
+     "city": "Moss Landing"
+    },
+    {
+     "name": "XL Public House",
+     "type": "bar",
+     "city": "Salinas"
+    }
+   ]
+  }
  },
  {
   "name": "Fox Tale Fermentation Project",
@@ -1153,7 +1515,12 @@
      "North Beach"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.otherwisebrewing.com/where-to-buy",
+   "checked": "2026-12-09",
+   "finder": "https://www.otherwisebrewing.com/where-to-buy"
+  }
  },
  {
   "name": "Half Moon Bay Brewing Co.",
@@ -1275,7 +1642,12 @@
     "name": "Tap Room",
     "address": "1150 Howard St, San Francisco, CA 94103"
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://my.atlist.com/map/d558042a-e1a5-4249-83ff-bae3c3a3b367?share=true",
+   "checked": "2026-12-09",
+   "finder": "https://my.atlist.com/map/d558042a-e1a5-4249-83ff-bae3c3a3b367?share=true"
+  }
  },
  {
   "name": "Private Press Brewing",
@@ -1348,7 +1720,12 @@
      "Pleasant Hill"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.morganterritorybrewing.com/beer-finder",
+   "checked": "2026-12-09",
+   "finder": "https://www.morganterritorybrewing.com/beer-finder"
+  }
  },
  {
   "name": "Five Suns Brewing",
@@ -1503,7 +1880,12 @@
      "Embarcadero"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://fortpointbeer.com/pages/stockists",
+   "checked": "2026-12-09",
+   "finder": "https://fortpointbeer.com/pages/stockists"
+  }
  },
  {
   "name": "Woodhouse Blending & Brewing",
@@ -1812,7 +2194,12 @@
      "Record Room"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://henhousebrewing.com/beer-finder/",
+   "checked": "2026-12-09",
+   "finder": "https://henhousebrewing.com/beer-finder/"
+  }
  },
  {
   "name": "Drake's Brewing Co.",
@@ -1856,7 +2243,22 @@
      "West Sacramento"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://drinkdrakes.com/beers/find/",
+   "checked": "2026-12-09",
+   "finder": "https://drinkdrakes.com/beers/find/",
+   "chains": [
+    "Safeway",
+    "Raley's",
+    "Save Mart",
+    "Whole Foods Market",
+    "Total Wine & More",
+    "BevMo!",
+    "Grocery Outlet",
+    "CVS"
+   ]
+  }
  },
  {
   "name": "Beach Chalet",
@@ -1907,7 +2309,55 @@
      "Malthouse"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.madfritz.com/drink-mad-fritz-beer",
+   "checked": "2026-12-09",
+   "places": [
+    {
+     "name": "ang\u00e8le",
+     "type": "bar",
+     "city": "Napa",
+     "address": "540 Main St"
+    },
+    {
+     "name": "Farmstead at Long Meadow Ranch",
+     "type": "bar",
+     "city": "St. Helena",
+     "address": "738 Main St"
+    },
+    {
+     "name": "Bottega Napa Valley",
+     "type": "bar",
+     "city": "Yountville",
+     "address": "6525 Washington St"
+    },
+    {
+     "name": "The French Laundry",
+     "type": "bar",
+     "city": "Yountville",
+     "address": "6640 Washington St"
+    },
+    {
+     "name": "Sam's Social Club",
+     "type": "bar",
+     "city": "Calistoga",
+     "address": "1712 Lincoln Ave"
+    },
+    {
+     "name": "Solage",
+     "type": "bar",
+     "city": "Calistoga",
+     "address": "755 Silverado Trail"
+    },
+    {
+     "name": "Brasswood",
+     "type": "bar",
+     "city": "St. Helena",
+     "address": "3111 St. Helena Hwy N"
+    }
+   ]
+  }
  },
  {
   "name": "Canyon Club Brewery",
@@ -2004,7 +2454,21 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8858,
-  "lng": -122.118
+  "lng": -122.118,
+  "retailers": {
+   "source": "https://www.fathersbrewing.com/find-fathers",
+   "checked": "2026-12-09",
+   "finder": "https://www.fathersbrewing.com/find-fathers",
+   "chains": [
+    "Whole Foods Market",
+    "Total Wine & More",
+    "Nugget Markets",
+    "Lunardi's",
+    "Berkeley Bowl",
+    "Good Eggs",
+    "Gopuff"
+   ]
+  }
  },
  {
   "name": "Barebottle Brewing Co.",
@@ -2204,7 +2668,73 @@
     "name": "Albany",
     "address": "745 San Pablo Ave, Albany, CA"
    }
-  ]
+  ],
+  "retailers": {
+   "source": "https://www.matchpointbrewing.com/locations",
+   "checked": "2026-12-09",
+   "places": [
+    {
+     "name": "Berkeley Bowl Marketplace",
+     "type": "shop"
+    },
+    {
+     "name": "Rainbow Grocery",
+     "type": "shop",
+     "city": "San Francisco"
+    },
+    {
+     "name": "El Cerrito Natural Grocery",
+     "type": "shop",
+     "city": "El Cerrito"
+    },
+    {
+     "name": "Takahashi Market",
+     "type": "shop"
+    },
+    {
+     "name": "Aburaya",
+     "type": "bar",
+     "city": "Oakland"
+    },
+    {
+     "name": "The Backyard",
+     "type": "bar",
+     "city": "Richmond"
+    },
+    {
+     "name": "Piglet & Co",
+     "type": "bar",
+     "city": "San Francisco"
+    },
+    {
+     "name": "Monster Pho",
+     "type": "bar",
+     "city": "Oakland"
+    },
+    {
+     "name": "U:Dessert Story",
+     "type": "bar",
+     "city": "Berkeley"
+    },
+    {
+     "name": "Bua Luang Thai Cuisine",
+     "type": "bar"
+    },
+    {
+     "name": "Woo Cun Cook",
+     "type": "bar"
+    },
+    {
+     "name": "Sakura",
+     "type": "bar"
+    },
+    {
+     "name": "Journey To The Dumpling",
+     "type": "bar",
+     "city": "Sacramento"
+    }
+   ]
+  }
  },
  {
   "name": "Brewing With Brothas",

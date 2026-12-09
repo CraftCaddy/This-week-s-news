@@ -239,6 +239,11 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 .ptitle{font:900 27px/1.1 "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:22px 0 0}
 @media (max-width:900px){.ptitle{font-size:23px}}
 @media (max-width:640px){.ptitle{font-size:19px;margin-top:16px}}
+.dirmenu h5{margin:6px 8px 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dirmenu h5:first-child{margin-top:0}
+.dirmenu p.chains{margin:0 8px;font-size:14px}
+.dirmenu p.rnote{margin:4px 8px 0;font-size:12px;color:var(--muted)}
+.wtb .dirmenu,.wtf .dirmenu{max-height:420px;overflow:auto}
 </style>
 </head>
 <body>
@@ -365,6 +370,24 @@ const matchLocs = (brewery, text) => {
 };
 const eventLocs = e => { const L = locsOf(e.brewery); if (L.length < 2) return null; const names = Array.isArray(e.location_names) ? e.location_names : matchLocs(e.brewery, e.location); return names.map(n => L.find(l => l.name === n)).filter(Boolean); };
 const dirChooser = (brewery, locs, label, inline) => `<details class="dirpick${inline ? ' inline' : ''}"><summary${inline ? '' : ' class="btn ghost"'}>${esc(label)}</summary><div class="dirmenu">${locs.map(l => `<a class="dir" href="${locLink(brewery, l)}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}"><b>${esc(l.name)}</b>${l.address ? `<span>${esc(l.address)}</span>` : ''}</a>`).join('')}</div></details>`;
+const shortDate = d => { const x = parseDate(d); return x ? x.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : ''; };
+// Shops, bars and stores the brewery lists on its own website (data/breweries.json "retailers")
+const retailerList = brewery => {
+  const rt = (S.brew(brewery) || {}).retailers; if (!rt) return '';
+  const P = rt.places || [], shops = P.filter(p => p.type === 'shop'), bars = P.filter(p => p.type === 'bar');
+  const host = String(rt.source || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  const place = p => { const where = [p.address, p.city].filter(Boolean).join(', ');
+    return `<a class="shop" href="${mapsLink([p.name, where].filter(Boolean).join(', ') + ', CA')}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}" data-shop="${esc(p.name)}"><b>${esc(p.name)}</b>${where ? `<span>${esc(where)}</span>` : ''}</a>`; };
+  const more = (list, n) => list.length > n ? `<a href="${esc(rt.source)}" target="_blank" rel="noopener"><b>See all ${list.length}</b><span>on ${esc(host)}</span></a>` : '';
+  return [
+    shops.length ? `<h5>Shops that carry ${esc(brewery)}</h5>${shops.slice(0, 8).map(place).join('')}${more(shops, 8)}` : '',
+    bars.length ? `<h5>Bars &amp; restaurants pouring ${esc(brewery)}</h5>${bars.slice(0, 8).map(place).join('')}${more(bars, 8)}` : '',
+    (rt.chains || []).length ? `<h5>Stores that carry ${esc(brewery)}</h5><p class="chains">${rt.chains.map(esc).join(' · ')}</p>` : '',
+    rt.finder ? `<a class="finder" href="${esc(rt.finder)}" target="_blank" rel="noopener"><b>Find a store near you</b><span>${esc(brewery)}'s beer finder</span></a>` : '',
+    `<p class="rnote">Listed on ${esc(host)}${rt.checked ? ` (checked ${esc(shortDate(rt.checked))})` : ''}. These places sell ${esc(brewery)} beers, not always this one, so check with them first.</p>`,
+  ].join('');
+};
+const whereToBuy = r => { const list = retailerList(r.brewery); return list ? `<details class="dirpick wtb"><summary class="btn ghost">Where to buy</summary><div class="dirmenu">${list}</div></details>` : ''; };
 const releaseDir = brewery => { const L = locsOf(brewery); return L.length > 1 ? dirChooser(brewery, L, 'Find a taproom') : dirBtn(dirBrewery(brewery), brewery); };
 const eventDir = e => {
   const L = eventLocs(e);
@@ -408,6 +431,7 @@ function releaseCard(r) {
     <div class="actions">
       ${buy ? `<a class="btn buy" href="${buy}" target="_blank" rel="noopener">Buy direct</a>` : ''}
       ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">Details</a>` : ''}
+      ${whereToBuy(r)}
       ${releaseDir(r.brewery)}
     </div>
   </article>`;

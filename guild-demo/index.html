@@ -678,6 +678,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
+.dirmenu p.chains{margin:0 8px;font-size:14px}
+.dirmenu p.rnote{margin:4px 8px 0;font-size:12px;color:var(--muted)}
+.wtb .dirmenu,.wtf .dirmenu{max-height:420px;overflow:auto}
 </style>
 <style>
 :root{--ink:#1b2936;--paper:#fff;--card:#fff;--line:#dfe3e7;--muted:#56616c;--accent:#c53117;--accent-soft:#f8ece9;--can:#2f6fb5;--bottle:#7a4b9e;--draft:#2e8a57}
@@ -1196,6 +1199,22 @@ const sitePhoto = (t, brewery) => { if (!t) return ''; const h = String(t.instag
 // Demo only: "Details & where to find" (brewery post, shops' published beer lists, taprooms)
 const normBeer = x => String(x || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 const shortDate = d => { const x = parseDate(d); return x ? x.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : ''; };
+// Shops, bars and stores the brewery lists on its own website (data/breweries.json "retailers")
+const retailerList = brewery => {
+  const rt = (S.brew(brewery) || {}).retailers; if (!rt) return '';
+  const P = rt.places || [], shops = P.filter(p => p.type === 'shop'), bars = P.filter(p => p.type === 'bar');
+  const host = String(rt.source || '').replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  const place = p => { const where = [p.address, p.city].filter(Boolean).join(', ');
+    return `<a class="shop" href="${mapsLink([p.name, where].filter(Boolean).join(', ') + ', CA')}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}" data-shop="${esc(p.name)}"><b>${esc(p.name)}</b>${where ? `<span>${esc(where)}</span>` : ''}</a>`; };
+  const more = (list, n) => list.length > n ? `<a href="${esc(rt.source)}" target="_blank" rel="noopener"><b>See all ${list.length}</b><span>on ${esc(host)}</span></a>` : '';
+  return [
+    shops.length ? `<h5>Shops that carry ${esc(brewery)}</h5>${shops.slice(0, 8).map(place).join('')}${more(shops, 8)}` : '',
+    bars.length ? `<h5>Bars &amp; restaurants pouring ${esc(brewery)}</h5>${bars.slice(0, 8).map(place).join('')}${more(bars, 8)}` : '',
+    (rt.chains || []).length ? `<h5>Stores that carry ${esc(brewery)}</h5><p class="chains">${rt.chains.map(esc).join(' · ')}</p>` : '',
+    rt.finder ? `<a class="finder" href="${esc(rt.finder)}" target="_blank" rel="noopener"><b>Find a store near you</b><span>${esc(brewery)}'s beer finder</span></a>` : '',
+    `<p class="rnote">Listed on ${esc(host)}${rt.checked ? ` (checked ${esc(shortDate(rt.checked))})` : ''}. These places sell ${esc(brewery)} beers, not always this one, so check with them first.</p>`,
+  ].join('');
+};
 const whereToFind = (r, src) => {
   const shops = (S.wtf && S.wtf.shops) || [], here = [], other = [];
   shops.forEach(sh => {
@@ -1210,6 +1229,7 @@ const whereToFind = (r, src) => {
   return `<details class="dirpick wtf"><summary class="btn ghost">Details &amp; where to find</summary><div class="dirmenu">
     ${src ? `<h5>About this beer</h5><a href="${src}" target="_blank" rel="noopener"><b>See the brewery's post</b><span>Release details from ${esc(r.brewery)}</span></a>` : ''}
     ${here.length ? `<h5>In shops now</h5>${here.map(([sh, l]) => shopLine(sh, l, 'Has')).join('')}` : ''}
+    ${retailerList(r.brewery)}
     <h5>At the brewery</h5>${taps}
     ${other.length ? `<h5>Other ${esc(r.brewery)} beers in shops</h5>${other.map(([sh, l]) => shopLine(sh, l, l.length > 1 ? l.length + ' on tap:' : 'On tap:')).join('')}` : ''}
   </div></details>`;

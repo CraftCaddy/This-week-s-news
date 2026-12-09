@@ -98,6 +98,21 @@ for i, b in enumerate(breweries):
         v = b.get(key) or ""
         if v and not re.search(r"not |none|unconfirmed|closed", v, re.I):
             check_url(re.sub(r"\s*\(.*\)", "", v), f"{n} ({key})")
+    rt = b.get("retailers")
+    if rt is not None:  # shops/bars the brewery lists on its own website ("Where to buy" on release cards)
+        if not isinstance(rt, dict):
+            err(f"{n}: \"retailers\" must be an object")
+        else:
+            for key in ("source", "finder"):
+                if rt.get(key): check_url(rt[key], f"{n} (retailers {key})")
+            if not rt.get("source"):
+                err(f"{n}: \"retailers\" needs a \"source\" (the brewery page the list comes from)")
+            if not parse_date(rt.get("checked")):
+                err(f"{n}: \"retailers\" needs a \"checked\" date (YYYY-MM-DD)")
+            for pl in rt.get("places") or []:
+                if not isinstance(pl, dict) or not str(pl.get("name") or "").strip() or pl.get("type") not in ("shop", "bar"):
+                    err(f"{n}: every retailer in \"places\" needs a name and a type (\"shop\" or \"bar\")")
+                    break
 
 # 4. Edition list and editions
 ed_list = load_json("data/editions.json")
