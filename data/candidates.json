@@ -614,7 +614,10 @@
    "url": "https://www.eventbrite.com/e/marin-dad-beer-launch-party-tickets-2004818328589",
    "type": "event",
    "found": "2026-11-29",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Mill Valley (Tam Tavern)"
+   ]
   },
   {
    "brewery": "San Francisco Brewing Co.",

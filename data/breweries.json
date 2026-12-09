@@ -126,7 +126,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8044,
-  "lng": -122.2712
+  "lng": -122.2712,
+  "locations": [
+   {
+    "name": "Oakland",
+    "address": "6510 San Pablo Ave, Oakland, CA 94608"
+   }
+  ]
  },
  {
   "name": "Wondrous Brewing",
@@ -493,7 +499,33 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.9358,
-  "lng": -122.3477
+  "lng": -122.3477,
+  "locations": [
+   {
+    "name": "Richmond brewery & taproom",
+    "address": "1001 Canal Blvd, Suite C-2, Richmond, CA 94804",
+    "aliases": [
+     "Richmond"
+    ]
+   },
+   {
+    "name": "San Francisco (Rec Room at the Metreon)",
+    "address": "135 4th St, San Francisco, CA 94103",
+    "aliases": [
+     "Rec Room",
+     "Metreon",
+     "San Francisco"
+    ]
+   },
+   {
+    "name": "Mill Valley (Tam Tavern)",
+    "address": "152 Shoreline Hwy, Mill Valley, CA 94941",
+    "aliases": [
+     "Tam Tavern",
+     "Mill Valley"
+    ]
+   }
+  ]
  },
  {
   "name": "Del Cielo Brewing",
@@ -686,7 +718,13 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.6819,
-  "lng": -121.768
+  "lng": -121.768,
+  "locations": [
+   {
+    "name": "Livermore",
+    "address": "2402 Research Dr, Livermore, CA 94550"
+   }
+  ]
  },
  {
   "name": "Other Brother Beer Co.",
@@ -811,7 +849,13 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "San Francisco (Bayview)",
+    "address": "1439 Egbert Ave, Unit A, San Francisco, CA 94124"
+   }
+  ]
  },
  {
   "name": "Shapeshifters Cinema & Brewery",
@@ -1441,7 +1485,25 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "Fort Point Valencia",
+    "address": "742 Valencia St, San Francisco, CA 94110",
+    "aliases": [
+     "Valencia",
+     "Mission"
+    ]
+   },
+   {
+    "name": "Fort Point Ferry Building",
+    "address": "1 Ferry Building, Kiosk 54, San Francisco, CA 94111",
+    "aliases": [
+     "Ferry Building",
+     "Embarcadero"
+    ]
+   }
+  ]
  },
  {
   "name": "Woodhouse Blending & Brewing",

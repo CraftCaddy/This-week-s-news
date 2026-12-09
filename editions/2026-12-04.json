@@ -955,7 +955,10 @@
    "time": "1 - 4 pm",
    "location": "Tam Tavern, Mill Valley",
    "description": "A family-friendly launch for the new Marin Dad Cream Ale, highlighting Marin Foster Care.",
-   "url": "https://www.eventbrite.com/e/marin-dad-beer-launch-party-tickets-2004818328589"
+   "url": "https://www.eventbrite.com/e/marin-dad-beer-launch-party-tickets-2004818328589",
+   "location_names": [
+    "Mill Valley (Tam Tavern)"
+   ]
   },
   {
    "brewery": "Faction Brewing",
