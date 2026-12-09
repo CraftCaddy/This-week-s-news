@@ -344,7 +344,7 @@ function releaseCard(r) {
     ${rd ? `<div class="meta">${rd > new Date() ? 'Releases' : 'Released'} ${esc(longDate(rd))}</div>` : ''}
     <div class="actions">
       ${buy ? `<a class="btn buy" href="${buy}" target="_blank" rel="noopener">Buy direct</a>` : ''}
-      ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">${buy ? 'Details' : 'Details & where to get it'}</a>` : ''}
+      ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">Details</a>` : ''}
     </div>
   </article>`;
 }
