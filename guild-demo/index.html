@@ -1189,9 +1189,9 @@ const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" hre
 const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
 const photoFor = (u, brewery) => { const c = igCode(u), f = c && S.photos && S.photos[c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
-// Demo only: a taproom picture from the brewery's Instagram, used when the event post has no picture
+// Demo only: a taproom picture from the brewery's Instagram or website, used when the event post has no picture
 const taproomPhoto = brewery => { const t = S.taprooms && S.taprooms[brewery]; if (!t) return ''; const h = String(t.instagram || '').replace(/^@/, '');
-  return `<a class="photo" href="${esc(t.permalink)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(t.file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
+  return `<a class="photo" href="${esc(t.permalink)}" target="_blank" rel="noopener" aria-label="${h ? 'Instagram post' : 'Website'} from ${esc(brewery)}"><img src="../${esc(t.file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h || t.site ? `<span class="credit">Photo: ${h ? '@' + esc(h) : esc(t.site)}</span>` : ''}</a>`; };
 // Demo only: "Details & where to find" (brewery post, shops' published beer lists, taprooms)
 const normBeer = x => String(x || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 const shortDate = d => { const x = parseDate(d); return x ? x.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : ''; };

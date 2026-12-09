@@ -4,10 +4,20 @@
   "permalink": "https://www.instagram.com/p/DgQfP6IkiKm/",
   "instagram": "@alamedabrewingco"
  },
+ "Altamont Beer Works": {
+  "file": "demo-photos/taprooms/altamont-beer-works.jpg",
+  "permalink": "https://altamontbeerworks.com",
+  "site": "altamontbeerworks.com"
+ },
  "Alvarado Street Brewery": {
   "file": "demo-photos/taprooms/alvarado-street-brewery.jpg",
   "permalink": "https://www.instagram.com/p/DgbfG2LmBYE/",
   "instagram": "@alvaradostreetbrewery"
+ },
+ "Balefire Brewing Co.": {
+  "file": "demo-photos/taprooms/balefire-brewing-co.jpg",
+  "permalink": "https://www.balefirebrewing.com",
+  "site": "balefirebrewing.com"
  },
  "Barebottle Brewing Co.": {
   "file": "demo-photos/taprooms/barebottle-brewing-co.jpg",
@@ -18,6 +28,11 @@
   "file": "demo-photos/taprooms/bartlett-brewing-co-bartlett-hall.jpg",
   "permalink": "https://www.instagram.com/p/DgNkyREOzaq/",
   "instagram": "@bartletthallsf"
+ },
+ "Beach Chalet": {
+  "file": "demo-photos/taprooms/beach-chalet.jpg",
+  "permalink": "https://www.beachchalet.com",
+  "site": "beachchalet.com"
  },
  "Brix Factory Brewing Co.": {
   "file": "demo-photos/taprooms/brix-factory-brewing-co.jpg",
@@ -39,35 +54,110 @@
   "permalink": "https://www.instagram.com/p/DgLNWfAk9kT/",
   "instagram": "@cooperagebrewing"
  },
+ "Danville Brewing Co.": {
+  "file": "demo-photos/taprooms/danville-brewing-co.jpg",
+  "permalink": "https://danvillebrewing.com",
+  "site": "danvillebrewing.com"
+ },
  "Del Cielo Brewing": {
   "file": "demo-photos/taprooms/del-cielo-brewing.jpg",
   "permalink": "https://www.instagram.com/p/DglFsPVj-K2/",
   "instagram": "@delcielobrewing"
+ },
+ "Discretion Brewing": {
+  "file": "demo-photos/taprooms/discretion-brewing.jpg",
+  "permalink": "https://www.discretionbrewing.com/tap-room",
+  "site": "discretionbrewing.com"
+ },
+ "Drake's Brewing Co.": {
+  "file": "demo-photos/taprooms/drake-s-brewing-co.jpg",
+  "permalink": "https://drinkdrakes.com",
+  "site": "drinkdrakes.com"
+ },
+ "East Brother Beer": {
+  "file": "demo-photos/taprooms/east-brother-beer.jpg",
+  "permalink": "https://www.eastbrotherbeer.com/taproom",
+  "site": "eastbrotherbeer.com"
+ },
+ "Enterprise Brewing Co.": {
+  "file": "demo-photos/taprooms/enterprise-brewing-co.jpg",
+  "permalink": "https://enterprisebeer.com",
+  "site": "enterprisebeer.com"
  },
  "Fieldwork Brewing": {
   "file": "demo-photos/taprooms/fieldwork-brewing.jpg",
   "permalink": "https://www.instagram.com/p/DgOqhekF5yd/",
   "instagram": "@drinkfieldwork"
  },
+ "Fifty Vara": {
+  "file": "demo-photos/taprooms/fifty-vara.jpg",
+  "permalink": "https://www.fiftyvarasf.com",
+  "site": "fiftyvarasf.com"
+ },
+ "Five Suns Brewing": {
+  "file": "demo-photos/taprooms/five-suns-brewing.jpg",
+  "permalink": "https://www.fivesunsbrewing.com",
+  "site": "fivesunsbrewing.com"
+ },
  "Fruition Brewing": {
   "file": "demo-photos/taprooms/fruition-brewing.jpg",
   "permalink": "https://www.instagram.com/p/DgYs__smj_w/",
   "instagram": "@fruitionbrewing"
+ },
+ "Gilman Brewing Co.": {
+  "file": "demo-photos/taprooms/gilman-brewing-co.jpg",
+  "permalink": "https://gilmanbrew.com/location/berkeley/",
+  "site": "gilmanbrew.com"
  },
  "Half Moon Bay Brewing Co.": {
   "file": "demo-photos/taprooms/half-moon-bay-brewing-co.jpg",
   "permalink": "https://www.instagram.com/p/DgX5sABGCMG/",
   "instagram": "@hmbbrewingco"
  },
+ "Hapa's Brewing Co.": {
+  "file": "demo-photos/taprooms/hapa-s-brewing-co.jpg",
+  "permalink": "https://hapasbrewing.com/san-jose/",
+  "site": "hapasbrewing.com"
+ },
+ "Headlands Brewing": {
+  "file": "demo-photos/taprooms/headlands-brewing.jpg",
+  "permalink": "https://www.headlandsbrewing.com/walnutcreek",
+  "site": "headlandsbrewing.com"
+ },
  "Headyworks": {
   "file": "demo-photos/taprooms/headyworks.jpg",
   "permalink": "https://www.instagram.com/p/Dggod1oTvTV/",
   "instagram": "@headyworksbrew"
  },
+ "Humble Sea Brewing": {
+  "file": "demo-photos/taprooms/humble-sea-brewing.jpg",
+  "permalink": "https://humblesea.com",
+  "site": "humblesea.com"
+ },
  "Kelly Brewing Co.": {
   "file": "demo-photos/taprooms/kelly-brewing-co.jpg",
   "permalink": "https://www.instagram.com/p/DgLXAZJyqP0/",
   "instagram": "@kellybrewco"
+ },
+ "Mad Fritz Brewing Co": {
+  "file": "demo-photos/taprooms/mad-fritz-brewing-co.jpg",
+  "permalink": "https://www.madfritz.com/visit",
+  "site": "madfritz.com"
+ },
+ "Magnolia SF": {
+  "file": "demo-photos/taprooms/magnolia-sf.jpg",
+  "permalink": "https://www.magnoliahaight.com",
+  "site": "magnoliahaight.com"
+ },
+ "Match Point Brewing": {
+  "file": "demo-photos/taprooms/match-point-brewing.jpg",
+  "permalink": "https://www.matchpointbrewing.com/taproom",
+  "site": "matchpointbrewing.com"
+ },
+ "Morgan Territory Brewing": {
+  "file": "demo-photos/taprooms/morgan-territory-brewing.jpg",
+  "permalink": "https://morganterritorybrewing.com",
+  "site": "morganterritorybrewing.com"
  },
  "Narrative Fermentations": {
   "file": "demo-photos/taprooms/narrative-fermentations.jpg",
@@ -109,6 +199,11 @@
   "permalink": "https://www.instagram.com/p/DgnRzIeTsUT/",
   "instagram": "@scmbrew"
  },
+ "Sante Adairius Rustic Ales": {
+  "file": "demo-photos/taprooms/sante-adairius-rustic-ales.jpg",
+  "permalink": "https://rusticales.com",
+  "site": "rusticales.com"
+ },
  "Shapeshifters Cinema & Brewery": {
   "file": "demo-photos/taprooms/shapeshifters-cinema-brewery.jpg",
   "permalink": "https://www.instagram.com/p/DgtfCwPMfJr/",
@@ -119,9 +214,34 @@
   "permalink": "https://www.instagram.com/p/Dgd7GpIJM2c/",
   "instagram": "@sonomaspringsbrewing"
  },
+ "Standard Deviant Brewing": {
+  "file": "demo-photos/taprooms/standard-deviant-brewing.jpg",
+  "permalink": "https://standarddeviantbrewing.com",
+  "site": "standarddeviantbrewing.com"
+ },
  "Steel Bonnet Brewing Co.": {
   "file": "demo-photos/taprooms/steel-bonnet-brewing-co.jpg",
   "permalink": "https://www.instagram.com/p/DgiuiGEhqeC/",
   "instagram": "@steelbonnetbrewing"
+ },
+ "Tannery Bend Beerworks": {
+  "file": "demo-photos/taprooms/tannery-bend-beerworks.jpg",
+  "permalink": "https://www.tannerybendbeerworks.com/location/tannery-action/",
+  "site": "tannerybendbeerworks.com"
+ },
+ "Taplands": {
+  "file": "demo-photos/taprooms/taplands.jpg",
+  "permalink": "https://www.taplands.com/taproom",
+  "site": "taplands.com"
+ },
+ "Temescal Brewing": {
+  "file": "demo-photos/taprooms/temescal-brewing.jpg",
+  "permalink": "https://www.temescalbrewing.com/temescal-taproom",
+  "site": "temescalbrewing.com"
+ },
+ "Woodhouse Blending & Brewing": {
+  "file": "demo-photos/taprooms/woodhouse-blending-brewing.jpg",
+  "permalink": "https://www.woodhousebrews.com",
+  "site": "woodhousebrews.com"
  }
 }
