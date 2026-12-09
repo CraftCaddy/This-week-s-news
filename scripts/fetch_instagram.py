@@ -42,10 +42,13 @@ for b in breweries:
     if not handle or not all(c.isalnum() or c in "._" for c in handle):
         continue
     fields = (f"business_discovery.username({handle})"
-              f"{{username,name,media.limit({POSTS_PER_ACCOUNT}){{caption,timestamp,permalink,media_type,media_url}}}}")
+              f"{{username,name,media.limit({POSTS_PER_ACCOUNT}){{caption,timestamp,permalink,media_type,media_url,thumbnail_url}}}}")
     data, err = get({"fields": fields})
-    if err and err.get("code") == 100 and "media_url" in fields:  # field refused: fetch without pictures
-        data, err = get({"fields": fields.replace(",media_url", "")})
+    if err and err.get("code") == 100:  # field refused: try without video covers, then without pictures
+        fields = fields.replace(",thumbnail_url", "")
+        data, err = get({"fields": fields})
+        if err and err.get("code") == 100:
+            data, err = get({"fields": fields.replace(",media_url", "")})
     if err:
         code = err.get("code")
         out["errors"].append({"brewery": b["name"], "instagram": handle, "code": code, "message": err.get("message", "")[:200]})
@@ -67,7 +70,9 @@ for b in breweries:
         posts.append({"timestamp": m["timestamp"], "permalink": m.get("permalink", ""),
                       "media_type": m.get("media_type", ""), "caption": (m.get("caption") or "")[:2200],
                       # picture address for the Guild demo (Instagram's links expire after a few days)
-                      "media_url": m.get("media_url", "") if m.get("media_type") in ("IMAGE", "CAROUSEL_ALBUM") else ""})
+                      # (for videos/reels: the cover picture)
+                      "media_url": m.get("media_url", "") if m.get("media_type") in ("IMAGE", "CAROUSEL_ALBUM")
+                                   else m.get("thumbnail_url", "") if m.get("media_type") == "VIDEO" else ""})
     out["accounts"][handle] = {"brewery": b["name"], "posts": posts}
     time.sleep(1)
 

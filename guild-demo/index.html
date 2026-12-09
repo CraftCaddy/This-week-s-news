@@ -1190,7 +1190,8 @@ const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-
 const photoFor = (u, brewery) => { const c = igCode(u), f = c && S.photos && S.photos[c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
 // Demo only: a taproom picture from the brewery's Instagram or website, used when the event post has no picture
-const taproomPhoto = brewery => { const t = S.taprooms && S.taprooms[brewery]; if (!t) return ''; const h = String(t.instagram || '').replace(/^@/, '');
+const taproomPhoto = brewery => sitePhoto(S.taprooms && S.taprooms[brewery], brewery);
+const sitePhoto = (t, brewery) => { if (!t) return ''; const h = String(t.instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(t.permalink)}" target="_blank" rel="noopener" aria-label="${h ? 'Instagram post' : 'Website'} from ${esc(brewery)}"><img src="../${esc(t.file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h || t.site ? `<span class="credit">Photo: ${h ? '@' + esc(h) : esc(t.site)}</span>` : ''}</a>`; };
 // Demo only: "Details & where to find" (brewery post, shops' published beer lists, taprooms)
 const normBeer = x => String(x || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
@@ -1257,7 +1258,8 @@ function releaseCard(r) {
   const buy = url(r.buy_url), src = url(r.source_url);
   const rd = parseDate(r.release_date);
   const where = [r.city || b.city, regionName(b.region)].filter(Boolean)[0];
-  return `<article class="card${photoFor(r.source_url, r.brewery) ? ' has-photo' : ''}">${photoFor(r.source_url, r.brewery)}
+  const pic = photoFor(r.source_url, r.brewery) || sitePhoto(S.releasePhotos && S.releasePhotos[r.brewery + '|' + r.beer], r.brewery);
+  return `<article class="card${pic ? ' has-photo' : ''}">${pic}
     <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}${where ? `<span class="rg">${esc(String(where).replace(/\s*\(.*\)/, ''))}</span>` : ''}</div></div>
     <h3>${esc(r.beer)}</h3>
     <div class="meta">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${bits ? `<span>${bits}</span>` : ''}</div>
@@ -1415,6 +1417,7 @@ function setRegion(r, push) {
 (async function init() {
   $('#region').insertAdjacentHTML('beforeend', REGIONS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(''));
   S.wtf = await fetch('../data/where_to_find.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  S.releasePhotos = await fetch('../demo-photos/releases.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.taprooms = await fetch('../demo-photos/taprooms.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.photos = await fetch('../demo-photos/index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const data = await CC.load();
