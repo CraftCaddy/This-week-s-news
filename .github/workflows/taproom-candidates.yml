@@ -5,6 +5,9 @@ on:
       source:
         description: "instagram, websites, releases, logos, finders or finder-data"
         default: instagram
+      skip_vt:
+        description: "finder-data: skip the VTinfo finders"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -25,7 +28,7 @@ jobs:
       - if: inputs.source == 'finders'
         run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium && node scripts/finder_probe.mjs
       - if: inputs.source == 'finder-data'
-        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium && node scripts/finder_fetch.mjs
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium && SKIP_VT=${{ inputs.skip_vt }} node scripts/finder_fetch.mjs
       - if: inputs.source == 'releases'
         run: python scripts/site_photo_candidates.py scripts/release_photo_urls.txt
       - name: Save to the taproom-candidates branch (not the live site)

@@ -23,11 +23,11 @@ const whole = {
 for (const [slug, [url, re]] of Object.entries(whole)) {
   const p = await ctx.newPage(); const got = [];
   p.on('response', async r => { if (re.test(r.url())) { try { got.push(await r.json()); } catch {} } });
-  try { await p.goto(url, {waitUntil: 'domcontentloaded', timeout: 45000}); await p.waitForTimeout(15000); } catch (e) { console.log(slug, 'error', String(e).slice(0, 200)); }
+  try { await p.goto(url, {waitUntil: 'commit', timeout: 90000}); await p.waitForTimeout(25000); } catch (e) { console.log(slug, 'error', String(e).slice(0, 200)); }
   // stockist: ask again centred on the Bay Area in case the first answer was cut short
   if (/stockist/.test(String(re)) && got.length) {
     const tag = String(re).match(/v1\\\/([a-z0-9_]+)/)[1];
-    for (const [la, lo] of SPOTS.slice(0, 4)) { try { got.push(await p.evaluate(async u => (await fetch(u)).json(), `https://stockist.co/api/v1/${tag}/locations/search?tag=${tag}&latitude=${la}&longitude=${lo}&filter_operator=and&distance=40&sort=distance`)); } catch {} }
+    for (const [la, lo] of SPOTS) { try { got.push(await p.evaluate(async u => (await fetch(u)).json(), `https://stockist.co/api/v1/${tag}/locations/search?tag=${tag}&latitude=${la}&longitude=${lo}&filter_operator=and&distance=40&sort=distance`)); } catch {} }
   }
   save(slug, got); await p.close();
 }
@@ -46,7 +46,7 @@ const vt = {
   'east-brother': 'https://finder.vtinfo.com/finder/web/v2/iframe?custID=ZD8&themeVersion=3&theme=bs-simplex',
   'fathers': 'https://finder.vtinfo.com/finder/web/v2/iframe?custID=C0J&XlMVP2ykwCyN4Z60v4hy0qV4jbdaaDa30ie2&themeVersion=3',
 };
-for (const [slug, url] of Object.entries(vt)) {
+for (const [slug, url] of Object.entries(process.env.SKIP_VT ? {} : vt)) {
   const out = {};
   for (const [, , zip] of SPOTS) {
     const p = await ctx.newPage(); const bodies = [];
