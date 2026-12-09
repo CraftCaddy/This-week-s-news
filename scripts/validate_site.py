@@ -176,12 +176,16 @@ if "--freshness" in sys.argv and editions:
     d = parse_date(editions[0].get("date"))
     if d and (TODAY - d).days > MAX_AGE_DAYS:
         err(f"The newest edition is from {d}, {(TODAY - d).days} days ago. Friday's publish may not have run.")
+    newest = load_json(editions[0].get("file", ""), required=False) if editions[0].get("file") else None
+    u = parse_date((newest or {}).get("updated") or editions[0].get("date"))
+    if u and (TODAY - u).days > 1:
+        err(f"The site was last updated on {u}, {(TODAY - u).days} days ago. The daily update may not have run.")
     ig = load_json("data/instagram.json", required=False)
     if isinstance(ig, dict) and ig.get("fetched_at"):
         try:
             t = datetime.fromisoformat(ig["fetched_at"].replace("Z", "+00:00"))
             age = (datetime.now(timezone.utc) - t).days
-            if age > 6:
+            if age > 2:
                 warn(f"Instagram posts were last fetched {age} days ago ({ig['fetched_at']}). Check the Instagram job.")
         except Exception:
             pass

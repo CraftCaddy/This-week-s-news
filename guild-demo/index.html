@@ -1314,12 +1314,13 @@ function setRegion(r, push) {
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
   const d = parseDate(S.edition.date);
-  $('#week').textContent = d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) : 'Bay Area craft beer';
+  const upd = e => { const u = e && e.updated && e.updated !== e.date && parseDate(e.updated); return u ? ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''; };
+  $('#week').textContent = (d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + upd(S.edition) : 'Bay Area craft beer');
   const sel = $('#edition');
   if (data.editions.length > 1) {
     sel.innerHTML = data.editions.map((e, i) => { const dd = parseDate(e.date); return `<option value="${esc(e.file)}">${i === 0 ? 'This week' : 'Week of ' + (dd ? dd.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : esc(e.date))}</option>`; }).join('');
     sel.hidden = false;
-    sel.addEventListener('change', async () => { const nd = await CC.load('', sel.value); S.edition = nd.edition; S.failed = nd.failed; const dd = parseDate(S.edition.date); $('#week').textContent = dd ? 'Week of ' + dd.toLocaleDateString('en-US', {month:'long', day:'numeric'}) : 'This week'; S.showAllRel = S.showLater = S.showAllWeek = false; renderAll(); });
+    sel.addEventListener('change', async () => { const nd = await CC.load('', sel.value); S.edition = nd.edition; S.failed = nd.failed; const dd = parseDate(S.edition.date); $('#week').textContent = dd ? 'Week of ' + dd.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + upd(S.edition) : 'This week'; S.showAllRel = S.showLater = S.showAllWeek = false; renderAll(); });
   }
   document.querySelectorAll('#rel-tools .chip').forEach(c => c.addEventListener('click', () => {
     S.fmt = c.dataset.fmt; document.querySelectorAll('#rel-tools .chip').forEach(x => x.setAttribute('aria-pressed', String(x === c))); renderReleases();
