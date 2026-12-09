@@ -273,7 +273,32 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.9752,
-  "lng": -121.9533
+  "lng": -121.9533,
+  "locations": [
+   {
+    "name": "Capitola (the original)",
+    "address": "",
+    "aliases": [
+     "Capitola"
+    ]
+   },
+   {
+    "name": "Santa Cruz Portal",
+    "address": "",
+    "aliases": [
+     "Santa Cruz",
+     "Portal"
+    ]
+   },
+   {
+    "name": "Oakland Arbor",
+    "address": "",
+    "aliases": [
+     "Oakland",
+     "Arbor"
+    ]
+   }
+  ]
  },
  {
   "name": "Pond Farm Brewing",

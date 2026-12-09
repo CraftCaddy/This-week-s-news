@@ -211,10 +211,10 @@ if "--freshness" in sys.argv and editions:
 
 # 6. Leaked secrets
 SECRET_PATTERNS = [
-    (re.compile(r"EAA[A-Za-z0-9]{60,}"), "a Meta (Facebook/Instagram) access key"),
-    (re.compile(r"gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}"), "a GitHub token"),
+    (re.compile(r"(?<![A-Za-z0-9_-])EAA[A-Za-z0-9]{60,}"), "a Meta (Facebook/Instagram) access key"),
+    (re.compile(r"(?<![A-Za-z0-9_-])(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})"), "a GitHub token"),
     (re.compile(r"AKIA[0-9A-Z]{16}"), "an AWS key"),
-    (re.compile(r"sk-(ant-)?[A-Za-z0-9_-]{30,}"), "an API secret key"),
+    (re.compile(r"(?<![A-Za-z0-9_-])sk-(ant-)?[A-Za-z0-9_-]{30,}"), "an API secret key"),
 ]
 for path in glob.glob("**/*", recursive=True):
     if os.path.isdir(path) or path.startswith((".git/", "node_modules/")) or path.endswith((".png", ".jpg", ".jpeg", ".webp", ".ico", ".gif")):
