@@ -2119,7 +2119,20 @@
     "name": "Belmont",
     "address": "121 Industrial Rd, Suite 11, Belmont, CA 94002"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Arsenal",
+      "city": "San Carlos",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Balefire Brewing Co.",
