@@ -307,7 +307,80 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8715,
-  "lng": -122.273
+  "lng": -122.273,
+  "locations": [
+   {
+    "name": "Berkeley (main brewery)",
+    "address": "",
+    "aliases": [
+     "Berkeley"
+    ]
+   },
+   {
+    "name": "San Francisco (Mission Rock)",
+    "address": "300 Toni Stone Xing, Suite B, San Francisco, CA",
+    "aliases": [
+     "Mission Rock",
+     "Toni Stone"
+    ]
+   },
+   {
+    "name": "San Francisco (China Basin Park)",
+    "address": "1 China Basin Park Pathway, San Francisco, CA",
+    "aliases": [
+     "China Basin"
+    ]
+   },
+   {
+    "name": "San Mateo",
+    "address": "",
+    "aliases": [
+     "San Mateo"
+    ]
+   },
+   {
+    "name": "San Leandro",
+    "address": "",
+    "aliases": [
+     "San Leandro"
+    ]
+   },
+   {
+    "name": "Corte Madera",
+    "address": "",
+    "aliases": [
+     "Corte Madera"
+    ]
+   },
+   {
+    "name": "San Ramon",
+    "address": "",
+    "aliases": [
+     "San Ramon"
+    ]
+   },
+   {
+    "name": "Napa",
+    "address": "",
+    "aliases": [
+     "Napa"
+    ]
+   },
+   {
+    "name": "Santa Rosa",
+    "address": "",
+    "aliases": [
+     "Santa Rosa"
+    ]
+   },
+   {
+    "name": "Sacramento",
+    "address": "",
+    "aliases": [
+     "Sacramento"
+    ]
+   }
+  ]
  },
  {
   "name": "Narrative Fermentations",
@@ -1513,7 +1586,18 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.5052,
-  "lng": -122.4703
+  "lng": -122.4703,
+  "locations": [
+   {
+    "name": "Brewery & Malthouse (by appointment)",
+    "address": "393 La Fata St, St Helena, CA 94574",
+    "aliases": [
+     "St Helena",
+     "St. Helena",
+     "Malthouse"
+    ]
+   }
+  ]
  },
  {
   "name": "Canyon Club Brewery",

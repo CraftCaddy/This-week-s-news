@@ -2412,7 +2412,10 @@
    "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
    "url": "https://www.instagram.com/p/DgisH58jUO4/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Santa Rosa"
+   ]
   },
   {
    "type": "event",
@@ -2424,7 +2427,10 @@
    "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
    "url": "https://www.instagram.com/p/DgisH58jUO4/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "San Leandro"
+   ]
   },
   {
    "type": "event",
@@ -2436,7 +2442,10 @@
    "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
    "url": "https://www.instagram.com/p/DgisH58jUO4/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Corte Madera"
+   ]
   },
   {
    "type": "event",
@@ -2448,7 +2457,10 @@
    "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
    "url": "https://www.instagram.com/p/DgisH58jUO4/",
    "found": "2026-12-07",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Napa"
+   ]
   },
   {
    "type": "event",

@@ -338,7 +338,7 @@ const areaLabel = () => S.region ? ' in ' + regionName(S.region) : '';
 // Google Maps search link for a brewery or event (pins are city-level, so search by name instead of coordinates)
 const cityOf = b => String((b && b.city) || '').replace(/\s*[(/].*$/, '');
 const mapsLink = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-const dirBrewery = name => { const b = S.brew(name) || {}; return mapsLink([name, cityOf(b), 'CA'].filter(Boolean).join(', ')); };
+const dirBrewery = name => { const b = S.brew(name) || {}, one = (b.locations || []).length === 1 && b.locations[0].address; return one ? mapsLink(name + ', ' + b.locations[0].address) : mapsLink([name, cityOf(b), 'CA'].filter(Boolean).join(', ')); };
 const dirEvent = e => {
   const b = S.brew(e.brewery) || {}, loc = String(e.location || '').trim(), city = cityOf(b);
   if (!loc) return dirBrewery(e.brewery);
@@ -352,7 +352,7 @@ const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" hre
 
 // Breweries with more than one taproom: data/breweries.json "locations"; events carry "location_names"
 const locsOf = name => ((S.brew(name) || {}).locations || []).filter(l => l && l.name);
-const locLink = (brewery, l) => mapsLink(l.address ? brewery + ', ' + l.address : [brewery, l.name, cityOf(S.brew(brewery)), 'CA'].filter(Boolean).join(', '));
+const locLink = (brewery, l) => mapsLink(l.address ? brewery + ', ' + l.address : brewery + ', ' + l.name.replace(/\s*\(.*\)/, '') + ', CA');
 const matchLocs = (brewery, text) => {
   const t = String(text || '').toLowerCase(); if (!t) return [];
   const hits = [];
