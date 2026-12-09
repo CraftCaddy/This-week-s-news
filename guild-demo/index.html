@@ -1189,6 +1189,9 @@ const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" hre
 const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
 const photoFor = (u, brewery) => { const c = igCode(u), f = c && S.photos && S.photos[c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
+// Demo only: a taproom picture from the brewery's Instagram, used when the event post has no picture
+const taproomPhoto = brewery => { const t = S.taprooms && S.taprooms[brewery]; if (!t) return ''; const h = String(t.instagram || '').replace(/^@/, '');
+  return `<a class="photo" href="${esc(t.permalink)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(t.file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
 // Demo only: "Details & where to find" (brewery post, shops' published beer lists, taprooms)
 const normBeer = x => String(x || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 const shortDate = d => { const x = parseDate(d); return x ? x.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) : ''; };
@@ -1291,7 +1294,7 @@ function renderReleases() {
 
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  const pic = photoFor(e.url, e.brewery);
+  const pic = photoFor(e.url, e.brewery) || taproomPhoto(e.brewery);
   return `<article class="event${pic ? ' has-photo' : ''}" data-brewery="${esc(e.brewery)}">
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>
@@ -1412,6 +1415,7 @@ function setRegion(r, push) {
 (async function init() {
   $('#region').insertAdjacentHTML('beforeend', REGIONS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(''));
   S.wtf = await fetch('../data/where_to_find.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  S.taprooms = await fetch('../demo-photos/taprooms.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.photos = await fetch('../demo-photos/index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
