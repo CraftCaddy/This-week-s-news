@@ -62,6 +62,35 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -125,6 +154,30 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "Ales Unlimited",
+      "address": "2398 Webster St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -181,6 +234,35 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -220,6 +302,12 @@
       "address": "1040 Hyde St",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": []
@@ -247,7 +335,33 @@
     "name": "Emeryville",
     "address": "1306 65th St, Emeryville, CA 94608"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Old Caz Beer",
@@ -371,6 +485,35 @@
       "name": "London Market",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -445,6 +588,41 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "Ales Unlimited",
+      "address": "2398 Webster St",
+      "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": []
@@ -510,6 +688,35 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": []
@@ -545,6 +752,18 @@
      {
       "name": "London Market",
       "city": "San Francisco",
+      "type": "shop"
+     },
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
       "type": "shop"
      }
     ],
@@ -652,6 +871,18 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "The Crafty Fox Ale House",
+      "address": "1700 Mission St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": []
@@ -679,7 +910,38 @@
     "name": "San Jose",
     "address": "101 E Alma Ave, San Jose, CA 95112"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "East Brother Beer",
@@ -726,7 +988,19 @@
   "retailers": {
    "source": "https://www.eastbrotherbeer.com/find-our-beer",
    "checked": "2026-12-09",
-   "finder": "https://www.eastbrotherbeer.com/find-our-beer"
+   "finder": "https://www.eastbrotherbeer.com/find-our-beer",
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
   }
  },
  {
@@ -771,6 +1045,12 @@
       "name": "Ale Tales",
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
       "type": "shop"
      }
     ],
@@ -887,6 +1167,17 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -925,6 +1216,12 @@
       "name": "Ale Tales",
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
       "type": "shop"
      }
     ],
@@ -969,6 +1266,18 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
      }
     ],
     "chains": []
@@ -1006,6 +1315,12 @@
       "address": "1040 Hyde St",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
      }
     ],
     "chains": []
@@ -1033,7 +1348,27 @@
     "name": "Livermore",
     "address": "2402 Research Dr, Livermore, CA 94550"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Other Brother Beer Co.",
@@ -1179,6 +1514,12 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -1278,7 +1619,21 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.6138,
-  "lng": -122.4869
+  "lng": -122.4869,
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Alameda Brewing Co.",
@@ -1824,7 +2179,19 @@
   "retailers": {
    "source": "https://www.otherwisebrewing.com/where-to-buy",
    "checked": "2026-12-09",
-   "finder": "https://www.otherwisebrewing.com/where-to-buy"
+   "finder": "https://www.otherwisebrewing.com/where-to-buy",
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
   }
  },
  {
@@ -1907,7 +2274,21 @@
     "name": "Rohnert Park",
     "address": "5865 Labath Ave, Unit 9, Rohnert Park, CA 94928"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Hop Dogma Brewing Co.",
@@ -1924,7 +2305,21 @@
   "logo_dark": false,
   "region": "sb",
   "lat": 37.4636,
-  "lng": -122.4286
+  "lng": -122.4286,
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Enterprise Brewing Co.",
@@ -1969,7 +2364,21 @@
   "logo_dark": false,
   "region": "sc",
   "lat": 36.9741,
-  "lng": -122.0308
+  "lng": -122.0308,
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Toronado",
+      "address": "547 Haight St",
+      "city": "San Francisco",
+      "type": "bar"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Headyworks",
@@ -2037,6 +2446,23 @@
       "name": "Ale Tales",
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
       "type": "shop"
      }
     ],
@@ -2136,7 +2562,26 @@
   "logo_dark": false,
   "region": "eb",
   "lat": 37.8044,
-  "lng": -122.2712
+  "lng": -122.2712,
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "Hidden Splendor Fine Beer Co.",
@@ -2472,6 +2917,12 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
      }
     ],
     "chains": []
@@ -2499,7 +2950,27 @@
     "name": "Lafayette",
     "address": "3660 Mt Diablo Blvd, Lafayette, CA"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "CUVER Belgian Brewers",
@@ -2516,7 +2987,27 @@
   "logo_dark": false,
   "region": "nb",
   "lat": 38.5471,
-  "lng": -122.8164
+  "lng": -122.8164,
+  "retailers": {
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
+  }
  },
  {
   "name": "HenHouse Brewing Co.",
@@ -2720,7 +3211,19 @@
      "city": "St. Helena",
      "address": "3111 St. Helena Hwy N"
     }
-   ]
+   ],
+   "local": {
+    "checked": "2026-12-09",
+    "places": [
+     {
+      "name": "Ale Tales",
+      "address": "1137 Solano Ave, Ste 101",
+      "city": "Albany",
+      "type": "shop"
+     }
+    ],
+    "chains": []
+   }
   }
  },
  {
@@ -2898,6 +3401,17 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "address": "1875 S Bascom Ave, Ste 560",
+      "city": "Campbell",
+      "type": "shop"
+     },
+     {
+      "name": "Out of the Barrel",
+      "city": "Los Gatos",
+      "type": "shop"
      }
     ],
     "chains": []
@@ -2969,6 +3483,12 @@
       "name": "Ale Tales",
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "CRAFT Beer & Wine",
+      "address": "2526 Santa Clara Ave",
+      "city": "Alameda",
       "type": "shop"
      }
     ],
