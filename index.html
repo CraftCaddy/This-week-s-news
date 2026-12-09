@@ -105,9 +105,9 @@ h2.sec small{font:600 15px "Quicksand",sans-serif;color:var(--muted)}
 .egroup{margin:0 0 22px}
 .egroup h3.gh{font:700 13px "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;gap:10px;align-items:center}
 .egroup h3.gh::after{content:"";flex:1;border-top:2px solid var(--line)}
-.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}  /* same width as release cards */
 @media (max-width:520px){.events{grid-template-columns:1fr}}
-.event{display:grid;grid-template-columns:86px 1fr;gap:16px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;align-items:start}
+.event{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;align-items:start;grid-template-rows:1fr auto}
 .date{background:var(--accent-soft);border:2px solid var(--ink);border-radius:10px;text-align:center;padding:6px 4px}
 .date .mo{font:700 12px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .date .d{font:900 30px/1 "Archivo",sans-serif}
