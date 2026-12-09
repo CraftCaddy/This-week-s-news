@@ -3113,6 +3113,56 @@
    "url": "https://www.instagram.com/p/DgpwaOsD4na/",
    "found": "2026-12-09",
    "status": "candidate"
+  },
+  {
+   "type": "release",
+   "brewery": "Headlands Brewing",
+   "beer": "Extended Sabbatical",
+   "style": "Bourbon barrel-aged Russian imperial stout",
+   "abv": "10",
+   "format": "Bottle",
+   "description": "Headlands' first in-house bourbon barrel-aged imperial stout, made with Sabbatical distillery, arriving for the holidays.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://headlandsbrewing.com",
+   "found": "2026-12-09",
+   "status": "published"
+  },
+  {
+   "type": "event",
+   "brewery": "Sugoi Brewing Co.",
+   "title": "Secret Sugoi: Sugoi Station sneak peek",
+   "date": "2026-12-11",
+   "time": "6:30 pm",
+   "location": "San Francisco (pop-up near 16th St BART)",
+   "description": "A ticketed preview dinner, limited to 40 guests, for the upcoming Sugoi Station izakaya.",
+   "url": "https://www.instagram.com/reel/DgsgAe6iBWf/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Sugoi Brewing Co.",
+   "title": "Secret Sugoi: Sugoi Station sneak peek",
+   "date": "2026-12-12",
+   "time": "6:30 pm",
+   "location": "San Francisco (pop-up near 16th St BART)",
+   "description": "A ticketed preview dinner, limited to 40 guests, for the upcoming Sugoi Station izakaya.",
+   "url": "https://www.instagram.com/reel/DgsgAe6iBWf/",
+   "found": "2026-12-09",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Altamont Beer Works",
+   "title": "The Beer & Cheese Experience",
+   "date": "2026-12-15",
+   "time": "7–9 pm",
+   "location": "Altamont Beer Works, Livermore",
+   "description": "A guided beer and cheese pairing with The Cheese Parlor; tickets required.",
+   "url": "https://altamontbeerworks.com",
+   "found": "2026-12-09",
+   "status": "candidate"
   }
  ]
 }

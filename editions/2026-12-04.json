@@ -627,6 +627,17 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://moonlightbrewing.com/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "beer": "Extended Sabbatical",
+   "style": "Bourbon barrel-aged Russian imperial stout",
+   "abv": "10",
+   "format": "Bottle",
+   "description": "Headlands' first in-house bourbon barrel-aged imperial stout, made with Sabbatical distillery, arriving for the holidays.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://headlandsbrewing.com"
   }
  ],
  "events": [
@@ -940,6 +951,15 @@
    "url": "https://www.steelbon.net/events/2025/1/10/this-close"
   },
   {
+   "brewery": "Sugoi Brewing Co.",
+   "title": "Secret Sugoi: Sugoi Station sneak peek",
+   "date": "2026-12-11",
+   "time": "6:30 pm",
+   "location": "San Francisco (pop-up near 16th St BART)",
+   "description": "A ticketed preview dinner, limited to 40 guests, for the upcoming Sugoi Station izakaya.",
+   "url": "https://www.instagram.com/reel/DgsgAe6iBWf/"
+  },
+  {
    "brewery": "Temescal Brewing",
    "title": "Mercadito's Emo Night Market",
    "date": "2026-12-11",
@@ -1135,6 +1155,15 @@
    "url": "https://www.instagram.com/p/DgeKIsUKK8m/"
   },
   {
+   "brewery": "Sugoi Brewing Co.",
+   "title": "Secret Sugoi: Sugoi Station sneak peek",
+   "date": "2026-12-12",
+   "time": "6:30 pm",
+   "location": "San Francisco (pop-up near 16th St BART)",
+   "description": "A ticketed preview dinner, limited to 40 guests, for the upcoming Sugoi Station izakaya.",
+   "url": "https://www.instagram.com/reel/DgsgAe6iBWf/"
+  },
+  {
    "brewery": "Tannery Bend Beerworks",
    "title": "Lucky So and So's",
    "date": "2026-12-12",
@@ -1325,6 +1354,15 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Weekly trivia night.",
    "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-15"
+  },
+  {
+   "brewery": "Altamont Beer Works",
+   "title": "The Beer & Cheese Experience",
+   "date": "2026-12-15",
+   "time": "7–9 pm",
+   "location": "Altamont Beer Works, Livermore",
+   "description": "A guided beer and cheese pairing with The Cheese Parlor; tickets required.",
+   "url": "https://altamontbeerworks.com"
   },
   {
    "brewery": "Del Cielo Brewing",
