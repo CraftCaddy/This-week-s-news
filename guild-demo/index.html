@@ -962,6 +962,25 @@ header.top .wrap{display:flex;justify-content:flex-start;gap:20px 48px;padding-t
 .gmenu{justify-content:center;padding:0 0 6px;gap:0 18px}.gmenu a{font-size:14px}
 header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 20px 0}
 .stamp,.stamp.area{grid-column:auto}}
+
+/* This weekend strip */
+.soon{padding:22px 0 4px}
+.soon[hidden]{display:none}
+.soon-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.soon-h .sec{margin:0}
+.soon-all{font-weight:700;color:var(--accent);text-decoration:none;white-space:nowrap}
+.soon-all:hover{text-decoration:underline}
+.soon-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(320px,1fr);gap:12px;overflow-x:auto;padding:12px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.soon-row .event{scroll-snap-align:start;grid-template-columns:64px 1fr;gap:12px;height:100%;box-sizing:border-box}
+.soon-row .event h4{font-size:17px}
+.soon-row .actions{padding-top:4px}
+@media (max-width:700px){.soon-row{grid-auto-columns:86%}}
+.dirlink{white-space:nowrap}
+
+/* keep button labels on one line; let buttons wrap to a second row instead */
+.actions .btn{white-space:nowrap;text-align:center}
+.soon-row .btn{padding:6px 11px;font-size:13px}
+@media (max-width:700px){.actions .btn{flex:1 1 auto;padding:0 12px;font-size:14px}.soon-row .btn{min-height:40px}}
 </style></head>
 <body>
 <div class="concept">Concept for discussion. Not an official Guild page. Unlisted preview, not announced to the public.</div>
@@ -1001,6 +1020,10 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
 <main class="wrap">
   <p class="intro">New cans, bottles and draft releases from Bay Area Brewers Guild members, where to buy them straight from the brewery, and what's happening in their taprooms. Updated every morning.</p>
   <div class="glance" id="glance"></div>
+  <section class="soon" id="soon" hidden aria-labelledby="soon-h2">
+    <div class="soon-h"><h2 class="sec" id="soon-h2">This weekend <small id="soon-note"></small></h2><a class="soon-all" href="#events">See all events →</a></div>
+    <div class="soon-row" id="soon-row"></div>
+  </section>
 
   <section class="block" id="releases">
     <h2 class="sec">New releases <small id="rel-note"></small></h2>
@@ -1133,6 +1156,21 @@ const FIRST = 'New items are added every morning.';
 const inRegion = name => { if (!S.region) return true; const b = S.brew(name); return !!b && b.region === S.region; };
 const areaLabel = () => S.region ? ' in ' + regionName(S.region) : '';
 
+// Google Maps search link for a brewery or event (pins are city-level, so search by name instead of coordinates)
+const cityOf = b => String((b && b.city) || '').replace(/\s*[(/].*$/, '');
+const mapsLink = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const dirBrewery = name => { const b = S.brew(name) || {}; return mapsLink([name, cityOf(b), 'CA'].filter(Boolean).join(', ')); };
+const dirEvent = e => {
+  const b = S.brew(e.brewery) || {}, loc = String(e.location || '').trim(), city = cityOf(b);
+  if (!loc) return dirBrewery(e.brewery);
+  const word = String(e.brewery).split(/[\s.,'’&]+/).find(w => w.length > 2) || e.brewery;
+  const atBrewery = loc.toLowerCase().includes(word.toLowerCase());
+  const generic = /\b(taproom|tap room|brewery|beer garden|barrel room)\b/i.test(loc) || loc.toLowerCase() === city.toLowerCase();
+  const q = atBrewery ? loc : generic ? e.brewery + ', ' + loc : loc;
+  return mapsLink(q + (city && !q.toLowerCase().includes(city.toLowerCase()) && (atBrewery || generic) ? ', ' + city : '') + ', CA');
+};
+const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" href="${href}" target="_blank" rel="noopener" data-brewery="${esc(brewery)}">Get directions</a>`;
+
 const ICO = {"rel": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 3h8l-1 3v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M9 10h6\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", "buy": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h11L21 7H6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/></svg>", "ev": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "br": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\" fill=\"currentColor\"/></svg>"};
 function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
@@ -1142,9 +1180,9 @@ function renderGlance(rel, ev7, evAll) {
   document.querySelectorAll('.bar nav a').forEach(a => { const f = a.dataset.filter, on = a.getAttribute('href') === '#' + S.view && (!f || (f === 'buy') === S.buyOnly); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const brs = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#glance').innerHTML = [
+    ['#events', ev7, 'Events', 'in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
     ['#releases', rel.length, 'New releases', 'this week', ICO.rel, S.view === 'releases' && !S.buyOnly ? 'on' : '', 'See releases', 'all'],
     ['#releases', buy, 'Buy direct', 'from the brewery', ICO.buy, S.view === 'releases' && S.buyOnly ? 'on' : '', 'Shop now', 'buy'],
-    ['#events', ev7, 'Events', 'in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
     ['#breweries', brs, 'Breweries', 'Guild members', ICO.br, S.view === 'breweries' ? 'on' : '', 'See breweries', ''],
   ].map(([h, n, t, sub, i, c, go, f]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${f ? ` data-filter="${f}"` : ''} aria-label="${go}: ${t}, ${n} ${sub}"${c === 'on' ? ' aria-current="page"' : ''}>${i}<div class="h">${t}</div><div class="t"><b>${n}</b> ${sub}</div><div class="go" aria-hidden="true"><span>${go}</span><span class="arr"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>`).join('');
 }
@@ -1166,6 +1204,7 @@ function releaseCard(r) {
     <div class="actions">
       ${buy ? `<a class="btn buy" href="${buy}" target="_blank" rel="noopener">Buy direct</a>` : ''}
       ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">Details</a>` : ''}
+      ${dirBtn(dirBrewery(r.brewery), r.brewery)}
     </div>
   </article>`;
 }
@@ -1201,7 +1240,7 @@ function eventCard(e) {
       <h4>${esc(e.title)}</h4>
       <div class="where">${[e.time, cleanLoc(e)].filter(Boolean).map(esc).join(' · ')}</div>
       ${e.description ? `<p>${esc(e.description)}</p>` : ''}
-      ${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}
+      <div class="actions">${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}${dirBtn(dirEvent(e), e.brewery)}</div>
     </div>
   </article>`;
 }
@@ -1250,7 +1289,8 @@ function renderBreweries() {
       url(b.facebook) && `<a href="${url(b.facebook)}" target="_blank" rel="noopener">Facebook</a>`,
       url(b.threads) && `<a href="${url(b.threads)}" target="_blank" rel="noopener">Threads</a>`,
       url(b.x) && `<a href="${url(b.x)}" target="_blank" rel="noopener">X</a>`,
-      url(b.store) && `<a href="${url(b.store)}" target="_blank" rel="noopener">Shop</a>`
+      url(b.store) && `<a href="${url(b.store)}" target="_blank" rel="noopener">Shop</a>`,
+      `<a class="dir" href="${dirBrewery(b.name)}" target="_blank" rel="noopener" data-brewery="${esc(b.name)}">Directions</a>`
     ].filter(Boolean).join('');
     return `<tr><td class="name"><div>${logo(b, b.name, 36)}<span>${esc(b.name)}</span></div></td><td>${esc(b.city)}<span class="rg">${esc(regionName(b.region))}</span></td><td class="links">${links}</td></tr>`;
   }).join('') || '<tr><td colspan="3">No breweries match.</td></tr>';
@@ -1276,7 +1316,7 @@ function renderMap(rows) {
     const sz = list.length > 9 ? 30 : 24;
     const icon = L.divIcon({className: '', html: `<div class="pin" style="width:${sz}px;height:${sz}px;line-height:${sz - 4}px">${list.length}</div>`, iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2]});
     const city = String(list[0].city).replace(/\s*[(/].*$/, '');
-    L.marker([lat, lng], {icon, title: city}).bindPopup(`<b>${esc(city)}</b><ul>${list.map(b => `<li>${url(b.website) ? `<a href="${url(b.website)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)}</li>`).join('')}</ul>`).addTo(layer);
+    L.marker([lat, lng], {icon, title: city}).bindPopup(`<b>${esc(city)}</b><ul>${list.map(b => `<li>${url(b.website) ? `<a href="${url(b.website)}" target="_blank" rel="noopener">${esc(b.name)}</a>` : esc(b.name)} · <a class="dir dirlink" href="${dirBrewery(b.name)}" target="_blank" rel="noopener" data-brewery="${esc(b.name)}">Directions</a></li>`).join('')}</ul>`).addTo(layer);
   });
   if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 11}); else if (pts.length) map.setView(pts[0], 11);
 }
@@ -1285,6 +1325,7 @@ const VIEWS = ['releases', 'events', 'breweries'];
 function showView(v, scroll) {
   S.view = VIEWS.includes(v) ? v : 'releases';
   VIEWS.forEach(x => { $('#' + x).hidden = x !== S.view; });
+  { const so = $('#soon'); if (so) so.hidden = S.view !== 'releases' || so.dataset.empty !== ''; }
   document.querySelectorAll('.bar nav a').forEach(a => { if (a.getAttribute('href') === '#' + S.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const u = new URL(location.href); u.hash = S.view === 'releases' ? '' : S.view; history.replaceState(null, '', u.href.replace(/#$/, ''));
   renderGlance(S.lastRel || [], S.lastEv7 || 0);
@@ -1292,9 +1333,44 @@ function showView(v, scroll) {
   // From further down the page, jump to the top of the new section
   if (scroll) { const g = $('#glance').getBoundingClientRect(); if (g.bottom < 60) $('#' + S.view).scrollIntoView(); }
 }
+
+function renderSoon() {
+  const box = $('#soon');
+  const ref = refDate(S.edition), dow = ref.getDay();
+  const start = dow >= 1 && dow <= 4 ? addDays(ref, 5 - dow) : ref;
+  const end = addDays(ref, dow >= 1 && dow <= 4 ? 7 - dow : (7 - dow) % 7);
+  const all = upcoming(S.edition.events || [], ref).filter(e => inRegion(e.brewery) && parseDate(e.date));
+  let list = all.filter(e => { const d = parseDate(e.date); return d >= start && d <= end; }), title = 'This weekend';
+  const fmt = d => d.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+  let note = fmt(start) + (+end !== +start ? '–' + fmt(end) : '');
+  if (!list.length) { list = all.filter(e => parseDate(e.date) < addDays(ref, 7)); title = 'Coming up'; note = 'next 7 days'; }
+  if (!list.length) { box.hidden = true; box.dataset.empty = '1'; return; }
+  box.dataset.empty = '';
+  box.hidden = S.view !== 'releases';
+  $('#soon h2').firstChild.textContent = title + ' ';
+  $('#soon-note').textContent = note + (list.length > 6 ? ' · showing 6 of ' + list.length : '');
+  // one event per brewery first (so six different breweries show when possible), then by date
+  const pick = [], used = new Set();
+  list.forEach(e => { if (pick.length < 6 && !used.has(e.brewery)) { pick.push(e); used.add(e.brewery); } });
+  list.forEach(e => { if (pick.length < 6 && !pick.includes(e)) pick.push(e); });
+  pick.sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.time || '').localeCompare(String(b.time || '')));
+  $('#soon-row').innerHTML = pick.map(e => {
+    const d = parseDate(e.date), link = url(e.url);
+    return `<article class="event mini" data-brewery="${esc(e.brewery)}">
+      <div class="date"><div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div></div>
+      <div>
+        <div class="who">${logo(S.brew(e.brewery), e.brewery, 24)}<span>${esc(e.brewery)}</span></div>
+        <h4>${esc(e.title)}</h4>
+        <div class="where">${[e.time, cleanLoc(e)].filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="actions">${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}${dirBtn(dirEvent(e), e.brewery)}</div>
+      </div>
+    </article>`;
+  }).join('');
+}
 function renderAll() {
   const rel = renderReleases();
   const [ev7, evAll] = renderEvents();
+  renderSoon();
   renderBreweries();
   S.lastRel = rel; S.lastEv7 = ev7;
   renderGlance(rel, ev7, evAll);

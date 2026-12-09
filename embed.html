@@ -82,17 +82,17 @@ new ResizeObserver(sendHeight).observe(document.body);
   document.getElementById('all').href = all.href; document.querySelector('.foot .via').href = all.href;
 
   let h = '';
-  if (show !== 'events') {
-    const rel = (edition.releases || []).filter(r => ok(r.brewery))
-      .sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || String(b.release_date || '').localeCompare(String(a.release_date || ''))).slice(0, limit);
-    h += `<h3>New releases</h3>` + (rel.length ? `<ul>${rel.map(r => { const link = url(r.source_url) || url(r.buy_url); const fmt = String(r.format || '').toLowerCase();
-      return `<li>${logo(brew(r.brewery), r.brewery)}<div class="tx"><div class="b">${esc(r.brewery)}</div><div class="n">${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(r.beer)}</a>` : esc(r.beer)}</div><div class="s">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${esc(r.style || '')}</div></div>${url(r.buy_url) ? `<a class="buy" href="${url(r.buy_url)}" target="_blank" rel="noopener">Buy direct</a>` : ''}</li>`; }).join('')}</ul>` : `<div class="none">No new releases listed this week.</div>`);
-  }
   if (show !== 'releases') {
     const ref = refDate(edition);
     const ev = upcoming(edition.events || [], ref).filter(e => ok(e.brewery) && parseDate(e.date) < addDays(ref, 7)).slice(0, limit);
     h += `<h3>Events this week</h3>` + (ev.length ? `<ul>${ev.map(e => { const dd = parseDate(e.date), link = url(e.url);
       return `<li><div class="dt">${dd ? `<div class="m">${MONTHS[dd.getMonth()]}</div><div class="d">${dd.getDate()}</div>` : '<div class="d">?</div>'}</div><div class="tx"><div class="b">${esc(e.brewery)}</div><div class="n">${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}</div><div class="s">${[e.time, cleanLoc(e)].filter(Boolean).map(esc).join(' · ')}</div></div></li>`; }).join('')}</ul>` : `<div class="none">No events in the next 7 days.</div>`);
+  }
+  if (show !== 'events') {
+    const rel = (edition.releases || []).filter(r => ok(r.brewery))
+      .sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || String(b.release_date || '').localeCompare(String(a.release_date || ''))).slice(0, limit);
+    h += `<h3>New releases</h3>` + (rel.length ? `<ul>${rel.map(r => { const link = url(r.source_url) || url(r.buy_url); const fmt = String(r.format || '').toLowerCase();
+      return `<li>${logo(brew(r.brewery), r.brewery)}<div class="tx"><div class="b">${esc(r.brewery)}</div><div class="n">${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(r.beer)}</a>` : esc(r.beer)}</div><div class="s">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${esc(r.style || '')}</div></div>${url(r.buy_url) ? `<a class="buy" href="${url(r.buy_url)}" target="_blank" rel="noopener">Buy direct</a>` : ''}</li>`; }).join('')}</ul>` : `<div class="none">No new releases listed this week.</div>`);
   }
   document.getElementById('out').innerHTML = h;
   sendHeight();
