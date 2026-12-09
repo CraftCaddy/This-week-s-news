@@ -14,7 +14,34 @@
   "logo_dark": false,
   "region": "sf",
   "lat": 37.7749,
-  "lng": -122.4194
+  "lng": -122.4194,
+  "locations": [
+   {
+    "name": "San Francisco (House of Pizza)",
+    "address": "3193 Mission St, San Francisco, CA 94110",
+    "aliases": [
+     "House of Pizza",
+     "Mission St",
+     "San Francisco"
+    ]
+   },
+   {
+    "name": "Oakland",
+    "address": "300 Webster St, Oakland, CA 94607",
+    "aliases": [
+     "Oakland",
+     "Webster"
+    ]
+   },
+   {
+    "name": "Berkeley",
+    "address": "940 Parker St, Berkeley, CA 94710",
+    "aliases": [
+     "Berkeley",
+     "Parker"
+    ]
+   }
+  ]
  },
  {
   "name": "Russian River Brewing",

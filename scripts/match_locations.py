@@ -30,7 +30,7 @@ def tag(events, B):
     missed = []
     for e in events:
         b = B.get(e.get("brewery"))
-        if not b or len(b.get("locations") or []) < 2 or e.get("location_names"):
+        if not b or len(b.get("locations") or []) < 2 or "location_names" in e:
             continue
         names = match(b, e.get("location", ""))
         if names:
