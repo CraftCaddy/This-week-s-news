@@ -15,7 +15,7 @@ permissions:
   pages: write
   id-token: write
   issues: write
-
+  actions: read
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -67,7 +67,7 @@ jobs:
             git commit -q -m "Guild demo pictures"
             git push -q origin HEAD:main || (git pull -q --rebase origin main && git push -q origin HEAD:main)
           fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - id: deployment
