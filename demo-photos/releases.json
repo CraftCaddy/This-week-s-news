@@ -40,13 +40,15 @@
  },
  "Cooperage Brewing Co.|Gentleman Bandit": {
   "override": true,
-  "file": null,
-  "note": "blank cans on the canning line"
+  "file": "demo-photos/releases/cooperage-gentleman-bandit.jpg",
+  "permalink": "https://www.instagram.com/reel/DgvcNM5BuqZ/",
+  "note": "picture sent by Tony (Instagram post showed blank cans on the canning line)"
  },
  "Cooperage Brewing Co.|Sim-KO'd": {
   "override": true,
-  "file": null,
-  "note": "blank cans on the canning line"
+  "file": "demo-photos/releases/cooperage-sim-kod.jpg",
+  "permalink": "https://www.instagram.com/reel/DgvcNM5BuqZ/",
+  "note": "picture sent by Tony (Instagram post showed blank cans on the canning line)"
  },
  "Other Brother Beer Co.|Tropic Desert": {
   "override": true,
@@ -64,5 +66,15 @@
  },
  "Sante Adairius Rustic Ales|Chavez": {
   "slide": 5
+ },
+ "Alvarado Street Brewery|Single Cone": {
+  "file": "demo-photos/releases/alvarado-street-single-cone.jpg",
+  "permalink": "https://asb.beer/collections/latest-releases",
+  "site": "asb.beer"
+ },
+ "Alvarado Street Brewery|Biggie's Blueberry Brunch Bonanza": {
+  "file": "demo-photos/releases/alvarado-street-biggies-blueberry-brunch-bonanza.jpg",
+  "permalink": "https://asb.beer/collections/latest-releases",
+  "site": "asb.beer"
  }
 }
