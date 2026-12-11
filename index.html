@@ -96,8 +96,10 @@ h2.sec small{font:600 15px "Quicksand",sans-serif;color:var(--muted)}
 .pill.can{background:var(--can)}.pill.bottle{background:var(--bottle)}.pill.draft{background:var(--draft)}
 .card p{margin:0;font-size:15px}
 .card .photo{display:block;position:relative;margin:-16px -18px 4px;border-radius:12px 12px 0 0;overflow:hidden;background:#eee}
+.event .photo{display:block;position:relative;grid-column:1/-1;margin:2px -18px -16px;border-radius:0 0 12px 12px;overflow:hidden;background:#eee}
 .card .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.card .photo .credit{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
+.event .photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .photo .credit,.event .photo .credit{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .btn{display:inline-block;text-decoration:none;font:700 14px "Archivo",sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);cursor:pointer;background:#fff}
 .btn.buy{background:var(--ink);color:#fff}
@@ -499,9 +501,13 @@ function renderReleases() {
   return all;
 }
 
+// Event pictures (same as the Guild demo): the brewery's taproom picture (demo-photos/taprooms.json) first,
+// because event posts are often flyers; otherwise the picture from the event's own Instagram post
+const eventPhoto = e => handPhoto(S.taprooms && S.taprooms[e.brewery], e.brewery) || igPhoto(e.url, e.brewery);
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  return `<article class="event" data-brewery="${esc(e.brewery)}">
+  const pic = eventPhoto(e);
+  return `<article class="event${pic ? ' has-photo' : ''}" data-brewery="${esc(e.brewery)}">
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>
       <div class="who">${logo(S.brew(e.brewery), e.brewery, 28)}<span>${esc(e.brewery)}</span></div>
@@ -510,6 +516,7 @@ function eventCard(e) {
       ${e.description ? `<p>${esc(e.description)}</p>` : ''}
       <div class="actions">${link ? `<a class="btn ghost" href="${link}" target="_blank" rel="noopener">Event details</a>` : ''}${eventDir(e)}</div>
     </div>
+    ${pic}
   </article>`;
 }
 const stdRow = e => { const d = parseDate(e.date), link = url(e.url);
@@ -622,7 +629,7 @@ function setRegion(r, push) {
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
   const opt = p => fetch(p, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  [S.photos, S.releasePhotos] = await Promise.all([opt('demo-photos/index.json'), opt('demo-photos/releases.json')]);
+  [S.photos, S.releasePhotos, S.taprooms] = await Promise.all([opt('demo-photos/index.json'), opt('demo-photos/releases.json'), opt('demo-photos/taprooms.json')]);
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
   const d = parseDate(S.edition.date);
   const upd = e => { const u = e && e.updated && e.updated !== e.date && parseDate(e.updated); return u ? ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''; };
