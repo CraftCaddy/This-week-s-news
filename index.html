@@ -95,6 +95,9 @@ h2.sec small{font:600 15px "Quicksand",sans-serif;color:var(--muted)}
 .pill{font:700 12px "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#fff;background:var(--muted)}
 .pill.can{background:var(--can)}.pill.bottle{background:var(--bottle)}.pill.draft{background:var(--draft)}
 .card p{margin:0;font-size:15px}
+.card .photo{display:block;position:relative;margin:-16px -18px 4px;border-radius:12px 12px 0 0;overflow:hidden;background:#eee}
+.card .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .photo .credit{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .btn{display:inline-block;text-decoration:none;font:700 14px "Archivo",sans-serif;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);cursor:pointer;background:#fff}
 .btn.buy{background:var(--ink);color:#fff}
@@ -439,6 +442,17 @@ function renderGlance(rel, ev7, evAll) {
   ].map(([h, n, t, sub, i, c, go, f]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${f ? ` data-filter="${f}"` : ''} aria-label="${go}: ${t}, ${n} ${sub}"${c === 'on' ? ' aria-current="page"' : ''}>${i}<div class="h">${t}</div><div class="t"><b>${n}</b> ${sub}</div><div class="go" aria-hidden="true"><span>${go}</span><span class="arr"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>`).join('');
 }
 
+// Release pictures (same as the Guild demo): the brewery's own Instagram picture saved in demo-photos/ (index.json),
+// or a hand-picked one from demo-photos/releases.json ("slide": n, or "override": true with "file", or "file": null = no picture)
+const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
+const photoLink = (href, file, brewery, credit, label) => `<a class="photo" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${label} from ${esc(brewery)}"><img src="${esc(file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${credit ? `<span class="credit">Photo: ${esc(credit)}</span>` : ''}</a>`;
+const igPhoto = (u, brewery, slide) => { const c = igCode(u), f = c && S.photos && S.photos[slide > 1 ? c + '-' + slide : c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
+  return photoLink(u, f, brewery, h ? '@' + h : '', 'Instagram post'); };
+const handPhoto = (t, brewery) => { if (!t || !t.file) return ''; const h = String(t.instagram || '').replace(/^@/, '') || (igCode(t.permalink) && String((S.brew(brewery) || {}).instagram || '').replace(/^@/, ''));
+  return photoLink(t.permalink || '', t.file, brewery, h ? '@' + h : (t.site || ''), igCode(t.permalink) ? 'Instagram post' : 'Website'); };
+const releasePhoto = r => { const hand = S.releasePhotos && S.releasePhotos[r.brewery + '|' + r.beer];
+  return hand && hand.slide ? igPhoto(r.source_url, r.brewery, hand.slide) : hand && hand.override ? handPhoto(hand, r.brewery) : (igPhoto(r.source_url, r.brewery) || handPhoto(hand, r.brewery)); };
+
 function releaseCard(r) {
   const b = S.brew(r.brewery) || {};
   const site = url(b.website);
@@ -447,7 +461,8 @@ function releaseCard(r) {
   const buy = url(r.buy_url), src = url(r.source_url);
   const rd = parseDate(r.release_date);
   const where = [r.city || b.city, regionName(b.region)].filter(Boolean)[0];
-  return `<article class="card">
+  const pic = releasePhoto(r);
+  return `<article class="card${pic ? ' has-photo' : ''}">${pic}
     <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}${where ? `<span class="rg">${esc(String(where).replace(/\s*\(.*\)/, ''))}</span>` : ''}</div></div>
     <h3>${esc(r.beer)}</h3>
     <div class="meta">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${bits ? `<span>${bits}</span>` : ''}</div>
@@ -606,6 +621,8 @@ function setRegion(r, push) {
   $('#region').insertAdjacentHTML('beforeend', REGIONS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join(''));
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
+  const opt = p => fetch(p, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  [S.photos, S.releasePhotos] = await Promise.all([opt('demo-photos/index.json'), opt('demo-photos/releases.json')]);
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
   const d = parseDate(S.edition.date);
   const upd = e => { const u = e && e.updated && e.updated !== e.date && parseDate(e.updated); return u ? ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''; };
