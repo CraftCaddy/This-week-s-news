@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "releases": [
   {
    "brewery": "Sante Adairius Rustic Ales",
@@ -56,6 +56,17 @@
    "release_date": "2026-12-11",
    "buy_url": "https://ghosttownbrewing.com/shop",
    "source_url": "https://www.instagram.com/p/Dgx-0GJkaWk/"
+  },
+  {
+   "brewery": "Humble Sea Brewing",
+   "beer": "Bruno Gnars",
+   "style": "West Coast Pale Ale",
+   "abv": "5.6",
+   "format": "",
+   "description": "A West Coast pale ale hopped with Strata and Amarillo; released Dec 11 at the taprooms and online for California shipping.",
+   "release_date": "2026-12-11",
+   "buy_url": "https://humblesea.com/collections/beer",
+   "source_url": "https://www.instagram.com/p/Dg0UAmiydmh/"
   },
   {
    "brewery": "Cooperage Brewing Co.",
@@ -256,6 +267,83 @@
    "source_url": "https://www.instagram.com/p/DgyCU0atydS/"
   },
   {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Scythe",
+   "style": "West Coast IPA",
+   "abv": "6.9",
+   "format": "",
+   "description": "A West Coast IPA with Citra, Mosaic and Strata, with strawberry, kiwi and blood orange notes; poured at both Oakland tasting rooms from Dec 11.",
+   "release_date": "2026-12-11",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg0VXqHjMz9/"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Dissident",
+   "style": "Hazy IPA",
+   "abv": "6.8",
+   "format": "",
+   "description": "A hazy IPA hopped with Citra and Krush, showing clementine, mango and guava; released Dec 11 at both Oakland tasting rooms.",
+   "release_date": "2026-12-11",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg0VXqHjMz9/"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Final Rites",
+   "style": "Rye Ale",
+   "abv": "6.9",
+   "format": "",
+   "description": "A malty, citrusy rye ale hopped only with Centennial, with lemon, orange zest and rye spice; released Dec 11.",
+   "release_date": "2026-12-11",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg0VXqHjMz9/"
+  },
+  {
+   "brewery": "Tenma Beer Project",
+   "beer": "Purveyor of the Party",
+   "style": "Italian-style Pilsner",
+   "abv": "4.6",
+   "format": "Can",
+   "description": "An Italian-style pilsner hopped throughout with Oregon-grown Sterling, back for the first time in almost two years; on draft and in 4-packs at the Oakland taproom.",
+   "release_date": "2026-12-11",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg0iX0VFW_a/"
+  },
+  {
+   "brewery": "Fieldwork Brewing",
+   "beer": "Dead Man's Town",
+   "style": "Imperial Stout",
+   "abv": "9.0",
+   "format": "",
+   "description": "An imperial stout with no adjuncts, built on roasted malt and oats for espresso, burnt caramel and a hint of smoke.",
+   "release_date": "2026-12-11",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/Dg0dBCNBTyS/"
+  },
+  {
+   "brewery": "Alameda Brewing Co.",
+   "beer": "Barrel-Aged Behemoth",
+   "style": "Barrel-Aged Imperial Pastry Stout",
+   "abv": "13.3",
+   "format": "",
+   "description": "A limited imperial pastry stout aged six months in Gold Bar whiskey barrels, with chocolate, vanilla, coconut and oak notes.",
+   "release_date": "2026-12-11",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg0iW89HOUv/"
+  },
+  {
+   "brewery": "Danville Brewing Co.",
+   "beer": "Beercan Beach",
+   "style": "West Coast IPA",
+   "abv": "6.9",
+   "format": "Can",
+   "description": "A West Coast IPA with Krush, Nelson Sauvin and Citra hops for tropical fruit, white grape and citrus; on draft and in cans at the Danville taproom.",
+   "release_date": "2026-12-11",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg0j7Rvhjm3/"
+  },
+  {
    "brewery": "Tenma Beer Project",
    "beer": "Synthetic Awakening",
    "style": "West Coast IPA",
@@ -389,156 +477,6 @@
   }
  ],
  "events": [
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "Speed Dating",
-   "date": "2026-12-11",
-   "time": "6:30–9:30 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "A speed dating night for Bay Area singles.",
-   "url": "https://www.alamedabrewing.co/events/speed-dating-alameda-brewing-dec-11th"
-  },
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "Next Stop Comedy",
-   "date": "2026-12-11",
-   "time": "7–9 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "A comedy show at the brewery.",
-   "url": "https://www.alamedabrewing.co/events/next-stop-comedy-alameda-brewing-dec-11th"
-  },
-  {
-   "brewery": "Gilman Brewing Co.",
-   "title": "Winter Wonder Market",
-   "date": "2026-12-11",
-   "time": "5:00–9:00pm",
-   "location": "Gilman Brewing, 912 Gilman St, Berkeley",
-   "location_names": [
-    "Berkeley brewery & taproom"
-   ],
-   "description": "A free winter market with 20+ local artists, live music and block printing, benefiting Centro Legal de La Raza.",
-   "url": "https://gilmanbrew.com/event/winter-wonder-market-2026-12-11/"
-  },
-  {
-   "brewery": "Steel Bonnet Brewing Co.",
-   "title": "Brit Pub Night feat. This Close",
-   "date": "2026-12-11",
-   "time": "6:00-8:00 pm",
-   "location": "Steel Bonnet taproom, Scotts Valley",
-   "description": "An Americana roots-rock trio plays alongside British pub food.",
-   "url": "https://www.steelbon.net/events/2025/1/10/this-close"
-  },
-  {
-   "brewery": "Temescal Brewing",
-   "title": "Mercadito's Emo Night Market",
-   "date": "2026-12-11",
-   "time": "4:00 PM",
-   "location": "Temescal Brewing, Oakland",
-   "description": "An emo-themed market from CG Mercadito.",
-   "url": "https://www.instagram.com/p/DgawrnVPSpL/"
-  },
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Live music: Pattie Gilbert & Good Company Trio",
-   "date": "2026-12-11",
-   "time": "5:30–7:30 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Live music in the taproom.",
-   "url": "https://www.discretionbrewing.com/events/"
-  },
-  {
-   "brewery": "Fox Tale Fermentation Project",
-   "title": "Local Artists Art Night",
-   "date": "2026-12-11",
-   "time": "",
-   "location": "Fox Tale Fermentation Project, San Jose",
-   "description": "Meet Bay Area artists and buy their work at the taproom.",
-   "url": "https://www.instagram.com/p/Dgiq_vBEkVM/"
-  },
-  {
-   "brewery": "Original Pattern Brewing",
-   "title": "Beer Tasting: San Jose",
-   "date": "2026-12-11",
-   "time": "4–7 pm",
-   "location": "Total Wine & More Almaden Ranch, San Jose",
-   "description": "Original Pattern beers to taste, with a member of the brewery team on hand.",
-   "url": "https://www.originalpatternbeer.com/off-site-events/total-wine-more-almaden-ranch"
-  },
-  {
-   "brewery": "Original Pattern Brewing",
-   "title": "OP on Tap: The Nosh Box",
-   "date": "2026-12-11",
-   "time": "6–9 pm",
-   "location": "The Nosh Box, 1116 Folsom St, San Francisco",
-   "description": "Original Pattern beers on tap, with a member of the brewery team on hand.",
-   "url": "https://www.originalpatternbeer.com/off-site-events/boxlatke-party-dpl33"
-  },
-  {
-   "brewery": "Fruition Brewing",
-   "title": "Holiday Toy Drive with KSBW & The Salvation Army",
-   "date": "2026-12-11",
-   "time": "12–8 pm",
-   "location": "Fruition Brewing, Watsonville",
-   "description": "A holiday toy drive with KSBW and The Salvation Army.",
-   "url": "https://www.fruitionbrewing.com/calendar/2026/12/11/holiday-toy-drive-w-ksbw-amp-the-salvation-army"
-  },
-  {
-   "brewery": "Faction Brewing",
-   "title": "Pasko Night Market",
-   "date": "2026-12-11",
-   "time": "5–9 pm",
-   "location": "Faction Brewing, Alameda",
-   "description": "A Filipino holiday market and concert presented by Malaya; market entry is free, concert tickets sold separately.",
-   "url": "https://www.instagram.com/p/DgtYj9jm58o/"
-  },
-  {
-   "brewery": "Devil's Canyon Brewing Co.",
-   "title": "Holiday Hootenanny",
-   "date": "2026-12-11",
-   "time": "4–10 pm",
-   "location": "Devil's Canyon Brewing, San Carlos",
-   "description": "An all-ages holiday music night with two stages, live bands, food trucks and a visit from Santa; free admission.",
-   "url": "https://www.instagram.com/p/Dgf1I7jtIA1/"
-  },
-  {
-   "brewery": "Morgan Territory Brewing",
-   "title": "Live music: Serrano Kix",
-   "date": "2026-12-11",
-   "time": "5–8 pm",
-   "location": "Morgan Territory Brewing, Tracy",
-   "location_names": [
-    "Tracy brewery"
-   ],
-   "description": "Live music at the Tracy tasting room, with a food truck on site.",
-   "url": "https://www.instagram.com/p/Dgs2G5Ln6nq/"
-  },
-  {
-   "brewery": "Sugoi Brewing Co.",
-   "title": "Secret Sugoi: Sugoi Station sneak peek",
-   "date": "2026-12-11",
-   "time": "6:30 pm",
-   "location": "San Francisco (pop-up near 16th St BART)",
-   "description": "A ticketed preview dinner, limited to 40 guests, for the upcoming Sugoi Station izakaya.",
-   "url": "https://www.instagram.com/reel/DgsgAe6iBWf/"
-  },
-  {
-   "brewery": "Otherwise Brewing",
-   "title": "Holiday Craft Tamales pop-up",
-   "date": "2026-12-11",
-   "time": "after 5 pm",
-   "location": "Otherwise Brewing taproom parklet, 1402 Grant Ave, San Francisco (North Beach)",
-   "description": "Chef Wilder serves gluten-free holiday tamales, including new flavors, until sold out.",
-   "url": "https://www.instagram.com/p/Dgvg5lvJhsb/"
-  },
-  {
-   "brewery": "Altamont Beer Works",
-   "title": "Taproom release day",
-   "date": "2026-12-11",
-   "time": "",
-   "location": "Altamont Beer Works, Livermore",
-   "description": "New beer released at the taproom.",
-   "url": "https://www.instagram.com/p/DgxuHpamAzj/"
-  },
   {
    "brewery": "Alameda Brewing Co.",
    "title": "Mahjong Social",
@@ -760,6 +698,15 @@
    "location": "Otherwise Brewing taproom parklet, 1402 Grant Ave, San Francisco (North Beach)",
    "description": "Chef Wilder serves gluten-free holiday tamales, including new flavors, until sold out.",
    "url": "https://www.instagram.com/p/Dgvg5lvJhsb/"
+  },
+  {
+   "brewery": "Rockaway Beach Brewery",
+   "title": "Live music: Midnight Mixtape",
+   "date": "2026-12-12",
+   "time": "3:30 pm",
+   "location": "Rockaway Beach Brewery, 4627 Highway 1, Pacifica",
+   "description": "The band Midnight Mixtape plays live at the Pacifica brewery.",
+   "url": "https://www.instagram.com/reel/Dg0sgHqxe40/"
   },
   {
    "brewery": "Discretion Brewing",
@@ -1763,6 +1710,15 @@
    "location": "Shapeshifters Cinema, 567 5th St, Oakland",
    "description": "A $15 film screening, with a discount for members.",
    "url": "https://shapeshifterscinema.com/"
+  },
+  {
+   "brewery": "Faction Brewing",
+   "title": "Alameda's Angels drag show",
+   "date": "2027-01-08",
+   "time": "",
+   "location": "Faction Brewing, Alameda",
+   "description": "The Alameda's Angels drag queens return to Faction for a ticketed show to start the new year.",
+   "url": "https://www.instagram.com/p/Dg02rpiDeZt/"
   },
   {
    "brewery": "Discretion Brewing",
