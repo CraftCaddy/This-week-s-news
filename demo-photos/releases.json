@@ -76,5 +76,10 @@
   "file": "demo-photos/releases/alvarado-street-biggies-blueberry-brunch-bonanza.jpg",
   "permalink": "https://asb.beer/collections/latest-releases",
   "site": "asb.beer"
+ },
+ "Morgan Territory Brewing|Tipping Point": {
+  "override": true,
+  "file": null,
+  "note": "12 Days of Brewmas specials flyer, no beer shown"
  }
 }
