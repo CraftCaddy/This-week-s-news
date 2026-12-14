@@ -113,72 +113,6 @@
    "status": "published"
   },
   {
-   "brewery": "Discretion Brewing",
-   "title": "Jazz On Tap",
-   "date": "2026-12-13",
-   "time": "3:00–5:00pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Jazz standards from the Great American Songbook.",
-   "url": "https://www.discretionbrewing.com/events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "East Brother Beer",
-   "title": "Marin Dad Beer Launch Party",
-   "date": "2026-12-13",
-   "time": "1 - 4 pm",
-   "location": "Tam Tavern, Mill Valley",
-   "description": "A family-friendly launch for the new Marin Dad Cream Ale, highlighting Marin Foster Care.",
-   "url": "https://www.eventbrite.com/e/marin-dad-beer-launch-party-tickets-2004818328589",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Mill Valley (Tam Tavern)"
-   ]
-  },
-  {
-   "brewery": "San Francisco Brewing Co.",
-   "title": "49ers Watch Party",
-   "date": "2026-12-13",
-   "time": "1:30–5:00pm",
-   "location": "San Francisco Brewing Co., Ghirardelli Square",
-   "description": "The 49ers game with the sound on.",
-   "url": "https://ghirardelli.sfbrewingco.com/events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Ghirardelli Square"
-   ]
-  },
-  {
-   "brewery": "Shapeshifters Cinema & Brewery",
-   "title": "Improv, Theater Games, and the Animated Self workshop",
-   "date": "2026-12-13",
-   "time": "12:00–4:00pm",
-   "location": "Shapeshifters Cinema & Brewery, Oakland",
-   "description": "A no-tech acting and improv workshop with Jeremy Rourke; $65.",
-   "url": "https://buytickets.at/shapeshifterscinema/2538715",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Steel Bonnet Brewing Co.",
-   "title": "\"Tails on Tap\" Paint Your Pet",
-   "date": "2026-12-13",
-   "time": "1:00-4:00 pm",
-   "location": "Steel Bonnet taproom, Scotts Valley",
-   "description": "A ticketed pet-portrait painting class that includes supplies and a first beer.",
-   "url": "https://www.steelbon.net/events/2025/8/27/yappy-hour-paint-your-pet-night-w-suzy-rad",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
    "brewery": "Del Cielo Brewing",
    "title": "Holiday Movie Trivia Night",
    "date": "2026-12-15",
@@ -724,18 +658,6 @@
    "status": "published"
   },
   {
-   "brewery": "Faction Brewing",
-   "title": "Holidays at the Rope",
-   "date": "2026-12-13",
-   "time": "2 - 6 pm",
-   "location": "Faction Brewing, Alameda",
-   "description": "The year's last Rope Droppers market for Disney fans; VIP hour 2 to 3, free entry 3 to 6.",
-   "url": "https://www.instagram.com/reel/DgD5F_9h3PT/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
    "brewery": "Parliament Brewing Co.",
    "title": "Marvel Cinematic Universe Trivia",
    "date": "2026-12-15",
@@ -1220,30 +1142,6 @@
    "source_url": "https://www.instagram.com/reel/DggoqwqBGu9/",
    "found": "2026-12-04",
    "status": "published"
-  },
-  {
-   "type": "event",
-   "brewery": "Otherwise Brewing",
-   "title": "Marissa McLain Jazz",
-   "date": "2026-12-13",
-   "time": "6:00–8:00 PM",
-   "location": "Otherwise Brewing, North Beach, SF",
-   "description": "Live jazz in the taproom.",
-   "url": "https://www.instagram.com/p/Dgad0LOIo5n/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Original Pattern Brewing",
-   "title": "Customer Appreciation Holiday Party",
-   "date": "2026-12-13",
-   "time": "2:00 PM",
-   "location": "Original Pattern Brewing, Oakland",
-   "description": "Holiday party with Christmas music and snacks; ugly sweaters and pajamas encouraged.",
-   "url": "https://www.instagram.com/reel/Dga0KsZB4a3/",
-   "found": "2026-12-04",
-   "status": "candidate"
   },
   {
    "type": "event",
@@ -1870,30 +1768,6 @@
   {
    "type": "event",
    "brewery": "Alameda Brewing Co.",
-   "title": "Gameday: Raiders vs Chargers",
-   "date": "2026-12-13",
-   "time": "1:05 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Watch the game at the taproom.",
-   "url": "https://www.alamedabrewing.co/events/lv-gameday-raiders-vs-chargers-jan-3rd",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Alameda Brewing Co.",
-   "title": "SF Gameday: 49ers vs Rams",
-   "date": "2026-12-13",
-   "time": "1:25 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Watch the game at the taproom.",
-   "url": "https://www.alamedabrewing.co/events/sf-gameday-49ers-vs-rams-dec-13th",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Alameda Brewing Co.",
    "title": "SF Gameday: 49ers vs Chargers",
    "date": "2026-12-17",
    "time": "5:15 pm",
@@ -2064,18 +1938,6 @@
   },
   {
    "type": "event",
-   "brewery": "Woodhouse Blending & Brewing",
-   "title": "Holiday Market x Wine Down",
-   "date": "2026-12-13",
-   "time": "4–7 pm",
-   "location": "Woodhouse, Santa Cruz",
-   "description": "Local vendors, wine tasting, a special food menu and live jazz; $20 tickets at the door only.",
-   "url": "https://www.instagram.com/p/Dgng_l8mAgU/",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
    "brewery": "Del Cielo Brewing",
    "title": "Trivia Night",
    "date": "2026-12-22",
@@ -2103,21 +1965,6 @@
    "status": "candidate",
    "location_names": [
     "Martinez",
-    "Livermore"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Del Cielo Brewing",
-   "title": "Family Bingo",
-   "date": "2026-12-13",
-   "time": "6–9 pm",
-   "location": "Del Cielo Livermore",
-   "description": "A family bingo night.",
-   "url": "https://www.delcielobrewing.com/livermore-events/family-bingo-dec13",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
     "Livermore"
    ]
   },
@@ -2412,21 +2259,6 @@
    ],
    "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
    "url": "https://www.instagram.com/p/DgisH58jUO4/",
-   "found": "2026-12-09",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Del Cielo Brewing",
-   "title": "49ers vs. Rams watch party",
-   "date": "2026-12-13",
-   "time": "1:25 pm",
-   "location": "Del Cielo Martinez",
-   "location_names": [
-    "Martinez"
-   ],
-   "description": "The 49ers game on the taproom screens.",
-   "url": "https://www.instagram.com/p/DgpwaOsD4na/",
    "found": "2026-12-09",
    "status": "candidate"
   },
@@ -3175,18 +3007,6 @@
    "source_url": "https://www.instagram.com/p/Dg3sQsJmP8k/",
    "found": "2026-12-13",
    "status": "published"
-  },
-  {
-   "type": "event",
-   "brewery": "Rockaway Beach Brewery",
-   "title": "49ers vs. Rams watch party",
-   "date": "2026-12-13",
-   "time": "1:25 pm",
-   "location": "Rockaway Beach Brewery, Pacifica",
-   "description": "The 49ers–Rams game on the big screens with beer and food.",
-   "url": "https://www.instagram.com/p/Dg33oSPxtq_/",
-   "found": "2026-12-13",
-   "status": "candidate"
   },
   {
    "type": "event",
