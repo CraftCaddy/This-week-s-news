@@ -16,8 +16,9 @@
  "Other Brother Beer Co.|Pycno Pils": {
   "override": true,
   "file": "demo-photos/releases/other-brother-pycno-pils.jpg",
-  "permalink": "https://www.instagram.com/p/DggOA2IveZA/",
-  "note": "picture supplied by Tony"
+  "permalink": "https://www.totalwine.com/search/all?text=Pycno%20Pils",
+  "site": "Total Wine & More",
+  "note": "picture supplied by Tony from Total Wine & More"
  },
  "Parliament Brewing Co.|Kaleidoscope": {
   "override": true,
@@ -54,8 +55,9 @@
  "Other Brother Beer Co.|Tropic Desert": {
   "override": true,
   "file": "demo-photos/releases/other-brother-tropic-desert.jpg",
-  "permalink": "https://www.instagram.com/reel/DgvYyeMvdBn/",
-  "note": "picture supplied by Tony"
+  "permalink": "https://www.totalwine.com/search/all?text=Tropic%20Desert",
+  "site": "Total Wine & More",
+  "note": "picture supplied by Tony from Total Wine & More"
  },
  "Sante Adairius Rustic Ales|831": {
   "slide": 2
@@ -82,19 +84,22 @@
  "Morgan Territory Brewing|Tipping Point": {
   "override": true,
   "file": "demo-photos/releases/morgan-territory-tipping-point.jpg",
-  "permalink": "https://www.instagram.com/p/Dg3sQsJmP8k/",
-  "note": "picture supplied by Tony"
+  "permalink": "https://www.totalwine.com/search/all?text=Tipping%20Point",
+  "site": "Total Wine & More",
+  "note": "picture supplied by Tony from Total Wine & More"
  },
  "East Brother Beer|Marin Dad Cream Ale": {
   "override": true,
   "file": "demo-photos/releases/east-brother-marin-dad-cream-ale.jpg",
-  "permalink": "https://www.eastbrotherbeer.com/blog-1/2026/11/23/marin-dad-cream-ale-made-for-an-afternoon-together",
-  "note": "picture supplied by Tony"
+  "permalink": "https://www.totalwine.com/search/all?text=Marin%20Dad%20Cream%20Ale",
+  "site": "Total Wine & More",
+  "note": "picture supplied by Tony from Total Wine & More"
  },
  "Alvarado Street Brewery|Infinite Abundance": {
   "override": true,
   "file": "demo-photos/releases/alvarado-street-infinite-abundance.jpg",
-  "permalink": "https://asb.beer/collections/latest-releases",
-  "note": "picture supplied by Tony"
+  "permalink": "https://www.totalwine.com/search/all?text=Infinite%20Abundance",
+  "site": "Total Wine & More",
+  "note": "picture supplied by Tony from Total Wine & More"
  }
 }
