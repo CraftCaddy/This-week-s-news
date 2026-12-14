@@ -15,8 +15,9 @@
  },
  "Other Brother Beer Co.|Pycno Pils": {
   "override": true,
-  "file": null,
-  "note": "Instagram picture shows something else"
+  "file": "demo-photos/releases/other-brother-pycno-pils.jpg",
+  "permalink": "https://www.instagram.com/p/DggOA2IveZA/",
+  "note": "picture supplied by Tony"
  },
  "Parliament Brewing Co.|Kaleidoscope": {
   "override": true,
@@ -52,8 +53,9 @@
  },
  "Other Brother Beer Co.|Tropic Desert": {
   "override": true,
-  "file": null,
-  "note": "a person in sand dunes, no beer"
+  "file": "demo-photos/releases/other-brother-tropic-desert.jpg",
+  "permalink": "https://www.instagram.com/reel/DgvYyeMvdBn/",
+  "note": "picture supplied by Tony"
  },
  "Sante Adairius Rustic Ales|831": {
   "slide": 2
@@ -79,7 +81,20 @@
  },
  "Morgan Territory Brewing|Tipping Point": {
   "override": true,
-  "file": null,
-  "note": "12 Days of Brewmas specials flyer, no beer shown"
+  "file": "demo-photos/releases/morgan-territory-tipping-point.jpg",
+  "permalink": "https://www.instagram.com/p/Dg3sQsJmP8k/",
+  "note": "picture supplied by Tony"
+ },
+ "East Brother Beer|Marin Dad Cream Ale": {
+  "override": true,
+  "file": "demo-photos/releases/east-brother-marin-dad-cream-ale.jpg",
+  "permalink": "https://www.eastbrotherbeer.com/blog-1/2026/11/23/marin-dad-cream-ale-made-for-an-afternoon-together",
+  "note": "picture supplied by Tony"
+ },
+ "Alvarado Street Brewery|Infinite Abundance": {
+  "override": true,
+  "file": "demo-photos/releases/alvarado-street-infinite-abundance.jpg",
+  "permalink": "https://asb.beer/collections/latest-releases",
+  "note": "picture supplied by Tony"
  }
 }
