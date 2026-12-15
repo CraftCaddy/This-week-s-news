@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "releases": [
   {
    "brewery": "Sante Adairius Rustic Ales",
@@ -146,6 +146,17 @@
    "source_url": "https://www.devilscanyon.com"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "beer": "Fresh Gnar",
+   "style": "Hazy IPA",
+   "abv": "6.8",
+   "format": "",
+   "description": "A hazy IPA released on Wednesday at the Martinez taproom.",
+   "release_date": "2026-12-16",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg7x_UtjzhW/"
+  },
+  {
    "brewery": "Morgan Territory Brewing",
    "beer": "Tipping Point",
    "style": "Spruce Tip Imperial Pilsner",
@@ -155,6 +166,39 @@
    "release_date": "2026-12-15",
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/Dg3sQsJmP8k/"
+  },
+  {
+   "brewery": "Wondrous Brewing",
+   "beer": "Double Dome",
+   "style": "Munich Dunkel",
+   "abv": "5.5",
+   "format": "",
+   "description": "A new Munich-style dark lager with bready, toasty malt and hints of caramel and toffee, the brewery's first dunkel.",
+   "release_date": "2026-12-15",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg8Fm7lE2nC/"
+  },
+  {
+   "brewery": "Laughing Monk Brewing",
+   "beer": "Brother Bane",
+   "style": "Hazy IPA",
+   "abv": "6.8",
+   "format": "",
+   "description": "A returning hazy IPA hopped with Idaho 7 and Mosaic, with tropical and citrus notes over a resinous backbone.",
+   "release_date": "2026-12-14",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg8i6Hvo5F8/"
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
+   "beer": "Capital Letters",
+   "style": "West Coast IPA",
+   "abv": "6.8",
+   "format": "Draft",
+   "description": "A West Coast IPA with Nelson, Citra and Riwaka hops, back on tap at the taproom only, with tangerine and pine notes and a dry, bitter finish.",
+   "release_date": "2026-12-14",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg8T9EAkqgM/"
   },
   {
    "brewery": "East Brother Beer",
@@ -507,45 +551,20 @@
    "release_date": "2026-12-08",
    "buy_url": "",
    "source_url": "https://www.instagram.com/reel/Dgs0ALkPvHL/"
+  },
+  {
+   "brewery": "Otherwise Brewing",
+   "beer": "Holla Bay Winter Ale",
+   "style": "Winter Ale",
+   "abv": "7.3",
+   "format": "Can",
+   "description": "A gluten-free winter ale returns, malty with caramel sweetness and a touch of spice; cans arrive at the taproom this week.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg8p1yGvuCP/"
   }
  ],
  "events": [
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Keg of Honor Monday",
-   "date": "2026-12-14",
-   "time": "",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "$6 pours from a selected keg all day.",
-   "url": "https://www.discretionbrewing.com/events/"
-  },
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Movie Monday",
-   "date": "2026-12-14",
-   "time": "5:45 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "A movie screening at the taproom.",
-   "url": "https://www.discretionbrewing.com/events/"
-  },
-  {
-   "brewery": "Original Pattern Brewing",
-   "title": "Beer Tasting: Oakland",
-   "date": "2026-12-14",
-   "time": "4–7 pm",
-   "location": "Whole Foods, 230 Bay Place, Oakland",
-   "description": "Original Pattern beers to taste, with a member of the brewery team on hand.",
-   "url": "https://www.originalpatternbeer.com/off-site-events/tastingdrew-c2sar-jptjw-2p7dk"
-  },
-  {
-   "brewery": "Tenma Beer Project",
-   "title": "Trivia Night with Sam",
-   "date": "2026-12-14",
-   "time": "6:30 pm",
-   "location": "Tenma Beer Project, Oakland",
-   "description": "Trivia in the taproom.",
-   "url": "https://tenmabeer.com/events/"
-  },
   {
    "brewery": "Del Cielo Brewing",
    "title": "Holiday Movie Trivia Night",
@@ -680,6 +699,36 @@
    "url": "https://www.instagram.com/p/Dg3J1swzPwI/"
   },
   {
+   "brewery": "Temescal Brewing",
+   "title": "Trivia Night",
+   "date": "2026-12-16",
+   "time": "7 pm",
+   "location": "Temescal Brewing, Oakland",
+   "description": "Weekly trivia at the taproom, with the JustEatz food truck on site.",
+   "url": "https://www.instagram.com/reel/Dg8btd4g6AD/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "Warriors vs. Pacers watch party",
+   "date": "2026-12-16",
+   "time": "4 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "The Warriors game on the screens at the Martinez taproom, with a wings special.",
+   "url": "https://www.instagram.com/p/Dg7x_UtjzhW/"
+  },
+  {
+   "brewery": "Sonoma Springs Brewing Co.",
+   "title": "Bingo Night",
+   "date": "2026-12-16",
+   "time": "",
+   "location": "Sonoma Springs Brewing, Sonoma",
+   "description": "Bingo night at the taproom.",
+   "url": "https://www.instagram.com/p/Dg9GaiyBmbQ/"
+  },
+  {
    "brewery": "CUVER Belgian Brewers",
    "title": "CUVER Chess Club",
    "date": "2026-12-17",
@@ -798,6 +847,18 @@
    "location": "Temescal Brewing, 4115 Telegraph Ave, Oakland",
    "description": "DJs spinning MF DOOM and boom bap the night before the Avengers: Doomsday premiere, with $1 off lager pints.",
    "url": "https://www.instagram.com/p/Dg2IlJmADVF/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "49ers vs. Chargers watch party",
+   "date": "2026-12-17",
+   "time": "5:15 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "Thursday night football on the screens at the Martinez taproom.",
+   "url": "https://www.instagram.com/p/Dg7x_UtjzhW/"
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
@@ -1065,6 +1126,24 @@
    "url": "https://www.instagram.com/p/Dg3Vn3_hNG_/"
   },
   {
+   "brewery": "Sonoma Springs Brewing Co.",
+   "title": "Live music: Charlotte Dickson",
+   "date": "2026-12-19",
+   "time": "",
+   "location": "Sonoma Springs Brewing, Sonoma",
+   "description": "Live music at the taproom, with food from Chef Gissella.",
+   "url": "https://www.instagram.com/p/Dg9GaiyBmbQ/"
+  },
+  {
+   "brewery": "Kelly Brewing Co.",
+   "title": "Sippin' with Santa",
+   "date": "2026-12-19",
+   "time": "",
+   "location": "Kelly Brewing, Morgan Hill",
+   "description": "A holiday visit from Santa at the brewery.",
+   "url": "https://www.instagram.com/p/Dg8MFT0BPZn/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: The Jenny O'Leary Quartet",
    "date": "2026-12-20",
@@ -1217,6 +1296,15 @@
    "location": "Morgan Territory Brewing",
    "description": "Holiday-themed trivia with $6 select pints, part of the brewery's 12 Days of Brewmas.",
    "url": "https://www.instagram.com/p/Dg3sQsJmP8k/"
+  },
+  {
+   "brewery": "Beach Chalet",
+   "title": "Christmas Eve prix fixe dinner",
+   "date": "2026-12-24",
+   "time": "4–8 pm",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "A three-course holiday dinner with live jazz; reservations taken online.",
+   "url": "https://www.instagram.com/reel/Dg9CLjuhilZ/"
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -1494,6 +1582,15 @@
    "location": "Parliament Brewing, Rohnert Park",
    "description": "Cheesesteak vendors compete for Sonoma County's best, with live music, artisan vendors and a collaboration beer.",
    "url": "https://www.instagram.com/reel/DgyNcKFy3EK/"
+  },
+  {
+   "brewery": "CUVER Belgian Brewers",
+   "title": "4th Annual Holiday Market",
+   "date": "2027-12-11",
+   "time": "",
+   "location": "CUVER Belgian Brewers",
+   "description": "The brewery's yearly holiday market with local makers and food vendors.",
+   "url": "https://www.instagram.com/p/Dg8h-vPEyhW/"
   }
  ]
 }
