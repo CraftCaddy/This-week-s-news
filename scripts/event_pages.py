@@ -1,4 +1,4 @@
-"""Craft Caddy pages for Google: event pages, sitemap, and this week's listings written into the homepage.
+"""Craft Caddy pages for Google: event pages, browse pages (scripts/seo_pages.py), sitemap, and this week's listings written into the homepage.
 
 Builds one page per event (events/<slug>/index.html) and a sitemap.xml, so Google can show
 Craft Caddy's events in its event search results. Runs during every publish (see
@@ -252,7 +252,7 @@ def page(e, brew, state):
 <article class="card">
   <div class="date"><div class="mo">{MONTHS[d.month - 1]}</div><div class="d">{d.day}</div><div class="dow">{d.strftime('%a')}</div></div>
   <div>
-    <div class="who"><img src="{esc(logo_src)}" alt=""><span>{esc(brewery)}</span></div>
+    <div class="who"><img src="{esc(logo_src)}" alt=""><span><a href="../../breweries/{slugify(brewery)}/" style="text-decoration:none">{esc(brewery)}</a></span></div>
     <h1>{esc(title)}</h1>
     <p class="where">{esc(when)}{(' · ' + esc(where_line)) if where_line else ''}</p>
     <p>{esc(desc)}</p>
@@ -302,11 +302,18 @@ def main():
             if 'application/ld+json' not in open(os.path.join(OUT, k, "index.html"), encoding="utf-8").read():
                 counts["no_code"] = counts.get("no_code", 0) + 1
 
+    latest_ed = json.load(open(eds[-1]["file"], encoding="utf-8"))
+    browse_paths, cities = [], []
     try:
-        prerender_home(json.load(open(eds[-1]["file"], encoding="utf-8")), breweries)
+        import seo_pages  # this weekend, region, city and brewery pages
+        browse_paths, cities = seo_pages.build(latest_ed, breweries)
+    except Exception as ex:  # never stop the event pages because of the browse pages
+        print(f"Browse pages skipped: {ex}")
+    try:
+        prerender_home(latest_ed, breweries, cities)
     except Exception as ex:  # never stop the event pages because of the homepage
         print(f"Homepage listings skipped: {ex}")
-    urls = [(SITE, TODAY.isoformat())] + [(f"{SITE}{OUT}/{k}/", TODAY.isoformat()) for k in sorted(upcoming)]
+    urls = [(SITE, TODAY.isoformat())] + [(SITE + p, TODAY.isoformat()) for p in browse_paths] + [(f"{SITE}{OUT}/{k}/", TODAY.isoformat()) for k in sorted(upcoming)]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, lm in urls:
@@ -330,7 +337,7 @@ def _abv(r):
     return (a if "%" in a else a + "% ABV") if a else ""
 
 
-def prerender_home(latest_edition, breweries):
+def prerender_home(latest_edition, breweries, cities=()):
     """Fills the <!--prerender:...--> markers in index.html with plain versions of the release and
     event cards. The page's script replaces them with the full cards as soon as it loads."""
     if not os.path.exists("index.html"):
@@ -361,6 +368,9 @@ def prerender_home(latest_edition, breweries):
         ev.append(f'<article class="event"><div class="date"><div class="mo">{MONTHS[d.month - 1]}</div><div class="d">{d.day}</div>'
                   f'<div class="dow">{d.strftime("%a")}</div></div><div><div class="who"><span>{esc(e.get("brewery"))}</span></div>'
                   f'<h4><a class="evpage" href="events/{esc(event_slug(e))}/">{esc(e.get("title"))}</a></h4>{where_html}{desc}</div></article>')
+    if cities:
+        import seo_pages
+        s = s.replace("<!--prerender:browse-->", '<div class="wrap">' + seo_pages.browse_block("", cities) + "</div>", 1)
     s = s.replace("<!--prerender:releases-->", "".join(rel), 1)
     s = s.replace("<!--prerender:events-->", '<div class="events">' + "".join(ev) + "</div>" if ev else "", 1)
     open("index.html", "w", encoding="utf-8").write(s)
