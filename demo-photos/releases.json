@@ -101,5 +101,10 @@
   "permalink": "https://www.totalwine.com/search/all?text=Infinite%20Abundance",
   "site": "Total Wine & More",
   "note": "picture supplied by Tony from Total Wine & More"
+ },
+ "Del Cielo Brewing|Fresh Gnar": {
+  "override": true,
+  "file": null,
+  "note": "weekly events flyers, no beer shown"
  }
 }
