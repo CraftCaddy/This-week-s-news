@@ -104,7 +104,9 @@
  },
  "Del Cielo Brewing|Fresh Gnar": {
   "override": true,
-  "file": null,
-  "note": "weekly events flyers, no beer shown"
+  "file": "demo-photos/releases/del-cielo-fresh-gnar.jpg",
+  "permalink": "https://untappd.com/b/del-cielo-brewing-co-fresh-gnar/6038540",
+  "site": "Untappd",
+  "note": "Untappd label, last resort"
  }
 }
