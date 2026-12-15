@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Craft Caddy: This Week's News</title>
-<meta name="description" content="New releases, buy-direct links and taproom events from Bay Area craft breweries, updated every morning.">
-<meta property="og:title" content="Craft Caddy: This Week's News">
-<meta property="og:description" content="New releases, buy-direct links and taproom events from Bay Area craft breweries, updated every morning.">
+<title>Bay Area Craft Beer Events &amp; New Releases This Week | Craft Caddy</title>
+<link rel="canonical" href="https://craftcaddy.github.io/This-week-s-news/">
+<meta name="description" content="Bay Area craft brewery events this weekend, new beer releases and where to buy them direct from the brewery. Updated every morning.">
+<meta property="og:title" content="Bay Area Craft Beer Events &amp; New Releases This Week | Craft Caddy">
+<meta property="og:description" content="Bay Area craft brewery events this weekend, new beer releases and where to buy them direct from the brewery. Updated every morning.">
 <meta property="og:image" content="logo.png">
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -304,13 +305,13 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
       <button class="chip" data-fmt="draft" aria-pressed="false">Draft</button>
       <label><input type="checkbox" id="buyonly"> Buy direct only</label>
     </div>
-    <div id="rel-list" class="grid"></div>
+    <div id="rel-list" class="grid"><!--prerender:releases--></div>
   </section>
 
   <section class="block" id="events">
     <h2 class="sec">Events <small id="ev-note"></small></h2>
     <p class="sub">Taproom events and festivals the breweries are part of, soonest first.</p>
-    <div id="ev-list"></div>
+    <div id="ev-list"><!--prerender:events--></div>
   </section>
 
   <section class="block" id="breweries">

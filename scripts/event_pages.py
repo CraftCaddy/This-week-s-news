@@ -1,4 +1,4 @@
-"""Craft Caddy event pages for Google.
+"""Craft Caddy pages for Google: event pages, sitemap, and this week's listings written into the homepage.
 
 Builds one page per event (events/<slug>/index.html) and a sitemap.xml, so Google can show
 Craft Caddy's events in its event search results. Runs during every publish (see
@@ -302,6 +302,10 @@ def main():
             if 'application/ld+json' not in open(os.path.join(OUT, k, "index.html"), encoding="utf-8").read():
                 counts["no_code"] = counts.get("no_code", 0) + 1
 
+    try:
+        prerender_home(json.load(open(eds[-1]["file"], encoding="utf-8")), breweries)
+    except Exception as ex:  # never stop the event pages because of the homepage
+        print(f"Homepage listings skipped: {ex}")
     urls = [(SITE, TODAY.isoformat())] + [(f"{SITE}{OUT}/{k}/", TODAY.isoformat()) for k in sorted(upcoming)]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -311,6 +315,56 @@ def main():
     print(f"Event pages: {counts['upcoming']} upcoming, {counts['ended']} ended, {counts['removed']} no longer listed; "
           f"{counts.get('no_code', 0)} upcoming without Google code (several places); "
           f"sitemap has {len(urls)} addresses")
+
+
+# ---------- homepage: write this week's listings into index.html so Google sees them without running script ----------
+def _clean_loc(e):
+    loc, b = str(e.get("location") or ""), str(e.get("brewery") or "")
+    if loc and b and loc.lower().startswith(b.lower()):
+        return re.sub(r"^[,\s]+", "", loc[len(b):])
+    return loc
+
+
+def _abv(r):
+    a = str(r.get("abv") or "")
+    return (a if "%" in a else a + "% ABV") if a else ""
+
+
+def prerender_home(latest_edition, breweries):
+    """Fills the <!--prerender:...--> markers in index.html with plain versions of the release and
+    event cards. The page's script replaces them with the full cards as soon as it loads."""
+    if not os.path.exists("index.html"):
+        return
+    s = open("index.html", encoding="utf-8").read()
+    if "<!--prerender:" not in s:
+        return
+    rel = []
+    for r in latest_edition.get("releases") or []:
+        b = breweries.get(r.get("brewery"), {})
+        fmt = str(r.get("format") or "").lower()
+        bits = " · ".join(esc(x) for x in [r.get("style"), _abv(r)] if x)
+        city = re.sub(r"\s*\(.*\)", "", str(r.get("city") or b.get("city") or ""))
+        city_html = f'<span class="rg">{esc(city)}</span>' if city else ""
+        pill = f'<span class="pill {esc(fmt)}">{esc(r.get("format"))}</span>' if fmt else ""
+        bits_html = f"<span>{bits}</span>" if bits else ""
+        desc = f'<p>{esc(r.get("description"))}</p>' if r.get("description") else ""
+        rel.append(f'<article class="card"><div class="head"><div class="brew">{esc(r.get("brewery"))}{city_html}</div></div>'
+                   f'<h3>{esc(r.get("beer"))}</h3><div class="meta">{pill}{bits_html}</div>{desc}</article>')
+    evs = sorted((e for e in latest_edition.get("events") or [] if parse_date(e.get("date")) and parse_date(e["date"]) >= TODAY),
+                 key=lambda e: (e["date"], str(e.get("time") or "")))
+    ev = []
+    for e in evs:
+        d = parse_date(e["date"])
+        where = " · ".join(esc(x) for x in [e.get("time"), _clean_loc(e)] if x)
+        where_html = f'<div class="where">{where}</div>' if where else ""
+        desc = f'<p>{esc(e.get("description"))}</p>' if e.get("description") else ""
+        ev.append(f'<article class="event"><div class="date"><div class="mo">{MONTHS[d.month - 1]}</div><div class="d">{d.day}</div>'
+                  f'<div class="dow">{d.strftime("%a")}</div></div><div><div class="who"><span>{esc(e.get("brewery"))}</span></div>'
+                  f'<h4><a class="evpage" href="events/{esc(event_slug(e))}/">{esc(e.get("title"))}</a></h4>{where_html}{desc}</div></article>')
+    s = s.replace("<!--prerender:releases-->", "".join(rel), 1)
+    s = s.replace("<!--prerender:events-->", '<div class="events">' + "".join(ev) + "</div>" if ev else "", 1)
+    open("index.html", "w", encoding="utf-8").write(s)
+    print(f"Homepage: wrote {len(rel)} releases and {len(ev)} upcoming events into the page")
 
 
 if __name__ == "__main__":
