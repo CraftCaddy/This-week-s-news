@@ -1,0 +1,317 @@
+"""Craft Caddy event pages for Google.
+
+Builds one page per event (events/<slug>/index.html) and a sitemap.xml, so Google can show
+Craft Caddy's events in its event search results. Runs during every publish (see
+.github/workflows/publish.yml); the pages are built fresh each time and are not saved in the
+repository (they are listed in .gitignore).
+
+- Upcoming events in the newest edition get a normal page with Google's event code (JSON-LD)
+  and are listed in sitemap.xml.
+- Events whose date has passed get an "This event has ended" page that points to this week's
+  events. These pages carry no event code, tell Google not to list them (noindex) and are left
+  out of the sitemap, so they drop out of Google on their own.
+- Upcoming events that were in an older edition but are no longer listed (cancelled or dropped)
+  get the same treatment, with "This event is no longer listed".
+
+Run from the repository root:  python3 scripts/event_pages.py
+The site address comes from the SITE environment variable (set in the workflow).
+"""
+import html, json, os, re, shutil, unicodedata
+from datetime import date, datetime
+from urllib.parse import quote_plus
+from zoneinfo import ZoneInfo
+
+SITE = os.environ.get("SITE", "https://craftcaddy.github.io/This-week-s-news/").rstrip("/") + "/"
+TZ = ZoneInfo("America/Los_Angeles")
+TODAY = datetime.now(TZ).date()
+OUT = "events"
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+esc = lambda s: html.escape(str(s or ""), quote=True)
+
+
+def slugify(s):
+    # Must match evSlug() in index.html
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60].strip("-")
+
+
+def event_slug(e):
+    return "-".join(p for p in [e.get("date", ""), slugify(e.get("brewery")), slugify(e.get("title"))] if p)
+
+
+def parse_date(s):
+    try:
+        return date.fromisoformat(str(s)[:10])
+    except ValueError:
+        return None
+
+
+# ---------- times: "6:30 pm", "6 - 9 pm", "3:00–5:00pm", "11:30 am–9 pm", "All day", "" ----------
+T = r"(\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?"
+RANGE = re.compile(rf"^\s*{T}\s*(?:-|–|—|to)\s*{T}\s*$", re.I)
+ONE = re.compile(rf"^\s*{T}\s*$", re.I)
+
+
+def _h(h, m, ap):
+    h, m = int(h), int(m or 0)
+    if ap:
+        ap = ap[0].lower()
+        if ap == "p" and h != 12: h += 12
+        if ap == "a" and h == 12: h = 0
+    return h, m
+
+
+def parse_time(t):
+    """Returns ((h, m) start, (h, m) end or None), or None when there is no usable time."""
+    t = str(t or "").strip()
+    m = RANGE.match(t)
+    if m:
+        h1, m1, a1, h2, m2, a2 = m.groups()
+        if not (a1 or a2): return None
+        end = _h(h2, m2, a2 or a1)
+        start = _h(h1, m1, a1 or a2)
+        if not a1 and start > end:  # "11 - 2 pm" means 11 am
+            start = _h(h1, m1, "am")
+        return start, end
+    m = ONE.match(t)
+    if m and m.group(3):
+        return _h(*m.groups()), None
+    return None
+
+
+def iso(d, hm):
+    dt = datetime(d.year, d.month, d.day, hm[0] % 24, hm[1], tzinfo=TZ)
+    return dt.isoformat(timespec="minutes")
+
+
+# ---------- places ----------
+ADDR = re.compile(r"^(?P<street>.+?),\s*(?P<city>[^,]+?),\s*CA\b\.?\s*(?P<zip>\d{5})?\s*$", re.I)
+
+
+def postal(addr, city=""):
+    m = ADDR.match(addr or "")
+    if m:
+        a = {"@type": "PostalAddress", "streetAddress": m["street"].strip(), "addressLocality": m["city"].strip(),
+             "addressRegion": "CA", "addressCountry": "US"}
+        if m["zip"]: a["postalCode"] = m["zip"]
+        return a
+    a = {"@type": "PostalAddress", "addressLocality": city or "", "addressRegion": "CA", "addressCountry": "US"}
+    if addr and addr != city: a["streetAddress"] = addr
+    return a
+
+
+def match_locs(brew, text):
+    t = str(text or "").lower()
+    hits = []
+    for l in brew.get("locations") or []:
+        if not l.get("name"): continue
+        names = sorted({x.lower() for x in [l["name"], *(l.get("aliases") or [])] if x}, key=len, reverse=True)
+        c = next((x for x in names if x in t), None)
+        if c: hits.append((l, c))
+    return [l for l, c in hits if not any(c2 != c and c in c2 for _, c2 in hits)]
+
+
+def place(e, brew):
+    """Returns (place name, display address, PostalAddress dict)."""
+    brewery, text = e.get("brewery", ""), str(e.get("location") or "").strip()
+    locs = [l for l in (brew.get("locations") or []) if l.get("name")]
+    chosen = []
+    if isinstance(e.get("location_names"), list):
+        chosen = [l for n in e["location_names"] for l in locs if l["name"] == n]
+    elif locs:
+        chosen = match_locs(brew, text)
+        if not chosen and len(locs) == 1 and (not text or text.lower().startswith(brewery.lower()[:8]) or "taproom" in text.lower()):
+            chosen = locs
+    if not chosen and len(locs) > 1 and (not text or text.lower().startswith(brewery.lower()[:8])):
+        return brewery, f"{brewery}, CA", None  # which taproom isn't known: no Google event code
+    if len(chosen) > 1:  # one event at several taprooms: no single place, so no Google event code
+        return f"{brewery} ({' and '.join(l['name'] for l in chosen)})", chosen[0].get("address") or text, None
+    if len(chosen) == 1 and chosen[0].get("address"):
+        l = chosen[0]
+        name = brewery if len(locs) == 1 else f"{brewery} ({l['name']})"
+        return name, l["address"], postal(l["address"])
+    if text:
+        parts = [p.strip() for p in text.split(",")]
+        if len(parts) >= 3 and re.match(r"^\d", parts[1]):          # "Whole Foods, 230 Bay Place, Oakland"
+            addr = f"{parts[1]}, {parts[-1]}, CA"
+            return parts[0], addr, postal(addr)
+        if len(parts) >= 2:                                           # "Temescal Brewing, Oakland"
+            name, city = ", ".join(parts[:-1]), parts[-1]
+            return name, f"{name}, {city}, CA", postal("", city)
+        return text, f"{text}, CA", postal("", brew.get("city", ""))  # "Drake's Barrel House" / "Livermore"
+    return brewery, f"{brewery}, {brew.get('city', '')}, CA", postal("", brew.get("city", ""))
+
+
+def abs_url(u):
+    u = str(u or "").strip()
+    if not u: return ""
+    return u if re.match(r"^https?://", u) else "https://" + u
+
+
+# ---------- page ----------
+CSS = """:root{--ink:#141a24;--paper:#f7f5f0;--line:#e3dfd6;--muted:#5d6470;--accent:#d9822b;--accent-soft:#fbeedd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Quicksand",system-ui,-apple-system,sans-serif;font-weight:500}
+a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:3px solid var(--ink)}header .wrap{display:flex;align-items:center;gap:12px;padding:12px 18px}
+header img{height:44px;width:auto}header a{text-decoration:none;font:900 18px/1 "Archivo",sans-serif;letter-spacing:.04em}
+.back{display:inline-block;margin:22px 0 14px;font:700 14px "Archivo",sans-serif;letter-spacing:.04em}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 22px;display:flex;gap:18px;box-shadow:5px 5px 0 var(--accent)}
+.date{flex:0 0 auto;text-align:center;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;min-width:70px;align-self:flex-start;background:var(--accent-soft)}
+.date .mo,.date .dow{font:700 12px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase}.date .d{font:900 30px/1.1 "Archivo",sans-serif}
+.who{display:flex;align-items:center;gap:8px;font:700 13px "Archivo",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.who img{width:28px;height:28px;object-fit:contain;border-radius:6px;background:#fff}
+h1{font:900 26px/1.2 "Archivo",sans-serif;margin:6px 0 6px}.where{color:var(--muted);margin:0 0 10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;text-decoration:none;font:700 14px "Archivo",sans-serif;padding:9px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff}
+.btn.main{background:var(--ink);color:#fff}
+.ended{background:var(--accent-soft);border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-weight:600}
+.note{color:var(--muted);font-size:14px;margin:18px 0 40px}
+@media(max-width:520px){.card{flex-direction:column}}"""
+
+
+def page(e, brew, state):
+    """state: 'upcoming', 'ended' or 'removed'"""
+    d = parse_date(e["date"])
+    slug = event_slug(e)
+    url = f"{SITE}{OUT}/{slug}/"
+    brewery, title = e.get("brewery", ""), e.get("title", "")
+    pname, addr, paddr = place(e, brew)
+    times = parse_time(e.get("time"))
+    when = f"{d.strftime('%A')}, {d.strftime('%B')} {d.day}, {d.year}"
+    where_line = " · ".join(x for x in [e.get("time"), e.get("location") or pname] if x)
+    desc = e.get("description") or f"{title} at {pname}."
+    meta_desc = f"{when}{' · ' + e['time'] if e.get('time') else ''} · {pname}. {desc}"[:300]
+    raw = str(brew.get("logo") or "")
+    if re.match(r"^logos/[\w.-]+\.(png|jpe?g|webp|svg)$", raw, re.I):   # saved on the site
+        logo_abs, logo_src = SITE + raw, "../../" + raw
+    elif raw:                                                            # on the brewery's own site
+        logo_abs = logo_src = abs_url(raw)
+    else:
+        logo_abs, logo_src = SITE + "logo.png", "../../logo.png"
+    details = abs_url(e.get("url"))
+    site_link = abs_url(brew.get("website"))
+    maps = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(addr)
+
+    head_extra, banner = "", ""
+    if state == "upcoming" and paddr:
+        ld = {
+            "@context": "https://schema.org", "@type": "Event", "name": title,
+            "startDate": iso(d, times[0]) if times else d.isoformat(),
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {"@type": "Place", "name": pname, "address": paddr},
+            "description": desc, "image": [logo_abs], "url": url,
+            "organizer": {"@type": "Organization", "name": brewery, **({"url": site_link} if site_link else {})},
+        }
+        if times and times[1]:
+            ld["endDate"] = iso(d, times[1])
+        head_extra = ('<script type="application/ld+json">' +
+                      json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+        robots = "index,follow"
+    elif state == "upcoming":
+        robots = "index,follow"
+    else:
+        robots = "noindex,follow"
+        msg = "This event has ended." if state == "ended" else "This event is no longer listed. It may have been cancelled or changed."
+        banner = f'<div class="ended">{msg} <a href="../../#events">See what&rsquo;s happening this week</a></div>'
+
+    actions = []
+    if state == "upcoming" and details:
+        actions.append(f'<a class="btn main" href="{esc(details)}" rel="noopener">Event details from {esc(brewery)}</a>')
+    if state == "upcoming":
+        actions.append(f'<a class="btn" href="{esc(maps)}" rel="noopener">Get directions</a>')
+    actions.append('<a class="btn" href="../../#events">More Bay Area beer events</a>')
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} at {esc(pname)} · {esc(d.strftime('%b'))} {d.day} · Craft Caddy</title>
+<meta name="description" content="{esc(meta_desc)}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:title" content="{esc(title)} · {esc(brewery)}">
+<meta property="og:description" content="{esc(meta_desc)}">
+<meta property="og:image" content="{esc(logo_abs)}">
+<meta property="og:url" content="{esc(url)}">
+<link rel="icon" href="../../icons/favicon-32.png">
+<meta name="theme-color" content="#141a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+{head_extra}
+</head>
+<body>
+<header><div class="wrap"><a href="../../"><img src="../../logo.png" alt="Craft Caddy"></a></div></header>
+<main class="wrap">
+<a class="back" href="../../#events">&larr; This week&rsquo;s Bay Area beer events</a>
+{banner}
+<article class="card">
+  <div class="date"><div class="mo">{MONTHS[d.month - 1]}</div><div class="d">{d.day}</div><div class="dow">{d.strftime('%a')}</div></div>
+  <div>
+    <div class="who"><img src="{esc(logo_src)}" alt=""><span>{esc(brewery)}</span></div>
+    <h1>{esc(title)}</h1>
+    <p class="where">{esc(when)}{(' · ' + esc(where_line)) if where_line else ''}</p>
+    <p>{esc(desc)}</p>
+    <div class="actions">{''.join(actions)}</div>
+  </div>
+</article>
+<p class="note">Listed by Craft Caddy, which tracks new releases and taproom events from Bay Area craft breweries every morning. Plans change, so check with {esc(brewery)} before you go.</p>
+</main>
+</body>
+</html>
+"""
+
+
+def main():
+    breweries = {b["name"]: b for b in json.load(open("data/breweries.json", encoding="utf-8"))}
+    eds = json.load(open("data/editions.json", encoding="utf-8"))["editions"]
+    eds = sorted(eds, key=lambda x: x["date"])  # oldest first, so newer editions win
+    events, latest = {}, set()
+    for i, ed in enumerate(eds):
+        try:
+            data = json.load(open(ed["file"], encoding="utf-8"))
+        except Exception as ex:
+            print(f"skipping {ed['file']}: {ex}")
+            continue
+        for e in data.get("events") or []:
+            if not parse_date(e.get("date")) or not e.get("title"):
+                continue  # Google needs a date; undated events get no page
+            k = event_slug(e)
+            events[k] = e
+            if i == len(eds) - 1:
+                latest.add(k)
+
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    upcoming = []
+    counts = {"upcoming": 0, "ended": 0, "removed": 0}
+    for k, e in events.items():
+        d = parse_date(e["date"])
+        state = "ended" if d < TODAY else ("upcoming" if k in latest else "removed")
+        counts[state] += 1
+        os.makedirs(os.path.join(OUT, k), exist_ok=True)
+        with open(os.path.join(OUT, k, "index.html"), "w", encoding="utf-8") as f:
+            f.write(page(e, breweries.get(e.get("brewery"), {}), state))
+        if state == "upcoming":
+            upcoming.append(k)
+            if 'application/ld+json' not in open(os.path.join(OUT, k, "index.html"), encoding="utf-8").read():
+                counts["no_code"] = counts.get("no_code", 0) + 1
+
+    urls = [(SITE, TODAY.isoformat())] + [(f"{SITE}{OUT}/{k}/", TODAY.isoformat()) for k in sorted(upcoming)]
+    with open("sitemap.xml", "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u, lm in urls:
+            f.write(f"  <url><loc>{html.escape(u)}</loc><lastmod>{lm}</lastmod></url>\n")
+        f.write("</urlset>\n")
+    print(f"Event pages: {counts['upcoming']} upcoming, {counts['ended']} ended, {counts['removed']} no longer listed; "
+          f"{counts.get('no_code', 0)} upcoming without Google code (several places); "
+          f"sitemap has {len(urls)} addresses")
+
+
+if __name__ == "__main__":
+    main()

@@ -67,6 +67,11 @@ jobs:
             git commit -q -m "Guild demo pictures"
             git push -q origin HEAD:main || (git pull -q --rebase origin main && git push -q origin HEAD:main)
           fi
+      # One page per event, with Google's event code, plus sitemap.xml (scripts/event_pages.py).
+      # Past events become "This event has ended" pages and leave the sitemap. Never blocks publishing.
+      - name: Event pages for Google
+        continue-on-error: true
+        run: python3 scripts/event_pages.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: .
