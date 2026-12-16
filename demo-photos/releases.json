@@ -108,5 +108,16 @@
   "permalink": "https://untappd.com/b/del-cielo-brewing-co-fresh-gnar/6038540",
   "site": "Untappd",
   "note": "Untappd label, last resort"
+ },
+ "Sante Adairius Rustic Ales|Appreciation": {
+  "slide": 2
+ },
+ "Sante Adairius Rustic Ales|Inward Gaze": {
+  "slide": 3
+ },
+ "Morgan Territory Brewing|Share and Enjoy": {
+  "override": true,
+  "file": null,
+  "note": "weekly events schedule graphic"
  }
 }
