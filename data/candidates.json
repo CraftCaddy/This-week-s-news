@@ -113,34 +113,6 @@
    "status": "published"
   },
   {
-   "brewery": "Del Cielo Brewing",
-   "title": "Holiday Movie Trivia Night",
-   "date": "2026-12-15",
-   "time": "6:30 - 8:30 pm",
-   "location": "Del Cielo Martinez and Livermore",
-   "description": "Trivia about holiday films.",
-   "url": "https://www.delcielobrewing.com/martinez-events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Martinez",
-    "Livermore"
-   ]
-  },
-  {
-   "brewery": "Tannery Bend Beerworks",
-   "title": "Ampifi X Sound Sessions featuring Richie Bridges",
-   "date": "2026-12-15",
-   "time": "6:00 pm",
-   "location": "The Garden by Tannery Bend Beerworks, Napa",
-   "description": "A free live music session.",
-   "url": "https://www.tannerybendbeerworks.com/event/ampifi-x-sound-sessions-featuring-richie-bridges/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
    "brewery": "CUVER Belgian Brewers",
    "title": "CUVER Chess Club",
    "date": "2026-12-17",
@@ -659,18 +631,6 @@
   },
   {
    "brewery": "Parliament Brewing Co.",
-   "title": "Marvel Cinematic Universe Trivia",
-   "date": "2026-12-15",
-   "time": "6 pm",
-   "location": "Rohnert Park",
-   "description": "Themed trivia night with prizes and tacos.",
-   "url": "https://www.instagram.com/p/DgLnG4cyCZu/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
-   "brewery": "Parliament Brewing Co.",
    "title": "Ugly Sweater Party",
    "date": "2026-12-18",
    "time": "",
@@ -1145,21 +1105,6 @@
   },
   {
    "type": "event",
-   "brewery": "Headlands Brewing",
-   "title": "Bar Jeopardy",
-   "date": "2026-12-15",
-   "time": "7:00 PM",
-   "location": "Headlands on the UC Berkeley campus",
-   "description": "Holiday Bar Jeopardy with a prize bundle for the final-round winner.",
-   "url": "https://www.instagram.com/p/Dgd-OPNG65F/",
-   "found": "2026-12-04",
-   "status": "candidate",
-   "location_names": [
-    "UC Berkeley campus"
-   ]
-  },
-  {
-   "type": "event",
    "brewery": "Otherwise Brewing",
    "title": "Sip & Spinnin'",
    "date": "2026-12-16",
@@ -1589,21 +1534,6 @@
    "type": "event",
    "brewery": "Fieldwork Brewing",
    "title": "Holiday Beer & Cookie Pairing",
-   "date": "2026-12-15",
-   "time": "",
-   "location": "Fieldwork Santa Rosa",
-   "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
-   "url": "https://www.instagram.com/p/DgisH58jUO4/",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
-    "Santa Rosa"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Fieldwork Brewing",
-   "title": "Holiday Beer & Cookie Pairing",
    "date": "2026-12-16",
    "time": "",
    "location": "Fieldwork San Leandro",
@@ -1726,18 +1656,6 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "A free holiday market with local artists and small businesses.",
    "url": "https://www.instagram.com/p/DglFl6zigJf/",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Alameda Brewing Co.",
-   "title": "Trivia Tuesday",
-   "date": "2026-12-15",
-   "time": "7–9 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Weekly trivia night.",
-   "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-15",
    "found": "2026-12-07",
    "status": "candidate"
   },
@@ -2227,18 +2145,6 @@
    "source_url": "https://headlandsbrewing.com",
    "found": "2026-12-09",
    "status": "published"
-  },
-  {
-   "type": "event",
-   "brewery": "Altamont Beer Works",
-   "title": "The Beer & Cheese Experience",
-   "date": "2026-12-15",
-   "time": "7–9 pm",
-   "location": "Altamont Beer Works, Livermore",
-   "description": "A guided beer and cheese pairing with The Cheese Parlor; tickets required.",
-   "url": "https://altamontbeerworks.com",
-   "found": "2026-12-09",
-   "status": "candidate"
   },
   {
    "type": "release",
@@ -3198,6 +3104,219 @@
    "url": "https://www.instagram.com/p/Dg8h-vPEyhW/",
    "found": "2026-12-15",
    "status": "candidate"
+  },
+  {
+   "type": "release",
+   "found": "2026-12-16",
+   "status": "published",
+   "brewery": "Armistice Brewing Co.",
+   "beer": "Green New Zeal",
+   "style": "New Zealand Hazy IPA",
+   "abv": "7.2",
+   "format": "Can",
+   "description": "A GABF-winning hazy IPA dry-hopped only with Nelson, Motueka and Nectaron, returning on draft and in cans at the Richmond and Napa taprooms.",
+   "release_date": "2026-12-17",
+   "buy_url": "https://order.toasttab.com/online/armisticebeer",
+   "source_url": "https://www.instagram.com/p/Dg-wAazBVJh/"
+  },
+  {
+   "type": "release",
+   "found": "2026-12-16",
+   "status": "published",
+   "brewery": "Sante Adairius Rustic Ales",
+   "beer": "Finite Fascination",
+   "style": "Double Barrel-Aged Barleywine with Rye",
+   "abv": "",
+   "format": "Bottle",
+   "description": "A new rye barleywine aged in two rounds of barrels, finishing in rye whiskey casks.",
+   "release_date": "2026-12-18",
+   "buy_url": "https://shop.rusticales.com/",
+   "source_url": "https://www.instagram.com/p/Dg_QDMYmKI1/"
+  },
+  {
+   "type": "release",
+   "found": "2026-12-16",
+   "status": "published",
+   "brewery": "Sante Adairius Rustic Ales",
+   "beer": "Appreciation",
+   "style": "Barrel-Aged Saison with Boysenberry",
+   "abv": "",
+   "format": "Bottle",
+   "description": "The brewery's barrel-aged saison with boysenberries, back in bottles for the holidays.",
+   "release_date": "2026-12-18",
+   "buy_url": "https://shop.rusticales.com/",
+   "source_url": "https://www.instagram.com/p/Dg_QDMYmKI1/"
+  },
+  {
+   "type": "release",
+   "found": "2026-12-16",
+   "status": "published",
+   "brewery": "Sante Adairius Rustic Ales",
+   "beer": "Inward Gaze",
+   "style": "Oak-Aged Saison",
+   "abv": "",
+   "format": "Bottle",
+   "description": "Saison Bernice aged in American oak for extra depth.",
+   "release_date": "2026-12-18",
+   "buy_url": "https://shop.rusticales.com/",
+   "source_url": "https://www.instagram.com/p/Dg_QDMYmKI1/"
+  },
+  {
+   "type": "release",
+   "found": "2026-12-16",
+   "status": "published",
+   "brewery": "Alvarado Street Brewery",
+   "beer": "Festive Occasion IPA",
+   "style": "IPA",
+   "abv": "7.2",
+   "format": "",
+   "description": "A holiday IPA with fresh Centennial and Cascade hops, bringing grapefruit, orange blossom and pine over a caramel malt base.",
+   "release_date": "2026-12-18",
+   "buy_url": "https://asb.beer/collections/latest-releases",
+   "source_url": "https://www.instagram.com/p/Dg_iOQ0GHeo/"
+  },
+  {
+   "type": "release",
+   "found": "2026-12-16",
+   "status": "published",
+   "brewery": "Morgan Territory Brewing",
+   "beer": "Share and Enjoy",
+   "style": "West Coast Pilsner",
+   "abv": "",
+   "format": "",
+   "description": "A West Coast-style pilsner released at the Tracy tasting room.",
+   "release_date": "2026-12-17",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Original Pattern Brewing",
+   "title": "Jolly Jack London Holiday Bar Crawl",
+   "date": "2026-12-17",
+   "time": "5–10 pm",
+   "location": "Original Pattern Brewing, Oakland (Jack London neighborhood)",
+   "description": "The taproom is a stop on a holiday food and drink crawl through the Jack London neighborhood.",
+   "url": "https://www.instagram.com/reel/Dg_Ol61yspE/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Morgan Territory Brewing",
+   "title": "Trivia with Brain Beasts",
+   "date": "2026-12-16",
+   "time": "6–8 pm",
+   "location": "Morgan Territory Tracy tasting room",
+   "location_names": [
+    "Tracy brewery"
+   ],
+   "description": "Trivia night, with burgers from a food truck.",
+   "url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Morgan Territory Brewing",
+   "title": "Live music: Late Season Blooms",
+   "date": "2026-12-18",
+   "time": "5–8 pm",
+   "location": "Morgan Territory Tracy tasting room",
+   "location_names": [
+    "Tracy brewery"
+   ],
+   "description": "Live music, with barbecue from Hog House BBQ.",
+   "url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Morgan Territory Brewing",
+   "title": "Ho Ho Hold My Beer Vendor Pop-Up",
+   "date": "2026-12-19",
+   "time": "3–8 pm",
+   "location": "Morgan Territory Tracy tasting room",
+   "location_names": [
+    "Tracy brewery"
+   ],
+   "description": "A holiday vendor market with live music from the Lauren Ashley Band and wood-fired pizza.",
+   "url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Headyworks",
+   "title": "Music Bingo",
+   "date": "2026-12-16",
+   "time": "6 pm",
+   "location": "Headyworks, Livermore",
+   "description": "Bingo played with songs instead of numbers.",
+   "url": "https://www.instagram.com/p/Dg_FIELyOa5/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Rockaway Beach Brewery",
+   "title": "Football Night: 49ers at Chargers",
+   "date": "2026-12-17",
+   "time": "5:15 pm",
+   "location": "Rockaway Beach Brewery, Pacifica",
+   "description": "Thursday night football on the taproom screens.",
+   "url": "https://www.instagram.com/reel/Dg-2dzFTdQC/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Rockaway Beach Brewery",
+   "title": "Karaoke Night",
+   "date": "2026-12-18",
+   "time": "5–8 pm",
+   "location": "Rockaway Beach Brewery, Pacifica",
+   "description": "Karaoke at the taproom.",
+   "url": "https://www.instagram.com/reel/Dg-2dzFTdQC/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Rockaway Beach Brewery",
+   "title": "Pacifica Christmas Cruise finish",
+   "date": "2026-12-19",
+   "time": "7:30 pm",
+   "location": "Rockaway Beach Brewery, Pacifica",
+   "description": "The Pacifica Christmas Cruise of decorated cars ends at the brewery.",
+   "url": "https://www.instagram.com/reel/Dg-2dzFTdQC/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Santa visit and live music from The Trolley Drops",
+   "date": "2026-12-20",
+   "time": "3–6 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "Santa stops by at 3 pm, followed by live music from 4 to 6 pm and food from Shockwave.",
+   "url": "https://www.instagram.com/p/Dg_pnGDhI9d/"
+  },
+  {
+   "type": "event",
+   "found": "2026-12-16",
+   "status": "candidate",
+   "brewery": "Shapeshifters Cinema & Brewery",
+   "title": "Film screening: Reflections & Frames (Pip Chodorov and Wei Gao)",
+   "date": "2026-12-20",
+   "time": "7 pm",
+   "location": "Shapeshifters Cinema, Oakland",
+   "description": "Experimental 16mm and digital films by Pip Chodorov and Wei Gao, with both filmmakers in person; presented with SF Cinematheque.",
+   "url": "https://www.sfcinematheque.org/screening/reflections-frames/"
   }
  ]
 }
