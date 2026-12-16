@@ -117,7 +117,9 @@
  },
  "Morgan Territory Brewing|Share and Enjoy": {
   "override": true,
-  "file": null,
-  "note": "weekly events schedule graphic"
+  "file": "demo-photos/releases/morgan-territory-share-and-enjoy.jpg",
+  "permalink": "https://untappd.com/b/morgan-territory-brewing-share-and-enjoy/7711844",
+  "site": "Untappd",
+  "note": "Untappd label, last resort"
  }
 }
