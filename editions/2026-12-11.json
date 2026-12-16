@@ -201,17 +201,6 @@
    "source_url": "https://www.devilscanyon.com"
   },
   {
-   "brewery": "Morgan Territory Brewing",
-   "beer": "Share and Enjoy",
-   "style": "West Coast Pilsner",
-   "abv": "",
-   "format": "",
-   "description": "A West Coast-style pilsner released at the Tracy tasting room.",
-   "release_date": "2026-12-17",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
-  },
-  {
    "brewery": "Del Cielo Brewing",
    "beer": "Fresh Gnar",
    "style": "Hazy IPA",
@@ -619,6 +608,17 @@
    "source_url": "https://www.instagram.com/reel/Dgs0ALkPvHL/"
   },
   {
+   "brewery": "Morgan Territory Brewing",
+   "beer": "Share and Enjoy",
+   "style": "West Coast Pilsner",
+   "abv": "",
+   "format": "",
+   "description": "A West Coast-style pilsner due this week at the Tracy tasting room.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
+  },
+  {
    "brewery": "Otherwise Brewing",
    "beer": "Holla Bay Winter Ale",
    "style": "Winter Ale",
@@ -726,7 +726,7 @@
    "brewery": "Morgan Territory Brewing",
    "title": "Trivia with Brain Beasts",
    "date": "2026-12-16",
-   "time": "6–8 pm",
+   "time": "evening",
    "location": "Morgan Territory Tracy tasting room",
    "description": "Trivia night, with burgers from a food truck.",
    "url": "https://www.instagram.com/p/Dg-zIYeGhy6/",
@@ -1000,11 +1000,11 @@
   },
   {
    "brewery": "Morgan Territory Brewing",
-   "title": "Live music: Late Season Blooms",
+   "title": "Live music",
    "date": "2026-12-18",
-   "time": "5–8 pm",
+   "time": "",
    "location": "Morgan Territory Tracy tasting room",
-   "description": "Live music, with barbecue from Hog House BBQ.",
+   "description": "Live music at the Tracy tasting room, with barbecue from Hog House BBQ.",
    "url": "https://www.instagram.com/p/Dg-zIYeGhy6/",
    "location_names": [
     "Tracy brewery"
