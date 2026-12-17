@@ -121,5 +121,12 @@
   "permalink": "https://untappd.com/b/morgan-territory-brewing-share-and-enjoy/7711844",
   "site": "Untappd",
   "note": "Untappd label, last resort"
+ },
+ "Alvarado Street Brewery|Mucho Mangonada": {
+  "override": true,
+  "file": "demo-photos/releases/alvarado-mucho-mangonada.jpg",
+  "permalink": "https://untappd.com/b/alvarado-street-brewery-mucho-mangonada/3850170",
+  "site": "Untappd",
+  "note": "Untappd label, last resort"
  }
 }
