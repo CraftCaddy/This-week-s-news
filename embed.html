@@ -75,8 +75,8 @@ new ResizeObserver(sendHeight).observe(document.body);
 (async () => {
   const {edition, brew} = await CC.load();
   const ok = name => { const b = brew(name); return (!area || (b && b.region === area)) && (!members || (b && b.guild_member)); };
-  const d = parseDate(edition.date);
-  document.getElementById('wk').textContent = [d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) : '', regionName(area)].filter(Boolean).join(' · ');
+  const d = parseDate(edition.updated || edition.date), sun = d && addDays(d, -d.getDay());
+  document.getElementById('wk').textContent = [d ? 'Week of ' + sun.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + ' · Updated ' + d.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : '', regionName(area)].filter(Boolean).join(' · ');
   if (members) document.getElementById('title').textContent = 'Fresh from Guild members';
   const all = new URL('./', location.href); if (area) all.searchParams.set('area', area);
   document.getElementById('all').href = all.href; document.querySelector('.foot .via').href = all.href;

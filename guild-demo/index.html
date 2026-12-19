@@ -1199,6 +1199,9 @@ function calendarEdition(arch, sun) {
     events: (arch.events || []).filter(e => inWeek(e.date)).sort((x, y) => String(x.date).localeCompare(String(y.date)) || String(x.time).localeCompare(String(y.time)))};
 }
 const weekWord = () => S.edition.calendar ? 'that week' : 'this week';
+// "This week" heading: the Sunday that starts the calendar week of the latest update, and the update's date
+const thisWeekLabel = ed => { const u = parseDate(ed && (ed.updated || ed.date)); if (!u) return 'Bay Area craft beer';
+  return 'Week of ' + sunday(u).toLocaleDateString('en-US', {month:'long', day:'numeric'}) + ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}); };
 
 const inRegion = name => { if (!S.region) return true; const b = S.brew(name); return !!b && b.region === S.region; };
 const areaLabel = () => S.region ? ' in ' + regionName(S.region) : '';
@@ -1513,7 +1516,7 @@ function setRegion(r, push) {
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
   const d = parseDate(S.edition.date);
   const upd = e => { const u = e && e.updated && e.updated !== e.date && parseDate(e.updated); return u ? ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''; };
-  $('#week').textContent = (d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + upd(S.edition) : 'Bay Area craft beer');
+  $('#week').textContent = thisWeekLabel(S.edition);
   const sel = $('#edition');
   const weeks = calendarWeeks(S.archive || {});
   if (data.editions.length && weeks.length) {
@@ -1522,7 +1525,7 @@ function setRegion(r, push) {
     const cur = S.edition, ptitle = $('.ptitle').textContent;
     sel.addEventListener('change', () => {
       if (sel.value.startsWith('week:')) { const sun = parseDate(sel.value.slice(5)); S.edition = calendarEdition(S.archive || {}, sun); S.failed = false; $('#week').textContent = 'Week of ' + weekLabel(sun, true); $('.ptitle').textContent = weekLabel(sun) + ' - Events & Releases'; }
-      else { S.edition = cur; S.failed = data.failed; $('.ptitle').textContent = ptitle; $('#week').textContent = (d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + upd(cur) : 'This week'); }
+      else { S.edition = cur; S.failed = data.failed; $('.ptitle').textContent = ptitle; $('#week').textContent = thisWeekLabel(cur); }
       S.showAllRel = S.showLater = S.showAllWeek = false; renderAll(); });
   }
   document.querySelectorAll('#rel-tools .chip').forEach(c => c.addEventListener('click', () => {
