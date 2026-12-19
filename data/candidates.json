@@ -113,18 +113,6 @@
    "status": "published"
   },
   {
-   "brewery": "Steel Bonnet Brewing Co.",
-   "title": "Comedy Brew hosted by Nic Trevino",
-   "date": "2026-12-18",
-   "time": "6:00-8:00 pm",
-   "location": "Steel Bonnet taproom, Scotts Valley",
-   "description": "A free stand-up comedy show.",
-   "url": "https://www.steelbon.net/events/2026/11/20/comedy-brew-hosted-by-nic-trevino",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
    "brewery": "Beach Chalet",
    "title": "Santa Brunch",
    "date": "2026-12-19",
@@ -422,18 +410,6 @@
    "type": "release",
    "found": "2026-11-29",
    "status": "published"
-  },
-  {
-   "brewery": "Parliament Brewing Co.",
-   "title": "Ugly Sweater Party",
-   "date": "2026-12-18",
-   "time": "",
-   "location": "Rohnert Park",
-   "description": "Annual party with sweater prizes, local gift vendors and food.",
-   "url": "https://www.instagram.com/p/DgTUTaTSyIa/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
   },
   {
    "type": "release",
@@ -899,48 +875,6 @@
   },
   {
    "type": "event",
-   "brewery": "Blue Oak Brewing Co.",
-   "title": "Ugly Sweater Christmas Karaoke",
-   "date": "2026-12-18",
-   "time": "6:30 PM",
-   "location": "Blue Oak Brewing, San Carlos",
-   "description": "Christmas karaoke for National Ugly Christmas Sweater Day.",
-   "url": "https://www.instagram.com/p/DgbkUpqG-Mn/",
-   "found": "2026-12-04",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Gilman Brewing Co.",
-   "title": "The Big Show: Open Mic Night",
-   "date": "2026-12-18",
-   "time": "6:00–9:30 PM",
-   "location": "Gilman Brewing, 912 Gilman St, Berkeley",
-   "description": "Monthly open mic for music and comedy; sign up in person or online.",
-   "url": "https://www.instagram.com/p/DgeGEcjGGC8/",
-   "found": "2026-12-04",
-   "status": "candidate",
-   "location_names": [
-    "Berkeley brewery & taproom"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Other Brother Beer Co.",
-   "title": "Santa Cruz Trails Pint Night",
-   "date": "2026-12-18",
-   "time": "5:00–9:00 PM",
-   "location": "Other Brother Aptos taproom",
-   "description": "$1 from every pint supports local trail building and maintenance.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/",
-   "found": "2026-12-04",
-   "status": "candidate",
-   "location_names": [
-    "Aptos taproom"
-   ]
-  },
-  {
-   "type": "event",
    "brewery": "Temescal Brewing",
    "title": "Queen's Cup",
    "date": "2026-12-19",
@@ -1316,21 +1250,6 @@
    "type": "event",
    "brewery": "Fieldwork Brewing",
    "title": "Holiday Beer & Cookie Pairing",
-   "date": "2026-12-18",
-   "time": "",
-   "location": "Fieldwork Napa (Oxbow)",
-   "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
-   "url": "https://www.instagram.com/p/DgisH58jUO4/",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
-    "Napa"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Fieldwork Brewing",
-   "title": "Holiday Beer & Cookie Pairing",
    "date": "2026-12-22",
    "time": "",
    "location": "Fieldwork Brewing (see post for taproom)",
@@ -1474,18 +1393,6 @@
   {
    "type": "event",
    "brewery": "Discretion Brewing",
-   "title": "Live music: Steve Abrams",
-   "date": "2026-12-18",
-   "time": "5:30–7:30 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Live music in the taproom.",
-   "url": "https://www.discretionbrewing.com/events/",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Discretion Brewing",
    "title": "Live music: Ashley Lloyd",
    "date": "2026-12-19",
    "time": "5:30–7:30 pm",
@@ -1576,36 +1483,6 @@
    "location_names": [
     "Martinez",
     "Livermore"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Del Cielo Brewing",
-   "title": "Laughs on Draft Comedy Show",
-   "date": "2026-12-18",
-   "time": "7–9:30 pm",
-   "location": "Del Cielo Livermore",
-   "description": "Ticketed stand-up with Brian Maggi and Jacob Parnell; doors at 6 pm.",
-   "url": "https://www.delcielobrewing.com/livermore-events/laughs-on-draft-comedy-show",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
-    "Livermore"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Del Cielo Brewing",
-   "title": "Friday DJ Night with DJ Valmonster",
-   "date": "2026-12-18",
-   "time": "6–9 pm",
-   "location": "Del Cielo Martinez",
-   "description": "A DJ night at the taproom.",
-   "url": "https://www.delcielobrewing.com/martinez-events/friday-dj-night-ft-dj-valmonster",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
-    "Martinez"
    ]
   },
   {
@@ -2056,24 +1933,12 @@
   {
    "type": "event",
    "brewery": "Altamont Beer Works",
-   "title": "Holiday celebration",
+   "title": "Holiday Vendor Fair",
    "date": "2026-12-19",
-   "time": "",
+   "time": "12–5 pm",
    "location": "Altamont Beer Works, Livermore",
-   "description": "A holiday gathering with local gifts, treats and beer to take home.",
-   "url": "https://www.instagram.com/p/DgvIXOBq4pv/",
-   "found": "2026-12-11",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Devil's Canyon Brewing Co.",
-   "title": "Holiday Market",
-   "date": "2026-12-18",
-   "time": "4–10 pm",
-   "location": "Devil's Canyon Brewing, San Carlos",
-   "description": "Local artisans sell handmade gifts during the last Beer Friday of the year, with live music and food trucks.",
-   "url": "https://www.devilscanyon.com",
+   "description": "A holiday market with local craft and food vendors, fresh beer and live music from London March.",
+   "url": "https://www.altamontbeerworks.com/vendorfair",
    "found": "2026-12-11",
    "status": "candidate"
   },
@@ -2765,21 +2630,6 @@
    "found": "2026-12-16",
    "status": "candidate",
    "brewery": "Morgan Territory Brewing",
-   "title": "Live music",
-   "date": "2026-12-18",
-   "time": "",
-   "location": "Morgan Territory Tracy tasting room",
-   "location_names": [
-    "Tracy brewery"
-   ],
-   "description": "Live music at the Tracy tasting room, with barbecue from Hog House BBQ.",
-   "url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
-  },
-  {
-   "type": "event",
-   "found": "2026-12-16",
-   "status": "candidate",
-   "brewery": "Morgan Territory Brewing",
    "title": "Ho Ho Hold My Beer Vendor Pop-Up",
    "date": "2026-12-19",
    "time": "3–8 pm",
@@ -2789,18 +2639,6 @@
    ],
    "description": "A holiday vendor market with live music from the Lauren Ashley Band and wood-fired pizza.",
    "url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
-  },
-  {
-   "type": "event",
-   "found": "2026-12-16",
-   "status": "candidate",
-   "brewery": "Rockaway Beach Brewery",
-   "title": "Karaoke Night",
-   "date": "2026-12-18",
-   "time": "5–8 pm",
-   "location": "Rockaway Beach Brewery, Pacifica",
-   "description": "Karaoke at the taproom.",
-   "url": "https://www.instagram.com/reel/Dg-2dzFTdQC/"
   },
   {
    "type": "event",
@@ -2921,21 +2759,6 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://cellarmakerbrewing.com/beer/wreather-madness/"
-  },
-  {
-   "type": "event",
-   "found": "2026-12-17",
-   "status": "candidate",
-   "brewery": "Humble Sea Brewing",
-   "title": "Wild Oyster Project night",
-   "date": "2026-12-18",
-   "time": "6 pm",
-   "location": "Humble Sea Alameda",
-   "location_names": [
-    "Alameda"
-   ],
-   "description": "A short documentary on Bay oyster restoration, followed by oyster-shell crafts and oysters from Mer Sea.",
-   "url": "https://humblesea.com"
   },
   {
    "type": "event",
@@ -3160,45 +2983,6 @@
   },
   {
    "type": "event",
-   "brewery": "Old Caz Beer",
-   "title": "Holiday pop-up shop",
-   "date": "2026-12-18",
-   "time": "3 pm–close",
-   "location": "Old Caz Brewpub, SOMO Village, Rohnert Park",
-   "location_names": [
-    "Rohnert Park brewpub (SOMO Village)"
-   ],
-   "description": "Local makers sell holiday gifts at the brewpub, with a food pop-up on the patio.",
-   "url": "https://www.instagram.com/p/DhEKoIskxeZ/",
-   "found": "2026-12-18",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "CUVER Belgian Brewers",
-   "title": "Ultimate Souvlaki food pop-up",
-   "date": "2026-12-18",
-   "time": "4–7 pm",
-   "location": "CUVER taproom, Windsor",
-   "description": "Greek street food from the season's last visiting food vendor.",
-   "url": "https://www.cuverbrewing.com",
-   "found": "2026-12-18",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Devil's Canyon Brewing Co.",
-   "title": "Beer Friday: live music with PJ Weston",
-   "date": "2026-12-18",
-   "time": "6–8:30 pm",
-   "location": "Devil's Canyon taproom, San Carlos",
-   "description": "Live music, food trucks and a dessert booth during the brewery's Friday night taproom.",
-   "url": "https://www.instagram.com/p/DhE2HAVB4tM/",
-   "found": "2026-12-18",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
    "brewery": "Alameda Brewing Co.",
    "title": "Next Stop Comedy",
    "date": "2027-01-08",
@@ -3219,6 +3003,112 @@
    "description": "The sixth annual release of the brewery's triple IPA, with a new label and merchandise, as part of its Wondrous Beer Week.",
    "url": "https://www.instagram.com/p/DhDnWUZhzdH/",
    "found": "2026-12-18",
+   "status": "candidate"
+  },
+  {
+   "type": "release",
+   "brewery": "Tenma Beer Project",
+   "beer": "Fade into Shadows",
+   "style": "Schwarzbier",
+   "abv": "4.6",
+   "format": "Can",
+   "description": "A double-decocted black lager with dark chocolate, toasted rye bread and caramel notes, back in cans and on draft.",
+   "release_date": "2026-12-18",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhGj-ajGCgN/",
+   "found": "2026-12-19",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Humble Sea Brewing",
+   "beer": "Gud Day Sunshine",
+   "style": "Decoction German Pilsner",
+   "abv": "5.1",
+   "format": "",
+   "description": "A crisp German pilsner with a crackery malt backbone, hopped with Hallertau Mittelfrüh, Perle and Saphir; in taprooms and online for California shipping.",
+   "release_date": "2026-12-18",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhGVY_qybJb/",
+   "found": "2026-12-19",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Fieldwork Brewing",
+   "beer": "Colada Haze",
+   "style": "Non-Alcoholic Hazy IPA with Pineapple & Coconut",
+   "abv": "",
+   "format": "",
+   "description": "A non-alcoholic hazy IPA with pineapple and coconut, hopped with Citra, Krush, Nectaron and Dolcita.",
+   "release_date": "2026-12-18",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhHBtLgDfU6/",
+   "found": "2026-12-19",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Altamont Beer Works",
+   "beer": "Waui Water Coastal Spritz",
+   "style": "Hard Seltzer (watermelon, lime & mint)",
+   "abv": "5.5",
+   "format": "Can",
+   "description": "A light watermelon, lime and mint seltzer, on tap in the tasting room and in 4-packs.",
+   "release_date": "2026-12-18",
+   "buy_url": "https://www.altamontbeerworks.com/product/waui-water-coastal-spritz/XFWGNYW7ULSDDDHX6RQJ5HA6",
+   "source_url": "https://www.instagram.com/p/DhGm185mIbT/",
+   "found": "2026-12-19",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Altamont Beer Works",
+   "beer": "Waui Nugs",
+   "style": "West Coast IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A tropical West Coast IPA double dry-hopped with Mosaic Lupomax, Simcoe Cryo and Citra, back in 4-packs and on draft.",
+   "release_date": "2026-12-18",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhGWpQxK8UD/",
+   "found": "2026-12-19",
+   "status": "published"
+  },
+  {
+   "type": "event",
+   "brewery": "Alpha Acid Brewing Co.",
+   "title": "Pigly Eats sandwich pop-up & open mic jam",
+   "date": "2026-12-20",
+   "time": "",
+   "location": "Alpha Acid Brewing, Belmont",
+   "description": "An Asian sandwich pop-up from Pigly Eats, with an open mic jam.",
+   "url": "https://www.instagram.com/p/DhHUE-eRw8C/",
+   "found": "2026-12-19",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Gilman Brewing Co.",
+   "title": "Drinking Bird Yoga",
+   "date": "2027-01-10",
+   "time": "11 am",
+   "location": "Gilman Brewing (taproom not stated)",
+   "description": "A yoga class with Twelve Petals Yoga; $18 includes a beer, $12 includes a non-alcoholic drink.",
+   "url": "https://www.instagram.com/p/DhGelcHHcv9/",
+   "found": "2026-12-19",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Altamont Beer Works",
+   "title": "Chili Cookoff",
+   "date": "2027-01-10",
+   "time": "",
+   "location": "Altamont Beer Works, Livermore",
+   "description": "A ticketed chili cookoff in the taproom; bringing a toy gets half off a ticket at the door.",
+   "url": "https://www.altamontbeerworks.com/product/chili-cookoff/4WBIK66KJ6VW2TPJCO64PTAE",
+   "found": "2026-12-19",
    "status": "candidate"
   }
  ]
