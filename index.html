@@ -21,7 +21,7 @@
 <style>
 :root{--ink:#141a24;--paper:#f7f5f0;--card:#fff;--line:#e3dfd6;--muted:#5d6470;--accent:#d9822b;--accent-soft:#fbeedd;--can:#2f6fb5;--bottle:#7a4b9e;--draft:#2e8a57}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Quicksand",system-ui,-apple-system,sans-serif;font-weight:500}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -38,7 +38,16 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .stamp .week{font:900 26px/1.15 "Archivo",sans-serif;margin-top:6px}
 .stamp select{margin-top:8px;font:600 14px "Quicksand",sans-serif;padding:6px 8px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
 
+/* Sticky bar: section links + region filter */
+.bar{position:sticky;top:0;z-index:1000;background:var(--ink);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.bar .wrap{display:flex;gap:6px 14px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.bar nav a{color:#fff;text-decoration:none;font:700 14px "Archivo",sans-serif;letter-spacing:.04em;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.bar nav a:hover{background:rgba(255,255,255,.12)}
+.bar nav a[aria-current=page]{background:#fff;color:var(--ink);border-color:#fff}
+.bar nav a[aria-current=page] .count{opacity:.75}
 section.block[hidden]{display:none}
+.bar .count{opacity:.65;font-weight:500;margin-left:4px}
 .region{display:flex;align-items:center;gap:8px;font:700 12px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .region select{font:600 14px "Quicksand",sans-serif;letter-spacing:0;text-transform:none;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:#232c3b;color:#fff}
 
@@ -160,6 +169,12 @@ footer p{margin:0 0 8px}
 @media (max-width:640px){
  header.top .wrap{flex-wrap:nowrap;gap:10px;padding-left:16px;padding-right:12px}.logo{height:54px}.brand .logo{margin-top:-5px}.brand .powered{margin-left:8px;font-size:10px}.stamp .label{font-size:10px}.stamp .week{font-size:18px}.stamp{min-width:0;flex:1 1 auto}.stamp select{max-width:100%;width:100%}.brand{flex:0 0 auto}
  h2.sec{font-size:25px}
+ html{scroll-padding-top:70px}
+ /* Sticky bar: all four section tabs fit on screen, easy to tap */
+ .bar .wrap{flex-wrap:nowrap;gap:6px;padding:7px 12px}
+ .bar nav{flex:1;display:grid;grid-template-columns:repeat(4,auto);gap:4px;min-width:0}
+ .bar nav a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 4px;font-size:13px;white-space:nowrap;letter-spacing:0}
+ .bar .count{display:none}
  .region .lbl{display:none}
  .region select{width:104px;min-height:40px;padding:0 4px 0 8px;text-overflow:ellipsis;font-weight:600}
  /* 16px text in inputs stops iPhones zooming in when you tap them */
@@ -205,6 +220,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 .stamp,.stamp.area{width:auto;justify-self:stretch;align-self:end}.stamp .week{font-size:17px}.stamp select{width:100%}}
 @media (max-width:430px){.stamp .week{font-size:15px}}
 @media (max-width:380px){.stamp .week{font-size:14px}}
+@media (max-width:360px){.bar nav a{font-size:12px}}
 @media (max-width:350px){.stamp .week{font-size:13px}}
 
 .dirlink{white-space:nowrap}
@@ -265,6 +281,16 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
     </div>
   </div>
 </header>
+<div class="bar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#events">Events<span class="count" id="c-ev"></span></a>
+      <a href="#releases" data-filter="all">New releases<span class="count" id="c-rel"></span></a>
+      <a href="#releases" data-filter="buy">Buy direct<span class="count" id="c-buy"></span></a>
+      <a href="#breweries">Breweries<span class="count" id="c-br"></span></a>
+    </nav>
+  </div>
+</div>
 
 <main class="wrap">
   <h1 class="ptitle">This Week - Events &amp; Releases</h1>
@@ -410,8 +436,10 @@ const eventDir = e => {
 const ICO = {"rel": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 3h8l-1 3v13a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M9 10h6\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", "buy": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h11L21 7H6.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"9\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.6\" fill=\"currentColor\"/></svg>", "ev": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "br": "<svg class=\"ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\" fill=\"currentColor\"/></svg>"};
 function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
+  $('#c-buy').textContent = buy ? ' ' + buy : '';
   $('#releases h2').firstChild.textContent = S.buyOnly ? 'Buy direct ' : 'New releases ';
   if (S.buyOnly) $('#rel-note').textContent = buy + ' this week' + areaLabel();
+  document.querySelectorAll('.bar nav a').forEach(a => { const f = a.dataset.filter, on = a.getAttribute('href') === '#' + S.view && (!f || (f === 'buy') === S.buyOnly); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const brs = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#glance').innerHTML = [
     ['#events', ev7, 'Events', 'in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
@@ -464,6 +492,7 @@ function renderReleases() {
   // then take turns: every brewery's first beer comes before anyone's second, within each group
   const seen = {}, turn = new Map(list.map(r => { const k = (url(r.buy_url) ? 'buy|' : '|') + r.brewery; return [r, seen[k] = (seen[k] || 0) + 1]; }));
   list.sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || turn.get(a) - turn.get(b));
+  $('#c-rel').textContent = all.length ? ' ' + all.length : '';
   $('#rel-note').textContent = all.length ? all.length + ' this week' + areaLabel() : '';
   $('#rel-tools').hidden = !(S.edition.releases || []).length;
   const box = $('#rel-list');
@@ -508,6 +537,7 @@ function renderEvents() {
   const g1 = list.filter(e => { const d = parseDate(e.date); return !d || d < d7; });
   const g2 = list.filter(e => { const d = parseDate(e.date); return d && d >= d7 && d < d21; });
   const g3 = list.filter(e => { const d = parseDate(e.date); return d && d >= d21; });
+  $('#c-ev').textContent = list.length ? ' ' + list.length : '';
   $('#ev-note').textContent = list.length ? list.length + ' coming up' + areaLabel() : '';
   const box = $('#ev-list');
   if (!(S.edition.events || []).length) { box.className = 'empty'; box.innerHTML = S.failed ? `<strong>This week’s update is delayed</strong>Events will be back shortly. Please check again soon.` : `<strong>No events yet</strong>${FIRST}`; return [0, 0]; }
@@ -531,6 +561,7 @@ function renderBreweries() {
     .sort((a, b) => a.name.localeCompare(b.name));
   const n = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#br-count').textContent = n ? n + ' breweries' + areaLabel() : '';
+  $('#c-br').textContent = n ? ' ' + n : '';
   const LIM = Infinity, filtered = q || shopOnly || guildOnly, shown = (S.showAllBr || filtered) ? rows : rows.slice(0, LIM);
   $('#br-more').innerHTML = (!filtered && rows.length > LIM) ? `<button class="btn" id="br-btn">${S.showAllBr ? 'Show fewer' : 'Show all ' + rows.length + ' breweries'}</button>` : '';
   const bb = $('#br-btn'); if (bb) bb.onclick = () => { S.showAllBr = !S.showAllBr; renderBreweries(); if (!S.showAllBr) $('#breweries').scrollIntoView(); };
@@ -577,6 +608,7 @@ const VIEWS = ['releases', 'events', 'breweries'];
 function showView(v, scroll) {
   S.view = VIEWS.includes(v) ? v : 'releases';
   VIEWS.forEach(x => { $('#' + x).hidden = x !== S.view; });
+  document.querySelectorAll('.bar nav a').forEach(a => { if (a.getAttribute('href') === '#' + S.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const u = new URL(location.href); u.hash = S.view === 'releases' ? '' : S.view; history.replaceState(null, '', u.href.replace(/#$/, ''));
   renderGlance(S.lastRel || [], S.lastEv7 || 0);
   if (S.view === 'breweries' && map) setTimeout(() => { map.invalidateSize(); renderBreweries(); }, 0);
@@ -629,6 +661,7 @@ function setRegion(r, push) {
     showView(a.getAttribute('href').slice(1), true);
   });
   $('#buyonly').addEventListener('change', () => renderGlance(S.lastRel || [], S.lastEv7 || 0));
+  document.querySelectorAll('.bar nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const f = a.dataset.filter; if (f) { const want = f === 'buy'; if (S.buyOnly !== want) { S.buyOnly = want; $('#buyonly').checked = want; renderReleases(); } } showView(a.getAttribute('href').slice(1), true); }));
   window.addEventListener('hashchange', () => showView(location.hash.slice(1), true));
   ['#q', '#shop', '#guild'].forEach(s => $(s).addEventListener(s === '#q' ? 'input' : 'change', renderBreweries));
   $('#region').addEventListener('change', e => setRegion(e.target.value, true));
