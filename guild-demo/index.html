@@ -1033,9 +1033,9 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
 <div class="bar">
   <div class="wrap">
     <nav aria-label="Sections">
+      <a href="#events">Events<span class="count" id="c-ev"></span></a>
       <a href="#releases" data-filter="all">New releases<span class="count" id="c-rel"></span></a>
       <a href="#releases" data-filter="buy">Buy direct<span class="count" id="c-buy"></span></a>
-      <a href="#events">Events<span class="count" id="c-ev"></span></a>
       <a href="#breweries">Breweries<span class="count" id="c-br"></span></a>
     </nav>
   </div>
@@ -1104,6 +1104,10 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
     const p = String(u);
     if (p === 'data/breweries.json') return json(await guild());
     if (p === 'data/editions.json') return json(await get(p));
+    if (p === 'data/archive.json') {
+      const [a, g] = await Promise.all([get(p), guild()]), ok = new Set(g.map(b => b.name.toLowerCase())), keep = x => (x || []).filter(i => ok.has(String(i.brewery).toLowerCase()));
+      return json({...a, releases: keep(a.releases), events: keep(a.events)});
+    }
     if (/^editions\//.test(p)) {
       const [e, g] = await Promise.all([get(p), guild()]), ok = new Set(g.map(b => b.name.toLowerCase())), keep = a => (a || []).filter(x => ok.has(String(x.brewery).toLowerCase()));
       return json({...e, releases: keep(e.releases), events: keep(e.events)});
@@ -1172,6 +1176,29 @@ const {esc, url, ig, MONTHS, DAYS, parseDate, longDate, addDays, REGIONS, region
 const $ = s => document.querySelector(s);
 const S = {view: 'releases', breweries: [], edition: {releases: [], events: []}, brew: () => null, region: '', fmt: '', buyOnly: false, showAllRel: false, showLater: false};
 const FIRST = 'New items are added every morning.';
+// Past weeks in the week picker are calendar weeks (Sunday to Saturday), built from data/archive.json
+// (every release and event that has been on the site). "This week" stays the current edition, which starts on Friday.
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const sunday = d => addDays(d, -d.getDay());
+const weekLabel = (sun, long) => { const sat = addDays(sun, 6), m = {month: long ? 'long' : 'short'};
+  const a = sun.toLocaleDateString('en-US', m) + ' ' + sun.getDate(), y1 = sun.getFullYear(), y2 = sat.getFullYear();
+  if (y1 !== y2) return a + ', ' + y1 + ' – ' + sat.toLocaleDateString('en-US', m) + ' ' + sat.getDate() + ', ' + y2;
+  return a + (sat.getMonth() === sun.getMonth() ? '–' + sat.getDate() : ' – ' + sat.toLocaleDateString('en-US', m) + ' ' + sat.getDate()) + ', ' + y2; };
+const relDay = r => r.release_date || r.first_seen || '';
+function calendarWeeks(arch) {
+  const days = [...(arch.releases || []).map(relDay), ...(arch.events || []).map(e => e.date)].map(parseDate).filter(Boolean);
+  if (!days.length) return [];
+  const first = sunday(new Date(Math.min(...days))), out = [];
+  for (let w = sunday(CC.today()); w >= first; w = addDays(w, -7)) out.push(w);
+  return out;
+}
+function calendarEdition(arch, sun) {
+  const a = ymd(sun), b = ymd(addDays(sun, 6)), inWeek = d => d && d >= a && d <= b;
+  return {date: a, calendar: {start: a, end: b},
+    releases: (arch.releases || []).filter(r => inWeek(relDay(r))),
+    events: (arch.events || []).filter(e => inWeek(e.date)).sort((x, y) => String(x.date).localeCompare(String(y.date)) || String(x.time).localeCompare(String(y.time)))};
+}
+const weekWord = () => S.edition.calendar ? 'that week' : 'this week';
 
 const inRegion = name => { if (!S.region) return true; const b = S.brew(name); return !!b && b.region === S.region; };
 const areaLabel = () => S.region ? ' in ' + regionName(S.region) : '';
@@ -1284,12 +1311,12 @@ function renderGlance(rel, ev7, evAll) {
   const buy = rel.filter(r => url(r.buy_url)).length;
   $('#c-buy').textContent = buy ? ' ' + buy : '';
   $('#releases h2').firstChild.textContent = S.buyOnly ? 'Buy direct ' : 'New releases ';
-  if (S.buyOnly) $('#rel-note').textContent = buy + ' this week' + areaLabel();
+  if (S.buyOnly) $('#rel-note').textContent = buy + ' ' + weekWord() + areaLabel();
   document.querySelectorAll('.bar nav a').forEach(a => { const f = a.dataset.filter, on = a.getAttribute('href') === '#' + S.view && (!f || (f === 'buy') === S.buyOnly); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const brs = S.breweries.filter(b => !S.region || b.region === S.region).length;
   $('#glance').innerHTML = [
-    ['#events', ev7, 'Events', 'in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
-    ['#releases', rel.length, 'New releases', 'this week', ICO.rel, S.view === 'releases' && !S.buyOnly ? 'on' : '', 'See releases', 'all'],
+    ['#events', ev7, 'Events', S.edition.calendar ? 'that week' : 'in the next 7 days', ICO.ev, S.view === 'events' ? 'on' : '', 'See events', ''],
+    ['#releases', rel.length, 'New releases', weekWord(), ICO.rel, S.view === 'releases' && !S.buyOnly ? 'on' : '', 'See releases', 'all'],
     ['#releases', buy, 'Buy direct', 'from the brewery', ICO.buy, S.view === 'releases' && S.buyOnly ? 'on' : '', 'Shop now', 'buy'],
     ['#breweries', brs, 'Breweries', 'Guild members', ICO.br, S.view === 'breweries' ? 'on' : '', 'See breweries', ''],
   ].map(([h, n, t, sub, i, c, go, f]) => `<a href="${h}"${c ? ` class="${c}"` : ''}${f ? ` data-filter="${f}"` : ''} aria-label="${go}: ${t}, ${n} ${sub}"${c === 'on' ? ' aria-current="page"' : ''}>${i}<div class="h">${t}</div><div class="t"><b>${n}</b> ${sub}</div><div class="go" aria-hidden="true"><span>${go}</span><span class="arr"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>`).join('');
@@ -1330,9 +1357,10 @@ function renderReleases() {
   const seen = {}, turn = new Map(list.map(r => { const k = (url(r.buy_url) ? 'buy|' : '|') + r.brewery; return [r, seen[k] = (seen[k] || 0) + 1]; }));
   list.sort((a, b) => (!!url(b.buy_url) - !!url(a.buy_url)) || turn.get(a) - turn.get(b));
   $('#c-rel').textContent = all.length ? ' ' + all.length : '';
-  $('#rel-note').textContent = all.length ? all.length + ' this week' + areaLabel() : '';
+  $('#rel-note').textContent = all.length ? all.length + ' ' + weekWord() + areaLabel() : '';
   $('#rel-tools').hidden = !(S.edition.releases || []).length;
   const box = $('#rel-list');
+  if (S.edition.calendar && !all.length) { box.className = 'empty'; box.innerHTML = `<strong>No releases${areaLabel()} that week</strong>Try another week or area.`; return all; }
   if (!(S.edition.releases || []).length) { box.className = 'empty'; box.innerHTML = S.failed ? `<strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.` : `<strong>No releases yet</strong>${FIRST}`; return all; }
   if (!list.length) { box.className = 'empty'; box.innerHTML = `<strong>Nothing matches</strong>No releases${areaLabel()} with those filters this week.`; return all; }
   const LIMIT = Infinity, shown = S.showAllRel ? list : list.slice(0, LIMIT);
@@ -1362,6 +1390,16 @@ const stdRow = e => { const d = parseDate(e.date), link = url(e.url);
   return `<div class="row" data-brewery="${esc(e.brewery)}"><b>${d ? MONTHS[d.getMonth()] + ' ' + d.getDate() : '?'}</b><div>${link ? `<a href="${link}" target="_blank" rel="noopener">${esc(e.title)}</a>` : `<strong>${esc(e.title)}</strong>`}<br><span>${esc(e.brewery)}${e.time ? ' · ' + esc(e.time) : ''}</span></div></div>`; };
 
 function renderEvents() {
+  if (S.edition.calendar) {
+    const list = (S.edition.events || []).filter(e => inRegion(e.brewery)), box = $('#ev-list');
+    $('#c-ev').textContent = list.length ? ' ' + list.length : '';
+    $('#ev-note').textContent = list.length ? list.length + ' that week' + areaLabel() : '';
+    if (!list.length) { box.className = 'empty'; box.innerHTML = `<strong>No events${areaLabel()} that week</strong>Try another week or area.`; return [0, 0]; }
+    const c = S.edition.calendar, f = d => d.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
+    box.className = '';
+    box.innerHTML = `<div class="egroup"><h3 class="gh">${f(parseDate(c.start))} – ${f(parseDate(c.end))}</h3><div class="events">${list.map(eventCard).join('')}</div></div>`;
+    return [list.length, list.length];
+  }
   const ref = refDate(S.edition);
   const list = upcoming(S.edition.events || [], ref).filter(e => inRegion(e.brewery));
   const d7 = addDays(ref, 7), d21 = addDays(ref, 21);
@@ -1469,6 +1507,7 @@ function setRegion(r, push) {
   S.releasePhotos = await fetch('../demo-photos/releases.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.taprooms = await fetch('../demo-photos/taprooms.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.photos = await fetch('../demo-photos/index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  S.archive = await fetch('data/archive.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
@@ -1476,10 +1515,15 @@ function setRegion(r, push) {
   const upd = e => { const u = e && e.updated && e.updated !== e.date && parseDate(e.updated); return u ? ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''; };
   $('#week').textContent = (d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + upd(S.edition) : 'Bay Area craft beer');
   const sel = $('#edition');
-  if (data.editions.length > 1) {
-    sel.innerHTML = data.editions.map((e, i) => { const dd = parseDate(e.date); return `<option value="${esc(e.file)}">${i === 0 ? 'This week' : 'Week of ' + (dd ? dd.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : esc(e.date))}</option>`; }).join('');
+  const weeks = calendarWeeks(S.archive || {});
+  if (data.editions.length && weeks.length) {
+    sel.innerHTML = `<option value="${esc(data.editions[0].file)}">This week</option>` + weeks.map(w => `<option value="week:${ymd(w)}">${esc(weekLabel(w))}</option>`).join('');
     sel.hidden = false;
-    sel.addEventListener('change', async () => { const nd = await CC.load('', sel.value); S.edition = nd.edition; S.failed = nd.failed; const dd = parseDate(S.edition.date); $('#week').textContent = dd ? 'Week of ' + dd.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + upd(S.edition) : 'This week'; S.showAllRel = S.showLater = S.showAllWeek = false; renderAll(); });
+    const cur = S.edition, ptitle = $('.ptitle').textContent;
+    sel.addEventListener('change', () => {
+      if (sel.value.startsWith('week:')) { const sun = parseDate(sel.value.slice(5)); S.edition = calendarEdition(S.archive || {}, sun); S.failed = false; $('#week').textContent = 'Week of ' + weekLabel(sun, true); $('.ptitle').textContent = weekLabel(sun) + ' - Events & Releases'; }
+      else { S.edition = cur; S.failed = data.failed; $('.ptitle').textContent = ptitle; $('#week').textContent = (d ? 'Week of ' + d.toLocaleDateString('en-US', {month:'long', day:'numeric'}) + upd(cur) : 'This week'); }
+      S.showAllRel = S.showLater = S.showAllWeek = false; renderAll(); });
   }
   document.querySelectorAll('#rel-tools .chip').forEach(c => c.addEventListener('click', () => {
     S.fmt = c.dataset.fmt; document.querySelectorAll('#rel-tools .chip').forEach(x => x.setAttribute('aria-pressed', String(x === c))); renderReleases();
