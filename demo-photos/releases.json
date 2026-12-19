@@ -135,5 +135,11 @@
   "permalink": "https://cellarmakerbrewing.com/beer/wreather-madness/",
   "site": "cellarmakerbrewing.com",
   "note": "picture from the beer's page on the brewery's website, found by Tony"
+ },
+ "Bartlett Brewing Co. / Bartlett Hall|Hiver Dream (2026)": {
+  "override": true,
+  "file": "demo-photos/releases/bartlett-hiver-dream-2026.jpg",
+  "permalink": "https://www.instagram.com/p/Dg-e9iKFAM9/",
+  "note": "picture sent by Tony (label artwork from the Instagram post)"
  }
 }
