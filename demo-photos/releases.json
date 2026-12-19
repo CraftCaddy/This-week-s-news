@@ -128,5 +128,12 @@
   "permalink": "https://untappd.com/b/alvarado-street-brewery-mucho-mangonada/3850170",
   "site": "Untappd",
   "note": "Untappd label, last resort"
+ },
+ "Cellarmaker Brewing|Wreather Madness": {
+  "override": true,
+  "file": "demo-photos/releases/cellarmaker-wreather-madness.jpg",
+  "permalink": "https://cellarmakerbrewing.com/beer/wreather-madness/",
+  "site": "cellarmakerbrewing.com",
+  "note": "picture from the beer's page on the brewery's website, found by Tony"
  }
 }
