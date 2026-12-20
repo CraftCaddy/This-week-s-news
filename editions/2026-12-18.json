@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "releases": [
   {
    "brewery": "Sante Adairius Rustic Ales",
@@ -10,7 +10,7 @@
    "format": "Bottle",
    "description": "A new rye barleywine aged in two rounds of barrels, finishing in rye whiskey casks.",
    "release_date": "2026-12-18",
-   "buy_url": "https://shop.rusticales.com/",
+   "buy_url": "https://shop.rusticales.com/product/finite-fascination/",
    "source_url": "https://www.instagram.com/p/Dg_QDMYmKI1/"
   },
   {
@@ -43,7 +43,7 @@
    "format": "",
    "description": "A holiday IPA with fresh Centennial and Cascade hops, bringing grapefruit, orange blossom and pine over a caramel malt base.",
    "release_date": "2026-12-18",
-   "buy_url": "https://asb.beer/collections/latest-releases",
+   "buy_url": "https://asb.beer/collections/latest-releases/products/celebraish",
    "source_url": "https://www.instagram.com/p/Dg_iOQ0GHeo/"
   },
   {
@@ -54,7 +54,7 @@
    "format": "Can",
    "description": "A lean, resinous West Coast IPA, the newest in the Service series; out Dec 18 online and at all locations.",
    "release_date": "2026-12-18",
-   "buy_url": "https://asb.beer/collections/latest-releases",
+   "buy_url": "https://asb.beer/collections/latest-releases/products/snow-service",
    "source_url": "https://www.instagram.com/p/DhCFo4mmGe4/"
   },
   {
@@ -65,7 +65,7 @@
    "format": "Can",
    "description": "An imperial sour loaded with mango, back for the holidays in four-packs.",
    "release_date": "2026-12-18",
-   "buy_url": "https://asb.beer/collections/latest-releases",
+   "buy_url": "https://asb.beer/collections/latest-releases/products/mucho-mangonada",
    "source_url": "https://www.instagram.com/p/DhErzSBFitl/"
   },
   {
@@ -91,6 +91,17 @@
    "source_url": "https://www.instagram.com/p/DhGm185mIbT/"
   },
   {
+   "brewery": "Fieldwork Brewing",
+   "beer": "Colada Haze",
+   "style": "Non-Alcoholic Hazy IPA with Pineapple & Coconut",
+   "abv": "",
+   "format": "Can",
+   "description": "A non-alcoholic hazy IPA with pineapple and coconut, hopped with Citra, Krush, Nectaron and Dolcita.",
+   "release_date": "2026-12-18",
+   "buy_url": "https://shop.fieldworkbrewing.com/collections/frontpage-1/products/colada-haze-na-pineapple-coconut-hazy-ipa-4-pack-of-16oz-cans",
+   "source_url": "https://www.instagram.com/p/DhHBtLgDfU6/"
+  },
+  {
    "brewery": "Armistice Brewing Co.",
    "beer": "Green New Zeal",
    "style": "New Zealand Hazy IPA",
@@ -111,6 +122,28 @@
    "release_date": "2026-12-11",
    "buy_url": "https://humblesea.com/collections/beer",
    "source_url": "https://www.instagram.com/p/Dg0UAmiydmh/"
+  },
+  {
+   "brewery": "Tenma Beer Project",
+   "beer": "Prismatic Daydream",
+   "style": "Hazy IPA",
+   "abv": "6.2",
+   "format": "Can",
+   "description": "Tenma's first hazy IPA returns, hopped with Citra, Nelson, Krush and Ekuanot; on draft and in 4-packs at the taproom.",
+   "release_date": "2026-12-19",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhJIz7bmAZy/"
+  },
+  {
+   "brewery": "Old Caz Beer",
+   "beer": "HAOLE",
+   "style": "Hazy Pineapple IPA",
+   "abv": "",
+   "format": "",
+   "description": "A once-a-year hazy pineapple IPA, back for the Haole Days winter luau at the Rohnert Park brewpub.",
+   "release_date": "2026-12-19",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhJIt4GEzw3/"
   },
   {
    "brewery": "Devil's Canyon Brewing Co.",
@@ -254,17 +287,6 @@
    "release_date": "2026-12-18",
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DhGVY_qybJb/"
-  },
-  {
-   "brewery": "Fieldwork Brewing",
-   "beer": "Colada Haze",
-   "style": "Non-Alcoholic Hazy IPA with Pineapple & Coconut",
-   "abv": "",
-   "format": "Can",
-   "description": "A non-alcoholic hazy IPA with pineapple and coconut, hopped with Citra, Krush, Nectaron and Dolcita.",
-   "release_date": "2026-12-18",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DhHBtLgDfU6/"
   },
   {
    "brewery": "Altamont Beer Works",
@@ -544,224 +566,6 @@
  ],
  "events": [
   {
-   "brewery": "Altamont Beer Works",
-   "title": "Holiday Vendor Fair",
-   "date": "2026-12-19",
-   "time": "12–5 pm",
-   "location": "Altamont Beer Works, Livermore",
-   "description": "A holiday market with local craft and food vendors, fresh beer and live music from London March.",
-   "url": "https://www.altamontbeerworks.com/vendorfair"
-  },
-  {
-   "brewery": "Sonoma Springs Brewing Co.",
-   "title": "Live music: Charlotte Dickson",
-   "date": "2026-12-19",
-   "time": "",
-   "location": "Sonoma Springs Brewing, Sonoma",
-   "description": "Live music at the taproom, with food from Chef Gissella.",
-   "url": "https://www.instagram.com/p/Dg9GaiyBmbQ/"
-  },
-  {
-   "brewery": "Kelly Brewing Co.",
-   "title": "Sippin' with Santa",
-   "date": "2026-12-19",
-   "time": "",
-   "location": "Kelly Brewing, Morgan Hill",
-   "description": "A holiday visit from Santa at the brewery.",
-   "url": "https://www.instagram.com/p/Dg8MFT0BPZn/"
-  },
-  {
-   "brewery": "Hop Dogma Brewing Co.",
-   "title": "Puzzle Swap",
-   "date": "2026-12-19",
-   "time": "1 - 2 pm",
-   "location": "Hop Dogma taproom, Half Moon Bay",
-   "description": "Bring a jigsaw puzzle and trade it for another.",
-   "url": "https://hopdogma.com/events"
-  },
-  {
-   "brewery": "Beach Chalet",
-   "title": "Santa Brunch",
-   "date": "2026-12-19",
-   "time": "10:00 am-2:00 pm",
-   "location": "Beach Chalet, San Francisco",
-   "description": "Weekend brunch with a visit from Santa from 11 am to 2 pm.",
-   "url": "https://beachchalet.com/santa-brunch"
-  },
-  {
-   "brewery": "Old Caz Beer",
-   "title": "Haole Days Winter Luau",
-   "date": "2026-12-19",
-   "time": "12–9 pm",
-   "location": "Old Caz Brewpub, SOMO Village, Rohnert Park",
-   "location_names": [
-    "Rohnert Park brewpub (SOMO Village)"
-   ],
-   "description": "The yearly winter luau with the return of Haole Hazy Pineapple IPA, a food truck, and live music with a hula dancer from 1:30 to 3:30 pm.",
-   "url": "https://www.instagram.com/p/Dg3Vn3_hNG_/"
-  },
-  {
-   "brewery": "Faction Brewing",
-   "title": "Winter Market",
-   "date": "2026-12-19",
-   "time": "1–6 pm",
-   "location": "Faction Brewing, Alameda",
-   "description": "A winter market with more than 35 vendors.",
-   "url": "https://www.factionbrewing.com/events/2026/12/19/winter-market"
-  },
-  {
-   "brewery": "Drake's Brewing Co.",
-   "title": "Oogubi Happy Hour",
-   "date": "2026-12-19",
-   "time": "2:45-4:45 pm",
-   "location": "",
-   "description": "An afternoon happy hour gathering at Drake's.",
-   "url": "https://drinkdrakes.com/event-hub/oogubi-happy-hour-261219/"
-  },
-  {
-   "brewery": "Fort Point Beer Co.",
-   "title": "Holiday Hang at 4505 Burgers & BBQ",
-   "date": "2026-12-19",
-   "time": "2–4 pm",
-   "location": "4505 Burgers & BBQ, 705 Divisadero St, SF",
-   "location_names": [],
-   "description": "Manzanita Smoked Altbier and other Fort Point beers on tap, with 4505 food and a holiday wreath and flower pop-up.",
-   "url": "https://www.instagram.com/p/DhBa9K9n6zF/"
-  },
-  {
-   "brewery": "Taplands",
-   "title": "Holiday Fika",
-   "date": "2026-12-19",
-   "time": "2–5 pm",
-   "location": "Taplands, Santa Clara",
-   "description": "A Swedish-style afternoon coffee break with Underberg coffee, hot cider, a gingerbread house-decorating contest, giveaways and holiday music.",
-   "url": "https://www.instagram.com/p/DgvcUbvFfvM/"
-  },
-  {
-   "brewery": "Other Brother Beer Co.",
-   "title": "Girasol Pizza Pop-Up",
-   "date": "2026-12-19",
-   "time": "3:00–8:00 PM",
-   "location": "Other Brother Aptos taproom",
-   "location_names": [
-    "Aptos taproom"
-   ],
-   "description": "Chicago-style thin-crust pizza out front.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
-  },
-  {
-   "brewery": "Morgan Territory Brewing",
-   "title": "Ho Ho Hold My Beer Vendor Pop-Up",
-   "date": "2026-12-19",
-   "time": "3–8 pm",
-   "location": "Morgan Territory Tracy tasting room",
-   "location_names": [
-    "Tracy brewery"
-   ],
-   "description": "A holiday vendor market with live music from the Lauren Ashley Band and wood-fired pizza.",
-   "url": "https://www.instagram.com/p/Dg-zIYeGhy6/"
-  },
-  {
-   "brewery": "Otherwise Brewing",
-   "title": "Going-away party for Kim Sturdavant",
-   "date": "2026-12-19",
-   "time": "5 pm",
-   "location": "Otherwise Brewing, North Beach, SF",
-   "description": "A farewell party in the taproom before his move to Oregon, with tamales on the parklet; 21+.",
-   "url": "https://www.instagram.com/p/DhCDfCNBsAq/"
-  },
-  {
-   "brewery": "Steel Bonnet Brewing Co.",
-   "title": "Holiday Vinyl Night w/ DJ Toasty Paws",
-   "date": "2026-12-19",
-   "time": "5:00-7:00 pm",
-   "location": "Steel Bonnet taproom, Scotts Valley",
-   "description": "Holiday music on vinyl; bring your own records to request.",
-   "url": "https://www.steelbon.net/events/2026/3/14/kristens-vinyl-bday-bash"
-  },
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Live music: Ashley Lloyd",
-   "date": "2026-12-19",
-   "time": "5:30–7:30 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Live music in the beer garden.",
-   "url": "https://www.discretionbrewing.com/events/"
-  },
-  {
-   "brewery": "Other Brother Beer Co.",
-   "title": "Photography Exhibit & Fundraiser Opening Night",
-   "date": "2026-12-19",
-   "time": "6:00–10:00 PM",
-   "location": "Other Brother Seaside taproom",
-   "location_names": [
-    "Seaside brewery & taproom"
-   ],
-   "description": "Opening of the Monterey County Nostalgia photo show and raffle benefiting The Weston Collective.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
-  },
-  {
-   "brewery": "Other Brother Beer Co.",
-   "title": "Illuminado Closing Celebration",
-   "date": "2026-12-19",
-   "time": "6:30–8:30 PM",
-   "location": "Monterey Museum of Art, Pacific St",
-   "location_names": [],
-   "description": "Other Brother pours at the museum's closing celebration for the Illuminado show.",
-   "url": "https://www.instagram.com/p/DggOA2IveZA/"
-  },
-  {
-   "brewery": "Del Cielo Brewing",
-   "title": "Live classic rock with Kid Dynamite",
-   "date": "2026-12-19",
-   "time": "6–9 pm",
-   "location": "Del Cielo Livermore",
-   "location_names": [
-    "Livermore"
-   ],
-   "description": "A live classic rock show.",
-   "url": "https://www.delcielobrewing.com/livermore-events/live-classic-rock-ft-kid-dynamite"
-  },
-  {
-   "brewery": "Temescal Brewing",
-   "title": "Queen's Cup",
-   "date": "2026-12-19",
-   "time": "7:00 PM",
-   "location": "Temescal Brewing, Oakland",
-   "description": "Queen's Cup with She Beef.",
-   "url": "https://www.instagram.com/p/DgawrnVPSpL/"
-  },
-  {
-   "brewery": "Del Cielo Brewing",
-   "title": "Mariachi Night with Mariachi Mexicanisimo",
-   "date": "2026-12-19",
-   "time": "7:30 - 9:30 pm",
-   "location": "Del Cielo Martinez",
-   "location_names": [
-    "Martinez"
-   ],
-   "description": "Live mariachi music.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
-  },
-  {
-   "brewery": "Rockaway Beach Brewery",
-   "title": "Pacifica Christmas Cruise finish",
-   "date": "2026-12-19",
-   "time": "7:30 pm",
-   "location": "Rockaway Beach Brewery, Pacifica",
-   "description": "The Pacifica Christmas Cruise of decorated cars ends at the brewery.",
-   "url": "https://www.instagram.com/reel/Dg-2dzFTdQC/"
-  },
-  {
-   "brewery": "Otherwise Brewing",
-   "title": "Holiday Craft Tamales pop-up",
-   "date": "2026-12-19",
-   "time": "after 2 pm",
-   "location": "Otherwise Brewing taproom parklet, 1402 Grant Ave, San Francisco (North Beach)",
-   "description": "Chef Wilder serves gluten-free holiday tamales, including new flavors, until sold out.",
-   "url": "https://www.instagram.com/p/Dgvg5lvJhsb/"
-  },
-  {
    "brewery": "Faction Brewing",
    "title": "Alameda Record Swap",
    "date": "2026-12-20",
@@ -885,6 +689,33 @@
    "url": "https://tenmabeer.com/events/"
   },
   {
+   "brewery": "Pond Farm Brewing",
+   "title": "Trivia Night",
+   "date": "2026-12-21",
+   "time": "6–8 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "Weekly Monday trivia, running through the holidays.",
+   "url": "https://www.instagram.com/reel/DhJpjUCRflA/"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Movie Monday: Star Wars: Episode VI",
+   "date": "2026-12-21",
+   "time": "5:45 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "A movie screening at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "title": "Beer Tasting: Whole Foods Capitola",
+   "date": "2026-12-21",
+   "time": "4–7 pm",
+   "location": "Whole Foods, Capitola",
+   "description": "Original Pattern beers to taste, with a member of the brewery team on hand.",
+   "url": "https://www.originalpatternbeer.com/off-site-events/tastingsteven-7d6he-3bb95-gtd27"
+  },
+  {
    "brewery": "Fieldwork Brewing",
    "title": "Holiday Beer & Cookie Pairing",
    "date": "2026-12-22",
@@ -925,6 +756,36 @@
    "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-22nd"
   },
   {
+   "brewery": "Pond Farm Brewing",
+   "title": "Bluegrass Jam Session",
+   "date": "2026-12-22",
+   "time": "6–9 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "An open bluegrass jam at the taproom.",
+   "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Altamont Beer Works",
+   "title": "Grainbakers' Holiday Breadmaking Class",
+   "date": "2026-12-22",
+   "time": "",
+   "location": "Altamont Beer Works, Livermore",
+   "description": "A ticketed workshop: mix dough for one of ten holiday breads and take it home to bake, with the taps open.",
+   "url": "https://www.grainbakers.com/event-details-registration/holiday-breads-of-the-world-workshop-at-altamont-beer-works-livermore"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Bar Jeopardy",
+   "date": "2026-12-22",
+   "time": "7–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "A Jeopardy-style quiz night.",
+   "url": "https://www.headlandsbrewing.com/events/bar-jeopardy-dec15-ycxcy"
+  },
+  {
    "brewery": "Morgan Territory Brewing",
    "title": "Xmas Trivia",
    "date": "2026-12-23",
@@ -943,6 +804,27 @@
    "url": "https://www.factionbrewing.com/events/2026/11/18/putts-and-pints-7ckpw-tzj77-wktp8-zfegf"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Trivia Wednesdays",
+   "date": "2026-12-23",
+   "time": "6–8 pm",
+   "location": "Headlands Lafayette",
+   "location_names": [
+    "Lafayette"
+   ],
+   "description": "Weekly trivia at the Lafayette beer garden.",
+   "url": "https://www.headlandsbrewing.com/events/trivia-wednesdays-dec23"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "title": "Beer Tasting: Total Wine Elk Grove",
+   "date": "2026-12-23",
+   "time": "3 pm",
+   "location": "Total Wine, Elk Grove",
+   "description": "Original Pattern beers to taste, with a member of the brewery team on hand.",
+   "url": "https://www.originalpatternbeer.com/off-site-events/elkgrove"
+  },
+  {
    "brewery": "Beach Chalet",
    "title": "Christmas Eve prix fixe dinner",
    "date": "2026-12-24",
@@ -950,6 +832,15 @@
    "location": "Beach Chalet, Ocean Beach, San Francisco",
    "description": "A three-course holiday dinner with live jazz; reservations taken online.",
    "url": "https://www.instagram.com/reel/Dg9CLjuhilZ/"
+  },
+  {
+   "brewery": "Clandestine Brewing",
+   "title": "Trivia Night with Gudiño's Wood Fire Pizza",
+   "date": "2026-12-24",
+   "time": "Trivia at 7:30 and 8:30 pm",
+   "location": "Clandestine Brewing, San Jose",
+   "description": "Two rounds of trivia, with wood-fired pizza from a food truck from 4 pm.",
+   "url": "https://www.clandestinebrewing.com/events/"
   },
   {
    "brewery": "Headlands Brewing",
@@ -1006,6 +897,15 @@
    "url": "https://www.instagram.com/p/Dgvg5lvJhsb/"
   },
   {
+   "brewery": "Pond Farm Brewing",
+   "title": "Live music: The Beat Meters",
+   "date": "2026-12-26",
+   "time": "5–8 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "Saturday live music at the taproom.",
+   "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
    "brewery": "Alameda Brewing Co.",
    "title": "Gameday: Raiders vs Titans",
    "date": "2026-12-27",
@@ -1054,6 +954,30 @@
    "url": "https://www.instagram.com/p/Dgad0LOIo5n/"
   },
   {
+   "brewery": "Gilman Brewing Co.",
+   "title": "Counter Form Presents: Daft Daze",
+   "date": "2026-12-27",
+   "time": "2–9 pm",
+   "location": "Gilman Brewing, Berkeley taproom (912 Gilman St)",
+   "location_names": [
+    "Berkeley brewery & taproom"
+   ],
+   "description": "A 21+ afternoon-into-evening party at the Berkeley taproom.",
+   "url": "https://gilmanbrew.com/event/counter-form-presents-daft-daze-2026-12-27/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Puzzle Swap Society",
+   "date": "2026-12-27",
+   "time": "11:30 am–12:30 pm",
+   "location": "Headlands Walnut Creek",
+   "location_names": [
+    "Walnut Creek"
+   ],
+   "description": "Bring a jigsaw puzzle to trade for another.",
+   "url": "https://www.headlandsbrewing.com/events/thepuzzleswapsociety-8"
+  },
+  {
    "brewery": "Original Pattern Brewing",
    "title": "Beer Tasting: Novato",
    "date": "2026-12-28",
@@ -1081,6 +1005,15 @@
    "url": "https://tenmabeer.com/events/"
   },
   {
+   "brewery": "Original Pattern Brewing",
+   "title": "Beer Tasting: New Leaf Capitola",
+   "date": "2026-12-28",
+   "time": "4–7 pm",
+   "location": "New Leaf Community Market, Capitola",
+   "description": "Original Pattern beers to taste, with a member of the brewery team on hand.",
+   "url": "https://www.originalpatternbeer.com/off-site-events/tastingsteven-7d6he-3bb95-gtd27-s4t96"
+  },
+  {
    "brewery": "Del Cielo Brewing",
    "title": "Trivia Night",
    "date": "2026-12-29",
@@ -1101,6 +1034,18 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Weekly trivia night.",
    "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-29th"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Bar Jeopardy",
+   "date": "2026-12-29",
+   "time": "7–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "A Jeopardy-style quiz night.",
+   "url": "https://www.headlandsbrewing.com/events/bar-jeopardy-dec29"
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -1124,6 +1069,18 @@
    "url": "https://www.fruitionbrewing.com/calendar/2026/12/30/trivia-night"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Trivia Wednesdays",
+   "date": "2026-12-30",
+   "time": "6–8 pm",
+   "location": "Headlands Lafayette",
+   "location_names": [
+    "Lafayette"
+   ],
+   "description": "Weekly trivia at the Lafayette beer garden.",
+   "url": "https://www.headlandsbrewing.com/events/trivia-wednesdays-dec30"
+  },
+  {
    "brewery": "Altamont Beer Works",
    "title": "Taproom release day",
    "date": "2026-12-31",
@@ -1140,6 +1097,33 @@
    "location": "The Garden by Tannery Bend Beerworks, Napa",
    "description": "A ticketed New Year's Eve party with DJ Flip and drink specials.",
    "url": "https://www.tannerybendbeerworks.com/event/new-years-eve/"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "First Friday with Local Honey",
+   "date": "2027-01-01",
+   "time": "5:30–7:30 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Live music at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Pond Farm Brewing",
+   "title": "Live music: Temper of Sound",
+   "date": "2027-01-02",
+   "time": "5–8 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "Saturday live music at the taproom.",
+   "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Live music: Love Creek",
+   "date": "2027-01-02",
+   "time": "3–5 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Live music at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
   },
   {
    "brewery": "Alameda Brewing Co.",
@@ -1169,6 +1153,54 @@
    "url": "https://www.alamedabrewing.co/events/sf-gameday-49ers-vs-eagles-jan-3rd"
   },
   {
+   "brewery": "Discretion Brewing",
+   "title": "Live music: Back Porch Boys",
+   "date": "2027-01-03",
+   "time": "3–5 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Live music at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "San Francisco Brewing Co.",
+   "title": "49ers Watch Party",
+   "date": "2027-01-03",
+   "time": "5:30–8:30 pm",
+   "location": "San Francisco Brewing Co., Ghirardelli Square",
+   "location_names": [
+    "Ghirardelli Square"
+   ],
+   "description": "The 49ers game on the screens with the sound on.",
+   "url": "https://ghirardelli.sfbrewingco.com/events"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Trivia Tuesday",
+   "date": "2027-01-05",
+   "time": "6:30 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Trivia night at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Live music: Ryan Price",
+   "date": "2027-01-07",
+   "time": "5:30–7:30 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Live music at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Shapeshifters Cinema & Brewery",
+   "title": "Do-Over Music: Heft / Boisen / Hobbs / Caudillo / Glenn",
+   "date": "2027-01-07",
+   "time": "Sets at 7 and 8 pm",
+   "location": "Shapeshifters Cinema & Brewery, Oakland",
+   "description": "An evening of live experimental music in two sets.",
+   "url": "https://shapeshifterscinema.com/"
+  },
+  {
    "brewery": "Faction Brewing",
    "title": "Alameda's Angels drag show",
    "date": "2027-01-08",
@@ -1185,6 +1217,42 @@
    "location": "Alameda Brewing, 1716 Park St, Alameda",
    "description": "A stand-up comedy night with Justin Foster, Alfred Robinson and Connor Lonsdale; tickets required.",
    "url": "https://www.instagram.com/p/DhD_JAElNFb/"
+  },
+  {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Speed Dating",
+   "date": "2027-01-08",
+   "time": "6:30 pm (ages 50–69), 8:15 pm (ages 28–47)",
+   "location": "Alameda Brewing, 1716 Park St, Alameda",
+   "description": "Ticketed speed-dating sessions for two age groups at the brewpub.",
+   "url": "https://www.alamedabrewing.co/events/speed-dating-alameda-brewing-jan-8th"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Live music: The Mondays",
+   "date": "2027-01-08",
+   "time": "5:30–7:30 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Live music at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Pond Farm Brewing",
+   "title": "Live music: Tom Bekeny and Friends",
+   "date": "2027-01-09",
+   "time": "5–8 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "Saturday live music at the taproom.",
+   "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Live music: The Bourbon Brothers",
+   "date": "2027-01-09",
+   "time": "3–5 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Live music at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
   },
   {
    "brewery": "Gilman Brewing Co.",
@@ -1206,12 +1274,30 @@
   },
   {
    "brewery": "Discretion Brewing",
+   "title": "Live music: The Untangled Band",
+   "date": "2027-01-10",
+   "time": "3–5 pm",
+   "location": "Discretion taproom, Soquel",
+   "description": "Live music at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Discretion Brewing",
    "title": "Live music: Sunny Rae",
    "date": "2027-01-14",
    "time": "5:30–7:30 pm",
    "location": "Discretion Brewing taproom, Soquel",
    "description": "Live music at the taproom.",
    "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Pond Farm Brewing",
+   "title": "Live music: Midlife Riot",
+   "date": "2027-01-16",
+   "time": "5–8 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "Saturday live music at the taproom.",
+   "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
    "brewery": "Gilman Brewing Co.",
@@ -1226,6 +1312,15 @@
    "url": "https://gilmanbrew.com/event/saturday-knight-live-battle-for-the-bay-2027-01-23/"
   },
   {
+   "brewery": "Pond Farm Brewing",
+   "title": "Live music: Whale Tales",
+   "date": "2027-01-23",
+   "time": "5–8 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "Saturday live music at the taproom.",
+   "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
    "brewery": "Parliament Brewing Co.",
    "title": "Vitalant blood drive",
    "date": "2027-01-30",
@@ -1233,6 +1328,15 @@
    "location": "Parliament Brewing, Rohnert Park",
    "description": "Vitalant collects blood donations at the brewery, with Lila's Streetside Eats serving food; appointments through Vitalant.",
    "url": "https://www.instagram.com/p/DgyGqBDyBQM/"
+  },
+  {
+   "brewery": "Pond Farm Brewing",
+   "title": "Live music: Rosewood",
+   "date": "2027-01-30",
+   "time": "5–8 pm",
+   "location": "Pond Farm taproom, San Rafael",
+   "description": "Saturday live music at the taproom.",
+   "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
    "brewery": "Gilman Brewing Co.",
@@ -1254,6 +1358,18 @@
    "location": "Wondrous Brewing, Emeryville",
    "description": "The sixth annual release of the brewery's triple IPA, with a new label and merchandise, as part of its Wondrous Beer Week.",
    "url": "https://www.instagram.com/p/DhDnWUZhzdH/"
+  },
+  {
+   "brewery": "Russian River Brewing",
+   "title": "Pliny the Younger 2027 release",
+   "date": "2027-03-19",
+   "time": "",
+   "location": "Russian River Brewing, Santa Rosa and Windsor",
+   "description": "The annual two-week release of the triple IPA runs March 19 to April 1.",
+   "url": "https://www.russianriverbrewing.com/pliny-the-younger-release/",
+   "location_names": [
+    "Windsor brewery & pub"
+   ]
   },
   {
    "brewery": "Parliament Brewing Co.",
