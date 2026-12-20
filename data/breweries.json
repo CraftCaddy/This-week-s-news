@@ -92,6 +92,18 @@
       "address": "547 Haight St",
       "city": "San Francisco",
       "type": "bar"
+     },
+     {
+      "name": "Beercraft",
+      "address": "7388 Redwood Blvd, Ste B",
+      "city": "Novato",
+      "type": "shop"
+     },
+     {
+      "name": "Rincon Valley Tap Room & Bottle Shop",
+      "address": "4927 Sonoma Hwy",
+      "city": "Santa Rosa",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -181,6 +193,12 @@
       "address": "547 Haight St",
       "city": "San Francisco",
       "type": "bar"
+     },
+     {
+      "name": "Beercraft",
+      "address": "7388 Redwood Blvd, Ste B",
+      "city": "Novato",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -268,6 +286,12 @@
       "address": "547 Haight St",
       "city": "San Francisco",
       "type": "bar"
+     },
+     {
+      "name": "Beercraft",
+      "address": "7388 Redwood Blvd, Ste B",
+      "city": "Novato",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -302,7 +326,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Liquid Gold",
@@ -314,6 +338,12 @@
       "name": "Toronado",
       "address": "547 Haight St",
       "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Rincon Valley Tap Room & Bottle Shop",
+      "address": "4927 Sonoma Hwy",
+      "city": "Santa Rosa",
       "type": "bar"
      }
     ],
@@ -345,7 +375,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -363,6 +393,18 @@
       "name": "Toronado",
       "address": "547 Haight St",
       "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Beercraft",
+      "address": "7388 Redwood Blvd, Ste B",
+      "city": "Novato",
+      "type": "shop"
+     },
+     {
+      "name": "Rincon Valley Tap Room & Bottle Shop",
+      "address": "4927 Sonoma Hwy",
+      "city": "Santa Rosa",
       "type": "bar"
      }
     ],
@@ -634,6 +676,12 @@
       "address": "547 Haight St",
       "city": "San Francisco",
       "type": "bar"
+     },
+     {
+      "name": "Beercraft",
+      "address": "7388 Redwood Blvd, Ste B",
+      "city": "Novato",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -689,7 +737,7 @@
    "checked": "2026-12-09",
    "finder": "https://rusticales.com/find-or-sell-our-beer/",
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Liquid Gold",
@@ -732,6 +780,12 @@
       "address": "547 Haight St",
       "city": "San Francisco",
       "type": "bar"
+     },
+     {
+      "name": "Beercraft",
+      "address": "7388 Redwood Blvd, Ste B",
+      "city": "Novato",
+      "type": "shop"
      }
     ],
     "chains": []
@@ -1210,6 +1264,12 @@
       "name": "Out of the Barrel",
       "city": "Los Gatos",
       "type": "shop"
+     },
+     {
+      "name": "Rincon Valley Tap Room & Bottle Shop",
+      "address": "4927 Sonoma Hwy",
+      "city": "Santa Rosa",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -1316,6 +1376,12 @@
       "name": "Toronado",
       "address": "547 Haight St",
       "city": "San Francisco",
+      "type": "bar"
+     },
+     {
+      "name": "Rincon Valley Tap Room & Bottle Shop",
+      "address": "4927 Sonoma Hwy",
+      "city": "Santa Rosa",
       "type": "bar"
      }
     ],
@@ -3040,7 +3106,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Liquid Gold",
@@ -3060,6 +3126,12 @@
       "city": "Alameda",
       "type": "shop",
       "demo_only": true
+     },
+     {
+      "name": "Beercraft",
+      "address": "7388 Redwood Blvd, Ste B",
+      "city": "Novato",
+      "type": "shop"
      }
     ],
     "chains": []
