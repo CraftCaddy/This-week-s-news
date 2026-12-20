@@ -4,11 +4,7 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 const pages = {  // shops' own pages only (never Untappd or BeerMenus)
-  'royal-wines-beer': 'https://royalwines-spirits.com/shop/?type=beer',
-  'royal-wines-new': 'https://royalwines-spirits.com/shop/?category=beer_new_arrivals&title=Beer%20New%20Arrivals',
-  'royal-wines-brands': 'https://royalwines-spirits.com/shop/?container-id=66e029fee1ecd0294028e227&title=Beer+Brands',
-  'hop-grenade-beer': 'https://www.thehopgrenade.com/beer',
-  'hop-grenade-order': 'https://hopgrenade.hrpos.heartland.us/',
+  'raleighs': 'https://www.raleighspub.com/',
 };
 fs.mkdirSync('shop-lists', {recursive: true});
 const b = await chromium.launch();
@@ -19,6 +15,7 @@ for (const [slug, url] of Object.entries(pages)) {
     await p.goto(url, {waitUntil: 'commit', timeout: 90000}); await p.waitForTimeout(12000);
     for (let i = 0; i < 25; i++) { await p.mouse.wheel(0, 2500); await p.waitForTimeout(700); }
     for (const sel of ['text=Show More', 'text=Load more', 'text=Show more beers']) { const m = await p.$(sel); if (m) { try { await m.click(); await p.waitForTimeout(3000); } catch {} } }
+    try { await p.screenshot({path: `shop-lists/${slug}.png`, fullPage: true}); } catch {}  // tap lists that are pictures
     text = await p.innerText('body');
     for (const f of p.frames()) { if (f !== p.mainFrame()) { try { text += '\n\n[frame ' + f.url() + ']\n' + await f.innerText('body'); } catch {} } }
   } catch (e) { text = 'ERROR ' + String(e).slice(0, 300); }

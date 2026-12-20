@@ -3865,7 +3865,23 @@
     "name": "Santa Clara",
     "address": "1171 Homestead Rd, Santa Clara, CA 95050"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "places": [
+     {
+      "name": "London Market",
+      "address": "2901 Sacramento St",
+      "city": "San Francisco",
+      "type": "shop"
+     }
+    ],
+    "chains": [
+     "Mollie Stone's Markets"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Danville Brewing Co.",
