@@ -1,0 +1,124 @@
+{
+ "note": "Beer shops and bars whose own Instagram posts are read each morning (scripts/fetch_instagram.py -> data/shop_instagram.json). The daily update adds a shop to a brewery's 'Shops we know carry' list when the shop's own post names that brewery's beer. Never Untappd or BeerMenus.",
+ "shops": [
+  {
+   "name": "Uptown Market & Liquor",
+   "address": "5635 Shattuck Ave",
+   "city": "Oakland",
+   "type": "shop",
+   "instagram": "uptownmarketoakland"
+  },
+  {
+   "name": "The Hop Grenade",
+   "address": "2151 Salvio St, Ste J",
+   "city": "Concord",
+   "type": "bar",
+   "instagram": "hopgrenade"
+  },
+  {
+   "name": "Royal Wines & Spirits",
+   "address": "3144 Williams Rd",
+   "city": "San Jose",
+   "type": "shop",
+   "instagram": "royalwinesspirits"
+  },
+  {
+   "name": "Raleigh's Pub",
+   "address": "2438 Telegraph Ave",
+   "city": "Berkeley",
+   "type": "bar",
+   "instagram": "raleighs_pub_berkeley"
+  },
+  {
+   "name": "Rincon Valley Tap Room & Bottle Shop",
+   "address": "4927 Sonoma Hwy",
+   "city": "Santa Rosa",
+   "type": "bar",
+   "instagram": "rvtaproom"
+  },
+  {
+   "name": "Beercraft",
+   "address": "7388 Redwood Blvd, Ste B",
+   "city": "Novato",
+   "type": "shop",
+   "instagram": "beercraftnovato"
+  },
+  {
+   "name": "Healthy Spirits",
+   "address": "",
+   "city": "San Francisco",
+   "type": "shop",
+   "instagram": "healthyspiritssf"
+  },
+  {
+   "name": "Bottle Barn",
+   "address": "3331-A Industrial Dr",
+   "city": "Santa Rosa",
+   "type": "shop",
+   "instagram": "btlbarn"
+  },
+  {
+   "name": "Saratoga Bottle Shop",
+   "address": "12304 Saratoga-Sunnyvale Rd",
+   "city": "Saratoga",
+   "type": "shop",
+   "instagram": "saratogabottleshop"
+  },
+  {
+   "name": "Zanotto's Family Market",
+   "address": "",
+   "city": "San Jose",
+   "type": "shop",
+   "instagram": "zanottosmarkets"
+  },
+  {
+   "name": "Burlingame Liquors",
+   "address": "1408 Broadway",
+   "city": "Burlingame",
+   "type": "shop",
+   "instagram": "burlingameliquors"
+  },
+  {
+   "name": "Liquid Gold",
+   "address": "1040 Hyde St",
+   "city": "San Francisco",
+   "type": "shop",
+   "instagram": "liquidgoldsf"
+  },
+  {
+   "name": "CRAFT Beer & Wine",
+   "address": "2526 Santa Clara Ave",
+   "city": "Alameda",
+   "type": "shop",
+   "instagram": "craftalameda"
+  },
+  {
+   "name": "Ale Tales",
+   "address": "1137 Solano Ave, Ste 101",
+   "city": "Albany",
+   "type": "shop",
+   "instagram": "aletalesalbany"
+  },
+  {
+   "name": "London Market",
+   "address": "2901 Sacramento St",
+   "city": "San Francisco",
+   "type": "shop",
+   "instagram": "london.marketsf"
+  },
+  {
+   "name": "Out of the Barrel",
+   "address": "1875 S Bascom Ave, Ste 560",
+   "city": "Campbell",
+   "type": "shop",
+   "instagram": "outofthebarrelcampbell"
+  },
+  {
+   "name": "The Crafty Fox Ale House",
+   "address": "1700 Mission St",
+   "city": "San Francisco",
+   "type": "bar",
+   "instagram": "thecraftyfoxsf"
+  }
+ ]
+}

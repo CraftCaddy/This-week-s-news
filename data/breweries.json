@@ -110,6 +110,11 @@
       "address": "2151 Salvio St, Ste J",
       "city": "Concord",
       "type": "bar"
+     },
+     {
+      "name": "Healthy Spirits",
+      "city": "San Francisco",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -217,6 +222,11 @@
       "address": "3144 Williams Rd",
       "city": "San Jose",
       "type": "shop"
+     },
+     {
+      "name": "Healthy Spirits",
+      "city": "San Francisco",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -316,6 +326,11 @@
       "address": "2151 Salvio St, Ste J",
       "city": "Concord",
       "type": "bar"
+     },
+     {
+      "name": "Healthy Spirits",
+      "city": "San Francisco",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -595,6 +610,11 @@
       "address": "2151 Salvio St, Ste J",
       "city": "Concord",
       "type": "bar"
+     },
+     {
+      "name": "Healthy Spirits",
+      "city": "San Francisco",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -718,6 +738,11 @@
       "address": "2151 Salvio St, Ste J",
       "city": "Concord",
       "type": "bar"
+     },
+     {
+      "name": "Healthy Spirits",
+      "city": "San Francisco",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -821,6 +846,11 @@
       "name": "Beercraft",
       "address": "7388 Redwood Blvd, Ste B",
       "city": "Novato",
+      "type": "shop"
+     },
+     {
+      "name": "Healthy Spirits",
+      "city": "San Francisco",
       "type": "shop"
      }
     ],
@@ -1483,6 +1513,11 @@
       "name": "Royal Wines & Spirits",
       "address": "3144 Williams Rd",
       "city": "San Jose",
+      "type": "shop"
+     },
+     {
+      "name": "Healthy Spirits",
+      "city": "San Francisco",
       "type": "shop"
      }
     ],

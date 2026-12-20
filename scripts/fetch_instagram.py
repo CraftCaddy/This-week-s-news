@@ -87,5 +87,39 @@ n_posts = sum(len(a["posts"]) for a in out["accounts"].values())
 print(f"Saved {n_posts} posts from {len(out['accounts'])} accounts; {len(out['errors'])} errors")
 for e in out["errors"]:
     print(f"  - {e['brewery']} (@{e['instagram']}): {e['code']} {e['message']}")
+# Shops (data/shops.json): their own posts often name the breweries they just got in.
+# Captions only (no pictures), saved separately in data/shop_instagram.json.
+if not auth_failed and os.path.exists("data/shops.json"):
+    shops = json.load(open("data/shops.json")).get("shops", [])
+    sout = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "days": DAYS, "accounts": {}, "errors": []}
+    for s in shops:
+        handle = (s.get("instagram") or "").lstrip("@").strip()
+        if not handle or not all(c.isalnum() or c in "._" for c in handle):
+            continue
+        data, err = get({"fields": f"business_discovery.username({handle}){{username,name,media.limit({POSTS_PER_ACCOUNT}){{caption,timestamp,permalink}}}}"})
+        if err:
+            sout["errors"].append({"shop": s["name"], "instagram": handle, "code": err.get("code"), "message": err.get("message", "")[:200]})
+            if err.get("code") in (190, 102):
+                auth_failed = True
+                break
+            if err.get("code") in (4, 17, 32, 613):
+                time.sleep(60)
+            continue
+        bd = (data or {}).get("business_discovery", {})
+        posts = []
+        for m in bd.get("media", {}).get("data", []):
+            try:
+                ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            except Exception:
+                continue
+            if ts >= cutoff:
+                posts.append({"timestamp": m["timestamp"], "permalink": m.get("permalink", ""), "caption": (m.get("caption") or "")[:2200]})
+        sout["accounts"][handle] = {"shop": s["name"], "account_name": bd.get("name", ""), "posts": posts}
+        time.sleep(1)
+    json.dump(sout, open("data/shop_instagram.json", "w"), indent=1, ensure_ascii=False)
+    print(f"Shops: saved {sum(len(a['posts']) for a in sout['accounts'].values())} posts from {len(sout['accounts'])} accounts; {len(sout['errors'])} errors")
+    for e in sout["errors"]:
+        print(f"  - {e['shop']} (@{e['instagram']}): {e['code']} {e['message']}")
+
 if auth_failed:
     sys.exit("Access token expired or invalid. Create a new long-lived token and update the IG_ACCESS_TOKEN secret.")
