@@ -104,6 +104,12 @@
       "address": "4927 Sonoma Hwy",
       "city": "Santa Rosa",
       "type": "bar"
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -199,6 +205,18 @@
       "address": "7388 Redwood Blvd, Ste B",
       "city": "Novato",
       "type": "shop"
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
+     },
+     {
+      "name": "Royal Wines & Spirits",
+      "address": "3144 Williams Rd",
+      "city": "San Jose",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -292,6 +310,12 @@
       "address": "7388 Redwood Blvd, Ste B",
       "city": "Novato",
       "type": "shop"
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -565,6 +589,12 @@
       "name": "Out of the Barrel",
       "city": "Los Gatos",
       "type": "shop"
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -682,6 +712,12 @@
       "address": "7388 Redwood Blvd, Ste B",
       "city": "Novato",
       "type": "shop"
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -955,6 +991,12 @@
       "address": "1700 Mission St",
       "city": "San Francisco",
       "type": "bar"
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -1072,6 +1114,12 @@
       "name": "Ale Tales",
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
+      "type": "shop"
+     },
+     {
+      "name": "Royal Wines & Spirits",
+      "address": "3144 Williams Rd",
+      "city": "San Jose",
       "type": "shop"
      }
     ],
@@ -1430,6 +1478,12 @@
       "city": "Alameda",
       "type": "shop",
       "demo_only": true
+     },
+     {
+      "name": "Royal Wines & Spirits",
+      "address": "3144 Williams Rd",
+      "city": "San Jose",
+      "type": "shop"
      }
     ],
     "chains": [
@@ -2705,6 +2759,12 @@
       "address": "1137 Solano Ave, Ste 101",
       "city": "Albany",
       "type": "shop"
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -2850,7 +2910,15 @@
      "BevMo!",
      "Total Wine & More"
     ],
-    "checked": "2026-12-19"
+    "checked": "2026-12-19",
+    "places": [
+     {
+      "name": "Royal Wines & Spirits",
+      "address": "3144 Williams Rd",
+      "city": "San Jose",
+      "type": "shop"
+     }
+    ]
    }
   }
  },
@@ -3162,7 +3230,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -3176,6 +3244,12 @@
       "city": "Alameda",
       "type": "shop",
       "demo_only": true
+     },
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
      }
     ],
     "chains": []
@@ -3779,7 +3853,20 @@
     "name": "Danville",
     "address": "200A Railroad Ave, Danville, CA 94526"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "places": [
+     {
+      "name": "The Hop Grenade",
+      "address": "2151 Salvio St, Ste J",
+      "city": "Concord",
+      "type": "bar"
+     }
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Tannery Bend Beerworks",
