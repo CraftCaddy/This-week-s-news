@@ -256,17 +256,6 @@
   },
   {
    "brewery": "Parliament Brewing Co.",
-   "beer": "Nobody Puts Baby In A Corner",
-   "style": "Hazy Pale Ale",
-   "abv": "6.8",
-   "format": "",
-   "description": "A new hazy pale ale from Parliament, newly listed on Untappd this week.",
-   "release_date": "",
-   "buy_url": "",
-   "source_url": "https://untappd.com/ParliamentBrewing/beer?sort=created_at_desc"
-  },
-  {
-   "brewery": "Parliament Brewing Co.",
    "beer": "Suave Blanc",
    "style": "Hazy IPA",
    "abv": "6.8",
@@ -281,33 +270,33 @@
    "beer": "Horizonal Totality",
    "style": "Schwarzbier",
    "abv": "5.5",
-   "format": "",
+   "format": "Draft",
    "description": "A dry black lager brewed with rice, with toasted malt and roast notes.",
    "release_date": "",
    "buy_url": "",
-   "source_url": "https://untappd.com/BrixFactoryBrewing/beer?sort=created_at_desc"
+   "source_url": "https://brixfactorybrewing.com/menu"
   },
   {
    "brewery": "Brix Factory Brewing Co.",
    "beer": "Standing Waves",
    "style": "American IPA",
    "abv": "7.3",
-   "format": "",
+   "format": "Draft",
    "description": "A dry, crisp IPA with resin, citrus and tropical hop flavors.",
    "release_date": "",
    "buy_url": "",
-   "source_url": "https://untappd.com/BrixFactoryBrewing/beer?sort=created_at_desc"
+   "source_url": "https://brixfactorybrewing.com/menu"
   },
   {
    "brewery": "Balefire Brewing Co.",
    "beer": "Triskele Anniversary IPA",
    "style": "American IPA",
    "abv": "6.3",
-   "format": "",
+   "format": "Draft",
    "description": "An IPA brewed for Balefire's anniversary.",
    "release_date": "",
    "buy_url": "",
-   "source_url": "https://untappd.com/w/balefire-brewing-company/549920/beer?sort=created_at_desc"
+   "source_url": "https://www.balefirebrewing.com/"
   }
  ],
  "events": [
