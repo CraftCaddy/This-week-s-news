@@ -67,8 +67,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Crafty Fox Ale House",
@@ -190,8 +189,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Crafty Fox Ale House",
@@ -295,8 +293,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Crafty Fox Ale House",
@@ -597,8 +594,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Crafty Fox Ale House",
@@ -719,8 +715,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Crafty Fox Ale House",
@@ -840,8 +835,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Crafty Fox Ale House",
@@ -929,8 +923,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      }
     ],
     "chains": [
@@ -1043,8 +1036,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Crafty Fox Ale House",
@@ -1108,8 +1100,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Out of the Barrel",
@@ -1244,8 +1235,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Raleigh's Pub",
@@ -1377,8 +1367,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Out of the Barrel",
@@ -1442,8 +1431,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      }
     ],
     "chains": [
@@ -1495,8 +1483,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Toronado",
@@ -1554,8 +1541,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Royal Wines & Spirits",
@@ -1612,8 +1598,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Raleigh's Pub",
@@ -1786,8 +1771,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Raleigh's Pub",
@@ -2489,8 +2473,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Raleigh's Pub",
@@ -2611,8 +2594,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      }
     ],
     "chains": [
@@ -2783,8 +2765,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Out of the Barrel",
@@ -3313,8 +3294,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "Beercraft",
@@ -3363,8 +3343,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      },
      {
       "name": "The Hop Grenade",
@@ -3407,8 +3386,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      }
     ],
     "chains": [
@@ -3930,8 +3908,7 @@
       "name": "CRAFT Beer & Wine",
       "address": "2526 Santa Clara Ave",
       "city": "Alameda",
-      "type": "shop",
-      "demo_only": true
+      "type": "shop"
      }
     ],
     "chains": []
