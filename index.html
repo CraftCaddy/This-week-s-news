@@ -250,6 +250,7 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
 @media (max-width:640px){.ptitle{font-size:19px;margin-top:16px}}
 .dirmenu h5{margin:6px 8px 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dirmenu h5:first-child{margin-top:0}
+.actions .dirpick.wtf{flex:1 1 auto}
 .dirmenu p.chains{margin:0 8px;font-size:14px}
 .dirmenu p.rnote{margin:4px 8px 0;font-size:12px;color:var(--muted)}
 .wtb .dirmenu,.wtf .dirmenu{max-height:420px;overflow:auto}
@@ -449,6 +450,17 @@ const retailerList = brewery => {
   ].join('');
 };
 const whereToBuy = r => { const list = retailerList(r.brewery); return list ? `<details class="dirpick wtb"><summary class="btn ghost">Where to buy</summary><div class="dirmenu">${list}</div></details>` : ''; };
+// One menu per release, like the Guild demo: the brewery's post, where to buy, and the taprooms
+const whereToFind = (r, src) => {
+  const L = locsOf(r.brewery), b = S.brew(r.brewery) || {}, ig = /instagram\.com\//.test(src || '');
+  const taps = L.length ? L.map(l => `<a class="dir" href="${locLink(r.brewery, l)}" target="_blank" rel="noopener" data-brewery="${esc(r.brewery)}"><b>${esc(l.name)}</b>${l.address ? `<span>${esc(l.address)}</span>` : ''}</a>`).join('')
+    : `<a class="dir" href="${dirBrewery(r.brewery)}" target="_blank" rel="noopener" data-brewery="${esc(r.brewery)}"><b>${esc(r.brewery)}</b><span>${esc(cityOf(b))}</span></a>`;
+  return `<details class="dirpick wtf"><summary class="btn ghost">Details &amp; where to find</summary><div class="dirmenu">
+    ${src ? `<h5>About this beer</h5><a href="${src}" target="_blank" rel="noopener"><b>${ig ? "See the brewery's post" : "See the brewery's page"}</b><span>Release details from ${esc(r.brewery)}</span></a>` : ''}
+    ${retailerList(r.brewery)}
+    <h5>At the brewery</h5>${taps}
+  </div></details>`;
+};
 const releaseDir = brewery => { const L = locsOf(brewery); return L.length > 1 ? dirChooser(brewery, L, 'Find a taproom') : dirBtn(dirBrewery(brewery), brewery); };
 const eventDir = e => {
   const L = eventLocs(e);
@@ -503,9 +515,7 @@ function releaseCard(r) {
     ${rd ? `<div class="meta">${rd > new Date() ? 'Releases' : 'Released'} ${esc(longDate(rd))}</div>` : ''}
     <div class="actions">
       ${buy ? `<a class="btn buy" href="${buy}" target="_blank" rel="noopener">Buy direct</a>` : ''}
-      ${src ? `<a class="btn ghost" href="${src}" target="_blank" rel="noopener">Details</a>` : ''}
-      ${whereToBuy(r)}
-      ${releaseDir(r.brewery)}
+      ${whereToFind(r, src)}
     </div>
   </article>`;
 }
