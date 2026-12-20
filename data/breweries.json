@@ -44,7 +44,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -95,7 +95,8 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "Total Wine & More"
     ]
    }
   }
@@ -137,7 +138,7 @@
    "checked": "2026-12-09",
    "finder": "https://www.russianriverbrewing.com/find-our-beer/",
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -183,7 +184,8 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "Total Wine & More"
     ]
    }
   }
@@ -224,7 +226,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -269,7 +271,9 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "BevMo!",
+     "Total Wine & More"
     ]
    }
   }
@@ -402,7 +406,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -411,7 +415,8 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "Total Wine & More"
     ]
    }
   }
@@ -482,7 +487,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -521,7 +526,8 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "Total Wine & More"
     ]
    }
   }
@@ -579,7 +585,7 @@
    "checked": "2026-12-09",
    "finder": "https://asb.beer/pages/findourbeer",
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Liquid Gold",
@@ -630,7 +636,10 @@
       "type": "bar"
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -753,7 +762,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -775,7 +784,8 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "Total Wine & More"
     ]
    }
   }
@@ -871,7 +881,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -893,7 +903,10 @@
       "type": "bar"
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -999,7 +1012,7 @@
    "checked": "2026-12-09",
    "finder": "https://www.eastbrotherbeer.com/find-our-beer",
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -1008,7 +1021,10 @@
       "type": "shop"
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -1048,7 +1064,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -1064,7 +1080,10 @@
       "demo_only": true
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -1121,7 +1140,7 @@
    "checked": "2026-12-09",
    "finder": "https://www.headlandsbrewing.com/beer-finder",
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -1130,7 +1149,9 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "BevMo!",
+     "Total Wine & More"
     ]
    }
   }
@@ -1159,7 +1180,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -1192,7 +1213,9 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "BevMo!",
+     "Total Wine & More"
     ]
    }
   }
@@ -1221,7 +1244,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -1237,7 +1260,10 @@
       "demo_only": true
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -1265,7 +1291,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Liquid Gold",
@@ -1293,7 +1319,10 @@
       "type": "bar"
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -1321,7 +1350,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Liquid Gold",
@@ -1337,7 +1366,10 @@
       "demo_only": true
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -1365,7 +1397,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -1381,7 +1413,10 @@
       "demo_only": true
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -1417,7 +1452,15 @@
      "Aptos Village"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Sugoi Brewing Co.",
@@ -1517,7 +1560,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "London Market",
@@ -1539,7 +1582,9 @@
      }
     ],
     "chains": [
-     "Mollie Stone's Markets"
+     "Mollie Stone's Markets",
+     "BevMo!",
+     "Total Wine & More"
     ]
    }
   }
@@ -1672,7 +1717,16 @@
     "name": "Alameda",
     "address": "1716 Park St, Alameda, CA 94501"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Gilman Brewing Co.",
@@ -1714,7 +1768,16 @@
      "Soquel Ave"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Standard Deviant Brewing",
@@ -1990,7 +2053,7 @@
      "city": "Santa Cruz"
     },
     {
-     "name": "L\u00fapulo Craft Beer House",
+     "name": "Lúpulo Craft Beer House",
      "type": "bar",
      "city": "Santa Cruz"
     },
@@ -2070,7 +2133,7 @@
      "city": "San Juan Bautista"
     },
     {
-     "name": "S\u00fcda",
+     "name": "Süda",
      "type": "bar",
      "city": "Santa Cruz"
     },
@@ -2197,7 +2260,7 @@
    "checked": "2026-12-09",
    "finder": "https://www.otherwisebrewing.com/where-to-buy",
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "CRAFT Beer & Wine",
@@ -2207,7 +2270,10 @@
       "demo_only": true
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -2245,7 +2311,15 @@
      "On Main"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Sonoma Springs Brewing Co.",
@@ -2268,7 +2342,15 @@
     "name": "Sonoma",
     "address": "19449 Riverside Dr, Suite 101, Sonoma, CA 95476"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Parliament Brewing Co.",
@@ -2294,7 +2376,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "CRAFT Beer & Wine",
@@ -2304,7 +2386,9 @@
       "demo_only": true
      }
     ],
-    "chains": []
+    "chains": [
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -2458,7 +2542,7 @@
    "checked": "2026-12-09",
    "finder": "https://www.morganterritorybrewing.com/beer-finder",
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -2485,7 +2569,10 @@
       "type": "shop"
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -2510,7 +2597,16 @@
     "name": "Martinez",
     "address": "626 Main St, Martinez, CA 94553"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Berryessa Brewing Co.",
@@ -2536,7 +2632,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -2545,7 +2641,10 @@
       "type": "shop"
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -2679,7 +2778,14 @@
   "retailers": {
    "source": "https://fortpointbeer.com/pages/stockists",
    "checked": "2026-12-09",
-   "finder": "https://fortpointbeer.com/pages/stockists"
+   "finder": "https://fortpointbeer.com/pages/stockists",
+   "local": {
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
   }
  },
  {
@@ -2760,7 +2866,16 @@
     "name": "San Carlos",
     "address": "935 Washington St, San Carlos, CA 94070"
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Alpha Acid Brewing Co.",
@@ -2786,7 +2901,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Arsenal",
@@ -2794,7 +2909,9 @@
       "type": "shop"
      }
     ],
-    "chains": []
+    "chains": [
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -3011,7 +3128,7 @@
   "lng": -122.8164,
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -3027,7 +3144,9 @@
       "demo_only": true
      }
     ],
-    "chains": []
+    "chains": [
+     "Total Wine & More"
+    ]
    }
   }
  },
@@ -3075,7 +3194,14 @@
   "retailers": {
    "source": "https://henhousebrewing.com/beer-finder/",
    "checked": "2026-12-09",
-   "finder": "https://henhousebrewing.com/beer-finder/"
+   "finder": "https://henhousebrewing.com/beer-finder/",
+   "local": {
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
   }
  },
  {
@@ -3192,7 +3318,7 @@
    "checked": "2026-12-09",
    "places": [
     {
-     "name": "ang\u00e8le",
+     "name": "angèle",
      "type": "bar",
      "city": "Napa",
      "address": "540 Main St"
@@ -3280,7 +3406,16 @@
      "Livery"
     ]
    }
-  ]
+  ],
+  "retailers": {
+   "local": {
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ],
+    "checked": "2026-12-19"
+   }
+  }
  },
  {
   "name": "Canyon Lakes Brewery",
@@ -3356,7 +3491,13 @@
     "Berkeley Bowl",
     "Good Eggs",
     "Gopuff"
-   ]
+   ],
+   "local": {
+    "chains": [
+     "BevMo!"
+    ],
+    "checked": "2026-12-19"
+   }
   }
  },
  {
@@ -3416,7 +3557,7 @@
   ],
   "retailers": {
    "local": {
-    "checked": "2026-12-09",
+    "checked": "2026-12-19",
     "places": [
      {
       "name": "Ale Tales",
@@ -3436,7 +3577,10 @@
       "type": "shop"
      }
     ],
-    "chains": []
+    "chains": [
+     "BevMo!",
+     "Total Wine & More"
+    ]
    }
   }
  },
