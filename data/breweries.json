@@ -227,6 +227,12 @@
       "name": "Healthy Spirits",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -331,6 +337,12 @@
       "name": "Healthy Spirits",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -615,6 +627,12 @@
       "name": "Healthy Spirits",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -743,6 +761,12 @@
       "name": "Healthy Spirits",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -852,6 +876,12 @@
       "name": "Healthy Spirits",
       "city": "San Francisco",
       "type": "shop"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": []
@@ -1026,6 +1056,12 @@
       "name": "The Hop Grenade",
       "address": "2151 Salvio St, Ste J",
       "city": "Concord",
+      "type": "bar"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
       "type": "bar"
      }
     ],
@@ -1210,6 +1246,12 @@
       "city": "Alameda",
       "type": "shop",
       "demo_only": true
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -1347,6 +1389,12 @@
       "name": "Rincon Valley Tap Room & Bottle Shop",
       "address": "4927 Sonoma Hwy",
       "city": "Santa Rosa",
+      "type": "bar"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
       "type": "bar"
      }
     ],
@@ -1566,6 +1614,12 @@
       "city": "Alameda",
       "type": "shop",
       "demo_only": true
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -1734,6 +1788,12 @@
       "city": "Alameda",
       "type": "shop",
       "demo_only": true
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -1879,7 +1939,15 @@
      "BevMo!",
      "Total Wine & More"
     ],
-    "checked": "2026-12-19"
+    "checked": "2026-12-19",
+    "places": [
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
+     }
+    ]
    }
   }
  },
@@ -2423,6 +2491,12 @@
       "city": "Alameda",
       "type": "shop",
       "demo_only": true
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -2722,6 +2796,12 @@
       "name": "Out of the Barrel",
       "city": "Los Gatos",
       "type": "shop"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
      }
     ],
     "chains": [
@@ -2799,6 +2879,12 @@
       "name": "The Hop Grenade",
       "address": "2151 Salvio St, Ste J",
       "city": "Concord",
+      "type": "bar"
+     },
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
       "type": "bar"
      }
     ],
@@ -3381,7 +3467,15 @@
      "BevMo!",
      "Total Wine & More"
     ],
-    "checked": "2026-12-19"
+    "checked": "2026-12-19",
+    "places": [
+     {
+      "name": "Raleigh's Pub",
+      "address": "2438 Telegraph Ave",
+      "city": "Berkeley",
+      "type": "bar"
+     }
+    ]
    }
   }
  },
