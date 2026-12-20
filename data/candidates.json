@@ -2829,7 +2829,7 @@
   },
   {
    "type": "release",
-   "format": "",
+   "format": "Can",
    "release_date": "2026-12-19",
    "buy_url": "",
    "found": "2026-12-20",
@@ -2837,7 +2837,7 @@
    "brewery": "Old Caz Beer",
    "beer": "HAOLE",
    "style": "Hazy Pineapple IPA",
-   "abv": "",
+   "abv": "6.5",
    "description": "A once-a-year hazy pineapple IPA, back for the Haole Days winter luau at the Rohnert Park brewpub.",
    "source_url": "https://www.instagram.com/p/DhJIt4GEzw3/"
   },
