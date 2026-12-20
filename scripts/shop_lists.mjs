@@ -4,9 +4,11 @@
 import { chromium } from 'playwright';
 import fs from 'fs';
 const pages = {  // shops' own pages only (never Untappd or BeerMenus)
-  'beercraft-home': 'https://www.beercraft.com/',
-  'beercraft-shop': 'https://www.beercraft.com/s/shop',
-  'rincon-valley-taps': 'https://rvtaproom.com/on-tap-%26-weekly-can-drop',
+  'royal-wines-beer': 'https://royalwines-spirits.com/shop/?type=beer',
+  'royal-wines-new': 'https://royalwines-spirits.com/shop/?category=beer_new_arrivals&title=Beer%20New%20Arrivals',
+  'royal-wines-brands': 'https://royalwines-spirits.com/shop/?container-id=66e029fee1ecd0294028e227&title=Beer+Brands',
+  'hop-grenade-beer': 'https://www.thehopgrenade.com/beer',
+  'hop-grenade-order': 'https://hopgrenade.hrpos.heartland.us/',
 };
 fs.mkdirSync('shop-lists', {recursive: true});
 const b = await chromium.launch();
