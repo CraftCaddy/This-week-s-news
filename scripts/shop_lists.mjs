@@ -3,15 +3,10 @@
 // scrolls to the end and saves the visible text to shop-lists/<slug>.txt, so member breweries can be matched.
 import { chromium } from 'playwright';
 import fs from 'fs';
-const pages = {
-  'toronado': 'https://www.toronado.com/index.html',
-  'crafty-fox': 'https://craftyfoxsf.com/',
-  'otb-campbell': 'https://www.outofthebarrelbeer.com/campbelltaplist',
-  'otb-los-gatos': 'https://www.outofthebarrelbeer.com/losgatos-taplist',
-  'ales-unlimited': 'https://www.alesunlimited.com/s/shop',
-  'ale-tales-3': 'https://aletales.beer/collections/hoppy?page=3',
-  'ale-tales-sour': 'https://aletales.beer/collections/all',
-  'craft-alameda': 'https://untappd.com/v/craft-beer-and-wine/1679311',
+const pages = {  // shops' own pages only (never Untappd or BeerMenus)
+  'beercraft-home': 'https://www.beercraft.com/',
+  'beercraft-shop': 'https://www.beercraft.com/s/shop',
+  'rincon-valley-taps': 'https://rvtaproom.com/on-tap-%26-weekly-can-drop',
 };
 fs.mkdirSync('shop-lists', {recursive: true});
 const b = await chromium.launch();
