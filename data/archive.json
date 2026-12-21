@@ -2,6 +2,30 @@
  "note": "Every release and event that has been on the site; used for the calendar weeks in the week picker. Kept by scripts/update_archive.py.",
  "releases": [
   {
+   "brewery": "Brix Factory Brewing Co.",
+   "beer": "Feats of Strength",
+   "style": "Double IPA",
+   "abv": "",
+   "format": "",
+   "description": "The brewery's holiday double IPA, released at a pre-Christmas taproom party.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhG1-ffvWoP/",
+   "first_seen": "2026-12-21"
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
+   "beer": "Vanessa and Crystal Make a Beer",
+   "style": "West Coast Pilsner",
+   "abv": "",
+   "format": "Draft",
+   "description": "A staff-brewed West Coast-style pilsner with Chinook and Centennial in the kettle and a Nelson and Simcoe dry hop, now on tap.",
+   "release_date": "2026-12-20",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhLlWHtAcQH/",
+   "first_seen": "2026-12-21"
+  },
+  {
    "brewery": "Tenma Beer Project",
    "beer": "Prismatic Daydream",
    "style": "Hazy IPA",
@@ -1831,10 +1855,10 @@
    "style": "Oak-Aged Saison",
    "abv": "7.8",
    "format": "Bottle",
-   "description": "An oak-aged saison in 750 ml bottles, marked as a new release in the brewery's shop.",
+   "description": "Two-year barrel-aged saison brewed with Admiral Maltings malt and wet hops, in 750 ml bottles.",
    "release_date": "2026-11-27",
    "buy_url": "https://asb.beer/collections/latest-releases/products/vielle-recolte-750ml-btl",
-   "source_url": "https://asb.beer/collections/latest-releases",
+   "source_url": "https://www.instagram.com/p/DgMCTiXEn0X/",
    "first_seen": "2026-11-29"
   },
   {
@@ -2026,6 +2050,16 @@
    "url": "https://www.russianriverbrewing.com/pliny-the-younger-release/"
   },
   {
+   "brewery": "Canyon Club Brewery",
+   "title": "SF Beer Week Opening Gala",
+   "date": "2027-02-19",
+   "time": "",
+   "location": "Henry J. Kaiser Center for the Arts, Oakland",
+   "location_names": [],
+   "description": "Canyon Club pours at the ticketed opening gala of SF Beer Week, near Lake Merritt BART.",
+   "url": "https://www.instagram.com/p/DhLr82oStq3/"
+  },
+  {
    "brewery": "Wondrous Brewing",
    "title": "Triple Cuff 2027 release",
    "date": "2027-02-10",
@@ -2045,6 +2079,15 @@
    ],
    "description": "The stars of the TV show Kenny vs. Spenny perform live. Tickets on sale Dec 4.",
    "url": "https://www.instagram.com/p/DgdSodtE4kK/"
+  },
+  {
+   "brewery": "Drake's Brewing Co.",
+   "title": "Bluegrass Jam",
+   "date": "2027-01-31",
+   "time": "4–6 pm",
+   "location": "Drake's Brewing Co. (taproom not stated)",
+   "description": "An open bluegrass jam session.",
+   "url": "https://drinkdrakes.com/"
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -2095,6 +2138,24 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Marinero, Trianna, Groobolen",
+   "date": "2027-01-15",
+   "time": "7–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "A free live music night with three acts.",
+   "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
+   "brewery": "Drake's Brewing Co.",
+   "title": "Fresh Pasta Making Class",
+   "date": "2027-01-14",
+   "time": "6–8:30 pm",
+   "location": "Drake's Brewing Co. (taproom not stated)",
+   "description": "A hands-on fresh pasta making class.",
+   "url": "https://drinkdrakes.com/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Sunny Rae",
    "date": "2027-01-14",
@@ -2140,6 +2201,15 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Yuko Uno",
+   "date": "2027-01-09",
+   "time": "5–7 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "Live music from singer-songwriter Yuko Uno.",
+   "url": "https://www.steelbon.net/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: The Bourbon Brothers",
    "date": "2027-01-09",
@@ -2176,6 +2246,15 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "MoJoe Bac birthday with Harry Burks & Shady Rest Band",
+   "date": "2027-01-08",
+   "time": "5 pm–close",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "A birthday show for KPIG's MoJoe Bac, with Harry Burks at 5 pm and the Shady Rest Band at 6:30 pm.",
+   "url": "https://www.steelbon.net/"
+  },
+  {
    "brewery": "Faction Brewing",
    "title": "Alameda's Angels drag show",
    "date": "2027-01-08",
@@ -2194,6 +2273,15 @@
    "url": "https://shapeshifterscinema.com/"
   },
   {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Trivia on Tap",
+   "date": "2027-01-07",
+   "time": "6:30–8 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "Team trivia with hosts Jenn and Victor, teams of up to six.",
+   "url": "https://www.steelbon.net/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Ryan Price",
    "date": "2027-01-07",
@@ -2210,6 +2298,15 @@
    "location": "Discretion taproom, Soquel",
    "description": "Trivia night at the taproom.",
    "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Celtic Circle with Jay Salter",
+   "date": "2027-01-04",
+   "time": "6:30–8:30 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "A traditional Celtic music circle led by piper Jay Salter.",
+   "url": "https://www.steelbon.net/"
   },
   {
    "brewery": "San Francisco Brewing Co.",
@@ -2296,6 +2393,36 @@
    "url": "https://www.tannerybendbeerworks.com/event/new-years-eve/"
   },
   {
+   "brewery": "Armistice Brewing Co.",
+   "title": "Game Night",
+   "date": "2026-12-31",
+   "time": "6–10 pm",
+   "location": "Armistice Richmond",
+   "location_names": [
+    "Richmond"
+   ],
+   "description": "Game night at the Richmond taproom.",
+   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
+  },
+  {
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Chess Club",
+   "date": "2026-12-31",
+   "time": "6:30 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "Weekly chess club for all ages and skill levels.",
+   "url": "https://www.cuverbrewing.com/"
+  },
+  {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Hogmanay (Scottish New Year)",
+   "date": "2026-12-31",
+   "time": "2–6 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "Scottish New Year at 4 pm, with oysters from Parker Presents and Celtic music from The Kerry Sheepdogs.",
+   "url": "https://www.steelbon.net/"
+  },
+  {
    "brewery": "Altamont Beer Works",
    "title": "Taproom release day",
    "date": "2026-12-31",
@@ -2303,6 +2430,18 @@
    "location": "Altamont Beer Works, Livermore",
    "description": "New beer released at the taproom.",
    "url": "https://www.instagram.com/p/DgxuHpamAzj/"
+  },
+  {
+   "brewery": "Armistice Brewing Co.",
+   "title": "Trivia",
+   "date": "2026-12-30",
+   "time": "7–8:30 pm",
+   "location": "Armistice Richmond",
+   "location_names": [
+    "Richmond"
+   ],
+   "description": "Trivia night at the Richmond taproom.",
+   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
   },
   {
    "brewery": "Headlands Brewing",
@@ -2338,6 +2477,24 @@
    "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
+   "brewery": "Hop Dogma Brewing Co.",
+   "title": "Shmash'd Burger pop-up",
+   "date": "2026-12-30",
+   "time": "5–8 pm",
+   "location": "Hop Dogma Brewing, Half Moon Bay",
+   "description": "Smash burgers from Shmash'd at the taproom.",
+   "url": "https://hopdogma.com/events"
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
+   "title": "Trivia Night",
+   "date": "2026-12-30",
+   "time": "",
+   "location": "Parliament Brewing, Rohnert Park",
+   "description": "Trivia night, with food from The Spot food truck.",
+   "url": "https://www.parliamentbrewing.com/"
+  },
+  {
    "brewery": "Headlands Brewing",
    "title": "Bar Jeopardy",
    "date": "2026-12-29",
@@ -2357,6 +2514,18 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Weekly trivia night.",
    "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-29th"
+  },
+  {
+   "brewery": "Armistice Brewing Co.",
+   "title": "Bingo",
+   "date": "2026-12-29",
+   "time": "7–8:30 pm",
+   "location": "Armistice Richmond",
+   "location_names": [
+    "Richmond"
+   ],
+   "description": "Bingo night at the Richmond taproom.",
+   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -2417,6 +2586,15 @@
    "url": "https://www.instagram.com/p/Dgad0LOIo5n/"
   },
   {
+   "brewery": "Drake's Brewing Co.",
+   "title": "Bluegrass Jam",
+   "date": "2026-12-27",
+   "time": "4–6 pm",
+   "location": "Drake's Brewing Co. (taproom not stated)",
+   "description": "An open bluegrass jam session.",
+   "url": "https://drinkdrakes.com/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: RnD Band",
    "date": "2026-12-27",
@@ -2436,6 +2614,18 @@
    ],
    "description": "A 21+ afternoon-into-evening party at the Berkeley taproom.",
    "url": "https://gilmanbrew.com/event/counter-form-presents-daft-daze-2026-12-27/"
+  },
+  {
+   "brewery": "Armistice Brewing Co.",
+   "title": "Live Music Sundays",
+   "date": "2026-12-27",
+   "time": "2–4 pm",
+   "location": "Armistice Richmond",
+   "location_names": [
+    "Richmond"
+   ],
+   "description": "An afternoon of live music at the Richmond taproom.",
+   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
   },
   {
    "brewery": "San Francisco Brewing Co.",
@@ -2522,6 +2712,15 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Boxing Day Pajama Party with Common People",
+   "date": "2026-12-26",
+   "time": "4–6 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "English holiday songs from Common People; pajamas and ugly sweaters welcome.",
+   "url": "https://www.steelbon.net/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Junebug Bayer",
    "date": "2026-12-26",
@@ -2543,6 +2742,15 @@
    "url": "https://www.headlandsbrewing.com/events"
   },
   {
+   "brewery": "Tannery Bend Beerworks",
+   "title": "The Bay Area Young Dead All Stars",
+   "date": "2026-12-26",
+   "time": "",
+   "location": "The Garden by Tannery Bend Beerworks, Napa",
+   "description": "Live music from The Bay Area Young Dead All Stars.",
+   "url": "https://www.tannerybendbeerworks.com/events/"
+  },
+  {
    "brewery": "Clandestine Brewing",
    "title": "Trivia Night with Gudiño's Wood Fire Pizza",
    "date": "2026-12-24",
@@ -2552,6 +2760,18 @@
    "url": "https://www.clandestinebrewing.com/events/"
   },
   {
+   "brewery": "Armistice Brewing Co.",
+   "title": "Game Night",
+   "date": "2026-12-24",
+   "time": "6–10 pm",
+   "location": "Armistice Richmond",
+   "location_names": [
+    "Richmond"
+   ],
+   "description": "Game night at the Richmond taproom.",
+   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
+  },
+  {
    "brewery": "Beach Chalet",
    "title": "Christmas Eve prix fixe dinner",
    "date": "2026-12-24",
@@ -2559,6 +2779,39 @@
    "location": "Beach Chalet, Ocean Beach, San Francisco",
    "description": "A three-course holiday dinner with live jazz; reservations taken online.",
    "url": "https://www.instagram.com/reel/Dg9CLjuhilZ/"
+  },
+  {
+   "brewery": "Armistice Brewing Co.",
+   "title": "Trivia",
+   "date": "2026-12-23",
+   "time": "7–8:30 pm",
+   "location": "Armistice Richmond",
+   "location_names": [
+    "Richmond"
+   ],
+   "description": "Trivia night at the Richmond taproom.",
+   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
+  },
+  {
+   "brewery": "Blue Oak Brewing Co.",
+   "title": "Trivia Night",
+   "date": "2026-12-23",
+   "time": "7 pm",
+   "location": "Blue Oak Brewing Co., San Carlos",
+   "description": "Trivia night at the taproom.",
+   "url": "https://www.blueoakbrewing.com/"
+  },
+  {
+   "brewery": "HenHouse Brewing Co.",
+   "title": "Trivia Night – Novato",
+   "date": "2026-12-23",
+   "time": "6–8 pm",
+   "location": "HenHouse Novato Record Room",
+   "location_names": [
+    "Novato (Record Room)"
+   ],
+   "description": "Weekly trivia with North Bay Trivia at the Novato Record Room.",
+   "url": "https://henhousebrewing.com/events/"
   },
   {
    "brewery": "Headlands Brewing",
@@ -2582,6 +2835,15 @@
    "url": "https://www.factionbrewing.com/events/2026/11/18/putts-and-pints-7ckpw-tzj77-wktp8-zfegf"
   },
   {
+   "brewery": "Hop Dogma Brewing Co.",
+   "title": "Shmash'd Burger pop-up",
+   "date": "2026-12-23",
+   "time": "5–8 pm",
+   "location": "Hop Dogma Brewing, Half Moon Bay",
+   "description": "Smash burgers from Shmash'd at the taproom.",
+   "url": "https://hopdogma.com/events"
+  },
+  {
    "brewery": "Original Pattern Brewing",
    "title": "Beer Tasting: Total Wine Elk Grove",
    "date": "2026-12-23",
@@ -2591,13 +2853,43 @@
    "url": "https://www.originalpatternbeer.com/off-site-events/elkgrove"
   },
   {
+   "brewery": "Tannery Bend Beerworks",
+   "title": "Holiday Karaoke",
+   "date": "2026-12-23",
+   "time": "",
+   "location": "The Garden by Tannery Bend Beerworks, Napa",
+   "description": "A holiday karaoke night.",
+   "url": "https://www.tannerybendbeerworks.com/events/"
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
+   "title": "Trivia Night",
+   "date": "2026-12-23",
+   "time": "",
+   "location": "Parliament Brewing, Rohnert Park",
+   "description": "Trivia night, with food from Lila's Streetside Eats.",
+   "url": "https://www.parliamentbrewing.com/"
+  },
+  {
    "brewery": "Morgan Territory Brewing",
    "title": "Xmas Trivia",
    "date": "2026-12-23",
    "time": "",
-   "location": "Morgan Territory Brewing",
+   "location": "Morgan Territory Tracy brewery",
+   "location_names": [
+    "Tracy brewery"
+   ],
    "description": "Holiday-themed trivia with $6 select pints, part of the brewery's 12 Days of Brewmas.",
    "url": "https://www.instagram.com/p/Dg3sQsJmP8k/"
+  },
+  {
+   "brewery": "Alpha Acid Brewing Co.",
+   "title": "Speed Puzzlers with Fog Town Events",
+   "date": "2026-12-23",
+   "time": "",
+   "location": "Alpha Acid Brewing, Belmont",
+   "description": "A speed jigsaw puzzle event hosted by Fog Town Events.",
+   "url": "https://www.alphaacidbrewing.com/about-4"
   },
   {
    "brewery": "Headlands Brewing",
@@ -2619,6 +2911,27 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Weekly trivia night.",
    "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-22nd"
+  },
+  {
+   "brewery": "Armistice Brewing Co.",
+   "title": "Bingo",
+   "date": "2026-12-22",
+   "time": "7–8:30 pm",
+   "location": "Armistice Richmond",
+   "location_names": [
+    "Richmond"
+   ],
+   "description": "Bingo night at the Richmond taproom.",
+   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
+  },
+  {
+   "brewery": "Balefire Brewing Co.",
+   "title": "Trivia with Sarah",
+   "date": "2026-12-22",
+   "time": "7 pm",
+   "location": "Balefire Brewing, Santa Cruz (East Cliff Village)",
+   "description": "Trivia night at the taproom, with the S.C. Eatery food truck.",
+   "url": "https://www.balefirebrewing.com/"
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -2677,6 +2990,33 @@
    "location": "Pond Farm taproom, San Rafael",
    "description": "Weekly Monday trivia, running through the holidays.",
    "url": "https://www.instagram.com/reel/DhJpjUCRflA/"
+  },
+  {
+   "brewery": "Blue Oak Brewing Co.",
+   "title": "Already Clocked Out Comedy",
+   "date": "2026-12-21",
+   "time": "6–8 pm",
+   "location": "Blue Oak Brewing Co., San Carlos",
+   "description": "A Monday stand-up comedy night at the taproom.",
+   "url": "https://www.blueoakbrewing.com/"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Figure Drawing Speakeasy",
+   "date": "2026-12-21",
+   "time": "6–7:50 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "A free figure drawing session with live ambient music and a happy hour beforehand.",
+   "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Celtic Circle with Jay Salter",
+   "date": "2026-12-21",
+   "time": "6:30–8:30 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "A traditional Celtic music circle led by piper Jay Salter.",
+   "url": "https://www.steelbon.net/"
   },
   {
    "brewery": "Tenma Beer Project",
