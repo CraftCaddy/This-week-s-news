@@ -69,7 +69,7 @@ const limit = Math.min(12, Math.max(1, parseInt(P.get('limit'), 10) || 5));
 if (P.get('bg') === 'none') document.body.classList.add('clear');
 
 // Tell the page around the frame how tall this module is, so it can size the frame
-const sendHeight = () => parent !== window && parent.postMessage({craftCaddyHeight: document.documentElement.scrollHeight}, '*');
+const sendHeight = () => parent !== window && parent.postMessage({frameHeight: document.documentElement.scrollHeight}, '*');
 new ResizeObserver(sendHeight).observe(document.body);
 
 (async () => {

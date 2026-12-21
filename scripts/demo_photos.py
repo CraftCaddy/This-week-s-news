@@ -55,7 +55,7 @@ for c in sorted(wanted):
         missing += 1
         continue
     try:
-        req = urllib.request.Request(pics[c], headers={"User-Agent": "Mozilla/5.0 craft-caddy-demo"})
+        req = urllib.request.Request(pics[c], headers={"User-Agent": "Mozilla/5.0 bayareabeerweekly-demo"})
         raw = urllib.request.urlopen(req, timeout=30).read()
         if Image:
             im = Image.open(io.BytesIO(raw)).convert("RGB")

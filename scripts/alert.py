@@ -1,4 +1,4 @@
-"""Open, update or close a GitHub issue for a Craft Caddy alert.
+"""Open, update or close a GitHub issue for a Bay Area Beer Weekly alert.
 
 GitHub emails the repository owner about new issues and comments, so this is
 how the automatic checks reach Tony.
@@ -20,7 +20,7 @@ def api(method, path, body=None):
     req = urllib.request.Request(f"https://api.github.com/repos/{REPO}{path}", method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json",
-                                          "User-Agent": "craft-caddy-alerts"})
+                                          "User-Agent": "bayareabeerweekly-alerts"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r) if r.length != 0 else None
 
@@ -43,7 +43,7 @@ try:
             print(f"Commented on issue #{existing['number']}")
         else:
             try:
-                api("POST", "/labels", {"name": LABEL, "color": "d73a4a", "description": "Automatic Craft Caddy site alert"})
+                api("POST", "/labels", {"name": LABEL, "color": "d73a4a", "description": "Automatic Bay Area Beer Weekly site alert"})
             except Exception:
                 pass
             i = api("POST", "/issues", {"title": title, "body": text, "labels": [LABEL]})

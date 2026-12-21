@@ -1,7 +1,7 @@
-"""Craft Caddy pages for Google: event pages, browse pages (scripts/seo_pages.py), sitemap, and this week's listings written into the homepage.
+"""Bay Area Beer Weekly pages for Google: event pages, browse pages (scripts/seo_pages.py), sitemap, and this week's listings written into the homepage.
 
 Builds one page per event (events/<slug>/index.html) and a sitemap.xml, so Google can show
-Craft Caddy's events in its event search results. Runs during every publish (see
+the site's events in its event search results. Runs during every publish (see
 .github/workflows/publish.yml); the pages are built fresh each time and are not saved in the
 repository (they are listed in .gitignore).
 

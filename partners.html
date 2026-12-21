@@ -144,10 +144,10 @@ function updateEmbed() {
 `<iframe src="${u.href}" title="This week's Bay Area craft beer" style="width:100%;max-width:640px;height:520px;border:0" loading="lazy"></iframe>
 <script>
 /* Optional: lets the box grow or shrink to fit */
-window.addEventListener("message",function(e){if(e.origin==="${new URL(BASE).origin}"&&e.data&&e.data.craftCaddyHeight){document.querySelectorAll('iframe[src^="${BASE}embed.html"]').forEach(function(f){f.style.height=e.data.craftCaddyHeight+"px"})}});
+window.addEventListener("message",function(e){if(e.origin==="${new URL(BASE).origin}"&&e.data&&e.data.frameHeight){document.querySelectorAll('iframe[src^="${BASE}embed.html"]').forEach(function(f){f.style.height=e.data.frameHeight+"px"})}});
 <\/script>`;
 }
-window.addEventListener('message', e => { if (e.source === $('#prev').contentWindow && e.data && e.data.craftCaddyHeight) $('#prev').style.height = e.data.craftCaddyHeight + 'px'; });
+window.addEventListener('message', e => { if (e.source === $('#prev').contentWindow && e.data && e.data.frameHeight) $('#prev').style.height = e.data.frameHeight + 'px'; });
 ['#o-area', '#o-show', '#o-limit', '#o-members', '#o-bg'].forEach(s => $(s).addEventListener('change', updateEmbed));
 updateEmbed();
 

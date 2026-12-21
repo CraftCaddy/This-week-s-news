@@ -1,6 +1,6 @@
-// Craft Caddy offline support: keeps the page and the latest edition so the app opens without a connection.
+// Bay Area Beer Weekly offline support: keeps the page and the latest edition so the app opens without a connection.
 // Data files are fetched fresh first and fall back to the saved copy when offline.
-const CACHE = 'craft-caddy-v2';
+const CACHE = 'bayareabeerweekly-v3';
 const SHELL = ['./', 'index.html', 'assets/cc.js', 'assets/leaflet/leaflet.js', 'assets/leaflet/leaflet.css', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

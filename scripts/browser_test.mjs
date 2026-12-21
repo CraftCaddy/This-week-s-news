@@ -1,4 +1,4 @@
-// Craft Caddy browser test.
+// Bay Area Beer Weekly browser test.
 // Opens the site like a visitor would, on a phone and a desktop screen, and fails if the
 // page shows errors or doesn't show this week's content. Also feeds the page broken data
 // on purpose to make sure it shows "update is delayed" instead of crashing.
@@ -61,7 +61,7 @@ for (const p of pages) for (const s of screens) await visit(p, s);
 for (const p of pages.filter(p => p.path !== 'embed.html')) await visit(p, screens[0], { breakData: true });
 await browser.close();
 
-const report = ['# Craft Caddy browser test', '', `Site: ${SITE}`, '',
+const report = ['# Bay Area Beer Weekly browser test', '', `Site: ${SITE}`, '',
   problems.length ? `**FAILED** with ${problems.length} problem(s):` : '**Passed.**', '',
   ...problems.map(x => `- ${x}`), '', '## Details', '', ...notes.map(x => `- ${x}`), ''].join('\n');
 fs.writeFileSync('browser-report.md', report);

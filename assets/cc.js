@@ -1,4 +1,4 @@
-// Craft Caddy shared helpers: used by index.html, embed.html and partners.html
+// Bay Area Beer Weekly shared helpers: used by index.html, embed.html and partners.html
 const CC = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const url = u => { if (!u) return ''; u = String(u).trim(); if (!/^https?:\/\//i.test(u)) u = 'https://' + u; return /^https:\/\/[^\s"<>\/]+\.[a-z]{2,}([\/?#][^\s"<>]*)?$/i.test(u) ? u : ''; };
@@ -32,7 +32,7 @@ const CC = (() => {
     const f = file || (editions[0] && editions[0].file);
     if (f) { try { edition = await getJSON(f, base); if (!edition || !Array.isArray(edition.releases) || !Array.isArray(edition.events)) throw new Error('bad edition'); } catch (e) { failed = true; edition = {releases: [], events: []}; } }
     else failed = true;
-    if (failed && typeof console !== 'undefined') console.warn('Craft Caddy: this week\'s data could not be loaded');
+    if (failed && typeof console !== 'undefined') console.warn('Bay Area Beer Weekly: this week\'s data could not be loaded');
     const byName = new Map((Array.isArray(breweries) ? breweries : []).map(b => [String(b.name || '').toLowerCase(), b]));
     const brew = n => byName.get(String(n || '').toLowerCase()) || null;
     return {breweries: Array.isArray(breweries) ? breweries : [], editions, edition, brew, failed};

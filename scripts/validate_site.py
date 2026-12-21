@@ -1,4 +1,4 @@
-"""Craft Caddy site check.
+"""Bay Area Beer Weekly site check.
 
 Run from the repository root:
     python3 scripts/validate_site.py               # check before publishing
@@ -55,7 +55,7 @@ def check_url(value, where, required=False):
 
 
 # 1. Files the site needs
-for p in ["index.html", "assets/cc.js", "logo.png", "guild-demo/index.html", "sw.js", "manifest.webmanifest"]:
+for p in ["index.html", "assets/cc.js", "guild-demo/index.html", "sw.js", "manifest.webmanifest"]:
     if not os.path.exists(p):
         err(f"`{p}` is missing; the site needs it")
 for p in ["index.html", "guild-demo/index.html"]:
@@ -105,7 +105,7 @@ for i, b in enumerate(breweries):
         else:
             for key in ("source", "finder"):
                 if rt.get(key): check_url(rt[key], f"{n} (retailers {key})")
-            # "local": shops Craft Caddy itself knows carry the brewery (no website source)
+            # "local": shops Bay Area Beer Weekly itself knows carry the brewery (no website source)
             loc = rt.get("local")
             if loc is not None and (not isinstance(loc, dict) or not parse_date(loc.get("checked"))):
                 err(f"{n}: \"retailers\" \"local\" needs a \"checked\" date (YYYY-MM-DD)")
@@ -250,7 +250,7 @@ for path in glob.glob("**/*", recursive=True):
             err(f"`{path}` appears to contain {what}. Remove it and replace the key.")
 
 # Report
-lines = ["# Craft Caddy site check", ""]
+lines = ["# Bay Area Beer Weekly site check", ""]
 lines.append(f"**{'FAILED' if errors else 'Passed'}**: {len(errors)} problem(s) that block publishing, {len(warnings)} warning(s).")
 lines.append("")
 if errors:

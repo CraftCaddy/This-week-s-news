@@ -3,7 +3,7 @@ using Meta's Business Discovery API, and save them to data/instagram.json.
 
 Runs on GitHub Actions. Needs:
   IG_ACCESS_TOKEN  (GitHub secret)  long-lived Facebook user access token
-  IG_USER_ID       Craft Caddy's Instagram business account ID
+  IG_USER_ID       the Instagram business account ID used to read posts
 """
 import json, os, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
@@ -19,7 +19,7 @@ if not TOKEN or not IG_USER_ID:
 
 def get(params):
     q = urllib.parse.urlencode({**params, "access_token": TOKEN})
-    req = urllib.request.Request(f"{API}/{IG_USER_ID}?{q}", headers={"User-Agent": "craft-caddy"})
+    req = urllib.request.Request(f"{API}/{IG_USER_ID}?{q}", headers={"User-Agent": "bayareabeerweekly"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r), None

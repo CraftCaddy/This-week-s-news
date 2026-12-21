@@ -1,4 +1,4 @@
-"""Weekly link and logo check for the live Craft Caddy data.
+"""Weekly link and logo check for the live Bay Area Beer Weekly data.
 
 Checks the newest edition's buy, source and event links, plus every brewery's
 website, store and logo. Writes links-report.md. Exits 1 if any link is clearly
@@ -7,7 +7,7 @@ timeouts) are listed separately as "couldn't check", not as broken.
 """
 import json, sys, re, concurrent.futures, urllib.request, urllib.error, ssl, socket
 
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 CraftCaddyLinkCheck"
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36 BayAreaBeerWeeklyLinkCheck"
 SKIP = re.compile(r"instagram\.com|facebook\.com", re.I)  # these block automated checks
 
 
@@ -23,7 +23,7 @@ def load(path):
     try:
         return json.load(open(path))
     except Exception as e:
-        open("links-report.md", "w").write(f"# Craft Caddy link check\n\n**Could not run**: `{path}` could not be read ({e}). Fix that file first.\n")
+        open("links-report.md", "w").write(f"# Bay Area Beer Weekly link check\n\n**Could not run**: `{path}` could not be read ({e}). Fix that file first.\n")
         print(f"Could not read {path}: {e}")
         sys.exit(1)
 
@@ -84,7 +84,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
 broken = [(u, c) for u, s, c in results if s == "broken"]
 unknown = [(u, c) for u, s, c in results if s == "unknown"]
 ok = sum(1 for _, s, _ in results if s == "ok")
-lines = ["# Craft Caddy weekly link check", "",
+lines = ["# Bay Area Beer Weekly weekly link check", "",
          f"Checked {len(results)} links: **{ok} working**, **{len(broken)} broken**, {len(unknown)} couldn't be checked automatically "
          f"(the site refused or timed out; usually fine), {sum(1 for _, s, _ in results if s == 'skipped')} Instagram/Facebook links skipped.", ""]
 if broken:

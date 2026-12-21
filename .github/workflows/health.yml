@@ -29,12 +29,12 @@ jobs:
         if: failure()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/alert.py open "Daily check - Craft Caddy needs attention" report.md
+        run: python3 scripts/alert.py open "Daily check - Bay Area Beer Weekly needs attention" report.md
       - name: Clear alert
         if: success()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/alert.py close "Daily check - Craft Caddy needs attention" "the daily check passed again."
+        run: python3 scripts/alert.py close "Daily check - Bay Area Beer Weekly needs attention" "the daily check passed again."
 
   links:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 16 * * 6'

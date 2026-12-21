@@ -1,4 +1,4 @@
-"""Craft Caddy browse pages for Google search.
+"""Bay Area Beer Weekly browse pages for Google search.
 
 Built during every publish by scripts/event_pages.py (not saved in the repository):
   this-weekend/          Bay Area brewery events this weekend, plus this week's releases

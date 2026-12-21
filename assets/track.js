@@ -1,4 +1,4 @@
-// Craft Caddy click counting (Umami Cloud). No cookies, no names, no emails.
+// Bay Area Beer Weekly click counting (Umami Cloud). No cookies, no names, no emails.
 // OFF until ID is filled in. Paste the Website ID from Umami between the quotes.
 (() => {
   const ID = '9c7f0fbc-64bf-4e87-aef8-e84fec8661b9';
@@ -29,7 +29,7 @@
     if ((box = a.closest('.std .row'))) return ['Event', box.dataset.brewery || ''];
     if (a.closest('.leaflet-popup') && a.closest('li')) return ['Website', t];
     if ((box = a.closest('.box li'))) return [a.classList.contains('buy') ? 'Buy direct' : box.querySelector('.dt') ? 'Event' : 'Release details', own(box.querySelector('.b'))];
-    if (a.closest('.box .foot')) return ['Open Craft Caddy', ''];
+    if (a.closest('.box .foot')) return ['Open full site', ''];
     return null;
   }
   const count = e => {

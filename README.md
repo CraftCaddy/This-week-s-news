@@ -1,3 +1,3 @@
-# Craft Caddy
+# Bay Area Craft Beer – This Week
 
-Fresh and new to you: weekly Bay Area craft brewery releases and events.
+Weekly Bay Area craft brewery releases and events.
