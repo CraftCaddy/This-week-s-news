@@ -1,7 +1,7 @@
 // Brewery websites, read every morning on GitHub Actions (.github/workflows/site-texts.yml), so the
 // daily update can check them without fetching pages itself. For each brewery in data/breweries.json:
 // its homepage, plus up to 3 of its own pages whose link mentions events, calendar, news, beers,
-// on tap, releases or shop. Saves the visible text to out/<slug>.txt and a summary to out/index.json;
+// on tap, releases or shop (answering "yes" to an age check; sites with a security check are not read). Saves the visible text to out/<slug>.txt and a summary to out/index.json;
 // the workflow pushes out/ to the "site-texts" branch (not the live site).
 import { chromium } from 'playwright';
 import fs from 'fs';
@@ -20,6 +20,13 @@ async function read(url) {
   try {
     await p.goto(url, {waitUntil: 'domcontentloaded', timeout: 45000});
     await p.waitForTimeout(4000);
+    // Age check ("Are you 21 or older?"): answer yes, as every visitor does. Security checks are left alone.
+    const body0 = await p.innerText('body').catch(() => '');
+    if (/\b21\b/.test(body0) && /(years|age|old)/i.test(body0) && body0.length < 3000) {
+      for (const sel of ['button:has-text("Yes")', 'a:has-text("Yes")', 'text=/^\\s*(yes|i am 21|i\'m 21|enter)\\b/i']) {
+        const el = await p.$(sel); if (el) { try { await el.click(); await p.waitForTimeout(3000); break; } catch {} }
+      }
+    }
     for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 2500); await p.waitForTimeout(400); }
     let text = await p.innerText('body').catch(() => '');
     for (const f of p.frames()) {   // calendars and tap lists are often in frames
