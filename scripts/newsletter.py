@@ -3,14 +3,14 @@
 Runs on GitHub Actions (.github/workflows/newsletter.yml) every Friday morning, after the Friday run
 has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
 
-  python3 scripts/newsletter.py --preview      writes newsletter-preview.md only (no Buttondown)
+  python3 scripts/newsletter.py --preview      writes newsletter-preview.html only (no Buttondown)
   python3 scripts/newsletter.py                saves this week's email in Buttondown as a DRAFT
   NEWSLETTER_STATUS=about_to_send ...          sends it instead of saving a draft (not used yet)
   NEWSLETTER_FORCE=1 ...                       builds it even if the newest edition is not from today
 
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
-import json, os, re, sys, urllib.request, urllib.error
+import html, json, os, re, sys, urllib.request, urllib.error
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 
@@ -66,81 +66,80 @@ def nice_date(d):
     return d.strftime("%A, %B ") + str(d.day)
 
 rels = ed.get("releases", [])
-lines = []
 d0 = date.fromisoformat(ed_date)
 evs = [e for e in ed.get("events", []) if d0 <= date.fromisoformat(e["date"]) < d0 + timedelta(days=EVENT_DAYS)]
-lines.append(f"{len(rels)} new releases from Bay Area craft breweries this week, and {len(evs)} taproom events in the next week. "
-             f"Filter by region, find where to buy, and see everything on [bayareabeerweekly.com]({SITE}).")
-lines.append("")
-lines.append("## New releases")
-lines.append("")
+
+# The email is written in HTML (inline styles, simple tables) so every email app shows it the same way.
+INK, MUTED, ACCENT, LINE = "#141a24", "#5d6470", "#d9822b", "#e3dfd6"
+def h(x):
+    return html.escape(str(x or "").strip())
+def link(url, text):
+    return f'<a href="{h(url)}" style="color:{ACCENT};font-weight:bold;text-decoration:none">{h(text)}</a>'
+def btn(url, text, dark):
+    bg, fg = (INK, "#ffffff") if dark else ("#ffffff", INK)
+    return (f'<a href="{h(url)}" style="display:inline-block;padding:6px 12px;margin:6px 6px 0 0;border:2px solid {INK};'
+            f'border-radius:8px;background:{bg};color:{fg};font-size:14px;font-weight:bold;text-decoration:none">{h(text)}</a>')
+H2 = f'style="margin:28px 0 8px;font-size:22px;line-height:1.2;color:{INK}"'
+out = []
+out.append(f'<p style="margin:0 0 16px;font-size:16px;line-height:1.5;color:{INK}">{len(rels)} new releases from Bay Area craft breweries '
+           f'this week, and {len(evs)} taproom events in the next seven days. Filter by region, find where to buy, and see everything on '
+           f'{link(SITE, "bayareabeerweekly.com")}.</p>')
+out.append(f'<h2 {H2}>New releases</h2>')
 for r in rels[:MAX_RELEASES]:
     pic = picture(r)
-    if pic:
-        alt = str(r.get("beer") or "").replace('"', "")
-        lines.append(f'<img src="{pic}" alt="{alt}" width="220" style="width:220px;max-width:100%;height:auto;border-radius:6px">')
-        lines.append("")
-    lines.append(f"**{md(r.get('beer'))}** · {md(r.get('brewery'))}")
-    bits = [md(r.get("style")), (md(r.get("abv")) + "% ABV") if r.get("abv") else "", md(r.get("format"))]
-    if any(bits):
-        lines.append("")
-        lines.append(" · ".join(b for b in bits if b))
-    if r.get("description"):
-        lines.append("")
-        lines.append(md(r["description"]))
-    links = []
-    if r.get("buy_url"):
-        links.append(f"[Buy direct]({r['buy_url']})")
-    if r.get("source_url"):
-        links.append(f"[Details]({r['source_url']})")
-    if links:
-        lines.append("")
-        lines.append(" · ".join(links))
-    lines.append("")
-    lines.append("---")
-    lines.append("")
+    img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
+           f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="112" style="display:block;width:112px;height:112px;object-fit:cover;border-radius:8px"></td>') if pic else ""
+    meta = " · ".join(h(b) for b in [r.get("style"), (str(r.get("abv")) + "% ABV") if r.get("abv") else "", r.get("format")] if b)
+    buttons = (btn(r["buy_url"], "Buy direct", True) if r.get("buy_url") else "") + (btn(r["source_url"], "Details", False) if r.get("source_url") else "")
+    out.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid {LINE}">'
+               f'<tr><td style="padding:16px 0" valign="top"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>{img}'
+               f'<td valign="top" style="font-size:15px;line-height:1.45;color:{INK}">'
+               f'<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:bold">{h(r.get("brewery"))}</div>'
+               f'<div style="font-size:18px;font-weight:bold;margin:2px 0">{h(r.get("beer"))}</div>'
+               + (f'<div style="font-size:14px;color:{MUTED}">{meta}</div>' if meta else "")
+               + (f'<div style="margin-top:4px">{h(r.get("description"))}</div>' if r.get("description") else "")
+               + (f'<div>{buttons}</div>' if buttons else "")
+               + '</td></tr></table></td></tr></table>')
 if len(rels) > MAX_RELEASES:
-    lines.append(f"[See all {len(rels)} releases and where to buy them →]({SITE}#releases)")
-    lines.append("")
-
-lines.append("## Coming up")
-lines.append("")
+    out.append(f'<p style="margin:12px 0 0;font-size:16px">{link(SITE + "#releases", f"See all {len(rels)} releases and where to buy them →")}</p>')
+out.append(f'<h2 {H2}>Coming up</h2>')
 day = None
 for e in evs[:MAX_EVENTS]:
     d = date.fromisoformat(e["date"])
     if d != day:
-        if day:
-            lines.append("")
         day = d
-        lines.append(f"### {nice_date(d)}")
-        lines.append("")
-    where = " · ".join(md(x) for x in [e.get("time"), e.get("location")] if x)
-    link = f" · [Details]({e['url']})" if e.get("url") else ""
-    lines.append(f"- **{md(e.get('title'))}** · {md(e.get('brewery'))}{(' · ' + where) if where else ''}{link}")
-lines.append("")
+        out.append(f'<h3 style="margin:20px 0 6px;padding-bottom:4px;border-bottom:2px solid {INK};font-size:15px;letter-spacing:.06em;'
+                   f'text-transform:uppercase;color:{INK}">{h(nice_date(d))}</h3>')
+    where = " · ".join(h(x) for x in [e.get("time"), e.get("location")] if x)
+    title = link(e["url"], e.get("title")) if e.get("url") else f'<b>{h(e.get("title"))}</b>'
+    out.append(f'<p style="margin:0 0 10px;font-size:15px;line-height:1.45;color:{INK}">{title}<br>'
+               f'<span style="color:{MUTED}">{h(e.get("brewery"))}{(" · " + where) if where else ""}</span></p>')
 if len(evs) > MAX_EVENTS:
-    lines.append(f"[See all {len(evs)} events →]({SITE}#events)")
-    lines.append("")
-lines.append("Releases sell out and plans change, so check with the brewery before you go.")
-body = "\n".join(lines)
+    out.append(f'<p style="margin:12px 0 0;font-size:16px">{link(SITE + "#events", f"See all {len(evs)} events →")}</p>')
+out.append(f'<p style="margin:28px 0 0;font-size:13px;color:{MUTED}">Releases sell out and plans change, so check with the brewery before you go.</p>')
+body = "\n".join(out)
 subject = f"This week in Bay Area craft beer: {len(rels)} new releases, {len(evs)} events ({d0.strftime('%b')} {d0.day})"
 
 if PREVIEW:
-    open("newsletter-preview.md", "w").write(f"# {subject}\n\n{body}\n")
-    print(f"Preview written: newsletter-preview.md ({len(rels)} releases, {len(evs)} events)")
+    open("newsletter-preview.html", "w").write(f'<html><head><meta charset="utf-8"><title>{h(subject)}</title></head>'
+                                              f'<body style="max-width:600px;margin:20px auto;font-family:Helvetica,Arial,sans-serif">'
+                                              f'<h1 style="font-size:24px">{h(subject)}</h1>{body}</body></html>')
+    print(f"Preview written: newsletter-preview.html ({len(rels)} releases, {len(evs)} events)")
     sys.exit(0)
 
 key = os.environ.get("BUTTONDOWN_API_KEY", "").strip()
 if not key:
     sys.exit("BUTTONDOWN_API_KEY is not set. Add it as a GitHub secret.")
-req = urllib.request.Request(API, method="POST", data=json.dumps({"subject": subject, "body": body, "status": STATUS}).encode(),
+existing = state["emails"].get(ed_date)   # with NEWSLETTER_FORCE=1, an existing draft is updated instead of making a second one
+url, method = (f"{API}/{existing}", "PATCH") if existing and existing != "saved" else (API, "POST")
+req = urllib.request.Request(url, method=method, data=json.dumps({"subject": subject, "body": body, "status": STATUS}).encode(),
                              headers={"Authorization": f"Token {key}", "Content-Type": "application/json", "User-Agent": "bayareabeerweekly"})
 try:
     with urllib.request.urlopen(req, timeout=60) as resp:
-        out = json.load(resp)
+        res = json.load(resp)
 except urllib.error.HTTPError as e:
     sys.exit(f"Buttondown refused the email: {e.code} {e.read().decode(errors='replace')[:500]}")
-state["emails"][ed_date] = out.get("id", "saved")
+state["emails"][ed_date] = res.get("id", existing or "saved")
 json.dump(state, open("data/newsletter.json", "w"), indent=1)
 open("data/newsletter.json", "a").write("\n")
-print(f"Saved in Buttondown as {STATUS}: {subject}")
+print(f"{'Updated' if method == 'PATCH' else 'Saved'} in Buttondown as {STATUS}: {subject}")
