@@ -1005,6 +1005,16 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
 .dirmenu h5{margin:6px 8px 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dirmenu h5:first-child{margin-top:0}
 .actions .dirpick.wtf{flex:1 1 auto}
+
+/* Newsletter sign-up (Buttondown) */
+.signup .nl-note{font-size:13px;color:var(--muted);margin-top:6px}
+.signup .nl-row{display:flex;gap:6px;margin-top:8px}
+.signup input[type=email]{flex:1 1 auto;min-width:0;font:600 14px inherit;font-family:inherit;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.signup .btn{white-space:nowrap;padding:6px 12px}
+.signup{margin-left:auto;width:320px;max-width:100%}
+.signup input[type=email]{border:1px solid #9aa5af;border-radius:6px}
+@media (max-width:900px){header.top .wrap{flex-wrap:wrap}.signup{margin-left:0;width:100%}}
+@media (max-width:640px){.signup{grid-column:1/-1;width:auto}.signup input[type=email]{font-size:16px;min-height:44px}}
 </style></head>
 <body>
 <div class="concept">Concept for discussion. Not an official Guild page. Unlisted preview, not announced to the public.</div>
@@ -1028,6 +1038,12 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
         <option value="">All regions</option>
       </select>
     </div>
+    <form class="stamp signup" action="https://buttondown.com/api/emails/embed-subscribe/bayareabeerweekly" method="post" target="_blank">
+      <label class="label" for="nl-email">Get it every Friday</label>
+      <div class="nl-note">The Bay Area Beer Weekly email: this week's releases and events. Free.</div>
+      <div class="nl-row"><input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required><button class="btn buy" type="submit">Subscribe</button></div>
+      <input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="guild demo">
+    </form>
   </div>
 </header>
 <div class="bar">
