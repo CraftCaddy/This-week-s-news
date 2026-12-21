@@ -1,0 +1,55 @@
+name: Friday newsletter draft
+
+# Every Friday morning, after the Friday run has published the new edition, build this week's email
+# from it and save it in Buttondown as a DRAFT (scripts/newsletter.py). Tony reviews and sends it.
+# Runs twice in case the edition is late; an edition only ever gets one email (data/newsletter.json).
+on:
+  schedule:
+    - cron: "17 16 * * 5"   # Fridays 8:17 am PST / 9:17 am PDT
+    - cron: "17 19 * * 5"   # second try, 11:17 am PST
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Make a draft even if the newest edition is not from today (1 = yes)"
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Save this week's email in Buttondown as a draft
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          NEWSLETTER_FORCE: ${{ inputs.force }}
+        run: python3 scripts/newsletter.py
+      - name: Remember which edition has an email
+        run: |
+          git config user.name "Site bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/newsletter.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Newsletter draft saved in Buttondown"
+          git pull --rebase origin main
+          git push origin main
+      - name: Alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py open "Newsletter draft failed" "The Friday newsletter draft could not be saved in Buttondown. If the log says the key is missing or refused, check the BUTTONDOWN_API_KEY secret."
+      - name: Clear alert
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Newsletter draft failed" "the newsletter draft was saved again."
