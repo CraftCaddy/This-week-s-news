@@ -134,11 +134,18 @@ existing = state["emails"].get(ed_date)   # with NEWSLETTER_FORCE=1, an existing
 url, method = (f"{API}/{existing}", "PATCH") if existing and existing != "saved" else (API, "POST")
 req = urllib.request.Request(url, method=method, data=json.dumps({"subject": subject, "body": body, "status": STATUS}).encode(),
                              headers={"Authorization": f"Token {key}", "Content-Type": "application/json", "User-Agent": "bayareabeerweekly"})
-try:
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        res = json.load(resp)
-except urllib.error.HTTPError as e:
-    sys.exit(f"Buttondown refused the email: {e.code} {e.read().decode(errors='replace')[:500]}")
+def send(req):
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.load(resp), None
+    except urllib.error.HTTPError as e:
+        return None, f"{e.code} {e.read().decode(errors='replace')[:500]}"
+res, err = send(req)
+if err and method == "PATCH":   # that email was already sent (or deleted): make a new draft instead
+    method = "POST"
+    res, err = send(urllib.request.Request(API, method="POST", data=req.data, headers=dict(req.header_items())))
+if err:
+    sys.exit(f"Buttondown refused the email: {err}")
 state["emails"][ed_date] = res.get("id", existing or "saved")
 json.dump(state, open("data/newsletter.json", "w"), indent=1)
 open("data/newsletter.json", "a").write("\n")
