@@ -130,5 +130,10 @@
   "file": "demo-photos/releases/bartlett-hiver-dream-2026.jpg",
   "permalink": "https://www.instagram.com/p/Dg-e9iKFAM9/",
   "note": "picture sent by Tony (label artwork from the Instagram post)"
+ },
+ "Brix Factory Brewing Co.|Feats of Strength": {
+  "override": true,
+  "file": null,
+  "note": "event flyer for the Festivus party, no beer shown"
  }
 }

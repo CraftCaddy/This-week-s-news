@@ -124,6 +124,17 @@
    "source_url": "https://www.instagram.com/p/Dg0UAmiydmh/"
   },
   {
+   "brewery": "Brix Factory Brewing Co.",
+   "beer": "Feats of Strength",
+   "style": "Double IPA",
+   "abv": "",
+   "format": "",
+   "description": "The brewery's holiday double IPA, released at its Festivus party on December 23.",
+   "release_date": "2026-12-23",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhG1-ffvWoP/"
+  },
+  {
    "brewery": "Parliament Brewing Co.",
    "beer": "Vanessa and Crystal Make a Beer",
    "style": "West Coast Pilsner",
@@ -573,17 +584,6 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://cellarmakerbrewing.com/beer/wreather-madness/"
-  },
-  {
-   "brewery": "Brix Factory Brewing Co.",
-   "beer": "Feats of Strength",
-   "style": "Double IPA",
-   "abv": "",
-   "format": "",
-   "description": "The brewery's holiday double IPA, released at a pre-Christmas taproom party.",
-   "release_date": "",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DhG1-ffvWoP/"
   }
  ],
  "events": [
@@ -863,6 +863,15 @@
    ],
    "description": "Weekly trivia with North Bay Trivia at the Novato Record Room.",
    "url": "https://henhousebrewing.com/events/"
+  },
+  {
+   "brewery": "Brix Factory Brewing Co.",
+   "title": "A Festivus for the Rest of Us",
+   "date": "2026-12-23",
+   "time": "6 pm",
+   "location": "Brix Factory Brewing, Oakland",
+   "description": "A Festivus-themed night with the release of the Feats of Strength double IPA and an airing of grievances.",
+   "url": "https://www.instagram.com/p/DhG1-ffvWoP/"
   },
   {
    "brewery": "Beach Chalet",
