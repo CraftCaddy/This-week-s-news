@@ -16,7 +16,7 @@ permissions:
   issues: write
 
 env:
-  SITE: https://craftcaddy.github.io/This-week-s-news/
+  SITE: https://bayareabeerweekly.com/
 
 jobs:
   freshness:

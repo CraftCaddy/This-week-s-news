@@ -21,7 +21,7 @@ from datetime import date, datetime
 from urllib.parse import quote_plus
 from zoneinfo import ZoneInfo
 
-SITE = os.environ.get("SITE", "https://craftcaddy.github.io/This-week-s-news/").rstrip("/") + "/"
+SITE = os.environ.get("SITE", "https://bayareabeerweekly.com/").rstrip("/") + "/"
 TZ = ZoneInfo("America/Los_Angeles")
 TODAY = datetime.now(TZ).date()
 OUT = "events"

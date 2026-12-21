@@ -3,12 +3,12 @@
 // page shows errors or doesn't show this week's content. Also feeds the page broken data
 // on purpose to make sure it shows "update is delayed" instead of crashing.
 //
-//   SITE=https://craftcaddy.github.io/This-week-s-news/ node scripts/browser_test.mjs
+//   SITE=https://bayareabeerweekly.com/ node scripts/browser_test.mjs
 // Screenshots go to ./screenshots, a Markdown report to browser-report.md.
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 
-const SITE = (process.env.SITE || 'https://craftcaddy.github.io/This-week-s-news/').replace(/\/?$/, '/');
+const SITE = (process.env.SITE || 'https://bayareabeerweekly.com/').replace(/\/?$/, '/');
 const pages = [
   { name: 'Public site', path: '' },
   { name: 'Guild demo', path: 'guild-demo/' },
