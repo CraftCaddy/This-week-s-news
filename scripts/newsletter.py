@@ -117,6 +117,7 @@ for e in evs[:MAX_EVENTS]:
 if len(evs) > MAX_EVENTS:
     out.append(f'<p style="margin:12px 0 0;font-size:16px">{link(SITE + "#events", f"See all {len(evs)} events →")}</p>')
 out.append(f'<p style="margin:28px 0 0;font-size:13px;color:{MUTED}">Releases sell out and plans change, so check with the brewery before you go.</p>')
+out.append(f'<p style="margin:16px 0 0;font-size:15px;color:{MUTED}">Did someone forward you this? {link(SITE, "Subscribe to this newsletter")}.</p>')
 body = "\n".join(out)
 subject = f"This week in Bay Area craft beer: {len(rels)} new releases, {len(evs)} events ({d0.strftime('%b')} {d0.day})"
 
