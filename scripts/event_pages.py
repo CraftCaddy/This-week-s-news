@@ -228,7 +228,7 @@ def page(e, brew, state):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} at {esc(pname)} · {esc(d.strftime('%b'))} {d.day} · Craft Caddy</title>
+<title>{esc(title)} at {esc(pname)} · {esc(d.strftime('%b'))} {d.day} · Bay Area Craft Beer</title>
 <meta name="description" content="{esc(meta_desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{esc(url)}">
@@ -259,7 +259,7 @@ def page(e, brew, state):
     <div class="actions">{''.join(actions)}</div>
   </div>
 </article>
-<p class="note">Listed by Craft Caddy, which tracks new releases and taproom events from Bay Area craft breweries every morning. Plans change, so check with {esc(brewery)} before you go.</p>
+<p class="note">Listed by Bay Area Craft Beer – This Week, which tracks new releases and taproom events from Bay Area craft breweries every morning. Plans change, so check with {esc(brewery)} before you go.</p>
 </main>
 </body>
 </html>

@@ -67,7 +67,7 @@ def shell(title, desc, path, body, depth):
 <main class="wrap">
 <a class="back" href="{up}">&larr; All Bay Area releases and events</a>
 {body}
-<p class="note">Craft Caddy tracks new releases and taproom events from Bay Area craft breweries and updates every morning. Releases sell out and plans change, so check with the brewery before you go.</p>
+<p class="note">Bay Area Craft Beer – This Week tracks new releases and taproom events from Bay Area craft breweries and updates every morning. Releases sell out and plans change, so check with the brewery before you go.</p>
 </main>
 </body>
 </html>
@@ -165,7 +165,7 @@ def build(edition, breweries):
             + section("New releases this week", [release_item(r, up, brew_slugs, breweries) for r in releases],
                       "No new releases listed yet this week.")
             + browse_block(up, cities))
-    write("this-weekend", shell(f"Bay Area Brewery Events This Weekend ({span}) | Craft Caddy",
+    write("this-weekend", shell(f"Bay Area Brewery Events This Weekend ({span}) | Bay Area Craft Beer",
                                 f"{len(wk)} Bay Area craft brewery events this weekend, {span}: taproom parties, trivia, live music and release events, plus this week's new beers.",
                                 "this-weekend/", body, 1))
     paths.append("this-weekend/")
@@ -187,7 +187,7 @@ def build(edition, breweries):
                 + f'<h2>{esc(name)} breweries</h2><div class="links">{brew_links}</div>'
                 + browse_block(up, cities))
         path = f"{kind}/{slugify(name)}/"
-        write(path, shell(f"{name} Brewery Events & New Beer Releases | Craft Caddy",
+        write(path, shell(f"{name} Brewery Events & New Beer Releases | Bay Area Craft Beer",
                           f"Upcoming taproom events and this week's new beer releases from {len(listed)} craft breweries in {name}. Updated every morning.",
                           path, body, 2))
         paths.append(path)
@@ -225,7 +225,7 @@ def build(edition, breweries):
                 + (f'<h2>Taprooms and directions</h2><div class="locs">{loc_html}</div>' if loc_html else "")
                 + browse_block(up, cities))
         path = f"breweries/{brew_slugs[n]}/"
-        write(path, shell(f"{n} Events & New Releases{(' · ' + city) if city else ''} | Craft Caddy",
+        write(path, shell(f"{n} Events & New Releases{(' · ' + city) if city else ''} | Bay Area Craft Beer",
                           f"{n}{(' (' + city + ')') if city else ''}: upcoming taproom events, this week's new beer releases, taproom addresses and where to buy. Updated every morning.",
                           path, body, 2))
         paths.append(path)

@@ -1,6 +1,6 @@
 {
-  "name": "Craft Caddy: This Week's News",
-  "short_name": "Craft Caddy",
+  "name": "Bay Area Craft Beer – This Week",
+  "short_name": "Bay Area Beer",
   "description": "New releases, buy-direct links and taproom events from Bay Area craft breweries, updated every morning.",
   "start_url": "./",
   "scope": "./",
