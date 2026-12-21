@@ -188,7 +188,7 @@ def page(e, brew, state):
     elif raw:                                                            # on the brewery's own site
         logo_abs = logo_src = abs_url(raw)
     else:
-        logo_abs, logo_src = SITE + "logo.png", "../../logo.png"
+        logo_abs, logo_src = SITE + "icons/icon-512.png", "../../icons/icon-512.png"
     details = abs_url(e.get("url"))
     site_link = abs_url(brew.get("website"))
     maps = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(addr)
@@ -245,7 +245,7 @@ def page(e, brew, state):
 {head_extra}
 </head>
 <body>
-<header><div class="wrap"><a href="../../"><img src="../../logo.png" alt="Craft Caddy"></a></div></header>
+<header><div class="wrap"><a href="../../">Bay Area Craft Beer</a></div></header>
 <main class="wrap">
 <a class="back" href="../../#events">&larr; This week&rsquo;s Bay Area beer events</a>
 {banner}

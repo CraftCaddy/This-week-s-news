@@ -8,7 +8,6 @@
 <meta name="description" content="Bay Area craft brewery events this weekend, new beer releases and where to buy them direct from the brewery. Updated every morning.">
 <meta property="og:title" content="Bay Area Craft Beer Events &amp; New Releases This Week | Craft Caddy">
 <meta property="og:description" content="Bay Area craft brewery events this weekend, new beer releases and where to buy them direct from the brewery. Updated every morning.">
-<meta property="og:image" content="logo.png">
 <link rel="icon" href="icons/favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -209,7 +208,7 @@ footer p{margin:0 0 8px}
 }
 @media (max-width:360px){.logo{height:44px}.brand .powered{font-size:9px}.stamp .week{font-size:16px}}
 /* Header: week on the left, logo in the center, region on the right */
-header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .brand{margin:0;display:flex;flex-direction:column;align-items:center}
 .brand .powered{margin:0}.brand .logo{margin-top:-4px}
 .stamp select{width:220px;max-width:100%}
@@ -268,10 +267,6 @@ header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,
       <div class="label">This week's news</div>
       <div class="week" id="week">Bay Area craft beer</div>
       <select id="edition" aria-label="Choose a week" hidden></select>
-    </div>
-    <div class="brand">
-      <div class="powered">Powered by</div>
-      <img class="logo" src="logo.png" alt="Craft Caddy: Fresh and new to you" width="1200" height="498">
     </div>
     <div class="stamp area">
       <div class="label">Choose a region</div>

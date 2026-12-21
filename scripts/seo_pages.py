@@ -54,7 +54,6 @@ def shell(title, desc, path, body, depth):
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{esc(SITE)}logo.png">
 <meta property="og:url" content="{esc(url)}">
 <link rel="icon" href="{up}icons/favicon-32.png">
 <meta name="theme-color" content="#141a24">
@@ -64,7 +63,7 @@ def shell(title, desc, path, body, depth):
 <style>{CSS}{LIST_CSS}</style>
 </head>
 <body>
-<header><div class="wrap"><a href="{up}"><img src="{up}logo.png" alt="Craft Caddy"></a></div></header>
+<header><div class="wrap"><a href="{up}" style="font:900 18px/1 Archivo,sans-serif;letter-spacing:.04em;text-decoration:none">Bay Area Craft Beer</a></div></header>
 <main class="wrap">
 <a class="back" href="{up}">&larr; All Bay Area releases and events</a>
 {body}
