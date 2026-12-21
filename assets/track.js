@@ -41,6 +41,6 @@
   document.addEventListener('click', count, true);
   document.addEventListener('auxclick', count, true);
 
-  const note = () => { const f = document.querySelector('footer .wrap > div'); if (f) f.insertAdjacentHTML('beforeend', '<p>We count visits and link clicks, without cookies or personal details, to see what helps breweries.</p>'); };
+  const note = () => { const f = document.querySelector('footer .wrap > div'); const c = f && f.querySelector('.credit'); if (c) c.insertAdjacentHTML('beforebegin', '<p>We count visits and link clicks, without cookies or personal details, to see what helps breweries.</p>'); else if (f) f.insertAdjacentHTML('beforeend', '<p>We count visits and link clicks, without cookies or personal details, to see what helps breweries.</p>'); };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', note) : note();
 })();
