@@ -7,8 +7,8 @@
    "style": "Double IPA",
    "abv": "",
    "format": "",
-   "description": "The brewery's holiday double IPA, released at a pre-Christmas taproom party.",
-   "release_date": "",
+   "description": "The brewery's holiday double IPA, released at its Festivus party on December 23.",
+   "release_date": "2026-12-23",
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DhG1-ffvWoP/",
    "first_seen": "2026-12-21"
@@ -2833,6 +2833,15 @@
    "location": "Faction Brewing, Alameda",
    "description": "Disc golf putting for all skill levels; bring two putters.",
    "url": "https://www.factionbrewing.com/events/2026/11/18/putts-and-pints-7ckpw-tzj77-wktp8-zfegf"
+  },
+  {
+   "brewery": "Brix Factory Brewing Co.",
+   "title": "A Festivus for the Rest of Us",
+   "date": "2026-12-23",
+   "time": "6 pm",
+   "location": "Brix Factory Brewing, Oakland",
+   "description": "A Festivus-themed night with the release of the Feats of Strength double IPA and an airing of grievances.",
+   "url": "https://www.instagram.com/p/DhG1-ffvWoP/"
   },
   {
    "brewery": "Hop Dogma Brewing Co.",
