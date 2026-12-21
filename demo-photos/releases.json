@@ -104,8 +104,9 @@
  },
  "Del Cielo Brewing|Fresh Gnar": {
   "override": true,
-  "file": null,
-  "note": "Instagram post shows weekly event flyers, not the beer"
+  "file": "demo-photos/releases/del-cielo-fresh-gnar.jpg",
+  "permalink": "https://www.instagram.com/p/Dg7x_UtjzhW/",
+  "note": "picture sent by Tony (label artwork; the Instagram post shows weekly event flyers)"
  },
  "Sante Adairius Rustic Ales|Appreciation": {
   "slide": 2
