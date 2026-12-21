@@ -1,0 +1,35 @@
+name: Read brewery websites
+
+# Every morning, before the daily update, read each brewery's website (homepage plus its events,
+# news, beer and shop pages) in a real browser and save the text to the "site-texts" branch.
+# The daily update reads that branch instead of fetching the sites itself. Not part of the live site.
+on:
+  schedule:
+    - cron: "37 11 * * *"   # 3:37 am PST / 4:37 am PDT, done well before the 5:41 am daily update
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-texts
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node scripts/site_texts.mjs
+      - name: Save to the site-texts branch (not the live site)
+        run: |
+          cd out
+          git init -q -b site-texts
+          git config user.name "Site bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Brewery website text $(date -u +%Y-%m-%d)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site-texts
