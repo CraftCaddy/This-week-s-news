@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "releases": [
   {
    "brewery": "Alvarado Street Brewery",
@@ -12,6 +12,28 @@
    "release_date": "2026-12-24",
    "buy_url": "https://asb.beer/collections/latest-releases",
    "source_url": "https://www.instagram.com/p/DhO--OYGGOg/"
+  },
+  {
+   "brewery": "Alvarado Street Brewery",
+   "beer": "CNJ",
+   "style": "Hazy Double IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "The brewery's long-running hazy double IPA, hopped with Nelson, Citra, Krush, El Dorado and Mosaic, now brewed at its Castroville facility; online and at all locations from Dec 23 at 11 am.",
+   "release_date": "2026-12-23",
+   "buy_url": "https://asb.beer/collections/latest-releases",
+   "source_url": "https://www.instagram.com/p/DhRjveuGF7J/"
+  },
+  {
+   "brewery": "Armistice Brewing Co.",
+   "beer": "Milk Money",
+   "style": "Hazy Pale Ale",
+   "abv": "5.5",
+   "format": "Can",
+   "description": "A lactose-free hazy pale ale brewed with Berkeley Yeast and dry-hopped with Nectaron, Citra and Ekuanot; part of a four-can release at the Richmond and Napa taprooms.",
+   "release_date": "2026-12-23",
+   "buy_url": "https://order.toasttab.com/online/armisticebeer",
+   "source_url": "https://www.instagram.com/p/DhRQORZPiiQ/"
   },
   {
    "brewery": "Sante Adairius Rustic Ales",
@@ -177,6 +199,17 @@
    "release_date": "2026-12-23",
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DhG1-ffvWoP/"
+  },
+  {
+   "brewery": "East Brother Beer",
+   "beer": "West Coast IPA",
+   "style": "West Coast IPA",
+   "abv": "6.8",
+   "format": "Can",
+   "description": "The taproom favorite with Citra, Simcoe and Cascade hops is now in 16 oz four-packs at the Richmond taproom and joins the year-round lineup; stores carry it in the new year.",
+   "release_date": "2026-12-22",
+   "buy_url": "",
+   "source_url": "https://www.eastbrotherbeer.com/west-coast-ipa"
   },
   {
    "brewery": "Fieldwork Brewing",
@@ -661,100 +694,42 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://cellarmakerbrewing.com/beer/wreather-madness/"
+  },
+  {
+   "brewery": "Blue Oak Brewing Co.",
+   "beer": "Andy West Hop",
+   "style": "West Coast IPA",
+   "abv": "7.6",
+   "format": "Draft",
+   "description": "A new West Coast IPA just tapped at the San Carlos taproom.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.blueoakbrewing.com/beer"
+  },
+  {
+   "brewery": "Blue Oak Brewing Co.",
+   "beer": "Breakfast in Bed",
+   "style": "Stout with coffee, vanilla and maple",
+   "abv": "8.5",
+   "format": "Draft",
+   "description": "A stout with coffee, vanilla and maple, just tapped on nitro at the San Carlos taproom.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.blueoakbrewing.com/beer"
+  },
+  {
+   "brewery": "HenHouse Brewing Co.",
+   "beer": "Recurring Nightmare 2026",
+   "style": "Whiskey Barrel-Aged Imperial Stout",
+   "abv": "12",
+   "format": "Bottle",
+   "description": "The whiskey barrel-aged imperial stout is back for 2026, in bottles to go.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://henhousebrewing.com/beer/"
   }
  ],
  "events": [
-  {
-   "brewery": "Fieldwork Brewing",
-   "title": "Holiday Beer & Cookie Pairing",
-   "date": "2026-12-22",
-   "time": "",
-   "location": "Fieldwork Brewing (see post for taproom)",
-   "description": "A guided tasting of four beers paired with cookies from Odd Cookie Bakery; $25 per person, reservations online.",
-   "url": "https://www.instagram.com/p/DgisH58jUO4/"
-  },
-  {
-   "brewery": "Temescal Brewing",
-   "title": "Free Craft Night",
-   "date": "2026-12-22",
-   "time": "6:00 PM",
-   "location": "Temescal Brewing, Oakland",
-   "description": "Free craft night with Jenny and Cabbage.",
-   "url": "https://www.instagram.com/p/DgawrnVPSpL/"
-  },
-  {
-   "brewery": "Del Cielo Brewing",
-   "title": "Trivia Night",
-   "date": "2026-12-22",
-   "time": "6:30–8:30 pm",
-   "location": "Del Cielo Martinez and Livermore",
-   "location_names": [
-    "Martinez",
-    "Livermore"
-   ],
-   "description": "Weekly team trivia at both taprooms.",
-   "url": "https://www.delcielobrewing.com/martinez-events/trivia-night-dec22"
-  },
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "Trivia Tuesday",
-   "date": "2026-12-22",
-   "time": "7–9 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Weekly trivia night.",
-   "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-22nd"
-  },
-  {
-   "brewery": "Pond Farm Brewing",
-   "title": "Bluegrass Jam Session",
-   "date": "2026-12-22",
-   "time": "6–9 pm",
-   "location": "Pond Farm taproom, San Rafael",
-   "description": "An open bluegrass jam at the taproom.",
-   "url": "https://www.pondfarmbrewing.com/music-events"
-  },
-  {
-   "brewery": "Altamont Beer Works",
-   "title": "Grainbakers' Holiday Breadmaking Class",
-   "date": "2026-12-22",
-   "time": "",
-   "location": "Altamont Beer Works, Livermore",
-   "description": "A ticketed workshop: mix dough for one of ten holiday breads and take it home to bake, with the taps open.",
-   "url": "https://www.grainbakers.com/event-details-registration/holiday-breads-of-the-world-workshop-at-altamont-beer-works-livermore"
-  },
-  {
-   "brewery": "Headlands Brewing",
-   "title": "Bar Jeopardy",
-   "date": "2026-12-22",
-   "time": "7–9 pm",
-   "location": "Headlands On Campus, UC Berkeley",
-   "location_names": [
-    "UC Berkeley campus"
-   ],
-   "description": "A Jeopardy-style quiz night.",
-   "url": "https://www.headlandsbrewing.com/events/bar-jeopardy-dec15-ycxcy"
-  },
-  {
-   "brewery": "Armistice Brewing Co.",
-   "title": "Bingo",
-   "date": "2026-12-22",
-   "time": "7–8:30 pm",
-   "location": "Armistice Richmond",
-   "location_names": [
-    "Richmond"
-   ],
-   "description": "Bingo night at the Richmond taproom.",
-   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
-  },
-  {
-   "brewery": "Balefire Brewing Co.",
-   "title": "Trivia with Sarah",
-   "date": "2026-12-22",
-   "time": "7 pm",
-   "location": "Balefire Brewing, Santa Cruz (East Cliff Village)",
-   "description": "Trivia night at the taproom, with the S.C. Eatery food truck.",
-   "url": "https://www.balefirebrewing.com/"
-  },
   {
    "brewery": "Morgan Territory Brewing",
    "title": "Xmas Trivia",
@@ -885,6 +860,15 @@
    "url": "https://www.instagram.com/p/DhORJ2qycW-/"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "A Very Vintage Twistmas",
+   "date": "2026-12-23",
+   "time": "6–8 pm",
+   "location": "Woodhouse, 119 Madrone St, Santa Cruz",
+   "description": "Kylan DeGhetaldi and guests play a vintage-style Christmas music tribute; free.",
+   "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
    "brewery": "Beach Chalet",
    "title": "Christmas Eve prix fixe dinner",
    "date": "2026-12-24",
@@ -996,6 +980,15 @@
    "url": "https://www.tannerybendbeerworks.com/events/"
   },
   {
+   "brewery": "Beach Chalet",
+   "title": "Live music",
+   "date": "2026-12-26",
+   "time": "5–8 pm",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "Weekly Saturday live music.",
+   "url": "https://www.beachchalet.com/"
+  },
+  {
    "brewery": "Alameda Brewing Co.",
    "title": "Gameday: Raiders vs Titans",
    "date": "2026-12-27",
@@ -1036,12 +1029,12 @@
   },
   {
    "brewery": "Otherwise Brewing",
-   "title": "Marissa McLain Jazz",
+   "title": "Jazz Sunday: Wyatt Button",
    "date": "2026-12-27",
-   "time": "6:00–8:00 PM",
-   "location": "Otherwise Brewing, North Beach, SF",
-   "description": "Live jazz in the taproom.",
-   "url": "https://www.instagram.com/p/Dgad0LOIo5n/"
+   "time": "6–8 pm",
+   "location": "Otherwise Brewing, 1402 Grant Ave, North Beach, SF",
+   "description": "The year's last Jazz Sunday in the taproom, with a set by Wyatt Button.",
+   "url": "https://www.instagram.com/p/DhRMiOFHjxD/"
   },
   {
    "brewery": "Gilman Brewing Co.",
@@ -1134,6 +1127,24 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Blue Oak Brewing Co.",
+   "title": "Already Clocked Out Comedy",
+   "date": "2026-12-28",
+   "time": "",
+   "location": "Blue Oak Brewing, San Carlos",
+   "description": "A comedy night at the taproom.",
+   "url": "https://www.blueoakbrewing.com/events"
+  },
+  {
+   "brewery": "Beach Chalet",
+   "title": "Live jazz & Prime Rib Night",
+   "date": "2026-12-28",
+   "time": "5–7 pm",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "Monday live jazz with the prime rib dinner.",
+   "url": "https://www.beachchalet.com/"
+  },
+  {
    "brewery": "Del Cielo Brewing",
    "title": "Trivia Night",
    "date": "2026-12-29",
@@ -1178,6 +1189,18 @@
    ],
    "description": "Bingo night at the Richmond taproom.",
    "url": "https://www.armisticebrewing.com/richmondeventscalendar"
+  },
+  {
+   "brewery": "Cooperage Brewing Co.",
+   "title": "Trivia with Kris",
+   "date": "2026-12-29",
+   "time": "6–8 pm",
+   "location": "Cooperage brewery & beer garden, Airway Ct, Santa Rosa",
+   "description": "Trivia night at the brewery taproom.",
+   "url": "https://cooperagebrewing.com/brewery/",
+   "location_names": [
+    "Brewery & beer garden (Airway Ct)"
+   ]
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -1243,6 +1266,39 @@
    "url": "https://www.parliamentbrewing.com/"
   },
   {
+   "brewery": "Blue Oak Brewing Co.",
+   "title": "Trivia Night",
+   "date": "2026-12-30",
+   "time": "7 pm",
+   "location": "Blue Oak Brewing, San Carlos",
+   "description": "Weekly trivia at the taproom.",
+   "url": "https://www.blueoakbrewing.com/events"
+  },
+  {
+   "brewery": "HenHouse Brewing Co.",
+   "title": "Trivia Night – Novato",
+   "date": "2026-12-30",
+   "time": "6–8 pm",
+   "location": "HenHouse Novato (Record Room)",
+   "location_names": [
+    "Novato (Record Room)"
+   ],
+   "description": "Weekly trivia at the Novato Record Room.",
+   "url": "https://henhousebrewing.com/events/"
+  },
+  {
+   "brewery": "Morgan Territory Brewing",
+   "title": "Trivia Wednesdays",
+   "date": "2026-12-30",
+   "time": "6:30–8:30 pm",
+   "location": "Morgan Territory Tracy brewery",
+   "location_names": [
+    "Tracy brewery"
+   ],
+   "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
+   "url": "https://www.morganterritorybrewing.com/events/"
+  },
+  {
    "brewery": "Altamont Beer Works",
    "title": "Taproom release day",
    "date": "2026-12-31",
@@ -1300,6 +1356,27 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "HenHouse Brewing Co.",
+   "title": "Trivia Night – Petaluma",
+   "date": "2026-12-31",
+   "time": "6–8 pm",
+   "location": "HenHouse Petaluma (Palace of Barrels)",
+   "location_names": [
+    "Petaluma (Palace of Barrels)"
+   ],
+   "description": "Weekly trivia at the Petaluma Palace of Barrels.",
+   "url": "https://henhousebrewing.com/events/"
+  },
+  {
+   "brewery": "Alpha Acid Brewing Co.",
+   "title": "Trivia with Bo Lotti",
+   "date": "2026-12-31",
+   "time": "7 pm",
+   "location": "Alpha Acid Brewing, Belmont",
+   "description": "Weekly Thursday trivia at the taproom.",
+   "url": "https://www.alphaacidbrewing.com/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "First Friday with Local Honey",
    "date": "2027-01-01",
@@ -1334,6 +1411,15 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Warriors game on the taproom screens.",
    "url": "https://www.alamedabrewing.co/events"
+  },
+  {
+   "brewery": "Beach Chalet",
+   "title": "Live music",
+   "date": "2027-01-02",
+   "time": "5–8 pm",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "Weekly Saturday live music.",
+   "url": "https://www.beachchalet.com/"
   },
   {
    "brewery": "Alameda Brewing Co.",
@@ -1411,6 +1497,15 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Beach Chalet",
+   "title": "Live jazz & Prime Rib Night",
+   "date": "2027-01-04",
+   "time": "5–7 pm",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "Monday live jazz with the prime rib dinner.",
+   "url": "https://www.beachchalet.com/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Trivia Tuesday",
    "date": "2027-01-05",
@@ -1427,6 +1522,30 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Weekly trivia night.",
    "url": "https://www.alamedabrewing.co/events"
+  },
+  {
+   "brewery": "HenHouse Brewing Co.",
+   "title": "Trivia Night – Novato",
+   "date": "2027-01-06",
+   "time": "6–8 pm",
+   "location": "HenHouse Novato (Record Room)",
+   "location_names": [
+    "Novato (Record Room)"
+   ],
+   "description": "Weekly trivia at the Novato Record Room.",
+   "url": "https://henhousebrewing.com/events/"
+  },
+  {
+   "brewery": "Morgan Territory Brewing",
+   "title": "Trivia Wednesdays",
+   "date": "2027-01-06",
+   "time": "6:30–8:30 pm",
+   "location": "Morgan Territory Tracy brewery",
+   "location_names": [
+    "Tracy brewery"
+   ],
+   "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
+   "url": "https://www.morganterritorybrewing.com/events/"
   },
   {
    "brewery": "Discretion Brewing",
@@ -1454,6 +1573,36 @@
    "location": "Steel Bonnet Brewing Co., Scotts Valley",
    "description": "Team trivia with hosts Jenn and Victor, teams of up to six.",
    "url": "https://www.steelbon.net/"
+  },
+  {
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Chess Club",
+   "date": "2027-01-07",
+   "time": "6:30 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "The weekly chess club meets at the taproom.",
+   "url": "https://www.cuverbrewing.com/"
+  },
+  {
+   "brewery": "HenHouse Brewing Co.",
+   "title": "Trivia Night – Petaluma",
+   "date": "2027-01-07",
+   "time": "6–8 pm",
+   "location": "HenHouse Petaluma (Palace of Barrels)",
+   "location_names": [
+    "Petaluma (Palace of Barrels)"
+   ],
+   "description": "Weekly trivia at the Petaluma Palace of Barrels.",
+   "url": "https://henhousebrewing.com/events/"
+  },
+  {
+   "brewery": "Alpha Acid Brewing Co.",
+   "title": "Trivia with Bo Lotti",
+   "date": "2027-01-07",
+   "time": "7 pm",
+   "location": "Alpha Acid Brewing, Belmont",
+   "description": "Weekly Thursday trivia at the taproom.",
+   "url": "https://www.alphaacidbrewing.com/"
   },
   {
    "brewery": "Faction Brewing",
@@ -1511,6 +1660,15 @@
    ],
    "description": "Live music at the Old Caz Backyard.",
    "url": "https://www.oldcaz.com/"
+  },
+  {
+   "brewery": "Devil's Canyon Brewing Co.",
+   "title": "Beer Friday",
+   "date": "2027-01-08",
+   "time": "4–10 pm",
+   "location": "Devil's Canyon Brewing, San Carlos",
+   "description": "The brewery's weekly Friday open house with food trucks and live music.",
+   "url": "https://www.devilscanyon.com/beer-fridays.html"
   },
   {
    "brewery": "Pond Farm Brewing",
