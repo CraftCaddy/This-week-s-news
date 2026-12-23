@@ -243,5 +243,20 @@
   "file": "demo-photos/taprooms/woodhouse-blending-brewing.jpg",
   "permalink": "https://www.woodhousebrews.com",
   "site": "woodhousebrews.com"
+ },
+ "San Francisco Brewing Co.": {
+  "file": "demo-photos/taprooms/san-francisco-brewing-co.jpg",
+  "permalink": "https://missionbay.sfbrewingco.com/",
+  "site": "sfbrewingco.com"
+ },
+ "Faction Brewing": {
+  "file": "demo-photos/taprooms/faction-brewing.jpg",
+  "permalink": "https://factionbrewing.com/visit",
+  "site": "factionbrewing.com"
+ },
+ "Russian River Brewing": {
+  "file": "demo-photos/taprooms/russian-river-brewing.jpg",
+  "permalink": "https://www.russianriverbrewing.com/santa-rosa-location/",
+  "site": "russianriverbrewing.com"
  }
 }
