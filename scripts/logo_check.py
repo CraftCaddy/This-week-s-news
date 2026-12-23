@@ -1,4 +1,4 @@
-"""Guild demo helper: download every Guild member's logo, save a cleaned PNG copy (logocheck/NN.png,
+"""Guild demo helper: download every brewery's logo, save a cleaned PNG copy (logocheck/NN.png,
 max 400 px, transparent edges trimmed) and contact sheets (sheets/logos-XX.jpg) that show each logo
 in the white box and the dark box the site uses, so a person can see which ones are faint or blank.
 Runs on GitHub Actions; results go to the 'taproom-candidates' branch, not the site."""
@@ -10,7 +10,7 @@ except Exception:
     cairosvg = None
 
 L = json.load(open("data/breweries.json")); L = L["breweries"] if isinstance(L, dict) else L
-members = sorted((b for b in L if b.get("guild_member")), key=lambda b: b["name"])
+members = sorted((b for b in L if b.get("logo")), key=lambda b: b["name"])  # every brewery with a logo (was Guild members only)
 os.makedirs("logocheck", exist_ok=True); os.makedirs("sheets", exist_ok=True)
 try:
     font = ImageFont.truetype("DejaVuSans-Bold.ttf", 15)
