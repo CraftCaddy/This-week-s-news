@@ -3161,7 +3161,7 @@
   "store": "alphaacidbrewing.com/online-store",
   "guild_member": true,
   "notes": "store: alphaacidbrewing.com/online-store",
-  "logo": "",
+  "logo": "logos/alpha-acid-brewing-co.png",
   "logo_dark": false,
   "region": "sb",
   "lat": 37.5202,
@@ -3186,7 +3186,8 @@
      "Total Wine & More"
     ]
    }
-  }
+  },
+  "logo_source": "supplied by Tony, Dec 23, 2026 (screenshot, cropped, white background removed)"
  },
  {
   "name": "Balefire Brewing Co.",
