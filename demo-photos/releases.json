@@ -144,5 +144,12 @@
  },
  "Alvarado Street Brewery|CNJ": {
   "slide": 2
+ },
+ "East Brother Beer|West Coast IPA": {
+  "override": true,
+  "file": "demo-photos/releases/east-brother-west-coast-ipa.jpg",
+  "permalink": "https://www.eastbrotherbeer.com/west-coast-ipa",
+  "site": "eastbrotherbeer.com",
+  "note": "picture supplied by Tony from eastbrotherbeer.com (can image; transparent background filled white)"
  }
 }
