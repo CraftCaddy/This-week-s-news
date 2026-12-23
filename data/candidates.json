@@ -3496,20 +3496,6 @@
    "source_url": "https://www.blueoakbrewing.com/beer"
   },
   {
-   "type": "release",
-   "format": "Bottle",
-   "release_date": "",
-   "buy_url": "",
-   "found": "2026-12-23",
-   "status": "published",
-   "brewery": "HenHouse Brewing Co.",
-   "beer": "Recurring Nightmare 2026",
-   "style": "Whiskey Barrel-Aged Imperial Stout",
-   "abv": "12",
-   "description": "The whiskey barrel-aged imperial stout is back for 2026, in bottles to go.",
-   "source_url": "https://henhousebrewing.com/beer/recurring-nightmare/"
-  },
-  {
    "type": "event",
    "time": "6–8 pm",
    "found": "2026-12-23",

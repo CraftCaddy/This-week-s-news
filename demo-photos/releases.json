@@ -151,5 +151,12 @@
   "permalink": "https://www.eastbrotherbeer.com/west-coast-ipa",
   "site": "eastbrotherbeer.com",
   "note": "picture supplied by Tony from eastbrotherbeer.com (can image; transparent background filled white)"
+ },
+ "Blue Oak Brewing Co.|Andy West Hop": {
+  "override": true,
+  "file": "demo-photos/releases/blue-oak-andy-west-hop.jpg",
+  "permalink": "https://store.blueoakbrewing.com/?location=3MT7TWQEY1M35&item=453",
+  "site": "blueoakbrewing.com",
+  "note": "picture from the beer's page in Blue Oak's store, link supplied by Tony (glass of the beer)"
  }
 }
