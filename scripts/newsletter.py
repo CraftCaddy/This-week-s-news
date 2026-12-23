@@ -11,6 +11,7 @@ has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
 import html, json, os, re, sys, urllib.request, urllib.error
+from utm import tag  # tracking tags on links to breweries
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 
@@ -90,7 +91,7 @@ for r in rels[:MAX_RELEASES]:
     img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
            f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="112" style="display:block;width:112px;height:112px;object-fit:cover;border-radius:8px"></td>') if pic else ""
     meta = " · ".join(h(b) for b in [r.get("style"), (str(r.get("abv")) + "% ABV") if r.get("abv") else "", r.get("format")] if b)
-    buttons = (btn(r["buy_url"], "Buy direct", True) if r.get("buy_url") else "") + (btn(r["source_url"], "Details", False) if r.get("source_url") else "")
+    buttons = (btn(tag(r["buy_url"], "email", "friday_email", "buy_direct"), "Buy direct", True) if r.get("buy_url") else "") + (btn(tag(r["source_url"], "email", "friday_email", "release_details"), "Details", False) if r.get("source_url") else "")
     out.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid {LINE}">'
                f'<tr><td style="padding:16px 0" valign="top"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>{img}'
                f'<td valign="top" style="font-size:15px;line-height:1.45;color:{INK}">'
@@ -111,7 +112,7 @@ for e in evs[:MAX_EVENTS]:
         out.append(f'<h3 style="margin:20px 0 6px;padding-bottom:4px;border-bottom:2px solid {INK};font-size:15px;letter-spacing:.06em;'
                    f'text-transform:uppercase;color:{INK}">{h(nice_date(d))}</h3>')
     where = " · ".join(h(x) for x in [e.get("time"), e.get("location")] if x)
-    title = link(e["url"], e.get("title")) if e.get("url") else f'<b>{h(e.get("title"))}</b>'
+    title = link(tag(e["url"], "email", "friday_email", "event"), e.get("title")) if e.get("url") else f'<b>{h(e.get("title"))}</b>'
     out.append(f'<p style="margin:0 0 10px;font-size:15px;line-height:1.45;color:{INK}">{title}<br>'
                f'<span style="color:{MUTED}">{h(e.get("brewery"))}{(" · " + where) if where else ""}</span></p>')
 if len(evs) > MAX_EVENTS:

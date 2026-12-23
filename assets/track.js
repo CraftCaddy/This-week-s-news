@@ -32,6 +32,24 @@
     if (a.closest('.box .foot')) return ['Open full site', ''];
     return null;
   }
+  // Tracking tags (UTM) on links to breweries and shops, added just before the link opens, so a brewery's own
+  // store or website reports show the visit or order came from this site. Social, maps and ticket sites are left alone.
+  const SKIP = /(^|\.)(instagram\.com|facebook\.com|fb\.me|x\.com|twitter\.com|threads\.net|tiktok\.com|youtube\.com|youtu\.be|google\.[a-z.]+|goo\.gl|apple\.com|openstreetmap\.org|eventbrite\.[a-z.]+|buttondown\.com|bayareabeerweekly\.com|github\.io|leafletjs\.com|claude\.ai)$/i;
+  const campaign = {'Guild demo': 'guild_demo', 'Website module': 'embed', 'Partner page': 'partners'}[page] || 'weekly_guide';
+  const tagLink = e => {
+    const a = e.target.closest && e.target.closest('a[href^="http"]');
+    if (!a || a.dataset.tagged) return;
+    try {
+      const u = new URL(a.href);
+      if (u.host === location.host || SKIP.test(u.hostname) || [...u.searchParams.keys()].some(k => /^utm_/i.test(k))) return;
+      const d = describe(a), what = ((d && d[0]) || 'link').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      u.searchParams.set('utm_source', 'bayareabeerweekly'); u.searchParams.set('utm_medium', 'referral');
+      u.searchParams.set('utm_campaign', campaign); u.searchParams.set('utm_content', what);
+      a.href = u.toString(); a.dataset.tagged = '1';
+    } catch (err) {}
+  };
+  ['pointerdown', 'click', 'auxclick', 'contextmenu', 'keydown'].forEach(t => document.addEventListener(t, tagLink, true));
+
   const count = e => {
     if (e.type === 'auxclick' && e.button !== 1) return;
     const a = e.target.closest && e.target.closest('a[href^="http"]');

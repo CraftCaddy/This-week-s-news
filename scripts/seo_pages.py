@@ -11,6 +11,7 @@ Each page has its own search-friendly title and description and is listed in sit
 import os, re, shutil
 from datetime import timedelta
 from urllib.parse import quote_plus
+from utm import tag  # tracking tags on links to breweries
 
 from event_pages import (SITE, TODAY, MONTHS, CSS, esc, slugify, event_slug, parse_date, abs_url, _abv, _clean_loc)
 
@@ -99,8 +100,8 @@ def release_item(r, up, brew_slugs, breweries):
     bits = " · ".join(esc(x) for x in [r.get("style"), _abv(r)] if x)
     desc = f'<p>{esc(r.get("description"))}</p>' if r.get("description") else ""
     buy, src = abs_url(r.get("buy_url")), abs_url(r.get("source_url"))
-    acts = "".join([f'<a class="btn sm main" href="{esc(buy)}" rel="noopener">Buy direct</a> ' if buy else "",
-                    f'<a class="btn sm" href="{esc(src)}" rel="noopener">Details</a>' if src else ""])
+    acts = "".join([f'<a class="btn sm main" href="{esc(tag(buy, "referral", "google_pages", "buy_direct"))}" rel="noopener">Buy direct</a> ' if buy else "",
+                    f'<a class="btn sm" href="{esc(tag(src, "referral", "google_pages", "release_details"))}" rel="noopener">Details</a>' if src else ""])
     city = re.sub(r"\s*\(.*\)", "", str(r.get("city") or brew.get("city") or ""))
     return (f'<article class="item"><div><div class="who"><span>{who}{(" · " + esc(city)) if city else ""}</span></div>'
             f'<h3>{esc(r.get("beer"))}</h3><p class="where">{pill}{bits}</p>{desc}'
@@ -205,7 +206,7 @@ def build(edition, breweries):
         links = []
         for label, val in [("Website", b.get("website")), ("Online store", b.get("store"))]:
             if abs_url(val):
-                links.append(f'<a href="{esc(abs_url(val))}" rel="noopener">{label}</a>')
+                links.append(f'<a href="{esc(tag(abs_url(val), "referral", "google_pages", "brewery_" + label.lower().replace(" ", "_")))}" rel="noopener">{label}</a>')
         ig = str(b.get("instagram") or "").lstrip("@").strip()
         if ig:
             links.append(f'<a href="https://www.instagram.com/{esc(quote_plus(ig))}/" rel="noopener">Instagram</a>')

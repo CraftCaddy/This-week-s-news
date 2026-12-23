@@ -143,6 +143,9 @@ def place(e, brew):
     return brewery, f"{brewery}, {brew.get('city', '')}, CA", postal("", brew.get("city", ""))
 
 
+from utm import tag  # tracking tags on links to breweries
+
+
 def abs_url(u):
     u = str(u or "").strip()
     if not u: return ""
@@ -218,7 +221,7 @@ def page(e, brew, state):
 
     actions = []
     if state == "upcoming" and details:
-        actions.append(f'<a class="btn main" href="{esc(details)}" rel="noopener">Event details from {esc(brewery)}</a>')
+        actions.append(f'<a class="btn main" href="{esc(tag(details, "referral", "google_pages", "event"))}" rel="noopener">Event details from {esc(brewery)}</a>')
     if state == "upcoming":
         actions.append(f'<a class="btn" href="{esc(maps)}" rel="noopener">Get directions</a>')
     actions.append('<a class="btn" href="../../#events">More Bay Area beer events</a>')
