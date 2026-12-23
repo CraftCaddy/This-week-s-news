@@ -158,5 +158,12 @@
   "permalink": "https://store.blueoakbrewing.com/?location=3MT7TWQEY1M35&item=453",
   "site": "blueoakbrewing.com",
   "note": "picture from the beer's page in Blue Oak's store, link supplied by Tony (glass of the beer)"
+ },
+ "Blue Oak Brewing Co.|Breakfast in Bed": {
+  "override": true,
+  "file": "demo-photos/releases/blue-oak-breakfast-in-bed.jpg",
+  "permalink": "https://www.blueoakbrewing.com/beer",
+  "site": "blueoakbrewing.com",
+  "note": "picture supplied by Tony (screenshot of the label art on blueoakbrewing.com/beer, cropped)"
  }
 }
