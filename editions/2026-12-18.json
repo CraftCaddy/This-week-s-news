@@ -157,6 +157,17 @@
    "source_url": "https://www.instagram.com/p/Dg0UAmiydmh/"
   },
   {
+   "brewery": "Blue Oak Brewing Co.",
+   "beer": "Andy West Hop",
+   "style": "West Coast IPA",
+   "abv": "7.6",
+   "format": "Draft",
+   "description": "A new West Coast IPA just tapped at the San Carlos taproom.",
+   "release_date": "",
+   "buy_url": "https://store.blueoakbrewing.com/?location=3MT7TWQEY1M35&item=453",
+   "source_url": "https://www.blueoakbrewing.com/beer"
+  },
+  {
    "brewery": "Ghost Town Brewing",
    "beer": "Inhume",
    "style": "West Coast IPA",
@@ -694,17 +705,6 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://cellarmakerbrewing.com/beer/wreather-madness/"
-  },
-  {
-   "brewery": "Blue Oak Brewing Co.",
-   "beer": "Andy West Hop",
-   "style": "West Coast IPA",
-   "abv": "7.6",
-   "format": "Draft",
-   "description": "A new West Coast IPA just tapped at the San Carlos taproom.",
-   "release_date": "",
-   "buy_url": "",
-   "source_url": "https://www.blueoakbrewing.com/beer"
   },
   {
    "brewery": "Blue Oak Brewing Co.",
