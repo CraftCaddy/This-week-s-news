@@ -999,6 +999,10 @@ header.top .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20p
 .event .photo{grid-column:1/-1;margin:2px -18px -16px;border-radius:0 0 12px 12px}
 .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .event .photo img{aspect-ratio:16/9}
+.photo.logofill{display:flex;align-items:center;justify-content:center;background:#F3F0E8;aspect-ratio:4/3}
+.event .photo.logofill{aspect-ratio:16/9}
+.photo.logofill.dark{background:#1b2533}
+.photo.logofill img{width:auto!important;height:auto!important;max-width:52%;max-height:60%;aspect-ratio:auto!important;object-fit:contain}
 .photo .credit{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
 
 /* Details & where to find (demo) */
@@ -1244,6 +1248,9 @@ const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-
 const photoFor = (u, brewery, slide) => { const c = igCode(u), f = c && S.photos && S.photos[slide > 1 ? c + '-' + slide : c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
 // Demo only: a taproom picture from the brewery's Instagram or website, used when the event post has no picture
+// Fallback when a release or event has no picture: the brewery's logo, centered on a plain panel (no photo credit)
+const logoPhoto = name => { const b = S.brew(name); const u = b && CC.logoSrc(b); if (!u) return '';
+  return `<div class="photo logofill${b.logo_dark ? ' dark' : ''}" aria-hidden="true"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>`; };
 const taproomPhoto = brewery => sitePhoto(S.taprooms && S.taprooms[brewery], brewery);
 const sitePhoto = (t, brewery) => { if (!t) return ''; const h = String(t.instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(t.permalink)}" target="_blank" rel="noopener" aria-label="${h ? 'Instagram post' : 'Website'} from ${esc(brewery)}"><img src="../${esc(t.file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h || t.site ? `<span class="credit">Photo: ${h ? '@' + esc(h) : esc(t.site)}</span>` : ''}</a>`; };
@@ -1355,7 +1362,8 @@ function releaseCard(r) {
   // "slide": n = use slide n of the Instagram post (for posts that show several beers)
   const pic = hand && hand.slide ? photoFor(r.source_url, r.brewery, hand.slide)
     : hand && hand.override ? (hand.file ? sitePhoto(hand, r.brewery) : '') : (photoFor(r.source_url, r.brewery) || sitePhoto(hand, r.brewery));
-  return `<article class="card${pic ? ' has-photo' : ''}">${pic}
+  const shown = pic || logoPhoto(r.brewery);
+  return `<article class="card${shown ? ' has-photo' : ''}">${shown}
     <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}${where ? `<span class="rg">${esc(String(where).replace(/\s*\(.*\)/, ''))}</span>` : ''}</div></div>
     <h3>${esc(r.beer)}</h3>
     <div class="meta">${fmt ? `<span class="pill ${esc(fmt)}">${esc(r.format)}</span>` : ''}${bits ? `<span>${bits}</span>` : ''}</div>
@@ -1393,7 +1401,7 @@ function renderReleases() {
 
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  const pic = taproomPhoto(e.brewery) || photoFor(e.url, e.brewery);  // taproom picture first (event posts are often flyers)
+  const pic = taproomPhoto(e.brewery) || photoFor(e.url, e.brewery) || logoPhoto(e.brewery);  // taproom picture first (event posts are often flyers)
   return `<article class="event${pic ? ' has-photo' : ''}" data-brewery="${esc(e.brewery)}">
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>

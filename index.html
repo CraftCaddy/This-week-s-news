@@ -99,6 +99,10 @@ h2.sec small{font:600 15px "Quicksand",sans-serif;color:var(--muted)}
 .event .photo{display:block;position:relative;grid-column:1/-1;margin:2px -18px -16px;border-radius:0 0 12px 12px;overflow:hidden;background:#eee}
 .card .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .event .photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.photo.logofill{display:flex;align-items:center;justify-content:center;background:#F3F0E8;aspect-ratio:4/3}
+.event .photo.logofill{aspect-ratio:16/9}
+.photo.logofill.dark{background:#1b2533}
+.photo.logofill img{width:auto!important;height:auto!important;max-width:52%;max-height:60%;aspect-ratio:auto!important;object-fit:contain}
 .card .photo .credit,.event .photo .credit{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .browse{border-top:2px solid var(--line);margin:36px 0 10px;padding-top:6px}.browse h2{font:900 17px/1.2 "Archivo",sans-serif;margin:18px 0 10px}
@@ -508,6 +512,9 @@ const igPhoto = (u, brewery, slide) => { const c = igCode(u), f = c && S.photos 
   return photoLink(u, f, brewery, h ? '@' + h : '', 'Instagram post'); };
 const handPhoto = (t, brewery) => { if (!t || !t.file) return ''; const h = String(t.instagram || '').replace(/^@/, '') || (igCode(t.permalink) && String((S.brew(brewery) || {}).instagram || '').replace(/^@/, ''));
   return photoLink(t.permalink || '', t.file, brewery, h ? '@' + h : (t.site || ''), igCode(t.permalink) ? 'Instagram post' : 'Website'); };
+// Fallback when a release or event has no picture: the brewery's logo, centered on a plain panel (no photo credit)
+const logoPhoto = name => { const b = S.brew(name); const u = b && CC.logoSrc(b); if (!u) return '';
+  return `<div class="photo logofill${b.logo_dark ? ' dark' : ''}" aria-hidden="true"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>`; };
 const releasePhoto = r => { const hand = S.releasePhotos && S.releasePhotos[r.brewery + '|' + r.beer];
   return hand && hand.slide ? igPhoto(r.source_url, r.brewery, hand.slide) : hand && hand.override ? handPhoto(hand, r.brewery) : (igPhoto(r.source_url, r.brewery) || handPhoto(hand, r.brewery)); };
 
@@ -519,7 +526,7 @@ function releaseCard(r) {
   const buy = url(r.buy_url), src = url(r.source_url);
   const rd = parseDate(r.release_date);
   const where = [r.city || b.city, regionName(b.region)].filter(Boolean)[0];
-  const pic = releasePhoto(r);
+  const pic = releasePhoto(r) || logoPhoto(r.brewery);
   return `<article class="card${pic ? ' has-photo' : ''}">${pic}
     <div class="head">${logo(b, r.brewery)}<div class="brew">${site ? `<a href="${site}" target="_blank" rel="noopener">${esc(r.brewery)}</a>` : esc(r.brewery)}${where ? `<span class="rg">${esc(String(where).replace(/\s*\(.*\)/, ''))}</span>` : ''}</div></div>
     <h3>${esc(r.beer)}</h3>
@@ -564,7 +571,7 @@ const slugify = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/
 const evSlug = e => [e.date, slugify(e.brewery), slugify(e.title)].filter(Boolean).join('-');
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  const pic = eventPhoto(e);
+  const pic = eventPhoto(e) || logoPhoto(e.brewery);
   return `<article class="event${pic ? ' has-photo' : ''}" data-brewery="${esc(e.brewery)}">
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>
