@@ -99,6 +99,18 @@
   },
   {
    "brewery": "Parliament Brewing Co.",
+   "beer": "The Barrel Librarian",
+   "style": "Barrel-Aged Imperial Stout",
+   "abv": "15.1",
+   "format": "Bottle",
+   "description": "A small number of bottles of an imperial stout aged just over four years in an Elijah Craig Barrel Proof barrel.",
+   "release_date": "2026-12-23",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhT6kD6iRAd/",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
    "beer": "Single-Barrel Imperial Stout",
    "style": "Barrel-Aged Imperial Stout",
    "abv": "15.1",
