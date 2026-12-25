@@ -3,15 +3,63 @@
  "releases": [
   {
    "brewery": "Ghost Town Brewing",
+   "beer": "Torture Garden",
+   "style": "West Coast Pilsner",
+   "abv": "5.3",
+   "format": "",
+   "description": "A returning West Coast pilsner hopped with Nectaron and Mosaic, listed as coming Jan 1.",
+   "release_date": "2027-01-01",
+   "buy_url": "",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2026-12-25"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Ossuary",
+   "style": "Robust Porter",
+   "abv": "6.6",
+   "format": "",
+   "description": "A robust porter listed as coming Jan 1.",
+   "release_date": "2027-01-01",
+   "buy_url": "",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2026-12-25"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Nose Goblin",
+   "style": "West Coast Double IPA",
+   "abv": "9.2",
+   "format": "",
+   "description": "A West Coast double IPA with Nelson Sauvin, Mosaic and Strata, listed as coming Jan 1.",
+   "release_date": "2027-01-01",
+   "buy_url": "",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2026-12-25"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
    "beer": "Inhume",
    "style": "West Coast IPA",
    "abv": "7.0",
    "format": "",
-   "description": "A West Coast IPA hopped with Citra, Centennial and Simcoe, listed as coming Dec 25.",
-   "release_date": "2026-12-25",
+   "description": "A West Coast IPA hopped with Citra, Centennial and Simcoe, listed as coming Jan 1.",
+   "release_date": "2027-01-01",
    "buy_url": "",
    "source_url": "https://www.ghosttownbrewing.com/",
    "first_seen": "2026-12-22"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Devilment",
+   "style": "West Coast IPA",
+   "abv": "7.1",
+   "format": "",
+   "description": "A West Coast IPA hopped with Nelson Sauvin and Simcoe, listed as coming Jan 1.",
+   "release_date": "2027-01-01",
+   "buy_url": "",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2026-12-25"
   },
   {
    "brewery": "Ghost Town Brewing",
@@ -19,8 +67,8 @@
    "style": "Hazy IPA",
    "abv": "6.3",
    "format": "",
-   "description": "A hazy IPA hopped with Nelson Sauvin, Strata and Citra, listed as coming back Dec 25.",
-   "release_date": "2026-12-25",
+   "description": "A hazy IPA hopped with Nelson Sauvin, Strata and Citra, listed as coming back Dec 31.",
+   "release_date": "2026-12-31",
    "buy_url": "",
    "source_url": "https://www.ghosttownbrewing.com/",
    "first_seen": "2026-12-22"
@@ -79,10 +127,10 @@
    "style": "West Coast Pale Ale",
    "abv": "5.9",
    "format": "",
-   "description": "A West Coast pale ale hopped with Simcoe, Krush and Columbus, listed as coming Dec 24.",
+   "description": "A West Coast pale ale brewed with Yakima Chief Hops using Simcoe, Krush and Columbus Cryo, with mango and citrus notes; now pouring at West Oakland and Laurel.",
    "release_date": "2026-12-24",
    "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/",
+   "source_url": "https://www.instagram.com/p/DhWFYQqtY0p/",
    "first_seen": "2026-12-22"
   },
   {
@@ -132,6 +180,18 @@
    "buy_url": "",
    "source_url": "https://henhousebrewing.com/beer/recurring-nightmare/",
    "first_seen": "2026-12-23"
+  },
+  {
+   "brewery": "Faction Brewing",
+   "beer": "Stratasbeer",
+   "style": "West Coast IPA",
+   "abv": "6.9",
+   "format": "Draft",
+   "description": "A West Coast IPA showcasing 2026-crop Strata hops from Coleman Hops, on tap at the Alameda taproom.",
+   "release_date": "2026-12-23",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhTkBsNEjUA/",
+   "first_seen": "2026-12-25"
   },
   {
    "brewery": "Danville Brewing Co.",
@@ -2511,6 +2571,15 @@
    "location": "Parliament Brewing, Rohnert Park",
    "description": "Vitalant collects blood donations at the brewery, with Lila's Streetside Eats serving food; appointments through Vitalant.",
    "url": "https://www.instagram.com/p/DgyGqBDyBQM/"
+  },
+  {
+   "brewery": "Devil's Canyon Brewing Co.",
+   "title": "Rise Against Hunger volunteering",
+   "date": "2027-01-30",
+   "time": "",
+   "location": "Devil's Canyon Brewing Co., 935 Washington St, San Carlos",
+   "description": "A hands-on volunteer session with FOR The Bay, packing meal kits for families abroad. Open to all ages; registration required.",
+   "url": "https://www.devilscanyon.com/"
   },
   {
    "brewery": "Pond Farm Brewing",
