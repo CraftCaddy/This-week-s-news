@@ -160,6 +160,9 @@ for key, cards in (("go", go), ("drink", drink)):
             over = " · ".join(p for p in [everyday(name), base_city.get(name)] if p)
         stories.append({"key": key, "brewery": name, "x": x, "over": over, "title": c.get("headline") or x.get("beer") or x["title"],
                         "text": c.get("text") or "", "photo": photo(c, x), "focus": float(c.get("focus", 0.5))})
+# Slides alternate event, beer, event, beer..., so people who swipe only a little see both (Tony, Dec 26, 2026).
+# The captions keep the two lists, which use "stories" in its own order.
+in_slides = [s for pair in zip(stories[:4], stories[4:]) for s in pair]
 
 
 # ---- Captions -----------------------------------------------------------------------------------------------------
@@ -226,7 +229,7 @@ def logo_tile(name, w, h, big):   # the whole logo on a background that it stand
     im.save(buf, "PNG")
     return back, f'<img src="{data_uri(buf.getvalue(), "png")}" style="width:{round(a * scale)}px;height:{round(z * scale)}px;display:block">'
 def pages():
-    unique = list({s["brewery"]: s for s in stories}.values())
+    unique = list({s["brewery"]: s for s in in_slides}.values())
     tiles = ""
     for s in unique:
         if s["photo"]:
@@ -239,7 +242,7 @@ def pages():
            '<div style="font-size:104px;line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-top:18px">Where To Go &amp;<br>What To Drink</div>'
            f'<div style="font-size:42px;margin-top:28px;color:#d5d9e0">{len(evs)} events and {len(rels)} new releases from Bay Area craft breweries</div></div>'
            f'<div class="f">{PAGE_NAME}</div></div>')
-    for s in stories:
+    for s in in_slides:
         if s["photo"]:
             top = (f'<img class="ph" src="{data_uri(open(s["photo"], "rb").read(), "jpeg")}" style="object-position:50% {s["focus"] * 100:.0f}%">'
                    f'<div class="cr">Photo: {esc("@" + handle(s["brewery"]) if handle(s["brewery"]) else everyday(s["brewery"]))}</div>')
@@ -354,7 +357,7 @@ def alt(i):
         return f"Where To Go and What To Drink, {long(d0)} to {long(last_day)}"
     if i == 10:
         return "See everything at bayareabeerweekly.com"
-    s = stories[i - 2]
+    s = in_slides[i - 2]
     return ". ".join(p for p in [s["over"], s["title"], s["text"].rstrip(".")] if p)[:900]
 def prepare_instagram():   # hands Instagram the slides and caption; nothing is visible until media_publish
     children = [meta("POST", f"{IG_ID}/media", {"image_url": f"{SLIDES_URL}/{f}", "is_carousel_item": "true", "alt_text": alt(i)})["id"]
