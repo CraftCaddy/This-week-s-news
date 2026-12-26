@@ -8,10 +8,17 @@ has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
   NEWSLETTER_STATUS=about_to_send ...          sends it instead of saving a draft (not used yet)
   NEWSLETTER_FORCE=1 ...                       builds it even if the newest edition is not from today
 
-The email opens with the edition's optional "intro": {"welcome": [...], "where_to_go": [...], "what_to_drink": [...]},
-each a list of paragraphs with links as [Brewery name](https://...). Where To Go names every brewery with an event in the
-email's dates and What To Drink every brewery with a release; any the text leaves out are added at the end of that section.
-Without an intro the email opens with a plain count of releases and events.
+The top of the email comes from the edition's optional "intro" (without one, the email opens with a plain summary):
+  {"welcome": "One or two sentences.",
+   "go":    {"cards": [4 of {"brewery", "event": exact title, "date", "headline", "text"}],
+             "more":  [{"label": "Trivia and games", "items": [{"brewery", "note": "Belmont"}]}]},
+   "drink": {"cards": [4 of {"brewery", "beer": exact name, "text"}], "more": [{"label": "Hoppy", "items": [{"brewery"}]}]}}
+Optional in a card: "photo" (a picture file in demo-photos/ to use instead of the usual one) and "focus" (0 = keep the top
+of the picture, 1 = keep the bottom). Dates, times, cities and links are looked up in the listings, never typed in the intro.
+"go" names every brewery with an event in the email's dates and "drink" every brewery with a release; any that are left out
+are added at the end of that section.
+
+  python3 scripts/newsletter.py --cards        cuts the card pictures to size into demo-photos/email/ (needs Pillow)
 
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
@@ -24,6 +31,7 @@ SITE = os.environ.get("SITE", "https://bayareabeerweekly.com/").rstrip("/") + "/
 API = "https://api.buttondown.com/v1/emails"
 MAX_RELEASES, MAX_EVENTS, EVENT_DAYS = 15, 30, 8
 PREVIEW = "--preview" in sys.argv
+CARDS = "--cards" in sys.argv
 FORCE = os.environ.get("NEWSLETTER_FORCE") == "1"
 STATUS = os.environ.get("NEWSLETTER_STATUS", "draft")
 today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
@@ -47,7 +55,7 @@ if not eds:
 ed_date = eds[0]["date"]
 ed = load(eds[0]["file"], {})
 state = load("data/newsletter.json", {"note": "Editions that already have a Friday email in Buttondown.", "emails": {}})
-if not PREVIEW and not FORCE:
+if not PREVIEW and not CARDS and not FORCE:
     if ed_date != today.isoformat():
         print(f"Newest edition is {ed_date}, not today ({today}); the Friday run may not have published yet. No email made.")
         sys.exit(0)
@@ -58,15 +66,18 @@ if not PREVIEW and not FORCE:
 # Pictures: the same ones the site shows (demo-photos/, plus hand-picked ones in demo-photos/releases.json)
 saved = load("demo-photos/index.json", {})
 by_hand = load("demo-photos/releases.json", {})
-def picture(r):
+def picture_file(r):
     c, hand = code(r.get("source_url")), by_hand.get(f"{r.get('brewery')}|{r.get('beer')}") or {}
     if hand.get("slide") and c and f"{c}-{hand['slide']}" in saved:
-        return SITE + saved[f"{c}-{hand['slide']}"]
+        return saved[f"{c}-{hand['slide']}"]
     if hand.get("override"):
-        return SITE + hand["file"] if hand.get("file") else None
+        return hand.get("file")
     if c and c in saved:
-        return SITE + saved[c]
-    return SITE + hand["file"] if hand.get("file") else None
+        return saved[c]
+    return hand.get("file")
+def picture(r):
+    f = picture_file(r)
+    return SITE + f if f else None
 
 def nice_date(d):
     return d.strftime("%A, %B ") + str(d.day)
@@ -79,46 +90,109 @@ evs = [e for e in ed.get("events", []) if d0 <= date.fromisoformat(e["date"]) < 
 INK, MUTED, ACCENT, LINE = "#141a24", "#5d6470", "#d9822b", "#e3dfd6"
 def h(x):
     return html.escape(str(x or "").strip())
-def link(url, text):
-    return f'<a href="{h(url)}" style="color:{ACCENT};font-weight:bold;text-decoration:none">{h(text)}</a>'
+def link(url, text, color=ACCENT):  # the inner span keeps the colour when an email app or Buttondown recolours links
+    return f'<a href="{h(url)}" style="color:{color};font-weight:bold;text-decoration:none"><span style="color:{color}">{h(text)}</span></a>'
 def btn(url, text, dark):
     bg, fg = (INK, "#ffffff") if dark else ("#ffffff", INK)
     return (f'<a href="{h(url)}" style="display:inline-block;padding:6px 12px;margin:6px 6px 0 0;border:2px solid {INK};'
-            f'border-radius:8px;background:{bg};color:{fg};font-size:14px;font-weight:bold;text-decoration:none">{h(text)}</a>')
+            f'border-radius:8px;background:{bg};color:{fg};font-size:14px;font-weight:bold;text-decoration:none"><span style="color:{fg}">{h(text)}</span></a>')
 H2 = f'style="margin:28px 0 8px;font-size:22px;line-height:1.2;color:{INK}"'
 out = []
-LINK = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
-def story(text):  # one paragraph of the edition's "intro": plain text, with links written as [words](https://...)
-    parts = LINK.split(text)
-    return "".join(html.escape(parts[i]) + (link(tag(parts[i + 2], "email", "friday_email", "story"), parts[i + 1]) if i + 2 < len(parts) else "")
-                   for i in range(0, len(parts), 3))
-def short(name):  # "Faction Brewing" -> "faction", so the story can use a brewery's everyday name
-    return re.sub(r"(\s+(brewing|brewery|brewers|belgian|beer|beerworks|works|project|co\.?))+$", "", name.strip(), flags=re.I).lower()
-def left_out(paras, items):  # breweries in items whose name is not a link in the paragraphs: {name: its first item}
-    named = [t.lower() for p in paras for t, _ in LINK.findall(p)]
-    firsts = {}
+P = f'style="margin:0 0 16px;font-size:16px;line-height:1.5;color:{INK}"'
+
+# The top of the email: a title band, a welcome, then Where To Go and What To Drink as picture cards
+cities = {b["name"]: re.split(r"\s*[(+]", b.get("city") or "")[0] for b in load("data/breweries.json", []) if b.get("name")}
+taprooms = load("demo-photos/taprooms.json", {})
+taprooms = taprooms.get("taprooms", taprooms)
+def everyday(name):  # "Faction Brewing" -> "Faction", but "Alameda Brewing Co." -> "Alameda Brewing" (Alameda is a city)
+    n = re.sub(r"(\s+(Brewing|Brewery|Brewers|Belgian|Beer|Beerworks|Works|Project|Co\.?))+$", "", name.strip())
+    return re.sub(r"\s+Co\.?$", "", name.strip()) if n in cities.values() else n
+def find(c):  # the listing that a card is about
+    if c.get("beer"):
+        return next((r for r in rels if r["brewery"] == c.get("brewery") and r["beer"] == c["beer"]), None)
+    return next((e for e in evs if e["brewery"] == c.get("brewery") and e["title"] == c.get("event") and c.get("date") in (None, e["date"])), None)
+def go_link(x):
+    return tag(x.get("buy_url") or x.get("url") or x.get("source_url"), "email", "friday_email", "top")
+intro = ed.get("intro") if isinstance(ed.get("intro"), dict) else {}
+SECTIONS = [("go", "Where To Go", evs, "Also hosting events", 380), ("drink", "What To Drink", rels, "Also releasing new beer", 460)]
+def cards_of(key):  # [(card, its listing, its picture file)]; a card that matches no listing is dropped
+    found = []
+    for i, c in enumerate((intro.get(key) or {}).get("cards") or [], 1):
+        x = find(c)
+        if x:
+            found.append((c, x, f"demo-photos/email/{ed_date}-{key}-{i}.jpg"))
+        else:
+            print(f"Card skipped, not in this edition's listings: {c.get('brewery')} / {c.get('beer') or c.get('event')}")
+    return found
+
+if CARDS:
+    from PIL import Image, ImageOps
+    os.makedirs("demo-photos/email", exist_ok=True)
+    for key, _, _, _, height in SECTIONS:
+        for c, x, f in cards_of(key):
+            src = c.get("photo") or (picture_file(x) if x.get("beer") else (taprooms.get(x["brewery"]) or {}).get("file") or saved.get(code(x.get("url"))))
+            if not src or not os.path.exists(src):
+                print(f"No picture for the card: {x['brewery']} / {x.get('beer') or x.get('title')}. Choose another one for this section.")
+                continue
+            im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            ImageOps.fit(im, (588, height), centering=(0.5, float(c.get("focus", 0.5)))).save(f, quality=85)
+            print(f"{f}  from {src}")
+    sys.exit(0)
+
+def card(c, x, f):
+    if x.get("beer"):
+        over = " · ".join(b for b in [everyday(x["brewery"]), cities.get(x["brewery"])] if b)
+    else:
+        d = date.fromisoformat(x["date"])
+        over = " · ".join(b for b in [d.strftime("%a %b ") + str(d.day), re.sub(r"\s*[-–]\s*", "–", (x.get("time") or "").replace(":00", ""))] if b)
+    title, url = c.get("headline") or x.get("beer") or x.get("title"), go_link(x)
+    img = (f'<a href="{h(url)}"><img src="{SITE}{f}" alt="{h(title)}" width="294" style="display:block;width:100%;height:auto;border:0;border-radius:10px"></a>'
+           if os.path.exists(f) else "")
+    return (f'{img}<div style="font-size:11px;line-height:1.4;letter-spacing:.05em;text-transform:uppercase;font-weight:bold;color:{MUTED};margin-top:8px">{h(over)}</div>'
+            f'<div style="font-size:16px;line-height:1.25;margin-top:2px">{link(url, title, INK)}</div>'
+            + (f'<div style="font-size:14px;line-height:1.4;color:{MUTED};margin-top:2px">{h(c.get("text"))}</div>' if c.get("text") else ""))
+def section(key, head, items, also):
+    firsts = {}   # every brewery with something this week, and its first listing
     for x in items:
         firsts.setdefault(x["brewery"], x)
-    return {n: x for n, x in firsts.items() if not any(re.match(re.escape(short(n)) + r"(?!\w)", t) for t in named)}
-P = f'style="margin:0 0 16px;font-size:16px;line-height:1.5;color:{INK}"'
-intro = ed.get("intro") if isinstance(ed.get("intro"), dict) else {}
-def paras(key):
-    v = intro.get(key)
-    return [p.strip() for p in v if isinstance(p, str) and p.strip()] if isinstance(v, list) else []
-welcome, go, drink = paras("welcome"), paras("where_to_go"), paras("what_to_drink")
-if welcome and go and drink:   # the week's story, written with the edition
-    out += [f'<p {P}>{story(p)}</p>' for p in welcome]
-    for head, ps, items, also in [("Where To Go", go, evs, "Also hosting events"), ("What To Drink", drink, rels, "Also releasing new beer")]:
-        out.append(f'<h2 {H2}>{head}</h2>')
-        out += [f'<p {P}>{story(p)}</p>' for p in ps]
-        rest = left_out(ps, items)   # every brewery is named, even one the story forgot
-        if rest:
-            print(f"{head}: the story left out {', '.join(rest)}; added at the end of the section.")
-            out.append(f'<p {P}>{also}: ' + ", ".join(
-                link(tag(u, "email", "friday_email", "story"), n) if (u := x.get("buy_url") or x.get("url") or x.get("source_url")) else h(n)
-                for n, x in rest.items()) + '.</p>')
-    out.append(f'<p {P}>The details are below, and you can filter by region and find where to buy on {link(SITE, "bayareabeerweekly.com")}.</p>')
-else:       # no story this week: the plain summary
+    cards, named = cards_of(key), set()
+    html_ = [f'<h2 style="margin:26px 0 12px;font-size:24px;line-height:1.2;color:{INK}">{head}</h2>']
+    if cards:
+        html_.append('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">')
+        for i in range(0, len(cards), 2):
+            row = cards[i:i + 2]
+            cells = "".join(f'<td width="50%" valign="top" style="width:50%;padding:0 {0 if j else 6}px 18px {6 if j else 0}px">{card(*t)}</td>' for j, t in enumerate(row))
+            html_.append("<tr>" + cells + ("" if len(row) == 2 else '<td width="50%"></td>') + "</tr>")
+            named |= {x["brewery"] for _, x, _ in row}
+        html_.append("</table>")
+    def line(label, entries):
+        return (f'<p style="margin:0 0 10px;font-size:15px;line-height:1.5;color:{INK}"><b>{h(label)}:</b> '
+                + ", ".join(link(go_link(firsts[n]), everyday(n)) + (f" ({h(note)})" if note else "") for n, note in entries) + "</p>")
+    for g in (intro.get(key) or {}).get("more") or []:
+        entries = []
+        for i in g.get("items") or []:
+            if i.get("brewery") in firsts and i["brewery"] not in named:
+                entries.append((i["brewery"], i.get("note")))
+                named.add(i["brewery"])
+            elif i.get("brewery") not in firsts:
+                print(f"{head}: {i.get('brewery')} has nothing listed this week, so it was left out.")
+        if entries:
+            html_.append(line(g.get("label"), entries))
+    rest = [(n, None) for n in firsts if n not in named]   # every brewery is named, even one the intro forgot
+    if rest:
+        print(f"{head}: the intro left out {', '.join(n for n, _ in rest)}; added at the end of the section.")
+        html_.append(line(also, rest))
+    return "\n".join(html_)
+
+if intro.get("welcome") and cards_of("go") and cards_of("drink"):
+    out.append(f'<div style="background:{INK};border-radius:10px 10px 0 0;border-bottom:4px solid {ACCENT};padding:16px 20px;margin:0 0 18px">'
+               f'<div style="color:#ffffff;font-size:24px;line-height:1.2;font-weight:bold">Bay Area Beer Weekly</div>'
+               f'<div style="color:#c9ced8;font-size:14px;line-height:1.4;margin-top:3px">{h(d0.strftime("%B ") + str(d0.day) + d0.strftime(", %Y"))} · {len(evs)} events · {len(rels)} new releases</div></div>')
+    out.append(f'<p {P}>{h(intro["welcome"])}</p>')
+    for key, head, items, also, _ in SECTIONS:
+        out.append(section(key, head, items, also))
+    out.append(f'<p style="margin:18px 0 0;font-size:16px;line-height:1.5;color:{INK}">See everything, filter by region and find where to buy on {link(SITE, "bayareabeerweekly.com")}.</p>')
+else:       # no intro this week: the plain summary
     out.append(f'<p {P}>{len(rels)} new releases from Bay Area craft breweries '
                f'this week, and {len(evs)} taproom events in the next seven days. Filter by region, find where to buy, and see everything on '
                f'{link(SITE, "bayareabeerweekly.com")}.</p>')
