@@ -11,7 +11,7 @@ Each page has its own search-friendly title and description and is listed in sit
 import os, re, shutil
 from datetime import timedelta
 from urllib.parse import quote_plus
-from utm import tag  # tracking tags on links to breweries
+from utm import tag, FOLLOW  # tracking tags on links to breweries
 
 from event_pages import (SITE, TODAY, MONTHS, CSS, esc, slugify, event_slug, parse_date, abs_url, _abv, _clean_loc)
 
@@ -69,6 +69,7 @@ def shell(title, desc, path, body, depth):
 <a class="back" href="{up}">&larr; All Bay Area releases and events</a>
 {body}
 <p class="note">Bay Area Beer Weekly tracks new releases and taproom events from Bay Area craft breweries and updates every morning. Releases sell out and plans change, so check with the brewery before you go.</p>
+{FOLLOW}
 </main>
 </body>
 </html>

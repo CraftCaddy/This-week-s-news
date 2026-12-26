@@ -12,6 +12,14 @@ SKIP = re.compile(r"(^|\.)(instagram\.com|facebook\.com|fb\.me|x\.com|twitter\.c
                   r"github\.io|leafletjs\.com|claude\.ai)$", re.I)
 
 
+# Bay Area Beer Weekly's own pages, linked at the bottom of the email and of the pages built for Google.
+# index.html and partners.html have the same two links in their footers.
+FACEBOOK = "https://www.facebook.com/BayAreaBeerWeekly/"
+INSTAGRAM = "https://www.instagram.com/bay_area_beer_weekly/"
+FOLLOW = (f'<p class="note">Follow Bay Area Beer Weekly on <a href="{FACEBOOK}" rel="noopener">Facebook</a> '
+          f'and <a href="{INSTAGRAM}" rel="noopener">Instagram</a>.</p>')
+
+
 def tag(url, medium, campaign, content=""):
     """Add utm_source/medium/campaign/content to an outside http(s) link, unless it already has tags."""
     u = str(url or "").strip()
