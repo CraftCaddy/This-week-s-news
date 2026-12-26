@@ -10,7 +10,7 @@ has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
   NEWSLETTER_FORCE=1 ...                       builds it even if the newest edition is not from today (always a draft, never sent)
 
 Sending: the email goes out only if the edition is from today, has events, releases and all 8 picture cards, and the
-pictures are on the live site. If not, the first Friday run leaves it for the second one (NEWSLETTER_LAST_TRY=1); if it is
+pictures (or, at the second run, the logo pictures) are on the live site. If not, the first Friday run leaves it for the second one (NEWSLETTER_LAST_TRY=1); if it is
 still not right then, the email is saved as a draft and newsletter-report.md says why (the workflow turns it into an alert).
 An edition is never sent twice: it must be missing from data/newsletter.json and from Buttondown's own list.
 
@@ -25,6 +25,11 @@ of the picture, 1 = keep the bottom). Dates, times, cities and links are looked 
 are added at the end of that section.
 
   python3 scripts/newsletter.py --cards        cuts the card pictures to size into demo-photos/email/ (needs Pillow)
+
+LAST RESORT (Tony approved this on Dec 26, 2026): a card without any usable photo gets the brewery's logo, whole, on a plain
+background, or the brewery's name if it has no logo. --cards says so when it happens: first look for a real photo or choose
+another event or beer that has one. ("photo": "logo" on a card asks for the logo.) demo-photos/email/logos/ holds a ready logo picture for every brewery, which the email
+uses if a card's own picture is still missing at the second Friday run.
 
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
@@ -140,21 +145,68 @@ def cards_of(key):  # [(card, its listing, its picture file)]; a card that match
             print(f"Card skipped, not in this edition's listings: {c.get('brewery')} / {c.get('beer') or c.get('event')}")
     return found
 
+logos = {b["name"]: b.get("logo") for b in load("data/breweries.json", []) if b.get("name")}
+light_logos = {b["name"] for b in load("data/breweries.json", []) if b.get("logo_dark")}   # logos the site shows on a dark background
+def logo_file(name):   # the ready logo picture of a brewery
+    return "demo-photos/email/logos/" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") + ".jpg"
+
 if CARDS:
-    from PIL import Image, ImageOps
-    os.makedirs("demo-photos/email", exist_ok=True)
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+    os.makedirs("demo-photos/email/logos", exist_ok=True)
+    def logo_picture(name, height):   # the whole logo on a plain background that it stands out from
+        light, dark = (243, 240, 232), (27, 37, 51)
+        try:
+            logo = Image.open(logos.get(name) or "").convert("RGBA")
+        except OSError:               # no logo, or one that can't be read: the brewery's name
+            tile, words, size = Image.new("RGB", (588, height), light), everyday(name), 64
+            while ImageDraw.Draw(tile).textlength(words, ImageFont.load_default(size)) > 480 and size > 20:
+                size -= 4
+            ImageDraw.Draw(tile).text((294, height // 2), words, fill=(20, 26, 36), font=ImageFont.load_default(size), anchor="mm")
+            return tile
+        w, h_ = logo.size
+        corners = [logo.getpixel(c) for c in ((0, 0), (w - 1, 0), (0, h_ - 1), (w - 1, h_ - 1))]
+        if all(c[3] > 250 for c in corners) and all(max(abs(a - b) for a, b in zip(c, corners[0])) < 25 for c in corners):
+            back = corners[0][:3]     # the logo has its own background: continue it
+        else:
+            back = dark if name in light_logos else light
+        scale = min(588 * 0.62 / w, height * 0.62 / h_)
+        logo = logo.resize((max(1, round(w * scale)), max(1, round(h_ * scale))), Image.LANCZOS)
+        tile = Image.new("RGB", (588, height), back)
+        tile.paste(logo, ((588 - logo.width) // 2, (height - logo.height) // 2), logo)
+        return tile
+    for name in logos:   # ready logo pictures, for breweries that don't have one yet
+        if not os.path.exists(logo_file(name)):
+            logo_picture(name, 420).save(logo_file(name), quality=88)
     for key, _, _, _, height in SECTIONS:
         for c, x, f in cards_of(key):
             src = c.get("photo") or (picture_file(x) if x.get("beer") else (taprooms.get(x["brewery"]) or {}).get("file") or saved.get(code(x.get("url"))))
-            if not src or not os.path.exists(src):
-                print(f"No picture for the card: {x['brewery']} / {x.get('beer') or x.get('title')}. Choose another one for this section.")
+            try:
+                im = ImageOps.exif_transpose(Image.open(src or "")).convert("RGB")
+            except OSError:
+                logo_picture(x["brewery"], height).save(f, quality=88)
+                print(f"{f}  LOGO USED, no photo found: {x['brewery']} / {x.get('beer') or x.get('title')}. "
+                      "This is the last resort: first look for a real photo, or choose another event or beer that has one.")
                 continue
-            im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
             ImageOps.fit(im, (588, height), centering=(0.5, float(c.get("focus", 0.5)))).save(f, quality=85)
             print(f"{f}  from {src}")
     sys.exit(0)
 
+live = {}
+def on_site(f):   # is this picture on the live site?
+    if f not in live:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(SITE + f, headers={"User-Agent": "bayareabeerweekly"}), timeout=30) as resp:
+                live[f] = resp.headers.get("Content-Type", "").startswith("image/")
+        except OSError:
+            live[f] = False
+    return live[f]
+def shown(x, f):   # the picture a card uses: its own, or as a last resort the brewery's logo; None if there is neither
+    if SENDING and LAST_TRY:
+        return next((p for p in (f, logo_file(x["brewery"])) if os.path.exists(p) and on_site(p)), None)
+    return next((p for p in (f, logo_file(x["brewery"])) if os.path.exists(p)), None)
+
 def card(c, x, f):
+    f = shown(x, f)
     if x.get("beer"):
         over = " · ".join(b for b in [everyday(x["brewery"]), cities.get(x["brewery"])] if b)
     else:
@@ -162,7 +214,7 @@ def card(c, x, f):
         over = " · ".join(b for b in [d.strftime("%a %b ") + str(d.day), re.sub(r"\s*[-–]\s*", "–", (x.get("time") or "").replace(":00", ""))] if b)
     title, url = c.get("headline") or x.get("beer") or x.get("title"), go_link(x)
     img = (f'<a href="{h(url)}"><img src="{SITE}{f}" alt="{h(title)}" width="294" style="display:block;width:100%;height:auto;border:0;border-radius:10px"></a>'
-           if os.path.exists(f) else "")
+           if f else "")
     return (f'{img}<div style="font-size:11px;line-height:1.4;letter-spacing:.05em;text-transform:uppercase;font-weight:bold;color:{MUTED};margin-top:8px">{h(over)}</div>'
             f'<div style="font-size:16px;line-height:1.25;margin-top:2px">{link(url, title, INK)}</div>'
             + (f'<div style="font-size:14px;line-height:1.4;color:{MUTED};margin-top:2px">{h(c.get("text"))}</div>' if c.get("text") else ""))
@@ -286,14 +338,10 @@ def not_ready():   # reasons not to send this week's email
             why.append(f"{head} has {len(cards)} usable picture cards instead of 4")
         for _, x, f in cards:
             name = f"{x['brewery']} / {x.get('beer') or x.get('title')}"
-            if not os.path.exists(f):
-                why.append(f"the picture for {name} is missing")
-                continue
-            try:
-                with urllib.request.urlopen(urllib.request.Request(SITE + f, headers={"User-Agent": "bayareabeerweekly"}), timeout=30) as resp:
-                    if not resp.headers.get("Content-Type", "").startswith("image/"):
-                        why.append(f"the picture for {name} does not open on the live site")
-            except OSError:
+            if LAST_TRY:   # by now the logo may stand in
+                if not shown(x, f):
+                    why.append(f"neither a picture nor a logo for {name} is on the live site")
+            elif not os.path.exists(f) or not on_site(f):
                 why.append(f"the picture for {name} is not on the live site")
     return why
 def already_there():   # emails for this edition that Buttondown already has, whatever data/newsletter.json says
