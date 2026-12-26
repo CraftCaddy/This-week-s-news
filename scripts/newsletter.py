@@ -8,6 +8,9 @@ has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
   NEWSLETTER_STATUS=about_to_send ...          sends it instead of saving a draft (not used yet)
   NEWSLETTER_FORCE=1 ...                       builds it even if the newest edition is not from today
 
+The email opens with the edition's optional "intro" (a list of paragraphs, links as [words](https://...)).
+Without one it opens with a plain count of releases and events.
+
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
 import html, json, os, re, sys, urllib.request, urllib.error
@@ -82,9 +85,20 @@ def btn(url, text, dark):
             f'border-radius:8px;background:{bg};color:{fg};font-size:14px;font-weight:bold;text-decoration:none">{h(text)}</a>')
 H2 = f'style="margin:28px 0 8px;font-size:22px;line-height:1.2;color:{INK}"'
 out = []
-out.append(f'<p style="margin:0 0 16px;font-size:16px;line-height:1.5;color:{INK}">{len(rels)} new releases from Bay Area craft breweries '
-           f'this week, and {len(evs)} taproom events in the next seven days. Filter by region, find where to buy, and see everything on '
-           f'{link(SITE, "bayareabeerweekly.com")}.</p>')
+def story(text):  # one paragraph of the edition's "intro": plain text, with links written as [words](https://...)
+    parts = re.split(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", text)
+    return "".join(html.escape(parts[i]) + (link(tag(parts[i + 2], "email", "friday_email", "story"), parts[i + 1]) if i + 2 < len(parts) else "")
+                   for i in range(0, len(parts), 3))
+P = f'style="margin:0 0 16px;font-size:16px;line-height:1.5;color:{INK}"'
+intro = ed.get("intro")
+intro = [p.strip() for p in intro if isinstance(p, str) and p.strip()] if isinstance(intro, list) else []
+if intro:   # the week's story, written with the edition
+    out += [f'<p {P}>{story(p)}</p>' for p in intro]
+    out.append(f'<p {P}>The full list is below, and you can filter by region and find where to buy on {link(SITE, "bayareabeerweekly.com")}.</p>')
+else:       # no story this week: the plain summary
+    out.append(f'<p {P}>{len(rels)} new releases from Bay Area craft breweries '
+               f'this week, and {len(evs)} taproom events in the next seven days. Filter by region, find where to buy, and see everything on '
+               f'{link(SITE, "bayareabeerweekly.com")}.</p>')
 out.append(f'<h2 {H2}>New releases</h2>')
 for r in rels[:MAX_RELEASES]:
     pic = picture(r)
