@@ -251,11 +251,11 @@ def pages():
             top = f'<div class="lg" style="background:{back}">{inside}</div>'
         yield (f'<div class="s">{top}<div class="chip">{"Where To Go" if s["key"] == "go" else "What To Drink"}</div><div class="t"><div class="o">{esc(s["over"])}</div>'
                f'<div class="h{" long" if len(s["title"]) > 42 else ""}">{esc(s["title"])}</div><div class="x">{esc(s["text"])}</div></div><div class="f">{PAGE_NAME}</div></div>')
-    icon = data_uri(open("icons/icon-512.png", "rb").read(), "png")
-    yield (f'<div class="s" style="padding:120px 80px"><img src="{icon}" style="width:190px;border-radius:36px"><div style="font-size:100px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin-top:70px">'
+    badge = data_uri(open("social-assets/badge.png", "rb").read(), "png")  # Tony's round logo; the pale rim keeps its black ring visible
+    yield (f'<div class="s" style="padding:90px 80px"><img src="{badge}" style="width:330px;padding:10px;background:#fdfaf6;border-radius:50%;display:block"><div style="font-size:100px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin-top:56px">'
            f'See all {len(evs)} events and {len(rels)} new releases</div><div style="font-size:44px;line-height:1.35;color:#d5d9e0;margin-top:40px">Filter by region and find where to buy.</div>'
            '<div style="display:inline-block;background:#d9822b;color:#141a24;font-weight:800;font-size:54px;padding:26px 38px;border-radius:18px;margin-top:70px">bayareabeerweekly.com</div>'
-           '<div class="f" style="left:80px">Plans change and beers sell out, so check with the brewery before you go.</div></div>')
+           '<div class="f" style="left:80px;bottom:110px">Plans change and beers sell out, so check with the brewery before you go.</div></div>')
 def make_slides():
     from PIL import Image
     chrome = next((p for p in (os.environ.get("CHROME"), "google-chrome", "chromium") if p and shutil.which(p)), None)
