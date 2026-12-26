@@ -179,7 +179,7 @@ def build(edition, breweries):
         listed = sorted(brew_names)
         brew_links = "".join(f'<a href="{up}breweries/{brew_slugs[n]}/">{esc(n)}</a>' for n in listed)
         body = (f'<h1>{esc(name)} craft beer: brewery events and new releases</h1>'
-                f'<p class="lede">Taproom events and new cans, bottles and draft releases from {len(listed)} craft breweries in {esc(name)}, '
+                f'<p class="lede">Taproom events and new can, bottle and draft releases from {len(listed)} craft breweries in {esc(name)}, '
                 f'updated every morning. {len(evs)} upcoming events and {len(rels)} new releases this week.</p>'
                 + section(f"Upcoming {name} brewery events", [event_item(e, up, brew_slugs) for e in evs],
                           f"No upcoming events listed for {name} breweries right now. Check back tomorrow morning.")
