@@ -5,8 +5,14 @@ has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
 
   python3 scripts/newsletter.py --preview      writes newsletter-preview.html only (no Buttondown)
   python3 scripts/newsletter.py                saves this week's email in Buttondown as a DRAFT
-  NEWSLETTER_STATUS=about_to_send ...          sends it instead of saving a draft (not used yet)
-  NEWSLETTER_FORCE=1 ...                       builds it even if the newest edition is not from today
+  NEWSLETTER_STATUS=about_to_send ...          sends it, but only if every check below passes
+  python3 scripts/newsletter.py --check        runs the checks and reads the list of emails in Buttondown; saves and sends nothing
+  NEWSLETTER_FORCE=1 ...                       builds it even if the newest edition is not from today (always a draft, never sent)
+
+Sending: the email goes out only if the edition is from today, has events, releases and all 8 picture cards, and the
+pictures are on the live site. If not, the first Friday run leaves it for the second one (NEWSLETTER_LAST_TRY=1); if it is
+still not right then, the email is saved as a draft and newsletter-report.md says why (the workflow turns it into an alert).
+An edition is never sent twice: it must be missing from data/newsletter.json and from Buttondown's own list.
 
 The top of the email comes from the edition's optional "intro" (without one, the email opens with a plain summary):
   {"welcome": "One or two sentences.",
@@ -28,13 +34,19 @@ from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 
 SITE = os.environ.get("SITE", "https://bayareabeerweekly.com/").rstrip("/") + "/"
-API = "https://api.buttondown.com/v1/emails"
+API = os.environ.get("BUTTONDOWN_API", "https://api.buttondown.com/v1/emails")
 MAX_RELEASES, MAX_EVENTS, EVENT_DAYS = 15, 30, 8
 PREVIEW = "--preview" in sys.argv
 CARDS = "--cards" in sys.argv
+CHECK = "--check" in sys.argv
 FORCE = os.environ.get("NEWSLETTER_FORCE") == "1"
-STATUS = os.environ.get("NEWSLETTER_STATUS", "draft")
+SENDING = os.environ.get("NEWSLETTER_STATUS", "draft") == "about_to_send" and not FORCE
+LAST_TRY = os.environ.get("NEWSLETTER_LAST_TRY") == "1"
 today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+
+def stop(why):   # end the run as failed; the workflow sends newsletter-report.md as an alert
+    open("newsletter-report.md", "w").write(why + "\n")
+    sys.exit(why)
 
 def load(path, default):
     try:
@@ -55,8 +67,11 @@ if not eds:
 ed_date = eds[0]["date"]
 ed = load(eds[0]["file"], {})
 state = load("data/newsletter.json", {"note": "Editions that already have a Friday email in Buttondown.", "emails": {}})
-if not PREVIEW and not CARDS and not FORCE:
+if not PREVIEW and not CARDS and not CHECK and not FORCE:
     if ed_date != today.isoformat():
+        if SENDING and LAST_TRY:
+            stop(f"The Friday email was NOT sent and no draft was made: the newest edition on the site is from {ed_date}, not today ({today}). "
+                 "The Friday task may not have run or its update may not have been published.")
         print(f"Newest edition is {ed_date}, not today ({today}); the Friday run may not have published yet. No email made.")
         sys.exit(0)
     if ed_date in state["emails"]:
@@ -242,24 +257,98 @@ if PREVIEW:
 
 key = os.environ.get("BUTTONDOWN_API_KEY", "").strip()
 if not key:
-    sys.exit("BUTTONDOWN_API_KEY is not set. Add it as a GitHub secret.")
-existing = state["emails"].get(ed_date)   # with NEWSLETTER_FORCE=1, an existing draft is updated instead of making a second one
-url, method = (f"{API}/{existing}", "PATCH") if existing and existing != "saved" else (API, "POST")
-req = urllib.request.Request(url, method=method, data=json.dumps({"subject": subject, "body": body, "status": STATUS}).encode(),
-                             headers={"Authorization": f"Token {key}", "Content-Type": "application/json", "User-Agent": "bayareabeerweekly"})
-def send(req):
+    stop("BUTTONDOWN_API_KEY is not set. Add it as a GitHub secret.")
+DRAFTS = "Open it at https://buttondown.com/emails"
+def api(method, url, data=None):   # (answer, None) or (None, what went wrong)
+    req = urllib.request.Request(url, method=method, data=json.dumps(data).encode() if data is not None else None,
+                                 headers={"Authorization": f"Token {key}", "Content-Type": "application/json", "User-Agent": "bayareabeerweekly"})
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             return json.load(resp), None
     except urllib.error.HTTPError as e:
         return None, f"{e.code} {e.read().decode(errors='replace')[:500]}"
-res, err = send(req)
-if err and method == "PATCH":   # that email was already sent (or deleted): make a new draft instead
-    method = "POST"
-    res, err = send(urllib.request.Request(API, method="POST", data=req.data, headers=dict(req.header_items())))
+    except (OSError, ValueError) as e:
+        return None, f"no clear answer ({e})"
+def remember(email_id):
+    state["emails"][ed_date] = email_id
+    with open("data/newsletter.json", "w") as f:
+        json.dump(state, f, indent=1)
+        f.write("\n")
+
+def not_ready():   # reasons not to send this week's email
+    why = []
+    if not rels: why.append("the edition has no new releases")
+    if not evs: why.append("the edition has no events for the coming week")
+    if not str(intro.get("welcome") or "").strip(): why.append("the welcome text is missing")
+    for key_, head, *_ in SECTIONS:
+        cards = cards_of(key_)
+        if len(cards) != 4:
+            why.append(f"{head} has {len(cards)} usable picture cards instead of 4")
+        for _, x, f in cards:
+            name = f"{x['brewery']} / {x.get('beer') or x.get('title')}"
+            if not os.path.exists(f):
+                why.append(f"the picture for {name} is missing")
+                continue
+            try:
+                with urllib.request.urlopen(urllib.request.Request(SITE + f, headers={"User-Agent": "bayareabeerweekly"}), timeout=30) as resp:
+                    if not resp.headers.get("Content-Type", "").startswith("image/"):
+                        why.append(f"the picture for {name} does not open on the live site")
+            except OSError:
+                why.append(f"the picture for {name} is not on the live site")
+    return why
+def already_there():   # emails for this edition that Buttondown already has, whatever data/newsletter.json says
+    res, err = api("GET", f"{API}?creation_date__start={ed_date}&excluded_fields=body")
+    if err or not isinstance(res, dict) or "results" not in res:
+        return None, err or "unexpected answer"
+    end = f"({d0.strftime('%b')} {d0.day})"
+    return [m for m in res["results"] if str(m.get("subject", "")).endswith(end) and m.get("status") != "deleted"], None
+
+if CHECK:
+    found, err = already_there()
+    print("Reasons not to send:", not_ready() or "none")
+    print("Buttondown's list could not be read: " + err if err else f"Emails for {ed_date} in Buttondown: {[(m.get('id'), m.get('status'), m.get('subject')) for m in found]}")
+    sys.exit(1 if err else 0)
+
+if SENDING:
+    why = not_ready()
+    if why and not LAST_TRY:
+        print("Not ready to send yet; the second Friday run will try again: " + "; ".join(why))
+        sys.exit(0)
+    found, err = already_there()
+    if err:
+        stop(f"The Friday email was NOT sent: Buttondown's list of emails could not be read, so it was not certain that it hadn't gone out already. {err}")
+    if found:
+        remember(found[0].get("id") or "saved")
+        if any(m.get("status") != "draft" for m in found):
+            print(f"Buttondown already sent or is sending the email for {ed_date}. Nothing to do.")
+            sys.exit(0)
+        stop(f"The Friday email was NOT sent: Buttondown already holds a draft for it. {DRAFTS}, check it and publish it there.")
+    res, err = api("POST", API, {"subject": subject, "body": body, "status": "draft"})   # a draft first, then sent
+    if err or not res.get("id"):
+        stop(f"The Friday email was NOT sent: Buttondown did not confirm the draft. {err or 'no id in the answer'}")
+    remember(res["id"])
+    if why:
+        stop("The Friday email was saved as a draft and NOT sent, because " + "; ".join(why) + f". {DRAFTS}, check it and publish it there if it looks right.")
+    _, err = api("PATCH", f"{API}/{res['id']}", {"status": "about_to_send"})
+    if err:   # no clear answer: ask Buttondown what happened instead of trying again
+        now, _ = api("GET", f"{API}/{res['id']}")
+        if (now or {}).get("status") in (None, "draft"):
+            stop(f"The Friday email is probably still a draft: Buttondown did not confirm that it is sending it. {DRAFTS} and look at its status before you publish it. {err}")
+    print(f"Sending from Buttondown: {subject}")
+    if os.environ.get("GITHUB_OUTPUT"):
+        open(os.environ["GITHUB_OUTPUT"], "a").write("sent=1\n")   # closes an earlier alert
+    sys.exit(0)
+
+existing = state["emails"].get(ed_date)   # with NEWSLETTER_FORCE=1, an existing draft is updated instead of making a second one
+draft = {"subject": subject, "body": body, "status": "draft"}
+res = err = None
+if existing and existing != "saved":
+    now, _ = api("GET", f"{API}/{existing}")
+    if (now or {}).get("status") == "draft":
+        res, err = api("PATCH", f"{API}/{existing}", draft)
+if not res and not err:   # none yet, or it was already sent (or deleted): make a new draft
+    res, err = api("POST", API, draft)
 if err:
-    sys.exit(f"Buttondown refused the email: {err}")
-state["emails"][ed_date] = res.get("id", existing or "saved")
-json.dump(state, open("data/newsletter.json", "w"), indent=1)
-open("data/newsletter.json", "a").write("\n")
-print(f"{'Updated' if method == 'PATCH' else 'Saved'} in Buttondown as {STATUS}: {subject}")
+    stop(f"The Friday draft could not be saved: Buttondown refused the email. {err}")
+remember(res.get("id") or "saved")
+print(f"Saved in Buttondown as a draft: {subject}")

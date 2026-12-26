@@ -1,8 +1,10 @@
-name: Friday newsletter draft
+name: Friday newsletter
 
 # Every Friday morning, after the Friday run has published the new edition, build this week's email
-# from it and save it in Buttondown as a DRAFT (scripts/newsletter.py). Tony reviews and sends it.
-# Runs twice in case the edition is late; an edition only ever gets one email (data/newsletter.json).
+# from it and SEND it through Buttondown (scripts/newsletter.py; Tony asked for this on Dec 26, 2026).
+# It is only sent if the listings, the text and the pictures are all there. If not, the second run tries
+# again; if something is still missing then, the email stays a draft and Tony gets an alert.
+# An edition is only ever sent once. To go back to drafts, change NEWSLETTER_STATUS below to draft.
 on:
   schedule:
     - cron: "17 16 * * 5"   # Fridays 8:17 am PST / 9:17 am PDT
@@ -10,7 +12,10 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Make a draft even if the newest edition is not from today (1 = yes)"
+        description: "Make a draft even if the newest edition is not from today (1 = yes; it is never sent)"
+        default: ""
+      check:
+        description: "Only run the checks; save and send nothing (1 = yes)"
         default: ""
 
 permissions:
@@ -26,15 +31,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # the newest version, so a delayed run sees what the run before it did
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Save this week's email in Buttondown as a draft
+      - name: Send this week's email
+        id: email
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           NEWSLETTER_FORCE: ${{ inputs.force }}
-        run: python3 scripts/newsletter.py
+          NEWSLETTER_STATUS: ${{ github.event_name == 'schedule' && 'about_to_send' || 'draft' }}
+          NEWSLETTER_LAST_TRY: ${{ github.event.schedule == '17 19 * * 5' && '1' || '' }}
+        run: python3 scripts/newsletter.py ${{ inputs.check == '1' && '--check' || '' }}
       - name: Remember which edition has an email
+        if: always()
         run: |
           git config user.name "Site bot"
           git config user.email "actions@users.noreply.github.com"
@@ -47,9 +58,11 @@ jobs:
         if: failure()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/alert.py open "Newsletter draft failed" "The Friday newsletter draft could not be saved in Buttondown. If the log says the key is missing or refused, check the BUTTONDOWN_API_KEY secret."
+        run: |
+          [ -f newsletter-report.md ] || echo "The Friday newsletter job stopped unexpectedly. Check https://buttondown.com/emails to see whether the email went out." > newsletter-report.md
+          python3 scripts/alert.py open "Friday newsletter needs attention" newsletter-report.md
       - name: Clear alert
-        if: success()
+        if: steps.email.outputs.sent == '1'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/alert.py close "Newsletter draft failed" "the newsletter draft was saved again."
+        run: python3 scripts/alert.py close "Friday newsletter needs attention" "this week's email was sent."
