@@ -12,6 +12,8 @@ The 8 stories are the picture cards of the Friday email: the edition's "intro" (
 PHOTOS: a brewery's photo is used only if the brewery is in data/photo-ok.json (Tony's decision, Dec 26, 2026).
 All others get their logo, or their name if there is no logo.
 
+By hand: SOCIAL_NOW=2026-12-25 posts that edition now, with the stories in data/social-extra/2026-12-25.json. Only when Tony asks.
+
 Never twice: data/social.json remembers what was posted, and before posting, the accounts themselves are asked whether
 this week's post is already there. If something is missing, the first Friday run leaves it for the second one
 (SOCIAL_LAST_TRY=1); if it is still missing then, nothing is posted and social-report.md says why (the workflow makes it an alert).
@@ -28,7 +30,8 @@ TOKEN = os.environ.get("META_PAGE_TOKEN", "").strip()
 SLIDES_URL = os.environ.get("SLIDES_URL", "").rstrip("/")
 LAST_TRY = os.environ.get("SOCIAL_LAST_TRY") == "1"
 ON = os.environ.get("SOCIAL_POSTING", "off") == "on"
-FRIDAY = os.environ.get("SOCIAL_FRIDAY") == "1" or MODE == "post"   # the scheduled run: only this week's edition counts
+NOW = os.environ.get("SOCIAL_NOW", "").strip()   # a post by hand that Tony asked for: the date of the edition to post
+FRIDAY = (os.environ.get("SOCIAL_FRIDAY") == "1" or MODE == "post") and not NOW   # the scheduled run: only this week's edition counts
 TEST = os.environ.get("SOCIAL_TEST") == "1" or MODE == "check"      # a test by hand: may use stand-in stories
 IG_NAME, IG_ID, PAGE_NAME = "bay_area_beer_weekly", "17841457406074388", "Bay Area Beer Weekly"
 OUT, STATE = "social-out", "data/social.json"
@@ -56,7 +59,7 @@ def wait_or_stop(why):   # not ready: leave it for the second run, or give up if
 
 
 # ---- The week's stories -------------------------------------------------------------------------------------------
-edition_file = os.environ.get("SOCIAL_EDITION")
+edition_file = os.environ.get("SOCIAL_EDITION") or (f"editions/{NOW}.json" if NOW else None)
 if not edition_file:
     eds = load("data/editions.json", {}).get("editions", [])
     if not eds:
@@ -66,10 +69,14 @@ ed = load(edition_file, {})
 ed_date = ed.get("date") or ""
 if not ed_date:
     stop(f"{edition_file} could not be read.")
-d0 = date.fromisoformat(ed_date)
+extra = load(f"data/social-extra/{NOW}.json", {}) if NOW else {}   # {"from": first day of events to show, "intro": like the edition's}
+if NOW and not extra.get("intro"):
+    stop(f"data/social-extra/{NOW}.json, with the stories for this post, is missing.")
+last_day = date.fromisoformat(ed_date) + timedelta(days=EVENT_DAYS - 1)
+d0 = date.fromisoformat(extra.get("from") or ed_date)
 rels = ed.get("releases", [])
-evs = [e for e in ed.get("events", []) if d0 <= date.fromisoformat(e["date"]) < d0 + timedelta(days=EVENT_DAYS)]
-intro = ed.get("intro") if isinstance(ed.get("intro"), dict) else {}
+evs = [e for e in ed.get("events", []) if d0 <= date.fromisoformat(e["date"]) <= last_day]
+intro = extra.get("intro") or (ed.get("intro") if isinstance(ed.get("intro"), dict) else {})
 people = {b["name"]: b for b in load("data/breweries.json", []) if b.get("name")}
 base_city = {n: re.split(r"\s*[(+]", b.get("city") or "")[0].strip() for n, b in people.items()}
 allowed = set(load("data/photo-ok.json", {}).get("breweries", []))
@@ -228,7 +235,7 @@ def pages():
             back, inside = logo_tile(s["brewery"], 200, 200, False)
             tiles += f'<div style="flex:1 0 25%;height:330px;background:{back};display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #141a2418">{inside}</div>'
     yield (f'<div class="s"><div style="display:flex;flex-wrap:wrap;height:660px;overflow:hidden">{tiles}</div><div style="border-top:10px solid #d9822b;padding:56px">'
-           f'<div style="font-size:38px;font-weight:700;color:#f0a457">{long(d0)} to {long(d0 + timedelta(days=EVENT_DAYS - 1))}</div>'
+           f'<div style="font-size:38px;font-weight:700;color:#f0a457">{long(d0)} to {long(last_day)}</div>'
            '<div style="font-size:104px;line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-top:18px">Where To Go &amp;<br>What To Drink</div>'
            f'<div style="font-size:42px;margin-top:28px;color:#d5d9e0">{len(evs)} events and {len(rels)} new releases from Bay Area craft breweries</div></div>'
            f'<div class="f">{PAGE_NAME}</div></div>')
@@ -321,7 +328,8 @@ def who_am_i():   # the Page this token belongs to; stops if it is the wrong kin
     return page
 def earlier_posts(page_id):   # this week's post if an account already has it: {"instagram": id, "facebook": id}
     found = {}
-    start = datetime(d0.year, d0.month, d0.day, tzinfo=ZoneInfo("America/Los_Angeles"))
+    d = date.fromisoformat(ed_date)
+    start = datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("America/Los_Angeles"))
     for name, path, text, when in (("instagram", f"{IG_ID}/media", "caption", "timestamp"), ("facebook", f"{page_id}/published_posts", "message", "created_time")):
         for p in meta("GET", path, {"fields": f"id,{text},{when}", "limit": 25}).get("data", []):
             made = datetime.strptime(p[when], "%Y-%m-%dT%H:%M:%S%z")
@@ -343,7 +351,7 @@ def finished(container):   # wait until Instagram has processed a picture or the
     raise Refused("Instagram took too long to process the slides")
 def alt(i):
     if i == 1:
-        return f"Where To Go and What To Drink, {long(d0)} to {long(d0 + timedelta(days=EVENT_DAYS - 1))}"
+        return f"Where To Go and What To Drink, {long(d0)} to {long(last_day)}"
     if i == 10:
         return "See everything at bayareabeerweekly.com"
     s = stories[i - 2]
@@ -414,6 +422,12 @@ for name, do in (("instagram", post_instagram), ("facebook", post_facebook)):
             print(f"{name}: posted ({there}), although Meta's answer was unclear")
         else:
             problems.append(f"{name.capitalize()}: {e}")
+for name, field in (("instagram", "permalink"), ("facebook", "permalink_url")):   # the links, for the log
+    if done.get(name):
+        try:
+            print(f"{name} link: {meta('GET', done[name], {'fields': field}).get(field)}")
+        except (Refused, Unclear) as e:
+            print(f"{name} link could not be read: {e}")
 if problems and not LAST_TRY:
     print("Not everything was posted; the second Friday run will try the rest again: " + "; ".join(problems))
     sys.exit(0)

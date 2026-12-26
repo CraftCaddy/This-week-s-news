@@ -1,0 +1,63 @@
+{
+ "note": "Stories for the Instagram and Facebook post that Tony asked for on Dec 26, 2026. Events that were already over are left out.",
+ "from": "2026-12-27",
+ "intro": {
+  "welcome": "It is the last week of the year, and there is still plenty to do: 26 breweries have events coming up, and 18 have new beers to try.",
+  "go": {
+   "cards": [
+    {
+     "brewery": "Otherwise Brewing",
+     "event": "Jazz Sunday: Wyatt Button",
+     "date": "2026-12-27",
+     "headline": "Jazz Sunday at Otherwise",
+     "text": "The last one of the year, in North Beach."
+    },
+    {
+     "brewery": "Del Cielo Brewing",
+     "event": "Holiday Karaoke Extravaganza",
+     "date": "2026-12-30",
+     "headline": "Holiday karaoke at Del Cielo",
+     "text": "Pick a song and sing it in Martinez."
+    },
+    {
+     "brewery": "Steel Bonnet Brewing Co.",
+     "event": "Hogmanay (Scottish New Year)",
+     "date": "2026-12-31",
+     "headline": "Scottish New Year at Steel Bonnet",
+     "text": "Oysters and Celtic music in Scotts Valley."
+    },
+    {
+     "brewery": "Tannery Bend Beerworks",
+     "event": "New Year's Eve",
+     "date": "2026-12-31",
+     "headline": "New Year's Eve at Tannery Bend",
+     "text": "A ticketed party with a DJ in Napa."
+    }
+   ]
+  },
+  "drink": {
+   "cards": [
+    {
+     "brewery": "Faction Brewing",
+     "beer": "Stratasbeer",
+     "text": "West Coast IPA with this year's Strata hops."
+    },
+    {
+     "brewery": "Barebottle Brewing Co.",
+     "beer": "Ski Haus",
+     "text": "The winter light lager returns."
+    },
+    {
+     "brewery": "Fieldwork Brewing",
+     "beer": "Colada Haze",
+     "text": "Non-alcoholic IPA, pineapple and coconut."
+    },
+    {
+     "brewery": "Parliament Brewing Co.",
+     "beer": "The Barrel Librarian",
+     "text": "15.1% stout, four years in a bourbon barrel."
+    }
+   ]
+  }
+ }
+}

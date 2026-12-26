@@ -8,7 +8,11 @@ on:
   schedule:
     - cron: "3 17 * * 5"   # Fridays 9:03 am PST / 10:03 am PDT
     - cron: "3 20 * * 5"   # second try, 12:03 pm PST
-  workflow_dispatch: {}    # run by hand: only tests the key and the slides; never publishes
+  workflow_dispatch:       # run by hand: only tests the key and the slides, unless publish_edition is filled in
+    inputs:
+      publish_edition:
+        description: "PUBLISH this edition now, for example 2026-12-25 (needs data/social-extra/<date>.json). Empty = only test."
+        default: ""
 
 permissions:
   contents: write
@@ -19,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  SOCIAL_NOW: ${{ inputs.publish_edition }}
   SOCIAL_POSTING: "on"   # switched on Dec 26, 2026 (Tony asked for posts from Friday, January 1, 2027)
 
 jobs:
@@ -38,7 +43,7 @@ jobs:
       - name: Is there anything to do?
         id: plan
         env:
-          MODE: ${{ github.event_name == 'schedule' && 'post' || 'check' }}
+          MODE: ${{ (github.event_name == 'schedule' || inputs.publish_edition != '') && 'post' || 'check' }}
         run: |
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if [ "$MODE" = post ] && [ "$SOCIAL_POSTING" != on ]; then echo "Automatic posting is switched off."; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
@@ -48,7 +53,7 @@ jobs:
         env:
           SOCIAL_FRIDAY: ${{ steps.plan.outputs.mode == 'post' && '1' || '' }}
           SOCIAL_TEST: ${{ steps.plan.outputs.mode == 'check' && '1' || '' }}
-          SOCIAL_LAST_TRY: ${{ github.event.schedule == '3 20 * * 5' && '1' || '' }}
+          SOCIAL_LAST_TRY: ${{ (github.event.schedule == '3 20 * * 5' || inputs.publish_edition != '') && '1' || '' }}
         run: python3 scripts/social_post.py slides
       # Instagram fetches the slides from a public address. They go on their own branch, not on the website.
       - name: Put the slides on a public address
@@ -71,7 +76,7 @@ jobs:
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           SLIDES_URL: ${{ steps.public.outputs.url }}
-          SOCIAL_LAST_TRY: ${{ github.event.schedule == '3 20 * * 5' && '1' || '' }}
+          SOCIAL_LAST_TRY: ${{ (github.event.schedule == '3 20 * * 5' || inputs.publish_edition != '') && '1' || '' }}
         run: python3 scripts/social_post.py ${{ steps.plan.outputs.mode }}
       - name: Remember what was posted
         if: always()
