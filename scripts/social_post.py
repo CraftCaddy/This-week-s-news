@@ -186,7 +186,8 @@ def caption(instagram):
         else:
             line = f"{s['title']} from {w}"
         lines.append(f"{line}: {s['text']}" if s["text"] else line)
-    end = ["", "See everything and find where to buy: " + ("link in bio." if instagram else "https://bayareabeerweekly.com")]
+    end = ["", "See everything and find where to buy: " + ("link in bio." if instagram else "https://bayareabeerweekly.com"),
+           "Get this list by email every Friday: sign up at bayareabeerweekly.com"]
     shown = list(dict.fromkeys(who(s["brewery"]) for s in stories if s["photo"]))
     if shown:
         end += ["", "Photos: " + ", ".join(shown)]
