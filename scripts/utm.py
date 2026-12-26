@@ -17,7 +17,8 @@ SKIP = re.compile(r"(^|\.)(instagram\.com|facebook\.com|fb\.me|x\.com|twitter\.c
 FACEBOOK = "https://www.facebook.com/BayAreaBeerWeekly/"
 INSTAGRAM = "https://www.instagram.com/bay_area_beer_weekly/"
 FOLLOW = (f'<p class="note">Follow Bay Area Beer Weekly on <a href="{FACEBOOK}" rel="noopener">Facebook</a> '
-          f'and <a href="{INSTAGRAM}" rel="noopener">Instagram</a>.</p>')
+          f'and <a href="{INSTAGRAM}" rel="noopener">Instagram</a>. '
+          '<a href="https://bayareabeerweekly.com/privacy/">Privacy</a></p>')
 
 
 def tag(url, medium, campaign, content=""):
