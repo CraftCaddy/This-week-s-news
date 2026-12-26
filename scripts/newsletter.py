@@ -8,8 +8,10 @@ has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
   NEWSLETTER_STATUS=about_to_send ...          sends it instead of saving a draft (not used yet)
   NEWSLETTER_FORCE=1 ...                       builds it even if the newest edition is not from today
 
-The email opens with the edition's optional "intro" (a list of paragraphs, links as [words](https://...)).
-Without one it opens with a plain count of releases and events.
+The email opens with the edition's optional "intro": {"welcome": [...], "where_to_go": [...], "what_to_drink": [...]},
+each a list of paragraphs with links as [Brewery name](https://...). Where To Go names every brewery with an event in the
+email's dates and What To Drink every brewery with a release; any the text leaves out are added at the end of that section.
+Without an intro the email opens with a plain count of releases and events.
 
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
@@ -85,16 +87,37 @@ def btn(url, text, dark):
             f'border-radius:8px;background:{bg};color:{fg};font-size:14px;font-weight:bold;text-decoration:none">{h(text)}</a>')
 H2 = f'style="margin:28px 0 8px;font-size:22px;line-height:1.2;color:{INK}"'
 out = []
+LINK = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
 def story(text):  # one paragraph of the edition's "intro": plain text, with links written as [words](https://...)
-    parts = re.split(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", text)
+    parts = LINK.split(text)
     return "".join(html.escape(parts[i]) + (link(tag(parts[i + 2], "email", "friday_email", "story"), parts[i + 1]) if i + 2 < len(parts) else "")
                    for i in range(0, len(parts), 3))
+def short(name):  # "Faction Brewing" -> "faction", so the story can use a brewery's everyday name
+    return re.sub(r"(\s+(brewing|brewery|brewers|belgian|beer|beerworks|works|project|co\.?))+$", "", name.strip(), flags=re.I).lower()
+def left_out(paras, items):  # breweries in items whose name is not a link in the paragraphs: {name: its first item}
+    named = [t.lower() for p in paras for t, _ in LINK.findall(p)]
+    firsts = {}
+    for x in items:
+        firsts.setdefault(x["brewery"], x)
+    return {n: x for n, x in firsts.items() if not any(re.match(re.escape(short(n)) + r"(?!\w)", t) for t in named)}
 P = f'style="margin:0 0 16px;font-size:16px;line-height:1.5;color:{INK}"'
-intro = ed.get("intro")
-intro = [p.strip() for p in intro if isinstance(p, str) and p.strip()] if isinstance(intro, list) else []
-if intro:   # the week's story, written with the edition
-    out += [f'<p {P}>{story(p)}</p>' for p in intro]
-    out.append(f'<p {P}>The full list is below, and you can filter by region and find where to buy on {link(SITE, "bayareabeerweekly.com")}.</p>')
+intro = ed.get("intro") if isinstance(ed.get("intro"), dict) else {}
+def paras(key):
+    v = intro.get(key)
+    return [p.strip() for p in v if isinstance(p, str) and p.strip()] if isinstance(v, list) else []
+welcome, go, drink = paras("welcome"), paras("where_to_go"), paras("what_to_drink")
+if welcome and go and drink:   # the week's story, written with the edition
+    out += [f'<p {P}>{story(p)}</p>' for p in welcome]
+    for head, ps, items, also in [("Where To Go", go, evs, "Also hosting events"), ("What To Drink", drink, rels, "Also releasing new beer")]:
+        out.append(f'<h2 {H2}>{head}</h2>')
+        out += [f'<p {P}>{story(p)}</p>' for p in ps]
+        rest = left_out(ps, items)   # every brewery is named, even one the story forgot
+        if rest:
+            print(f"{head}: the story left out {', '.join(rest)}; added at the end of the section.")
+            out.append(f'<p {P}>{also}: ' + ", ".join(
+                link(tag(u, "email", "friday_email", "story"), n) if (u := x.get("buy_url") or x.get("url") or x.get("source_url")) else h(n)
+                for n, x in rest.items()) + '.</p>')
+    out.append(f'<p {P}>The details are below, and you can filter by region and find where to buy on {link(SITE, "bayareabeerweekly.com")}.</p>')
 else:       # no story this week: the plain summary
     out.append(f'<p {P}>{len(rels)} new releases from Bay Area craft breweries '
                f'this week, and {len(evs)} taproom events in the next seven days. Filter by region, find where to buy, and see everything on '
