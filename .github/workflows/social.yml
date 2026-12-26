@@ -1,0 +1,97 @@
+name: Friday Instagram and Facebook post
+
+# Every Friday, after the email, make 10 slides from the new edition and post them to Instagram (as a carousel) and
+# to the Facebook Page (scripts/social_post.py). It posts only if everything is there. If not, the second run tries again;
+# if something is still missing then, nothing more is posted and Tony gets an alert. An edition is only ever posted once.
+# TO STOP OR START AUTOMATIC POSTING: change SOCIAL_POSTING below to "off" or "on".
+on:
+  schedule:
+    - cron: "3 17 * * 5"   # Fridays 9:03 am PST / 10:03 am PDT
+    - cron: "3 20 * * 5"   # second try, 12:03 pm PST
+  workflow_dispatch: {}    # run by hand: only tests the key and the slides; never publishes
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+env:
+  SOCIAL_POSTING: "off"
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install what the slides need
+        run: |
+          pip install --quiet pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter
+      - name: Is there anything to do?
+        id: plan
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'post' || 'check' }}
+        run: |
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = post ] && [ "$SOCIAL_POSTING" != on ]; then echo "Automatic posting is switched off."; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Make the slides
+        id: slides
+        if: steps.plan.outputs.go == '1'
+        env:
+          SOCIAL_FRIDAY: ${{ steps.plan.outputs.mode == 'post' && '1' || '' }}
+          SOCIAL_TEST: ${{ steps.plan.outputs.mode == 'check' && '1' || '' }}
+          SOCIAL_LAST_TRY: ${{ github.event.schedule == '3 20 * * 5' && '1' || '' }}
+        run: python3 scripts/social_post.py slides
+      # Instagram fetches the slides from a public address. They go on their own branch, not on the website.
+      - name: Put the slides on a public address
+        id: public
+        if: steps.plan.outputs.go == '1' && hashFiles('social-out/slide-10.jpg') != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tmp=$(mktemp -d) && cp social-out/* "$tmp" && cd "$tmp"
+          git init -q -b social-slides
+          git config user.name "Site bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -q -m "Slides for the Friday Instagram and Facebook post"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)" push -q --force "https://github.com/${{ github.repository }}" social-slides
+          echo "url=https://raw.githubusercontent.com/${{ github.repository }}/$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          sleep 10
+      - name: ${{ steps.plan.outputs.mode == 'check' && 'Test without publishing' || 'Post' }}
+        id: post
+        if: steps.public.outputs.url != ''
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          SLIDES_URL: ${{ steps.public.outputs.url }}
+          SOCIAL_LAST_TRY: ${{ github.event.schedule == '3 20 * * 5' && '1' || '' }}
+        run: python3 scripts/social_post.py ${{ steps.plan.outputs.mode }}
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name "Site bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/social.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Friday Instagram and Facebook post"
+          git pull --rebase origin main
+          git push origin main
+      - name: Alert
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [ -f social-report.md ] || echo "The Friday Instagram and Facebook job stopped unexpectedly. Look at both accounts to see whether the post went out." > social-report.md
+          python3 scripts/alert.py open "Friday Instagram and Facebook post needs attention" social-report.md
+      - name: Clear alert
+        if: steps.post.outputs.posted == '1' || (success() && steps.plan.outputs.mode == 'check')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/alert.py close "Friday Instagram and Facebook post needs attention" "the post or its test worked."

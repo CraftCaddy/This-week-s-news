@@ -1,0 +1,4 @@
+{
+ "note": "Breweries that have told Tony their photos may be used in the Instagram and Facebook posts. Write each name exactly as in data/breweries.json. Every other brewery gets its logo. Only for scripts/social_post.py; the website and the email do not use this list.",
+ "breweries": []
+}

@@ -1,0 +1,421 @@
+"""Friday Instagram and Facebook post, made from the newest edition (Tony approved the look on Dec 26, 2026).
+
+Runs on GitHub Actions (.github/workflows/social.yml) after the Friday email. Needs the META_PAGE_TOKEN secret:
+a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is linked to @bay_area_beer_weekly.
+
+  python3 scripts/social_post.py slides          makes the 10 slides and both captions in social-out/ (posts nothing)
+                                                 (SOCIAL_TEST=1: with stand-in stories if the edition has no cards yet)
+  python3 scripts/social_post.py check           tests the token and hands the slides to Meta WITHOUT publishing them
+  python3 scripts/social_post.py post            publishes, only if SOCIAL_POSTING=on and every check passes
+
+The 8 stories are the picture cards of the Friday email: the edition's "intro" (see scripts/newsletter.py).
+PHOTOS: a brewery's photo is used only if the brewery is in data/photo-ok.json (Tony's decision, Dec 26, 2026).
+All others get their logo, or their name if there is no logo.
+
+Never twice: data/social.json remembers what was posted, and before posting, the accounts themselves are asked whether
+this week's post is already there. If something is missing, the first Friday run leaves it for the second one
+(SOCIAL_LAST_TRY=1); if it is still missing then, nothing is posted and social-report.md says why (the workflow makes it an alert).
+The slides must be on a public address, because Instagram fetches them: the workflow puts them on the branch
+"social-slides" and passes the address in SLIDES_URL.
+"""
+import base64, html, io, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, uuid
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+MODE = sys.argv[1] if len(sys.argv) > 1 else "slides"
+API = os.environ.get("META_API", "https://graph.facebook.com/v27.0")
+TOKEN = os.environ.get("META_PAGE_TOKEN", "").strip()
+SLIDES_URL = os.environ.get("SLIDES_URL", "").rstrip("/")
+LAST_TRY = os.environ.get("SOCIAL_LAST_TRY") == "1"
+ON = os.environ.get("SOCIAL_POSTING", "off") == "on"
+FRIDAY = os.environ.get("SOCIAL_FRIDAY") == "1" or MODE == "post"   # the scheduled run: only this week's edition counts
+TEST = os.environ.get("SOCIAL_TEST") == "1" or MODE == "check"      # a test by hand: may use stand-in stories
+IG_NAME, IG_ID, PAGE_NAME = "bay_area_beer_weekly", "17841457406074388", "Bay Area Beer Weekly"
+OUT, STATE = "social-out", "data/social.json"
+EVENT_DAYS = 8   # the same days as the email
+POLL = float(os.environ.get("SOCIAL_POLL", "5"))
+today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+
+
+def load(path, default):
+    try:
+        return json.load(open(path))
+    except Exception:
+        return default
+def output(name, value):
+    if os.environ.get("GITHUB_OUTPUT"):
+        open(os.environ["GITHUB_OUTPUT"], "a").write(f"{name}={value}\n")
+def stop(why):   # end as failed; the workflow sends social-report.md as an alert
+    open("social-report.md", "w").write(why + "\n")
+    sys.exit(why)
+def wait_or_stop(why):   # not ready: leave it for the second run, or give up if this is the second run
+    if FRIDAY and not LAST_TRY:
+        print("Not ready yet; the second Friday run will try again: " + why)
+        sys.exit(0)
+    stop("The Friday Instagram and Facebook post was NOT published: " + why)
+
+
+# ---- The week's stories -------------------------------------------------------------------------------------------
+edition_file = os.environ.get("SOCIAL_EDITION")
+if not edition_file:
+    eds = load("data/editions.json", {}).get("editions", [])
+    if not eds:
+        stop("No editions found.")
+    edition_file = eds[0]["file"]
+ed = load(edition_file, {})
+ed_date = ed.get("date") or ""
+if not ed_date:
+    stop(f"{edition_file} could not be read.")
+d0 = date.fromisoformat(ed_date)
+rels = ed.get("releases", [])
+evs = [e for e in ed.get("events", []) if d0 <= date.fromisoformat(e["date"]) < d0 + timedelta(days=EVENT_DAYS)]
+intro = ed.get("intro") if isinstance(ed.get("intro"), dict) else {}
+people = {b["name"]: b for b in load("data/breweries.json", []) if b.get("name")}
+base_city = {n: re.split(r"\s*[(+]", b.get("city") or "")[0].strip() for n, b in people.items()}
+allowed = set(load("data/photo-ok.json", {}).get("breweries", []))
+for n in allowed - set(people):
+    print(f"data/photo-ok.json: '{n}' is not a name in data/breweries.json, so it has no effect.")
+
+if MODE == "post":
+    if not ON:
+        print("Automatic posting is switched off (SOCIAL_POSTING in .github/workflows/social.yml). Nothing posted.")
+        sys.exit(0)
+if FRIDAY:
+    if ed_date != today.isoformat():
+        wait_or_stop(f"the newest edition on the site is from {ed_date}, not today ({today}).")
+
+    if MODE == "slides" and set(load(STATE, {}).get("posts", {}).get(ed_date, {})) >= {"instagram", "facebook"}:
+        print(f"The post for {ed_date} is already on Instagram and Facebook. Nothing to do.")
+        sys.exit(0)
+
+def everyday(name):   # as in scripts/newsletter.py: "Faction Brewing" -> "Faction"
+    n = re.sub(r"(\s+(Brewing|Brewery|Brewers|Belgian|Beer|Beerworks|Works|Project|Co\.?))+$", "", name.strip())
+    return re.sub(r"\s+Co\.?$", "", name.strip()) if n in base_city.values() else n
+def handle(name):
+    h = (people.get(name, {}).get("instagram") or "").strip().lstrip("@")
+    return h if re.fullmatch(r"[A-Za-z0-9._]+", h) else ""
+def short(d):
+    return d.strftime("%a %b ") + str(d.day)
+def long(d):
+    return d.strftime("%B ") + str(d.day)
+def place(x):   # the city of an event, or "" if it isn't certain
+    b = people.get(x["brewery"], {})
+    where = " ".join([x.get("location") or ""] + (x.get("location_names") or []))
+    def named(names):
+        return max((n for n in names if n and re.search(rf"\b{re.escape(n)}\b", where)), key=len, default="")
+    one_place = len(b.get("locations") or []) < 2 and "+" not in (b.get("city") or "")
+    return named(set(base_city.values())) or (base_city.get(x["brewery"], "") if one_place else named(l.get("name", "") for l in b.get("locations") or []))
+
+photo_index = load("demo-photos/index.json", {})
+photo_by_hand = load("demo-photos/releases.json", {})
+taprooms = load("demo-photos/taprooms.json", {})
+taprooms = taprooms.get("taprooms", taprooms)
+def photo(card, x):   # the brewery's photo file, only if the brewery agreed
+    if x["brewery"] not in allowed or card.get("photo") == "logo":
+        return None
+    m = re.search(r"instagram\.com/(?:[^/]+/)?(?:p|reel|tv)/([A-Za-z0-9_-]+)", x.get("source_url") or x.get("url") or "")
+    code = m.group(1) if m else None
+    if x.get("beer"):
+        hand = photo_by_hand.get(f"{x['brewery']}|{x['beer']}") or {}
+        usual = (photo_index.get(f"{code}-{hand['slide']}") if hand.get("slide") else None) or (hand.get("file") if hand.get("override") else None) \
+            or photo_index.get(code) or hand.get("file")
+    else:
+        usual = (taprooms.get(x["brewery"]) or {}).get("file") or photo_index.get(code)
+    f = card.get("photo") or usual
+    return f if f and os.path.exists(f) else None
+
+def find(c):
+    if c.get("beer"):
+        return next((r for r in rels if r["brewery"] == c.get("brewery") and r["beer"] == c["beer"]), None)
+    return next((e for e in evs if e["brewery"] == c.get("brewery") and e["title"] == c.get("event") and c.get("date") in (None, e["date"])), None)
+def cards_of(key, items):
+    found = [(c, find(c)) for c in (intro.get(key) or {}).get("cards") or []]
+    found = [(c, x) for c, x in found if x]
+    if len(found) != 4 and TEST:   # a test may run before the week's cards are written: take the first 4 breweries
+        firsts = {}
+        for x in items:
+            firsts.setdefault(x["brewery"], x)
+        found = [({"text": ""}, x) for x in list(firsts.values())[:4]]
+    return found
+go, drink = cards_of("go", evs), cards_of("drink", rels)
+if len(go) != 4 or len(drink) != 4:
+    wait_or_stop(f"the edition has {len(go)} usable event cards and {len(drink)} usable beer cards instead of 4 and 4.")
+
+stories = []
+for key, cards in (("go", go), ("drink", drink)):
+    for c, x in cards:
+        name = x["brewery"]
+        if key == "go":
+            t = re.sub(r"\s*[-–]\s*", "–", (x.get("time") or "").replace(":00", ""))
+            over = " · ".join(p for p in [short(date.fromisoformat(x["date"])), t] if p)
+        else:
+            over = " · ".join(p for p in [everyday(name), base_city.get(name)] if p)
+        stories.append({"key": key, "brewery": name, "x": x, "over": over, "title": c.get("headline") or x.get("beer") or x["title"],
+                        "text": c.get("text") or "", "photo": photo(c, x), "focus": float(c.get("focus", 0.5))})
+
+
+# ---- Captions -----------------------------------------------------------------------------------------------------
+MARKS = ("WHERE TO GO", "WHAT TO DRINK")   # also how an earlier post is recognised
+def caption(instagram):
+    who = lambda n: "@" + handle(n) if instagram and handle(n) else everyday(n)
+    hello = re.sub(r"^Welcome to Bay Area Beer Weekly[.!]\s*", "", str(intro.get("welcome") or "").strip())
+    if not hello or re.search(r"\b(e-?mail|newsletter|inbox|subscri\w*)\b", hello, re.I):
+        hello = f"{len(evs)} events and {len(rels)} new releases from Bay Area craft breweries this week."
+    lines = [hello, "", MARKS[0]]
+    for s in stories:
+        if s["key"] == "drink" and MARKS[1] not in lines:
+            lines += ["", MARKS[1]]
+        w, short_name = who(s["brewery"]), everyday(s["brewery"])
+        if s["key"] == "go":
+            named = re.sub(rf"\b{re.escape(short_name)}(?!\w)", lambda m: w, s["title"], count=1)
+            if w not in named:
+                named += f" at {w}"
+            lines.append(", ".join(p for p in [named, place(s["x"])] if p) + f" ({short(date.fromisoformat(s['x']['date']))})")
+        else:
+            lines.append(f"{s['title']} from {w}")
+    lines += ["", "See everything and find where to buy: " + ("link in bio." if instagram else "https://bayareabeerweekly.com")]
+    shown = list(dict.fromkeys(who(s["brewery"]) for s in stories if s["photo"]))
+    if shown:
+        lines += ["", "Photos: " + ", ".join(shown)]
+    if instagram:
+        lines += ["", "#bayareabeer #craftbeer #bayareabreweries"]
+    return "\n".join(lines)
+CAPTION_IG, CAPTION_FB = caption(True), caption(False)
+if len(CAPTION_IG) > 2200 or CAPTION_IG.count("@") > 20:   # Instagram's limits
+    wait_or_stop("the Instagram caption is over Instagram's limits (2,200 characters, 20 tags).")
+
+
+# ---- Slides (1080 x 1350, drawn by Chrome) --------------------------------------------------------------------------
+CSS = """*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;font-family:Inter,Arial,sans-serif}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:#141a24;color:#fff}
+.ph{width:1080px;height:820px;object-fit:cover;display:block}
+.lg{width:1080px;height:820px;display:flex;align-items:center;justify-content:center;padding-top:50px}
+.chip{position:absolute;left:56px;top:56px;background:#d9822b;color:#141a24;font-weight:800;font-size:36px;padding:14px 26px;border-radius:12px}
+.cr{position:absolute;right:28px;top:762px;background:#141a24cc;font-size:25px;padding:6px 14px;border-radius:8px}
+.t{position:absolute;top:820px;left:0;right:0;bottom:0;border-top:10px solid #d9822b;padding:44px 56px}
+.o{font-size:36px;font-weight:700;color:#f0a457}.h{font-size:68px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:12px;text-wrap:balance}
+.h.long{font-size:52px}.x{font-size:38px;line-height:1.3;color:#d5d9e0;margin-top:16px}.f{position:absolute;left:56px;bottom:40px;font-size:27px;color:#aab1bd}
+.name{font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1.1}"""
+esc = html.escape
+def data_uri(raw, kind):
+    return f"data:image/{kind};base64," + base64.b64encode(raw).decode()
+def logo_tile(name, w, h, big):   # the whole logo on a background that it stands out from (as in scripts/newsletter.py)
+    from PIL import Image
+    light, dark = "#f3f0e8", "#1b2533"
+    b = people.get(name, {})
+    try:
+        im = Image.open(b.get("logo") or "").convert("RGBA")
+    except OSError:
+        return light, f'<div class="name" style="color:#141a24;font-size:{92 if big else 38}px;max-width:{w}px">{esc(everyday(name))}</div>'
+    a, z = im.size
+    corners = [im.getpixel(c) for c in ((0, 0), (a - 1, 0), (0, z - 1), (a - 1, z - 1))]
+    if all(c[3] > 250 for c in corners) and all(max(abs(p - q) for p, q in zip(c, corners[0])) < 25 for c in corners):
+        back = "#%02x%02x%02x" % corners[0][:3]   # the logo has its own background: continue it
+    else:
+        back = dark if b.get("logo_dark") else light
+    scale = min(w / a, h / z, 4)   # very small logos are not blown up more than 4 times
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    return back, f'<img src="{data_uri(buf.getvalue(), "png")}" style="width:{round(a * scale)}px;height:{round(z * scale)}px;display:block">'
+def pages():
+    unique = list({s["brewery"]: s for s in stories}.values())
+    tiles = ""
+    for s in unique:
+        if s["photo"]:
+            tiles += f'<img src="{data_uri(open(s["photo"], "rb").read(), "jpeg")}" style="flex:1 0 25%;width:25%;height:330px;object-fit:cover;object-position:50% {s["focus"] * 100:.0f}%">'
+        else:
+            back, inside = logo_tile(s["brewery"], 200, 200, False)
+            tiles += f'<div style="flex:1 0 25%;height:330px;background:{back};display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #141a2418">{inside}</div>'
+    yield (f'<div class="s"><div style="display:flex;flex-wrap:wrap;height:660px;overflow:hidden">{tiles}</div><div style="border-top:10px solid #d9822b;padding:56px">'
+           f'<div style="font-size:38px;font-weight:700;color:#f0a457">{long(d0)} to {long(d0 + timedelta(days=EVENT_DAYS - 1))}</div>'
+           '<div style="font-size:104px;line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-top:18px">Where To Go &amp;<br>What To Drink</div>'
+           f'<div style="font-size:42px;margin-top:28px;color:#d5d9e0">{len(evs)} events and {len(rels)} new releases from Bay Area craft breweries</div></div>'
+           f'<div class="f">{PAGE_NAME}</div></div>')
+    for s in stories:
+        if s["photo"]:
+            top = (f'<img class="ph" src="{data_uri(open(s["photo"], "rb").read(), "jpeg")}" style="object-position:50% {s["focus"] * 100:.0f}%">'
+                   f'<div class="cr">Photo: {esc("@" + handle(s["brewery"]) if handle(s["brewery"]) else everyday(s["brewery"]))}</div>')
+        else:
+            back, inside = logo_tile(s["brewery"], 720, 440, True)
+            top = f'<div class="lg" style="background:{back}">{inside}</div>'
+        yield (f'<div class="s">{top}<div class="chip">{"Where To Go" if s["key"] == "go" else "What To Drink"}</div><div class="t"><div class="o">{esc(s["over"])}</div>'
+               f'<div class="h{" long" if len(s["title"]) > 42 else ""}">{esc(s["title"])}</div><div class="x">{esc(s["text"])}</div></div><div class="f">{PAGE_NAME}</div></div>')
+    icon = data_uri(open("icons/icon-512.png", "rb").read(), "png")
+    yield (f'<div class="s" style="padding:120px 80px"><img src="{icon}" style="width:190px;border-radius:36px"><div style="font-size:100px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin-top:70px">'
+           f'See all {len(evs)} events and {len(rels)} new releases</div><div style="font-size:44px;line-height:1.35;color:#d5d9e0;margin-top:40px">Filter by region and find where to buy.</div>'
+           '<div style="display:inline-block;background:#d9822b;color:#141a24;font-weight:800;font-size:54px;padding:26px 38px;border-radius:18px;margin-top:70px">bayareabeerweekly.com</div>'
+           '<div class="f" style="left:80px">Plans change and beers sell out, so check with the brewery before you go.</div></div>')
+def make_slides():
+    from PIL import Image
+    chrome = next((p for p in (os.environ.get("CHROME"), "google-chrome", "chromium") if p and shutil.which(p)), None)
+    if not chrome:
+        stop("Chrome was not found, so the slides could not be drawn.")
+    shutil.rmtree(OUT, ignore_errors=True)
+    os.makedirs(OUT)
+    for i, page in enumerate(pages(), 1):
+        base = os.path.abspath(f"{OUT}/slide-{i:02d}")
+        open(base + ".html", "w").write(f'<!DOCTYPE html><meta charset="utf-8"><style>{CSS}</style><body>{page}')
+        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--hide-scrollbars", "--window-size=1080,1500", "--force-device-scale-factor=1",
+                        f"--screenshot={base}.png", f"file://{base}.html"], capture_output=True, timeout=90)
+        im = Image.open(base + ".png").convert("RGB").crop((0, 0, 1080, 1350))
+        if len(im.resize((40, 50)).getcolors(2000) or range(99)) < 5:
+            stop(f"Slide {i} came out empty.")
+        im.save(base + ".jpg", quality=92)
+        os.remove(base + ".png"), os.remove(base + ".html")
+    open(f"{OUT}/caption-instagram.txt", "w").write(CAPTION_IG + "\n")
+    open(f"{OUT}/caption-facebook.txt", "w").write(CAPTION_FB + "\n")
+    json.dump({"date": ed_date}, open(f"{OUT}/edition.json", "w"))
+
+if MODE == "slides":
+    make_slides()
+    print(f"10 slides and 2 captions for {ed_date} are in {OUT}/. Photos: {', '.join(s['brewery'] for s in stories if s['photo']) or 'none (logos only)'}")
+    sys.exit(0)
+
+
+# ---- Meta ---------------------------------------------------------------------------------------------------------
+class Refused(Exception):   # Meta answered no: nothing happened
+    pass
+class Unclear(Exception):   # no clear answer: it may or may not have happened
+    pass
+def meta(method, path, fields=None, picture=None):
+    url, body, head = f"{API}/{path}", None, {"Authorization": f"Bearer {TOKEN}", "User-Agent": "bayareabeerweekly"}   # the token never goes in an address
+    if method == "GET" or method == "DELETE":
+        url += "?" + urllib.parse.urlencode(fields or {})
+    elif picture:
+        cut = uuid.uuid4().hex
+        body = b"".join(f'--{cut}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in (fields or {}).items())
+        body += f'--{cut}\r\nContent-Disposition: form-data; name="source"; filename="slide.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode() + open(picture, "rb").read() + f"\r\n--{cut}--\r\n".encode()
+        head["Content-Type"] = f"multipart/form-data; boundary={cut}"
+    else:
+        body = urllib.parse.urlencode(fields or {}).encode()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=body, method=method, headers=head), timeout=90) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode(errors="replace")
+        try:
+            err = json.loads(raw)["error"]
+            why = f"{err.get('message')} (code {err.get('code')}, {err.get('error_subcode', 'no subcode')}) {err.get('error_user_msg') or ''}".strip()
+        except (ValueError, KeyError, TypeError):
+            why = f"HTTP {e.code}"
+        raise (Refused if e.code < 500 else Unclear)(why.replace(TOKEN, "[key]"))
+    except (OSError, ValueError) as e:
+        raise Unclear(str(e).replace(TOKEN, "[key]"))
+
+KEY_HELP = "The key is the GitHub secret META_PAGE_TOKEN."
+def who_am_i():   # the Page this token belongs to; stops if it is the wrong kind of token
+    if not TOKEN:
+        wait_or_stop("the key is not saved in GitHub yet. " + KEY_HELP)
+    try:
+        me = meta("GET", "me", {"fields": "id,name"})
+        try:
+            page = meta("GET", "me", {"fields": "id,name,instagram_business_account{id,username}"})
+        except Refused as e:
+            stop(f"NOT published: the key belongs to '{me.get('name')}' but is not a Page key, or a permission is missing. Copy the access_token shown for the Page (from me/accounts). {KEY_HELP} Meta says: {e}")
+    except (Refused, Unclear) as e:
+        wait_or_stop(f"Meta did not accept the key. {KEY_HELP} Meta says: {e}")
+    ig = page.get("instagram_business_account") or {}
+    if ig.get("id") != IG_ID:
+        stop(f"NOT published: the key is for the Page '{page.get('name')}', which is linked to the Instagram account '{ig.get('username') or 'none'}', not to {IG_NAME}.")
+    return page
+def earlier_posts(page_id):   # this week's post if an account already has it: {"instagram": id, "facebook": id}
+    found = {}
+    start = datetime(d0.year, d0.month, d0.day, tzinfo=ZoneInfo("America/Los_Angeles"))
+    for name, path, text, when in (("instagram", f"{IG_ID}/media", "caption", "timestamp"), ("facebook", f"{page_id}/published_posts", "message", "created_time")):
+        for p in meta("GET", path, {"fields": f"id,{text},{when}", "limit": 25}).get("data", []):
+            made = datetime.strptime(p[when], "%Y-%m-%dT%H:%M:%S%z")
+            if made >= start and all(m in (p.get(text) or "") for m in MARKS):
+                found[name] = p["id"]
+    return found
+def slide_files():
+    if load(f"{OUT}/edition.json", {}).get("date") != ed_date or not SLIDES_URL:
+        stop("NOT published: the slides for this edition were not made or have no public address.")
+    return [f"slide-{i:02d}.jpg" for i in range(1, 11)]
+def finished(container):   # wait until Instagram has processed a picture or the post
+    for _ in range(36):
+        s = meta("GET", container, {"fields": "status_code,status"})
+        if s.get("status_code") == "FINISHED":
+            return container
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise Refused(f"Instagram could not process a slide: {s.get('status')}")
+        time.sleep(POLL)
+    raise Refused("Instagram took too long to process the slides")
+def alt(i):
+    if i == 1:
+        return f"Where To Go and What To Drink, {long(d0)} to {long(d0 + timedelta(days=EVENT_DAYS - 1))}"
+    if i == 10:
+        return "See everything at bayareabeerweekly.com"
+    s = stories[i - 2]
+    return ". ".join(p for p in [s["over"], s["title"], s["text"].rstrip(".")] if p)[:900]
+def prepare_instagram():   # hands Instagram the slides and caption; nothing is visible until media_publish
+    children = [meta("POST", f"{IG_ID}/media", {"image_url": f"{SLIDES_URL}/{f}", "is_carousel_item": "true", "alt_text": alt(i)})["id"]
+                for i, f in enumerate(slide_files(), 1)]
+    for c in children:
+        finished(c)
+    return finished(meta("POST", f"{IG_ID}/media", {"media_type": "CAROUSEL", "children": ",".join(children), "caption": CAPTION_IG})["id"])
+def post_instagram(page_id):
+    return meta("POST", f"{IG_ID}/media_publish", {"creation_id": prepare_instagram()})["id"]
+def post_facebook(page_id):
+    ids = [meta("POST", f"{page_id}/photos", {"published": "false"}, picture=f"{OUT}/{f}")["id"] for f in slide_files()]
+    return meta("POST", f"{page_id}/feed", {"message": CAPTION_FB, **{f"attached_media[{i}]": json.dumps({"media_fbid": p}) for i, p in enumerate(ids)}})["id"]
+
+if MODE == "check":   # publishes nothing
+    page = who_am_i()
+    print(f"OK  the key works for the Page '{page['name']}', linked to @{page['instagram_business_account'].get('username')}")
+    bad = []
+    def test(what, do):
+        try:
+            print(f"OK  {what}: {do() or 'done'}")
+        except (Refused, Unclear, KeyError) as e:
+            bad.append(f"{what}: {e}")
+            print(f"PROBLEM  {what}: {e}")
+    test("read both accounts, to never post twice", lambda: str(earlier_posts(page["id"]) or "no post for this week yet"))
+    test("web address in the Instagram profile", lambda: meta("GET", IG_ID, {"fields": "website"}).get("website") or "EMPTY: the caption says 'link in bio', so add https://bayareabeerweekly.com there")
+    test("Instagram accepts the slides and caption (not published; Instagram drops them after 24 hours)", prepare_instagram)
+    def hidden_photo():
+        i = meta("POST", f"{page['id']}/photos", {"published": "false"}, picture=f"{OUT}/slide-01.jpg")["id"]
+        meta("DELETE", i)
+        return "accepted unpublished, then deleted"
+    test("Facebook accepts a slide", hidden_photo)
+    if bad:
+        stop("The test of the Instagram and Facebook post found a problem (nothing was published):\n\n- " + "\n- ".join(bad))
+    sys.exit(0)
+
+page = who_am_i()
+state = load(STATE, {"note": "Friday posts that are already on Instagram and Facebook, by edition.", "posts": {}})
+done = state["posts"].setdefault(ed_date, {})
+def remember(name, post_id):
+    done[name] = post_id
+    with open(STATE, "w") as f:
+        json.dump(state, f, indent=1)
+        f.write("\n")
+try:
+    for name, post_id in earlier_posts(page["id"]).items():
+        remember(name, post_id)
+except (Refused, Unclear, KeyError) as e:
+    wait_or_stop(f"the accounts' own posts could not be read, so it was not certain that this week's post isn't there already. Meta says: {e}")
+problems = []
+for name, do in (("instagram", post_instagram), ("facebook", post_facebook)):
+    if done.get(name):
+        print(f"{name}: this week's post is already there. Nothing to do.")
+        continue
+    try:
+        remember(name, do(page["id"]))
+        print(f"{name}: posted ({done[name]})")
+    except (Refused, Unclear, KeyError) as e:   # it may have been posted all the same: ask the account before saying so
+        time.sleep(POLL * 4)
+        try:
+            there = earlier_posts(page["id"]).get(name)
+        except (Refused, Unclear, KeyError):
+            there = None
+        if there:
+            remember(name, there)
+            print(f"{name}: posted ({there}), although Meta's answer was unclear")
+        else:
+            problems.append(f"{name.capitalize()}: {e}")
+if problems and not LAST_TRY:
+    print("Not everything was posted; the second Friday run will try the rest again: " + "; ".join(problems))
+    sys.exit(0)
+if problems:
+    stop("Part of the Friday post was NOT published. Look at both accounts before posting anything by hand.\n\n- " + "\n- ".join(problems))
+output("posted", "1")
