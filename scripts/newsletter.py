@@ -11,8 +11,7 @@ has published the new edition. Needs the BUTTONDOWN_API_KEY secret.
 The email opens with the edition's optional "intro": {"welcome": [...], "where_to_go": [...], "what_to_drink": [...]},
 each a list of paragraphs with links as [Brewery name](https://...). Where To Go names every brewery with an event in the
 email's dates and What To Drink every brewery with a release; any the text leaves out are added at the end of that section.
-That text is the left column and the releases are the right column; on a phone the releases follow the text.
-Without an intro the email opens with a plain count of releases and events, then the releases across the whole width.
+Without an intro the email opens with a plain count of releases and events.
 
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
@@ -87,7 +86,6 @@ def btn(url, text, dark):
     return (f'<a href="{h(url)}" style="display:inline-block;padding:6px 12px;margin:6px 6px 0 0;border:2px solid {INK};'
             f'border-radius:8px;background:{bg};color:{fg};font-size:14px;font-weight:bold;text-decoration:none">{h(text)}</a>')
 H2 = f'style="margin:28px 0 8px;font-size:22px;line-height:1.2;color:{INK}"'
-H2_TOP = H2.replace("margin:28px", "margin:0")
 out = []
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
 def story(text):  # one paragraph of the edition's "intro": plain text, with links written as [words](https://...)
@@ -108,8 +106,7 @@ def paras(key):
     v = intro.get(key)
     return [p.strip() for p in v if isinstance(p, str) and p.strip()] if isinstance(v, list) else []
 welcome, go, drink = paras("welcome"), paras("where_to_go"), paras("what_to_drink")
-two_columns = bool(welcome and go and drink)
-if two_columns:   # the week's story, written with the edition
+if welcome and go and drink:   # the week's story, written with the edition
     out += [f'<p {P}>{story(p)}</p>' for p in welcome]
     for head, ps, items, also in [("Where To Go", go, evs, "Also hosting events"), ("What To Drink", drink, rels, "Also releasing new beer")]:
         out.append(f'<h2 {H2}>{head}</h2>')
@@ -120,50 +117,29 @@ if two_columns:   # the week's story, written with the edition
             out.append(f'<p {P}>{also}: ' + ", ".join(
                 link(tag(u, "email", "friday_email", "story"), n) if (u := x.get("buy_url") or x.get("url") or x.get("source_url")) else h(n)
                 for n, x in rest.items()) + '.</p>')
-    out.append(f'<p {P}>See every release and event, filter by region and find where to buy on {link(SITE, "bayareabeerweekly.com")}.</p>')
+    out.append(f'<p {P}>The details are below, and you can filter by region and find where to buy on {link(SITE, "bayareabeerweekly.com")}.</p>')
 else:       # no story this week: the plain summary
     out.append(f'<p {P}>{len(rels)} new releases from Bay Area craft breweries '
                f'this week, and {len(evs)} taproom events in the next seven days. Filter by region, find where to buy, and see everything on '
                f'{link(SITE, "bayareabeerweekly.com")}.</p>')
-def col(width, inner, pad=0):  # one column: side by side where there is room, stacked on a phone (works without media queries)
-    return (f'<div style="display:inline-block;vertical-align:top;width:100%;max-width:{width}px;font-size:16px">'
-            f'<div style="padding-right:{pad}px">{inner}</div></div>')
-if two_columns:   # the story on the left, a compact list of the releases on the right
-    side = [f'<h2 {H2_TOP}>New releases</h2>']
-    for r in rels[:MAX_RELEASES]:
-        pic = picture(r)
-        img = (f'<td width="64" valign="top" style="width:64px;padding:0 10px 0 0">'
-               f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="64" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:8px"></td>') if pic else ""
-        meta = " · ".join(h(b) for b in [r.get("style"), (str(r.get("abv")) + "% ABV") if r.get("abv") else ""] if b)
-        buttons = (btn(tag(r["buy_url"], "email", "friday_email", "buy_direct"), "Buy direct", True) if r.get("buy_url") else "") + (btn(tag(r["source_url"], "email", "friday_email", "release_details"), "Details", False) if r.get("source_url") else "")
-        side.append(f'<div style="border-top:1px solid {LINE};padding:12px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">'
-                    f'<tr>{img}<td valign="top" style="font-size:14px;line-height:1.35;color:{INK}">'
-                    f'<div style="font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:{MUTED};font-weight:bold">{h(r.get("brewery"))}</div>'
-                    f'<div style="font-size:16px;font-weight:bold;margin:2px 0">{h(r.get("beer"))}</div>'
-                    + (f'<div style="font-size:13px;color:{MUTED}">{meta}</div>' if meta else "")
-                    + '</td></tr>' + (f'<tr><td colspan="{2 if img else 1}">{buttons}</td></tr>' if buttons else "") + '</table></div>')
-    if len(rels) > MAX_RELEASES:
-        side.append(f'<p style="margin:12px 0 0;font-size:15px">{link(SITE + "#releases", f"See all {len(rels)} releases and where to buy them →")}</p>')
-    out = [f'<div style="max-width:600px">{col(335, "".join(out), 20)}{col(245, "".join(side))}</div>']
-else:             # no story: the releases across the whole width
-    out.append(f'<h2 {H2}>New releases</h2>')
-    for r in rels[:MAX_RELEASES]:
-        pic = picture(r)
-        img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
-               f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="112" style="display:block;width:112px;height:112px;object-fit:cover;border-radius:8px"></td>') if pic else ""
-        meta = " · ".join(h(b) for b in [r.get("style"), (str(r.get("abv")) + "% ABV") if r.get("abv") else "", r.get("format")] if b)
-        buttons = (btn(tag(r["buy_url"], "email", "friday_email", "buy_direct"), "Buy direct", True) if r.get("buy_url") else "") + (btn(tag(r["source_url"], "email", "friday_email", "release_details"), "Details", False) if r.get("source_url") else "")
-        out.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid {LINE}">'
-                   f'<tr><td style="padding:16px 0" valign="top"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>{img}'
-                   f'<td valign="top" style="font-size:15px;line-height:1.45;color:{INK}">'
-                   f'<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:bold">{h(r.get("brewery"))}</div>'
-                   f'<div style="font-size:18px;font-weight:bold;margin:2px 0">{h(r.get("beer"))}</div>'
-                   + (f'<div style="font-size:14px;color:{MUTED}">{meta}</div>' if meta else "")
-                   + (f'<div style="margin-top:4px">{h(r.get("description"))}</div>' if r.get("description") else "")
-                   + (f'<div>{buttons}</div>' if buttons else "")
-                   + '</td></tr></table></td></tr></table>')
-    if len(rels) > MAX_RELEASES:
-        out.append(f'<p style="margin:12px 0 0;font-size:16px">{link(SITE + "#releases", f"See all {len(rels)} releases and where to buy them →")}</p>')
+out.append(f'<h2 {H2}>New releases</h2>')
+for r in rels[:MAX_RELEASES]:
+    pic = picture(r)
+    img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
+           f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="112" style="display:block;width:112px;height:112px;object-fit:cover;border-radius:8px"></td>') if pic else ""
+    meta = " · ".join(h(b) for b in [r.get("style"), (str(r.get("abv")) + "% ABV") if r.get("abv") else "", r.get("format")] if b)
+    buttons = (btn(tag(r["buy_url"], "email", "friday_email", "buy_direct"), "Buy direct", True) if r.get("buy_url") else "") + (btn(tag(r["source_url"], "email", "friday_email", "release_details"), "Details", False) if r.get("source_url") else "")
+    out.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid {LINE}">'
+               f'<tr><td style="padding:16px 0" valign="top"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>{img}'
+               f'<td valign="top" style="font-size:15px;line-height:1.45;color:{INK}">'
+               f'<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};font-weight:bold">{h(r.get("brewery"))}</div>'
+               f'<div style="font-size:18px;font-weight:bold;margin:2px 0">{h(r.get("beer"))}</div>'
+               + (f'<div style="font-size:14px;color:{MUTED}">{meta}</div>' if meta else "")
+               + (f'<div style="margin-top:4px">{h(r.get("description"))}</div>' if r.get("description") else "")
+               + (f'<div>{buttons}</div>' if buttons else "")
+               + '</td></tr></table></td></tr></table>')
+if len(rels) > MAX_RELEASES:
+    out.append(f'<p style="margin:12px 0 0;font-size:16px">{link(SITE + "#releases", f"See all {len(rels)} releases and where to buy them →")}</p>')
 out.append(f'<h2 {H2}>Coming up</h2>')
 day = None
 for e in evs[:MAX_EVENTS]:
