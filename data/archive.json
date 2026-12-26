@@ -2485,6 +2485,7 @@
    "time": "",
    "location": "Russian River Brewing, Santa Rosa and Windsor",
    "location_names": [
+    "Santa Rosa brewpub",
     "Windsor brewery & pub"
    ],
    "description": "The annual two-week release of the triple IPA runs March 19 to April 1.",
@@ -2564,6 +2565,15 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Spurs",
+   "date": "2027-01-30",
+   "time": "2:30–4:30 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
    "brewery": "Parliament Brewing Co.",
    "title": "Vitalant blood drive",
    "date": "2027-01-30",
@@ -2612,6 +2622,15 @@
    "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Trivia Tuesday",
+   "date": "2027-01-26",
+   "time": "7–9 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Weekly trivia night.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
    "brewery": "Del Cielo Brewing",
    "title": "Trivia Night",
    "date": "2027-01-26",
@@ -2631,6 +2650,15 @@
    "location": "Pond Farm taproom, San Rafael",
    "description": "Monday trivia; the top three teams win gift cards.",
    "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Thunder",
+   "date": "2027-01-24",
+   "time": "5:30–7:30 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
   },
   {
    "brewery": "Discretion Brewing",
@@ -2714,6 +2742,15 @@
    "url": "https://www.oldcaz.com/"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Bucks",
+   "date": "2027-01-22",
+   "time": "7–8 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Free Elements",
    "date": "2027-01-22",
@@ -2723,6 +2760,15 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Lakers",
+   "date": "2027-01-21",
+   "time": "7–9 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
    "brewery": "Pond Farm Brewing",
    "title": "Beer Run Club",
    "date": "2027-01-21",
@@ -2730,6 +2776,15 @@
    "location": "Pond Farm taproom, San Rafael",
    "description": "A group run or walk from the taproom, with a discount on beer afterwards.",
    "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Trivia Tuesday",
+   "date": "2027-01-19",
+   "time": "7–9 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Weekly trivia night.",
+   "url": "https://www.alamedabrewing.co/events"
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -2834,6 +2889,24 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Hornets",
+   "date": "2027-01-13",
+   "time": "7–9 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Kings",
+   "date": "2027-01-12",
+   "time": "8–9:30 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
    "brewery": "Del Cielo Brewing",
    "title": "Trivia Night",
    "date": "2027-01-12",
@@ -2910,6 +2983,15 @@
    "location": "Steel Bonnet Brewing Co., Scotts Valley",
    "description": "Live music from singer-songwriter Yuko Uno.",
    "url": "https://www.steelbon.net/"
+  },
+  {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Bulls",
+   "date": "2027-01-09",
+   "time": "5:30–7:30 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
   },
   {
    "brewery": "Discretion Brewing",
@@ -2996,6 +3078,15 @@
    "url": "https://shapeshifterscinema.com/"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Pistons",
+   "date": "2027-01-07",
+   "time": "7–9 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
    "brewery": "Alpha Acid Brewing Co.",
    "title": "Trivia with Bo Lotti",
    "date": "2027-01-07",
@@ -3060,6 +3151,15 @@
    "location": "Discretion taproom, Soquel",
    "description": "Live music at the taproom.",
    "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Gameday: Warriors vs Knicks",
+   "date": "2027-01-06",
+   "time": "7–9 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Watch the game at the taproom.",
+   "url": "https://www.alamedabrewing.co/events"
   },
   {
    "brewery": "HenHouse Brewing Co.",
@@ -3709,6 +3809,15 @@
    "location": "Beach Chalet, Ocean Beach, San Francisco",
    "description": "Weekly Saturday live music.",
    "url": "https://www.beachchalet.com/"
+  },
+  {
+   "brewery": "Rockaway Beach Brewery",
+   "title": "Live music: Natalia Alexandra",
+   "date": "2026-12-26",
+   "time": "4–7:30 pm",
+   "location": "Rockaway Beach Brewery, 4627 Highway 1, Pacifica",
+   "description": "Natalia Alexandra plays keys indoors at the taproom.",
+   "url": "https://www.instagram.com/p/DhZyACvx4Hz/"
   },
   {
    "brewery": "Steel Bonnet Brewing Co.",
