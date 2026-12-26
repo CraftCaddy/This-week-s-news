@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlsplit, urlunsplit, urlencode, parse_qsl
 
 SKIP = re.compile(r"(^|\.)(instagram\.com|facebook\.com|fb\.me|x\.com|twitter\.com|threads\.net|tiktok\.com|youtube\.com|youtu\.be|"
-                  r"google\.[a-z.]+|goo\.gl|apple\.com|openstreetmap\.org|eventbrite\.[a-z.]+|buttondown\.com|bayareabeerweekly\.com|"
+                  r"google\.[a-z.]+|goo\.gl|apple\.com|openstreetmap\.org|eventbrite\.[a-z.]+|ovationtix\.com|buttondown\.com|bayareabeerweekly\.com|"
                   r"github\.io|leafletjs\.com|claude\.ai)$", re.I)
 
 

@@ -272,6 +272,18 @@ header.top .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .signup{justify-self:end;width:320px;max-width:100%}
 @media (max-width:1000px){header.top .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stamp.area{justify-self:end}.signup{grid-column:1/-1;justify-self:stretch;width:auto}}
 @media (max-width:640px){.stamp.area{width:auto;justify-self:stretch}.signup input[type=email]{font-size:16px;min-height:44px}}
+
+/* SF Beer Week banner: hides itself after February 28, 2027 */
+.bweek{display:grid;grid-template-columns:200px 1fr auto;align-items:center;margin:20px 0 0;background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
+.bweek[hidden],.bweek [hidden]{display:none!important}
+.bweek img{display:block;width:100%;height:100%;min-height:124px;object-fit:cover}
+.bweek .txt{padding:14px 20px}
+.bweek h2{font:900 26px/1.1 "Archivo",sans-serif;margin:0}
+.bweek p{margin:4px 0 0}
+.bweek .go{display:flex;gap:8px;padding:14px 20px 14px 0}
+.bweek .go .btn{white-space:nowrap}
+@media (max-width:900px){.bweek{grid-template-columns:150px 1fr}.bweek img{grid-row:1/3}.bweek .txt{padding:14px 16px 0}.bweek .go{padding:10px 16px 14px}}
+@media (max-width:640px){.bweek{grid-template-columns:104px 1fr}.bweek img{grid-row:1}.bweek .txt{padding:12px 14px}.bweek h2{font-size:21px}.bweek p{font-size:15px;line-height:1.35}.bweek .go{grid-column:1/-1;padding:12px;border-top:2px solid var(--line)}.bweek .go .btn{flex:1;padding:0 8px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -312,6 +324,12 @@ header.top .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 <main class="wrap">
   <h1 class="ptitle">This Week - Events &amp; Releases</h1>
   <p class="intro">What's happening in the taprooms of Bay Area craft breweries, plus their new cans, bottles and draft releases and where to buy them straight from the brewery. Updated every morning.</p>
+  <section class="bweek" id="bweek" aria-label="SF Beer Week">
+    <img src="assets/beer-week.svg" alt="" width="200" height="150">
+    <div class="txt"><h2>SF Beer Week</h2><p>February 19–28, 2027. The Opening Gala is Friday, February 19, in Oakland.</p></div>
+    <div class="go"><a class="btn buy bw-tickets" data-where="Home page banner" href="https://ci.ovationtix.com/36995/production/1298202?performanceId=11895877" target="_blank" rel="noopener">Buy gala tickets</a><a class="btn ghost" href="sf-beer-week/">See Beer Week</a></div>
+  </section>
+  <script>(() => { const b = document.getElementById('bweek'), now = new Date(); b.hidden = now >= new Date(2027, 2, 1); if (now >= new Date(2027, 1, 20)) b.querySelector('.bw-tickets').hidden = b.querySelector('p').hidden = true; })();</script>
   <div class="glance" id="glance"></div>
 
   <section class="block" id="releases">

@@ -21,6 +21,8 @@
     const t = a.textContent.trim();
     let box;
     if (a.classList.contains('guild-link')) return ['Guild website', ''];
+    if (a.classList.contains('bw-tickets')) return ['Beer Week tickets', '', a.dataset.where || ''];
+    if (a.classList.contains('bw-official')) return ['Beer Week official site', '', a.dataset.where || ''];
     if (a.classList.contains('shop')) return ['Shop directions', a.dataset.brewery || '', a.dataset.shop || ''];
     if (a.classList.contains('dir')) return ['Directions', a.dataset.brewery || '', (a.querySelector('b') || {}).textContent || ''];
     if ((box = a.closest('.card'))) return [a.classList.contains('buy') ? 'Buy direct' : a.closest('.brew') ? 'Website' : 'Release details', own(box.querySelector('.brew'))];
@@ -34,7 +36,7 @@
   }
   // Tracking tags (UTM) on links to breweries and shops, added just before the link opens, so a brewery's own
   // store or website reports show the visit or order came from this site. Social, maps and ticket sites are left alone.
-  const SKIP = /(^|\.)(instagram\.com|facebook\.com|fb\.me|x\.com|twitter\.com|threads\.net|tiktok\.com|youtube\.com|youtu\.be|google\.[a-z.]+|goo\.gl|apple\.com|openstreetmap\.org|eventbrite\.[a-z.]+|buttondown\.com|bayareabeerweekly\.com|github\.io|leafletjs\.com|claude\.ai)$/i;
+  const SKIP = /(^|\.)(instagram\.com|facebook\.com|fb\.me|x\.com|twitter\.com|threads\.net|tiktok\.com|youtube\.com|youtu\.be|google\.[a-z.]+|goo\.gl|apple\.com|openstreetmap\.org|eventbrite\.[a-z.]+|ovationtix\.com|buttondown\.com|bayareabeerweekly\.com|github\.io|leafletjs\.com|claude\.ai)$/i;
   const campaign = {'Guild demo': 'guild_demo', 'Website module': 'embed', 'Partner page': 'partners'}[page] || 'weekly_guide';
   const tagLink = e => {
     const a = e.target.closest && e.target.closest('a[href^="http"]');

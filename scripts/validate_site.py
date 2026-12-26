@@ -55,7 +55,7 @@ def check_url(value, where, required=False):
 
 
 # 1. Files the site needs
-for p in ["index.html", "assets/cc.js", "guild-demo/index.html", "sw.js", "manifest.webmanifest"]:
+for p in ["index.html", "assets/cc.js", "guild-demo/index.html", "sf-beer-week/index.html", "guild-demo/sf-beer-week/index.html", "sw.js", "manifest.webmanifest"]:
     if not os.path.exists(p):
         err(f"`{p}` is missing; the site needs it")
 for p in ["index.html", "guild-demo/index.html"]:

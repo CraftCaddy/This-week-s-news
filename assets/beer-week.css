@@ -1,0 +1,77 @@
+/* SF Beer Week page (sf-beer-week/ and guild-demo/sf-beer-week/) */
+:root{--ink:#141a24;--paper:#f7f5f0;--line:#e3dfd6;--muted:#5d6470;--accent:#d9822b;--accent-soft:#fbeedd;--button:#141a24;--head:"Archivo",sans-serif;--body:"Quicksand",system-ui,-apple-system,sans-serif;--hw:900;--edge:2px solid var(--ink);--round:14px;--shadow:5px 5px 0 var(--accent)}
+body.demo{--ink:#1b2936;--paper:#dcdcdc;--line:#dfe3e7;--muted:#4c5660;--accent:#c53117;--accent-soft:#f8ece9;--button:#c53117;--head:"Jost",sans-serif;--body:"Jost",system-ui,sans-serif;--hw:600;--edge:0 solid transparent;--round:16px;--shadow:0 3px 12px rgba(0,0,0,.16)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 var(--body)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.site{background:var(--accent-soft);border-bottom:3px solid var(--ink);text-align:center;padding:14px 20px}
+.site a{font:900 15px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.demo .site{background:#fff;border-bottom:0}
+.concept{background:#f4f6f7;border-bottom:1px solid var(--line);text-align:center;font:600 13px/1.3 var(--head);padding:7px 16px}
+.stripe{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:#fff}
+.stripe i{height:12px;background:#111}.stripe i:nth-child(2){background:#f4b137}.stripe i:nth-child(3){background:#e0843d}.stripe i:nth-child(4){background:#a5a984}.stripe i:nth-child(5){background:#95b6bb}.stripe i:nth-child(6){background:#b096a5}
+.back{display:inline-block;margin:16px 0;padding:6px 0;font:700 14px var(--head)}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:var(--edge);border-radius:var(--round);box-shadow:var(--shadow);overflow:hidden}
+.hero .art{display:block;width:100%;height:100%;min-height:380px;object-fit:cover}
+.hero .say{padding:36px 32px;align-self:center}
+h1{font:var(--hw) clamp(38px,5.4vw,58px)/1 var(--head);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.dates{font:var(--hw) 24px/1.2 var(--head);margin:10px 0 0;color:#a3540f}
+.demo .dates{color:var(--accent)}
+.hero p.about{margin:16px 0 0;font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:700 15px var(--head);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-soft)}
+.btn.main{background:var(--button);border-color:var(--button);color:#fff}
+.btn.main:hover{filter:brightness(1.25)}
+.demo .btn{border-width:1px;border-radius:6px;font-weight:500}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+h2{font:var(--hw) 30px/1.1 var(--head);margin:44px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:680px}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:0 0 24px}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;border:2px solid transparent;border-radius:12px;background:none;color:inherit;font:600 13px/1.2 var(--body);cursor:pointer}
+.day:hover{background:#fff}
+.day[aria-pressed=true]{background:#fff;border-color:var(--ink)}
+.day svg{width:52px;height:72px;display:block}
+.day .glass{fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.day .beer{fill:#eda83f}.day .foam{fill:#fff6e2;stroke:var(--ink);stroke-width:2.5}
+.day text{font:900 21px "Archivo","Jost",sans-serif;fill:var(--ink);text-anchor:middle}
+.day .n{color:var(--muted)}
+
+.dayhead{font:700 15px var(--head);margin:26px 0 10px}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.event{background:#fff;border:var(--edge);border-radius:var(--round);padding:18px;display:flex;flex-direction:column;gap:6px}
+.demo .event{box-shadow:var(--shadow)}
+.event.gala{grid-column:1/-1}
+.event h3{font:var(--hw) 21px/1.2 var(--head);margin:0}
+.event.gala h3{font-size:26px}
+.event p{margin:0}
+.event .who{display:flex;align-items:center;gap:8px;font:700 14px var(--head);color:var(--muted)}
+.event .where{color:var(--muted);font-size:15px}
+.event .actions{margin-top:auto;padding-top:10px}
+.blogo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--sz,32px);height:var(--sz,32px);border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.blogo img{width:100%;height:100%;object-fit:contain;padding:2px}
+.blogo.dark,.blogo.init{background:var(--ink);color:#fff;font-size:11px}
+.wait{margin:18px 0 0;padding:20px 22px;background:#fff;border:2px dashed var(--ink);border-radius:var(--round)}
+.wait strong{display:block;font:var(--hw) 20px/1.2 var(--head);margin-bottom:4px}
+
+.signup{margin-top:44px;padding:26px 28px;background:var(--ink);color:#fff;border-radius:var(--round);display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;align-items:center}
+.signup h2{margin:0;font-size:25px}
+.signup p{margin:6px 0 0;color:#d8dbe1}
+.signup .row{display:flex;gap:8px}
+.signup input[type=email]{flex:1;min-width:0;min-height:44px;font:600 16px var(--body);padding:0 12px;border:0;border-radius:8px;color:var(--ink);background:#fff}
+.signup .btn{border-color:#fff}
+footer{margin-top:44px;padding:26px 0;border-top:2px solid var(--line);color:var(--muted);font-size:14px}
+footer p{margin:0 0 8px;max-width:760px}
+@media (max-width:760px){
+ .hero{grid-template-columns:1fr}.hero .art{height:auto;min-height:0;aspect-ratio:16/10}
+ .hero .say{padding:22px 20px 24px}
+ .hero .actions .btn{flex:1 1 100%}
+ .days{grid-template-columns:repeat(5,1fr);gap:4px}
+ .signup{grid-template-columns:minmax(0,1fr);padding:22px 20px}
+ h2{font-size:26px}
+}
+@media (max-width:400px){.events{grid-template-columns:1fr}}

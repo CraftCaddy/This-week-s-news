@@ -316,7 +316,7 @@ def main():
         prerender_home(latest_ed, breweries, cities)
     except Exception as ex:  # never stop the event pages because of the homepage
         print(f"Homepage listings skipped: {ex}")
-    urls = [(SITE, TODAY.isoformat())] + [(SITE + p, TODAY.isoformat()) for p in browse_paths] + [(f"{SITE}{OUT}/{k}/", TODAY.isoformat()) for k in sorted(upcoming)]
+    urls = [(SITE, TODAY.isoformat()), (SITE + "sf-beer-week/", TODAY.isoformat())] + [(SITE + p, TODAY.isoformat()) for p in browse_paths] + [(f"{SITE}{OUT}/{k}/", TODAY.isoformat()) for k in sorted(upcoming)]
     with open("sitemap.xml", "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u, lm in urls:
