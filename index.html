@@ -25,7 +25,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Quicksand"
 a{color:inherit}
 button{font:inherit;color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top .region-name{font:900 clamp(15px,4.7vw,20px)/1 "Archivo",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-align:center;padding:10px 20px;border-bottom:2px solid var(--ink);background:var(--accent-soft)}
+header.top .region-name{font:900 28px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-align:center;padding:10px 12px;border-bottom:2px solid var(--ink);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;gap:18px}
+.region-name .badge{flex:none;width:96px;height:96px}
+@media (max-width:640px){header.top .region-name{font-size:clamp(18px,6vw,28px);line-height:1.08;letter-spacing:.06em;gap:12px;padding:8px 12px;text-align:left}.region-name .badge{width:68px;height:68px}.region-name span{max-width:8.8em}}
 header.top{background:#fff;border-bottom:3px solid var(--ink)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:16px;flex-wrap:wrap}
 .logo{height:100px;width:auto;display:block}
@@ -277,7 +279,7 @@ header.top .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 </head>
 <body>
 <header class="top">
-  <div class="region-name">Bay Area Beer Weekly</div>
+  <div class="region-name"><img class="badge" src="assets/logo-badge.png" alt="" width="96" height="96"><span>Bay Area Beer Weekly</span></div>
   <div class="wrap">
     <div class="stamp">
       <div class="label">This week's news</div>
