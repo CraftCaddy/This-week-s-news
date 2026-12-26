@@ -262,7 +262,7 @@ def page(e, brew, state):
     <div class="actions">{''.join(actions)}</div>
   </div>
 </article>
-<p class="note">Listed by Bay Area Craft Beer – This Week, which tracks new releases and taproom events from Bay Area craft breweries every morning. Plans change, so check with {esc(brewery)} before you go.</p>
+<p class="note">Listed by Bay Area Beer Weekly, which tracks new releases and taproom events from Bay Area craft breweries every morning. Plans change, so check with {esc(brewery)} before you go.</p>
 </main>
 </body>
 </html>

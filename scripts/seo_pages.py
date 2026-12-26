@@ -68,7 +68,7 @@ def shell(title, desc, path, body, depth):
 <main class="wrap">
 <a class="back" href="{up}">&larr; All Bay Area releases and events</a>
 {body}
-<p class="note">Bay Area Craft Beer – This Week tracks new releases and taproom events from Bay Area craft breweries and updates every morning. Releases sell out and plans change, so check with the brewery before you go.</p>
+<p class="note">Bay Area Beer Weekly tracks new releases and taproom events from Bay Area craft breweries and updates every morning. Releases sell out and plans change, so check with the brewery before you go.</p>
 </main>
 </body>
 </html>
