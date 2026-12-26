@@ -45,8 +45,6 @@ h2{font:900 21px/1.2 "Archivo",sans-serif;margin:30px 0 12px}
 def shell(title, desc, path, body, depth):
     up = "../" * depth
     url = SITE + path
-    kind = {"this-weekend": "weekend", "breweries": "brewery"}.get(path.split("/")[0], path.split("/")[0])
-    body = body.replace("<h2>", signup(kind) + "<h2>", 1)  # above the first list, below the introduction
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -168,6 +166,7 @@ def build(edition, breweries):
                       "No events are listed for this weekend yet. Check back tomorrow morning.")
             + section("New releases this week", [release_item(r, up, brew_slugs, breweries) for r in releases],
                       "No new releases listed yet this week.")
+            + signup("weekend")
             + browse_block(up, cities))
     write("this-weekend", shell(f"Bay Area Brewery Events This Weekend ({span}) | Bay Area Beer Weekly",
                                 f"{len(wk)} Bay Area craft brewery events this weekend, {span}: taproom parties, trivia, live music and release events, plus this week's new beers.",
@@ -188,6 +187,7 @@ def build(edition, breweries):
                           f"No upcoming events listed for {name} breweries right now. Check back tomorrow morning.")
                 + section(f"New beer releases in {name} this week", [release_item(r, up, brew_slugs, breweries) for r in rels],
                           f"No new releases from {name} breweries this week yet.")
+                + signup(kind)
                 + f'<h2>{esc(name)} breweries</h2><div class="links">{brew_links}</div>'
                 + browse_block(up, cities))
         path = f"{kind}/{slugify(name)}/"
@@ -226,6 +226,7 @@ def build(edition, breweries):
                           f"No upcoming events listed for {n} right now. Check back tomorrow morning.")
                 + section(f"New {n} releases this week", [release_item(r, up, brew_slugs, breweries) for r in rels],
                           f"No new {n} releases listed this week.")
+                + signup("brewery")
                 + (f'<h2>Taprooms and directions</h2><div class="locs">{loc_html}</div>' if loc_html else "")
                 + browse_block(up, cities))
         path = f"breweries/{brew_slugs[n]}/"
