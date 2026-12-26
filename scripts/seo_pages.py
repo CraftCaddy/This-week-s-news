@@ -64,7 +64,7 @@ def shell(title, desc, path, body, depth):
 <style>{CSS}{LIST_CSS}</style>
 </head>
 <body>
-<header><div class="wrap"><a href="{up}" style="font:900 18px/1 Archivo,sans-serif;letter-spacing:.04em;text-decoration:none">Bay Area Craft Beer</a></div></header>
+<header><div class="wrap"><a href="{up}" style="font:900 18px/1 Archivo,sans-serif;letter-spacing:.04em;text-decoration:none">Bay Area Beer Weekly</a></div></header>
 <main class="wrap">
 <a class="back" href="{up}">&larr; All Bay Area releases and events</a>
 {body}

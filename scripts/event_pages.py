@@ -248,7 +248,7 @@ def page(e, brew, state):
 {head_extra}
 </head>
 <body>
-<header><div class="wrap"><a href="../../">Bay Area Craft Beer</a></div></header>
+<header><div class="wrap"><a href="../../">Bay Area Beer Weekly</a></div></header>
 <main class="wrap">
 <a class="back" href="../../#events">&larr; This week&rsquo;s Bay Area beer events</a>
 {banner}
