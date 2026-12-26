@@ -9,7 +9,8 @@ a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is li
   python3 scripts/social_post.py post            publishes, only if SOCIAL_POSTING=on and every check passes
 
 The 8 stories are the picture cards of the Friday email: the edition's "intro" (see scripts/newsletter.py).
-PHOTOS: a brewery's photo is used only if the brewery is in data/photo-ok.json (Tony's decision, Dec 26, 2026).
+PHOTOS: a brewery's photo is used only if the brewery is in data/photo-ok.json, or if the edition's date is in that
+file's "editions": then every brewery's photo is used (Tony chose this for Jan 1, 2027 only). No photo = the logo.
 All others get their logo, or their name if there is no logo.
 
 By hand: SOCIAL_NOW=2026-12-25 posts that edition now, with the stories in data/social-extra/2026-12-25.json. Only when Tony asks.
@@ -79,7 +80,10 @@ evs = [e for e in ed.get("events", []) if d0 <= date.fromisoformat(e["date"]) <=
 intro = extra.get("intro") or (ed.get("intro") if isinstance(ed.get("intro"), dict) else {})
 people = {b["name"]: b for b in load("data/breweries.json", []) if b.get("name")}
 base_city = {n: re.split(r"\s*[(+]", b.get("city") or "")[0].strip() for n, b in people.items()}
-allowed = set(load("data/photo-ok.json", {}).get("breweries", []))
+photo_ok = load("data/photo-ok.json", {})
+allowed = set(photo_ok.get("breweries", []))
+if ed_date in photo_ok.get("editions", []):
+    allowed |= set(people)
 for n in allowed - set(people):
     print(f"data/photo-ok.json: '{n}' is not a name in data/breweries.json, so it has no effect.")
 
@@ -188,7 +192,7 @@ def caption(instagram):
         lines.append(f"{line}: {s['text']}" if s["text"] else line)
     end = ["", "See everything and find where to buy: " + ("link in bio." if instagram else "https://bayareabeerweekly.com"),
            "Get this list by email every Friday: sign up at bayareabeerweekly.com"]
-    shown = list(dict.fromkeys(who(s["brewery"]) for s in stories if s["photo"]))
+    shown = list(dict.fromkeys(everyday(s["brewery"]) for s in stories if s["photo"]))   # tagged above already: saves tags
     if shown:
         end += ["", "Photos: " + ", ".join(shown)]
     if instagram:

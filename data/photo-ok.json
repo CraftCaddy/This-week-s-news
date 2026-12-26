@@ -1,4 +1,7 @@
 {
- "note": "Breweries that have told Tony their photos may be used in the Instagram and Facebook posts. Write each name exactly as in data/breweries.json. Every other brewery gets its logo. Only for scripts/social_post.py; the website and the email do not use this list.",
- "breweries": []
+ "note": "Breweries that have told Tony their photos may be used in the Instagram and Facebook posts. Write each name exactly as in data/breweries.json. Every other brewery gets its logo. Only for scripts/social_post.py; the website and the email do not use this list. \"editions\": dates of editions that show every brewery's photo; Tony chose this for January 1, 2027 only.",
+ "breweries": [],
+ "editions": [
+  "2027-01-01"
+ ]
 }
