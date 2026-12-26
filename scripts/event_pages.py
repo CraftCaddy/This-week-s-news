@@ -231,7 +231,7 @@ def page(e, brew, state):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} at {esc(pname)} · {esc(d.strftime('%b'))} {d.day} · Bay Area Craft Beer</title>
+<title>{esc(title)} at {esc(pname)} · {esc(d.strftime('%b'))} {d.day} · Bay Area Beer Weekly</title>
 <meta name="description" content="{esc(meta_desc)}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{esc(url)}">
