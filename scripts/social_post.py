@@ -181,16 +181,43 @@ def caption(instagram):
             named = re.sub(rf"\b{re.escape(short_name)}(?!\w)", lambda m: w, s["title"], count=1)
             if w not in named:
                 named += f" at {w}"
-            lines.append(", ".join(p for p in [named, place(s["x"])] if p) + f" ({short(date.fromisoformat(s['x']['date']))})")
+            city = place(s["x"])
+            line = ", ".join(p for p in [named, "" if city in s["text"] else city] if p) + f" ({short(date.fromisoformat(s['x']['date']))})"
         else:
-            lines.append(f"{s['title']} from {w}")
-    lines += ["", "See everything and find where to buy: " + ("link in bio." if instagram else "https://bayareabeerweekly.com")]
+            line = f"{s['title']} from {w}"
+        lines.append(f"{line}: {s['text']}" if s["text"] else line)
+    end = ["", "See everything and find where to buy: " + ("link in bio." if instagram else "https://bayareabeerweekly.com")]
     shown = list(dict.fromkeys(who(s["brewery"]) for s in stories if s["photo"]))
     if shown:
-        lines += ["", "Photos: " + ", ".join(shown)]
+        end += ["", "Photos: " + ", ".join(shown)]
     if instagram:
-        lines += ["", "#bayareabeer #craftbeer #bayareabreweries"]
-    return "\n".join(lines)
+        end += ["", "#bayareabeer #craftbeer #bayareabreweries"]
+
+    # The other breweries of the week. Instagram allows 20 tags, so after those the names are plain, and 2,200 characters.
+    featured = {s["brewery"] for s in stories}
+    more = [[n for n in dict.fromkeys(x["brewery"] for x in items) if n not in featured]
+            for items in (sorted(evs, key=lambda e: e["date"]), rels)]
+    left, tagged = 20 - "\n".join(lines + end).count("@"), [[], []]
+    for turn in range(max(map(len, more), default=0)):   # events and beers take turns, so both lists get tags
+        for i in (0, 1):
+            n = more[i][turn] if turn < len(more[i]) else ""
+            if instagram and handle(n) and left > 0 and n not in tagged[0] + tagged[1]:
+                tagged[i].append(n)
+                left -= 1
+    lists = [[who(n) for n in tagged[i]] + [everyday(n) for n in more[i] if n not in tagged[i]] for i in (0, 1)]
+    cut = [0, 0]
+    while True:
+        rest = []
+        for i, head in enumerate(("MORE EVENTS AT", "MORE NEW BEERS FROM")):
+            names = lists[i] + ([f"{cut[i]} more"] if cut[i] else [])
+            if lists[i]:
+                rest += ["", head, (", ".join(names[:-1]) + " and " if len(names) > 1 else "") + names[-1]]
+        text = "\n".join(lines + rest + end)
+        if not instagram or len(text) <= 2200 or not any(lists):
+            return text
+        i = 0 if len(lists[0]) >= len(lists[1]) else 1
+        lists[i].pop()
+        cut[i] += 1
 CAPTION_IG, CAPTION_FB = caption(True), caption(False)
 if len(CAPTION_IG) > 2200 or CAPTION_IG.count("@") > 20:   # Instagram's limits
     wait_or_stop("the Instagram caption is over Instagram's limits (2,200 characters, 20 tags).")
