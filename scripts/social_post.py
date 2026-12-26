@@ -11,6 +11,7 @@ a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is li
 The 8 stories are the picture cards of the Friday email: the edition's "intro" (see scripts/newsletter.py).
 PHOTOS: a brewery's photo is used only if the brewery is in data/photo-ok.json, or if the edition's date is in that
 file's "editions": then every brewery's photo is used (Tony chose this for Jan 1, 2027 only). No photo = the logo.
+A brewery in "said_no" always gets its logo.
 All others get their logo, or their name if there is no logo.
 
 By hand: SOCIAL_NOW=2026-12-25 posts that edition now, with the stories in data/social-extra/2026-12-25.json. Only when Tony asks.
@@ -84,7 +85,9 @@ photo_ok = load("data/photo-ok.json", {})
 allowed = set(photo_ok.get("breweries", []))
 if ed_date in photo_ok.get("editions", []):
     allowed |= set(people)
-for n in allowed - set(people):
+refused = set(photo_ok.get("said_no", []))   # a no always wins
+allowed -= refused
+for n in (allowed | refused) - set(people):
     print(f"data/photo-ok.json: '{n}' is not a name in data/breweries.json, so it has no effect.")
 
 if MODE == "post":
@@ -102,7 +105,9 @@ if FRIDAY:
 def everyday(name):   # as in scripts/newsletter.py: "Faction Brewing" -> "Faction"
     n = re.sub(r"(\s+(Brewing|Brewery|Brewers|Belgian|Beer|Beerworks|Works|Project|Co\.?))+$", "", name.strip())
     return re.sub(r"\s+Co\.?$", "", name.strip()) if n in base_city.values() else n
-def handle(name):
+def handle(name):   # "" = no tag: the brewery's plain name is used
+    if ed_date in photo_ok.get("no_tags", []):
+        return ""
     h = (people.get(name, {}).get("instagram") or "").strip().lstrip("@")
     return h if re.fullmatch(r"[A-Za-z0-9._]+", h) else ""
 def short(d):
