@@ -143,7 +143,7 @@ def place(e, brew):
     return brewery, f"{brewery}, {brew.get('city', '')}, CA", postal("", brew.get("city", ""))
 
 
-from utm import tag, FOLLOW  # tracking tags on links to breweries
+from utm import tag, signup, SIGNUP_CSS, FOLLOW  # tracking tags on links to breweries
 
 
 def abs_url(u):
@@ -244,7 +244,7 @@ def page(e, brew, state):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}{SIGNUP_CSS}</style>
 {head_extra}
 </head>
 <body>
@@ -262,6 +262,7 @@ def page(e, brew, state):
     <div class="actions">{''.join(actions)}</div>
   </div>
 </article>
+{signup("event")}
 <p class="note">Listed by Bay Area Beer Weekly, which tracks new releases and taproom events from Bay Area craft breweries every morning. Plans change, so check with {esc(brewery)} before you go.</p>
 {FOLLOW}
 </main>

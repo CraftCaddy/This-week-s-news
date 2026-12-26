@@ -20,6 +20,24 @@ FOLLOW = (f'<p class="note">Follow Bay Area Beer Weekly on <a href="{FACEBOOK}" 
           f'and <a href="{INSTAGRAM}" rel="noopener">Instagram</a>. '
           '<a href="https://bayareabeerweekly.com/privacy/">Privacy</a></p>')
 
+SIGNUP_CSS = """
+.signup{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin:22px 0;box-shadow:4px 4px 0 var(--accent)}
+.signup label{display:block;font:900 18px/1.25 "Archivo",sans-serif}.signup p{margin:4px 0 10px;font-size:15px}
+.signup .row{display:flex;gap:8px}.signup input[type=email]{flex:1 1 auto;min-width:0;font:600 16px "Quicksand",sans-serif;padding:8px 12px;min-height:44px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.signup .btn{cursor:pointer;white-space:nowrap}"""
+
+
+def signup(page):
+    """The newsletter sign-up box for the pages built for Google. index.html has its own version in the header.
+    page: the kind of page, stored with the subscriber in Buttondown, so it shows which pages bring sign-ups."""
+    return (f'<form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/bayareabeerweekly" method="post" target="_blank">'
+            f'<label for="nl-email">Get next week\'s beer events and releases</label>'
+            f'<p>One free email every Friday, covering breweries across the Bay Area.</p>'
+            f'<div class="row"><input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>'
+            f'<button class="btn main" type="submit">Subscribe</button></div>'
+            f'<input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="public site">'
+            f'<input type="hidden" name="metadata__page" value="{page}"></form>')
+
 
 def tag(url, medium, campaign, content=""):
     """Add utm_source/medium/campaign/content to an outside http(s) link, unless it already has tags."""

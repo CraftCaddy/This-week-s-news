@@ -11,7 +11,7 @@ Each page has its own search-friendly title and description and is listed in sit
 import os, re, shutil
 from datetime import timedelta
 from urllib.parse import quote_plus
-from utm import tag, FOLLOW  # tracking tags on links to breweries
+from utm import tag, signup, SIGNUP_CSS, FOLLOW  # tracking tags on links to breweries
 
 from event_pages import (SITE, TODAY, MONTHS, CSS, esc, slugify, event_slug, parse_date, abs_url, _abv, _clean_loc)
 
@@ -45,6 +45,8 @@ h2{font:900 21px/1.2 "Archivo",sans-serif;margin:30px 0 12px}
 def shell(title, desc, path, body, depth):
     up = "../" * depth
     url = SITE + path
+    kind = {"this-weekend": "weekend", "breweries": "brewery"}.get(path.split("/")[0], path.split("/")[0])
+    body = body.replace("<h2>", signup(kind) + "<h2>", 1)  # above the first list, below the introduction
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -61,7 +63,7 @@ def shell(title, desc, path, body, depth):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<style>{CSS}{LIST_CSS}</style>
+<style>{CSS}{LIST_CSS}{SIGNUP_CSS}</style>
 </head>
 <body>
 <header><div class="wrap"><a href="{up}" style="font:900 18px/1 Archivo,sans-serif;letter-spacing:.04em;text-decoration:none">Bay Area Beer Weekly</a></div></header>
