@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOCIAL_POSTING: "off"
+  SOCIAL_POSTING: "on"   # switched on Dec 26, 2026 (Tony asked for posts from Friday, January 1, 2027)
 
 jobs:
   post:

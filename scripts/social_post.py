@@ -147,7 +147,8 @@ for key, cards in (("go", go), ("drink", drink)):
         name = x["brewery"]
         if key == "go":
             t = re.sub(r"\s*[-–]\s*", "–", (x.get("time") or "").replace(":00", ""))
-            over = " · ".join(p for p in [short(date.fromisoformat(x["date"])), t] if p)
+            named = everyday(name).lower() in (c.get("headline") or x["title"]).lower()   # some logos have no name in them
+            over = " · ".join(p for p in [short(date.fromisoformat(x["date"])), t, "" if named else everyday(name)] if p)
         else:
             over = " · ".join(p for p in [everyday(name), base_city.get(name)] if p)
         stories.append({"key": key, "brewery": name, "x": x, "over": over, "title": c.get("headline") or x.get("beer") or x["title"],
