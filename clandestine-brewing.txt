@@ -1,0 +1,4 @@
+===== https://clandestinebrewing.com
+COULD NOT BE READ: Error: page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://clandestinebrewing.com/
+Call log:
+  - navigating to "https://clandestinebrewing.com/", waiting until "domcontentloaded"

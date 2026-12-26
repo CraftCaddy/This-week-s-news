@@ -1,0 +1,1550 @@
+{
+ "fetched_at": "2026-12-26T12:04:06.311Z",
+ "breweries": {
+  "Tenma Beer Project": {
+   "file": "tenma-beer-project.txt",
+   "pages": [
+    {
+     "url": "https://tenmabeer.com/on-tap/",
+     "ok": true,
+     "chars": 100
+    }
+   ]
+  },
+  "Cellarmaker Brewing": {
+   "file": "cellarmaker-brewing.txt",
+   "pages": [
+    {
+     "url": "https://cellarmakerbrewing.com/",
+     "ok": true,
+     "chars": 270
+    }
+   ]
+  },
+  "Wondrous Brewing": {
+   "file": "wondrous-brewing.txt",
+   "pages": [
+    {
+     "url": "https://wondrousbrewing.com/",
+     "ok": true,
+     "chars": 2841
+    },
+    {
+     "url": "https://wondrousbrewing.com/beer/",
+     "ok": true,
+     "chars": 2975
+    }
+   ]
+  },
+  "Russian River Brewing": {
+   "file": "russian-river-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.russianriverbrewing.com/",
+     "ok": true,
+     "chars": 4573
+    },
+    {
+     "url": "https://www.russianriverbrewing.com/pliny-the-younger-release/",
+     "ok": true,
+     "chars": 7030
+    },
+    {
+     "url": "https://www.russianriverbrewing.com/santa-rosa-beers/",
+     "ok": true,
+     "chars": 2011
+    },
+    {
+     "url": "https://www.russianriverbrewing.com/santa-rosa-pub-menu/",
+     "ok": true,
+     "chars": 827
+    }
+   ]
+  },
+  "Old Caz Beer": {
+   "file": "old-caz-beer.txt",
+   "pages": [
+    {
+     "url": "https://www.oldcaz.com/",
+     "ok": true,
+     "chars": 3332
+    },
+    {
+     "url": "https://www.oldcaz.com/private-events",
+     "ok": true,
+     "chars": 3459
+    },
+    {
+     "url": "https://www.oldcaz.com/vend-with-us",
+     "ok": true,
+     "chars": 4769
+    },
+    {
+     "url": "https://www.oldcaz.com/s/Backyard-Menu-Winter-2026.pdf",
+     "ok": false,
+     "chars": 0
+    }
+   ]
+  },
+  "Ghost Town Brewing": {
+   "file": "ghost-town-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.ghosttownbrewing.com/",
+     "ok": true,
+     "chars": 8510
+    },
+    {
+     "url": "https://www.ghosttownbrewing.com/shop",
+     "ok": true,
+     "chars": 1243
+    },
+    {
+     "url": "https://www.ghosttownbrewing.com/menu",
+     "ok": true,
+     "chars": 1082
+    }
+   ]
+  },
+  "Humble Sea Brewing": {
+   "file": "humble-sea-brewing.txt",
+   "pages": [
+    {
+     "url": "https://humblesea.com/",
+     "ok": true,
+     "chars": 3781
+    },
+    {
+     "url": "https://humblesea.com/products/the-hop-box-monthly-beer-subscription?selling_plan=710068928821&variant=32571621376081",
+     "ok": true,
+     "chars": 2680
+    },
+    {
+     "url": "https://humblesea.com/products/barrel-aged-box-humble-sea-beer-subscription?selling_plan=710233063733&variant=44013979009333",
+     "ok": true,
+     "chars": 3110
+    },
+    {
+     "url": "https://humblesea.com/pages/taprooms-events",
+     "ok": true,
+     "chars": 6975
+    }
+   ]
+  },
+  "Sante Adairius Rustic Ales": {
+   "file": "sante-adairius-rustic-ales.txt",
+   "pages": [
+    {
+     "url": "https://rusticales.com/",
+     "ok": true,
+     "chars": 1174
+    },
+    {
+     "url": "https://rusticales.com/find-or-sell-our-beer/saras-cellar/",
+     "ok": true,
+     "chars": 1294
+    },
+    {
+     "url": "https://rusticales.com/private-events/",
+     "ok": true,
+     "chars": 1308
+    },
+    {
+     "url": "https://rusticales.com/find-or-sell-our-beer/",
+     "ok": true,
+     "chars": 1507
+    }
+   ]
+  },
+  "Alvarado Street Brewery": {
+   "file": "alvarado-street-brewery.txt",
+   "pages": [
+    {
+     "url": "https://asb.beer/",
+     "ok": true,
+     "chars": 25000
+    },
+    {
+     "url": "https://asb.beer/collections/beer",
+     "ok": true,
+     "chars": 25000
+    },
+    {
+     "url": "https://asb.beer/collections/latest-releases",
+     "ok": true,
+     "chars": 25000
+    },
+    {
+     "url": "https://asb.beer/pages/findourbeer",
+     "ok": true,
+     "chars": 25000
+    }
+   ]
+  },
+  "Pond Farm Brewing": {
+   "file": "pond-farm-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.pondfarmbrewing.com/",
+     "ok": true,
+     "chars": 9951
+    },
+    {
+     "url": "https://www.pondfarmbrewing.com/beer",
+     "ok": true,
+     "chars": 7872
+    },
+    {
+     "url": "https://www.pondfarmbrewing.com/music-events",
+     "ok": true,
+     "chars": 2186
+    },
+    {
+     "url": "https://www.pondfarmbrewing.com/food",
+     "ok": true,
+     "chars": 692
+    }
+   ]
+  },
+  "Fieldwork Brewing": {
+   "file": "fieldwork-brewing.txt",
+   "pages": [
+    {
+     "url": "https://fieldworkbrewing.com/",
+     "ok": true,
+     "chars": 1476
+    },
+    {
+     "url": "https://fieldworkbrewing.com/beer/",
+     "ok": true,
+     "chars": 3484
+    },
+    {
+     "url": "https://fieldworkbrewing.com/beer/",
+     "ok": true,
+     "chars": 3484
+    },
+    {
+     "url": "https://fieldworkbrewing.com/private-events/",
+     "ok": true,
+     "chars": 2118
+    }
+   ]
+  },
+  "Narrative Fermentations": {
+   "file": "narrative-fermentations.txt",
+   "pages": [
+    {
+     "url": "https://narrativefermentations.com/",
+     "ok": true,
+     "chars": 362
+    },
+    {
+     "url": "https://narrativefermentations.com/taproom-draft-menu-1",
+     "ok": true,
+     "chars": 2200
+    },
+    {
+     "url": "https://narrativefermentations.com/beers",
+     "ok": true,
+     "chars": 458
+    }
+   ]
+  },
+  "East Brother Beer": {
+   "file": "east-brother-beer.txt",
+   "pages": [
+    {
+     "url": "https://www.eastbrotherbeer.com/",
+     "ok": true,
+     "chars": 4738
+    },
+    {
+     "url": "https://www.eastbrotherbeer.com/s/beer-faq.json",
+     "ok": false,
+     "chars": 0
+    },
+    {
+     "url": "https://www.eastbrotherbeer.com/beerthattastelikebeer",
+     "ok": true,
+     "chars": 3664
+    },
+    {
+     "url": "https://www.eastbrotherbeer.com/beer",
+     "ok": true,
+     "chars": 3203
+    }
+   ]
+  },
+  "Del Cielo Brewing": {
+   "file": "del-cielo-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.delcielobrewing.com/",
+     "ok": true,
+     "chars": 1053
+    },
+    {
+     "url": "https://www.delcielobrewing.com/award-winning-beers",
+     "ok": true,
+     "chars": 1712
+    },
+    {
+     "url": "https://www.delcielobrewing.com/beers-with-a-purpose",
+     "ok": true,
+     "chars": 5886
+    },
+    {
+     "url": "https://www.delcielobrewing.com/martinez-events",
+     "ok": true,
+     "chars": 2026
+    }
+   ]
+  },
+  "Headlands Brewing": {
+   "file": "headlands-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.headlandsbrewing.com/",
+     "ok": true,
+     "chars": 2064
+    },
+    {
+     "url": "https://www.headlandsbrewing.com/lafayette",
+     "ok": true,
+     "chars": 1397
+    },
+    {
+     "url": "https://www.headlandsbrewing.com/berkeley",
+     "ok": true,
+     "chars": 1434
+    },
+    {
+     "url": "https://www.headlandsbrewing.com/walnutcreek",
+     "ok": true,
+     "chars": 1823
+    }
+   ]
+  },
+  "Original Pattern Brewing": {
+   "file": "original-pattern-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.originalpatternbeer.com/",
+     "ok": true,
+     "chars": 8821
+    },
+    {
+     "url": "https://www.originalpatternbeer.com/events-1?view=calendar&month=12-2026",
+     "ok": true,
+     "chars": 3548
+    },
+    {
+     "url": "https://www.originalpatternbeer.com/off-site-events",
+     "ok": true,
+     "chars": 1140
+    },
+    {
+     "url": "https://www.originalpatternbeer.com/holiday-season",
+     "ok": true,
+     "chars": 968
+    }
+   ]
+  },
+  "Temescal Brewing": {
+   "file": "temescal-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.temescalbrewing.com/",
+     "ok": true,
+     "chars": 743
+    },
+    {
+     "url": "https://www.temescalbrewing.com/events",
+     "ok": true,
+     "chars": 1120
+    },
+    {
+     "url": "https://www.temescalbrewing.com/temescal-beer-club",
+     "ok": true,
+     "chars": 499
+    },
+    {
+     "url": "https://www.temescalbrewing.com/temescal-taproom",
+     "ok": true,
+     "chars": 1216
+    }
+   ]
+  },
+  "Altamont Beer Works": {
+   "file": "altamont-beer-works.txt",
+   "pages": [
+    {
+     "url": "https://www.altamontbeerworks.com/",
+     "ok": true,
+     "chars": 3160
+    },
+    {
+     "url": "https://www.altamontbeerworks.com/shop/cans-available/ILNJ76BYN6HM7NEBCFC7456L",
+     "ok": true,
+     "chars": 1675
+    },
+    {
+     "url": "https://www.altamontbeerworks.com/taproom",
+     "ok": true,
+     "chars": 273
+    },
+    {
+     "url": "https://www.altamontbeerworks.com/s/shop",
+     "ok": true,
+     "chars": 7065
+    }
+   ]
+  },
+  "Moonlight Brewing": {
+   "file": "moonlight-brewing.txt",
+   "pages": [
+    {
+     "url": "https://moonlightbrewing.com/",
+     "ok": true,
+     "chars": 11128
+    },
+    {
+     "url": "https://moonlightbrewing.com/pages/whats-on-tap",
+     "ok": true,
+     "chars": 1182
+    },
+    {
+     "url": "https://moonlightbrewing.com/collections/subscribe-save",
+     "ok": true,
+     "chars": 1210
+    },
+    {
+     "url": "https://moonlightbrewing.com/pages/events",
+     "ok": true,
+     "chars": 3648
+    }
+   ]
+  },
+  "Unreal Brewing Co.": {
+   "file": "unreal-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.unrealbrewing.com/",
+     "ok": true,
+     "chars": 4290
+    }
+   ]
+  },
+  "Other Brother Beer Co.": {
+   "file": "other-brother-beer-co.txt",
+   "pages": [
+    {
+     "url": "https://otherbrotherbeer.com/",
+     "ok": true,
+     "chars": 2658
+    },
+    {
+     "url": "https://otherbrotherbeer.com/brewery-and-taproom-menu-selection",
+     "ok": true,
+     "chars": 699
+    },
+    {
+     "url": "https://otherbrotherbeer.com/monterey-events",
+     "ok": true,
+     "chars": 1847
+    },
+    {
+     "url": "https://otherbrotherbeer.com/other-brother-beer-locations-seaside-brewery-and-aptos-taproom",
+     "ok": true,
+     "chars": 3407
+    }
+   ]
+  },
+  "Bartlett Brewing Co. / Bartlett Hall": {
+   "file": "bartlett-brewing-co-bartlett-hall.txt",
+   "pages": [
+    {
+     "url": "https://bartletthall.com",
+     "ok": false,
+     "chars": 0
+    }
+   ]
+  },
+  "Laughing Monk Brewing": {
+   "file": "laughing-monk-brewing.txt",
+   "pages": [
+    {
+     "url": "https://laughingmonkbrewing.com",
+     "ok": false,
+     "chars": 0
+    }
+   ]
+  },
+  "Shapeshifters Cinema & Brewery": {
+   "file": "shapeshifters-cinema-and-brewery.txt",
+   "pages": [
+    {
+     "url": "https://shapeshifterscinema.com/",
+     "ok": true,
+     "chars": 15877
+    },
+    {
+     "url": "https://shapeshifterscinema.com/past-workshops/",
+     "ok": true,
+     "chars": 25000
+    }
+   ]
+  },
+  "Origin Brewer": {
+   "file": "origin-brewer.txt",
+   "pages": [
+    {
+     "url": "https://www.originbrewer.com/",
+     "ok": true,
+     "chars": 138
+    },
+    {
+     "url": "https://www.originbrewer.com/events",
+     "ok": true,
+     "chars": 342
+    }
+   ]
+  },
+  "Rockaway Beach Brewery": {
+   "file": "rockaway-beach-brewery.txt",
+   "pages": [
+    {
+     "url": "https://rockawaybeachbrewery.com/lander",
+     "ok": true,
+     "chars": 348
+    }
+   ]
+  },
+  "Discretion Brewing": {
+   "file": "discretion-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.discretionbrewing.com/#",
+     "ok": true,
+     "chars": 2125
+    },
+    {
+     "url": "https://www.discretionbrewing.com/menu/beer-menu/",
+     "ok": true,
+     "chars": 7382
+    },
+    {
+     "url": "https://www.discretionbrewing.com/menu/food-menu/",
+     "ok": true,
+     "chars": 2790
+    },
+    {
+     "url": "https://www.discretionbrewing.com/events/#filter=*",
+     "ok": true,
+     "chars": 1486
+    }
+   ]
+  },
+  "Alameda Brewing Co.": {
+   "file": "alameda-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.alamedabrewing.co/",
+     "ok": true,
+     "chars": 2917
+    },
+    {
+     "url": "https://www.alamedabrewing.co/events",
+     "ok": true,
+     "chars": 18686
+    },
+    {
+     "url": "https://www.alamedabrewing.co/taplist",
+     "ok": true,
+     "chars": 2240
+    },
+    {
+     "url": "https://www.alamedabrewing.co/book-private-events",
+     "ok": true,
+     "chars": 2390
+    }
+   ]
+  },
+  "Standard Deviant Brewing": {
+   "file": "standard-deviant-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.standarddeviantbrewing.com/",
+     "ok": true,
+     "chars": 1639
+    }
+   ]
+  },
+  "Faction Brewing": {
+   "file": "faction-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.factionbrewing.com/beer",
+     "ok": true,
+     "chars": 2822
+    },
+    {
+     "url": "https://www.factionbrewing.com/store",
+     "ok": true,
+     "chars": 970
+    },
+    {
+     "url": "https://www.factionbrewing.com/events",
+     "ok": true,
+     "chars": 5178
+    }
+   ]
+  },
+  "Gilman Brewing Co.": {
+   "file": "gilman-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://gilmanbrew.com/",
+     "ok": true,
+     "chars": 2526
+    },
+    {
+     "url": "https://gilmanbrew.com/location/berkeley/",
+     "ok": true,
+     "chars": 2835
+    },
+    {
+     "url": "https://gilmanbrew.com/contact/",
+     "ok": true,
+     "chars": 25000
+    },
+    {
+     "url": "https://gilmanbrew.com/location/santa-cruz/",
+     "ok": true,
+     "chars": 1725
+    }
+   ]
+  },
+  "San Francisco Brewing Co.": {
+   "file": "san-francisco-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://sfbrewingco.com/",
+     "ok": true,
+     "chars": 246
+    }
+   ]
+  },
+  "Clandestine Brewing": {
+   "file": "clandestine-brewing.txt",
+   "pages": [
+    {
+     "url": "https://clandestinebrewing.com",
+     "ok": false,
+     "chars": 0
+    }
+   ]
+  },
+  "Santa Cruz Mountain Brewing": {
+   "file": "santa-cruz-mountain-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.gboslot-ab.com/",
+     "ok": true,
+     "chars": 266
+    }
+   ]
+  },
+  "Fruition Brewing": {
+   "file": "fruition-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.fruitionbrewing.com/",
+     "ok": true,
+     "chars": 1182
+    },
+    {
+     "url": "https://www.fruitionbrewing.com/menu",
+     "ok": true,
+     "chars": 550
+    },
+    {
+     "url": "https://www.fruitionbrewing.com/calendar?view=calendar&month=12-2026",
+     "ok": true,
+     "chars": 1558
+    },
+    {
+     "url": "https://www.fruitionbrewing.com/thestore",
+     "ok": true,
+     "chars": 433
+    }
+   ]
+  },
+  "Fox Tale Fermentation Project": {
+   "file": "fox-tale-fermentation-project.txt",
+   "pages": [
+    {
+     "url": "https://www.foxtalefermentationproject.com/",
+     "ok": true,
+     "chars": 3711
+    },
+    {
+     "url": "https://www.foxtalefermentationproject.com/foodmenu",
+     "ok": true,
+     "chars": 5225
+    },
+    {
+     "url": "https://www.foxtalefermentationproject.com/beer",
+     "ok": true,
+     "chars": 1934
+    },
+    {
+     "url": "https://www.foxtalefermentationproject.com/events-22",
+     "ok": true,
+     "chars": 2181
+    }
+   ]
+  },
+  "Otherwise Brewing": {
+   "file": "otherwise-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.otherwisebrewing.com/",
+     "ok": true,
+     "chars": 2031
+    },
+    {
+     "url": "https://www.otherwisebrewing.com/webstore",
+     "ok": true,
+     "chars": 3921
+    },
+    {
+     "url": "https://www.otherwisebrewing.com/taproom",
+     "ok": true,
+     "chars": 2211
+    },
+    {
+     "url": "https://www.otherwisebrewing.com/beers",
+     "ok": true,
+     "chars": 2708
+    }
+   ]
+  },
+  "Half Moon Bay Brewing Co.": {
+   "file": "half-moon-bay-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.hmbbrewingco.com/",
+     "ok": true,
+     "chars": 2739
+    },
+    {
+     "url": "https://www.hmbbrewingco.com/brew-pub/menu",
+     "ok": true,
+     "chars": 13057
+    },
+    {
+     "url": "https://www.hmbbrewingco.com/on-main/menu",
+     "ok": true,
+     "chars": 9448
+    },
+    {
+     "url": "https://www.hmbbrewingco.com/beer",
+     "ok": true,
+     "chars": 3101
+    }
+   ]
+  },
+  "Enterprise Brewing Co.": {
+   "file": "enterprise-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.enterprisebeer.com/",
+     "ok": true,
+     "chars": 3506
+    },
+    {
+     "url": "https://www.enterprisebeer.com/private-events",
+     "ok": true,
+     "chars": 1054
+    }
+   ]
+  },
+  "Sonoma Springs Brewing Co.": {
+   "file": "sonoma-springs-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.sonomaspringsbrewing.com/",
+     "ok": true,
+     "chars": 1917
+    },
+    {
+     "url": "https://www.sonomaspringsbrewing.com/private-events",
+     "ok": true,
+     "chars": 3460
+    },
+    {
+     "url": "https://www.sonomaspringsbrewing.com/beer-bus",
+     "ok": true,
+     "chars": 3763
+    }
+   ]
+  },
+  "Private Press Brewing": {
+   "file": "private-press-brewing.txt",
+   "pages": [
+    {
+     "url": "https://privatepressbrewing.com/",
+     "ok": true,
+     "chars": 1146
+    }
+   ]
+  },
+  "Parliament Brewing Co.": {
+   "file": "parliament-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.parliamentbrewing.com/",
+     "ok": true,
+     "chars": 11091
+    },
+    {
+     "url": "https://www.parliamentbrewing.com/draftbeer",
+     "ok": true,
+     "chars": 3703
+    },
+    {
+     "url": "https://www.parliamentbrewing.com/to-go-beer",
+     "ok": true,
+     "chars": 2614
+    },
+    {
+     "url": "https://www.parliamentbrewing.com/events-1",
+     "ok": true,
+     "chars": 389
+    }
+   ]
+  },
+  "Hop Dogma Brewing Co.": {
+   "file": "hop-dogma-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://hopdogma.com/welcome",
+     "ok": true,
+     "chars": 2382
+    },
+    {
+     "url": "https://hopdogma.com/shop",
+     "ok": true,
+     "chars": 469
+    },
+    {
+     "url": "https://hopdogma.com/events",
+     "ok": true,
+     "chars": 6003
+    },
+    {
+     "url": "https://hopdogma.com/taplist",
+     "ok": true,
+     "chars": 808
+    }
+   ]
+  },
+  "Headyworks": {
+   "file": "headyworks.txt",
+   "pages": [
+    {
+     "url": "https://www.headyworks.com/",
+     "ok": true,
+     "chars": 2968
+    },
+    {
+     "url": "https://www.headyworks.com/whats-on-tap",
+     "ok": true,
+     "chars": 1304
+    }
+   ]
+  },
+  "Harmonic - Thrive City": {
+   "file": "harmonic-thrive-city.txt",
+   "pages": [
+    {
+     "url": "https://harmonicbrewing.com",
+     "ok": false,
+     "chars": 0
+    }
+   ]
+  },
+  "Brix Factory Brewing Co.": {
+   "file": "brix-factory-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://brixfactorybrewing.com/",
+     "ok": true,
+     "chars": 270
+    }
+   ]
+  },
+  "Berryessa Brewing Co.": {
+   "file": "berryessa-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.berryessabrewingco.com/",
+     "ok": true,
+     "chars": 988
+    },
+    {
+     "url": "https://www.berryessabrewingco.com/category/all-products",
+     "ok": true,
+     "chars": 753
+    },
+    {
+     "url": "https://www.berryessabrewingco.com/product-page/mixed-ipa-case-includes-ipa-s-seasonals-24-pack-of-beer-california-only",
+     "ok": true,
+     "chars": 1527
+    }
+   ]
+  },
+  "Five Suns Brewing": {
+   "file": "five-suns-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.fivesunsbrewing.com/",
+     "ok": true,
+     "chars": 4203
+    },
+    {
+     "url": "https://www.fivesunsbrewing.com/menu",
+     "ok": true,
+     "chars": 310
+    },
+    {
+     "url": "https://www.fivesunsbrewing.com/music-events",
+     "ok": true,
+     "chars": 287
+    },
+    {
+     "url": "https://www.fivesunsbrewing.com/newsletter",
+     "ok": true,
+     "chars": 886
+    }
+   ]
+  },
+  "Morgan Territory Brewing": {
+   "file": "morgan-territory-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.morganterritorybrewing.com/",
+     "ok": true,
+     "chars": 7040
+    },
+    {
+     "url": "https://www.morganterritorybrewing.com/on-tap/",
+     "ok": true,
+     "chars": 10900
+    },
+    {
+     "url": "https://www.morganterritorybrewing.com/events/",
+     "ok": true,
+     "chars": 607
+    },
+    {
+     "url": "https://www.morganterritorybrewing.com/beer-finder/",
+     "ok": true,
+     "chars": 601
+    }
+   ]
+  },
+  "Magnolia SF": {
+   "file": "magnolia-sf.txt",
+   "pages": [
+    {
+     "url": "https://www.magnoliahaight.com/",
+     "ok": true,
+     "chars": 995
+    },
+    {
+     "url": "https://www.magnoliahaight.com/private-events",
+     "ok": true,
+     "chars": 1151
+    },
+    {
+     "url": "https://www.magnoliahaight.com/menus",
+     "ok": true,
+     "chars": 268
+    }
+   ]
+  },
+  "28 States Brewing": {
+   "file": "28-states-brewing.txt",
+   "pages": [
+    {
+     "url": "https://28statesbrewing.com/",
+     "ok": true,
+     "chars": 5647
+    }
+   ]
+  },
+  "Woodhouse Blending & Brewing": {
+   "file": "woodhouse-blending-and-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.woodhousebrews.com/",
+     "ok": true,
+     "chars": 4126
+    },
+    {
+     "url": "https://www.woodhousebrews.com/calendar",
+     "ok": true,
+     "chars": 5063
+    },
+    {
+     "url": "https://www.woodhousebrews.com/beer",
+     "ok": true,
+     "chars": 9272
+    },
+    {
+     "url": "https://www.woodhousebrews.com/events",
+     "ok": true,
+     "chars": 6227
+    }
+   ]
+  },
+  "Devil's Canyon Brewing Co.": {
+   "file": "devil-s-canyon-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.devilscanyon.com/",
+     "ok": true,
+     "chars": 1350
+    },
+    {
+     "url": "https://www.devilscanyon.com/events.html",
+     "ok": true,
+     "chars": 4659
+    },
+    {
+     "url": "https://www.devilscanyon.com/shop-library-collection.html",
+     "ok": true,
+     "chars": 268
+    },
+    {
+     "url": "https://www.devilscanyon.com/beer-fridays.html",
+     "ok": true,
+     "chars": 4715
+    }
+   ]
+  },
+  "Alpha Acid Brewing Co.": {
+   "file": "alpha-acid-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.alphaacidbrewing.com/",
+     "ok": true,
+     "chars": 969
+    },
+    {
+     "url": "https://www.alphaacidbrewing.com/book-an-event",
+     "ok": true,
+     "chars": 935
+    },
+    {
+     "url": "https://www.alphaacidbrewing.com/online-store",
+     "ok": true,
+     "chars": 2837
+    },
+    {
+     "url": "https://www.alphaacidbrewing.com/about-4",
+     "ok": true,
+     "chars": 677
+    }
+   ]
+  },
+  "Balefire Brewing Co.": {
+   "file": "balefire-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.balefirebrewing.com/",
+     "ok": true,
+     "chars": 2321
+    }
+   ]
+  },
+  "Hapa's Brewing Co.": {
+   "file": "hapa-s-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://hapasbrewing.com/",
+     "ok": true,
+     "chars": 2220
+    },
+    {
+     "url": "https://hapasbrewing.com/tap-list/",
+     "ok": true,
+     "chars": 2038
+    }
+   ]
+  },
+  "Blue Oak Brewing Co.": {
+   "file": "blue-oak-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.blueoakbrewing.com/",
+     "ok": true,
+     "chars": 3803
+    },
+    {
+     "url": "https://www.blueoakbrewing.com/beer",
+     "ok": true,
+     "chars": 2406
+    },
+    {
+     "url": "https://www.blueoakbrewing.com/events",
+     "ok": true,
+     "chars": 2498
+    },
+    {
+     "url": "https://www.blueoakbrewing.com/private-events",
+     "ok": true,
+     "chars": 6877
+    }
+   ]
+  },
+  "Western Flyer Brewing": {
+   "file": "western-flyer-brewing.txt",
+   "pages": [
+    {
+     "url": "https://wfbrewing.com/",
+     "ok": true,
+     "chars": 7244
+    }
+   ]
+  },
+  "CUVER Belgian Brewers": {
+   "file": "cuver-belgian-brewers.txt",
+   "pages": [
+    {
+     "url": "https://cuverbrewing.com/",
+     "ok": true,
+     "chars": 264
+    }
+   ]
+  },
+  "Armistice Brewing Co.": {
+   "file": "armistice-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.armisticebrewing.com/",
+     "ok": true,
+     "chars": 749
+    },
+    {
+     "url": "https://www.armisticebrewing.com/richmondmenu-1",
+     "ok": true,
+     "chars": 8262
+    },
+    {
+     "url": "https://www.armisticebrewing.com/richmondeventscalendar",
+     "ok": true,
+     "chars": 11846
+    },
+    {
+     "url": "https://www.armisticebrewing.com/napamenu",
+     "ok": true,
+     "chars": 8946
+    }
+   ]
+  },
+  "HenHouse Brewing Co.": {
+   "file": "henhouse-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://henhousebrewing.com/",
+     "ok": true,
+     "chars": 5092
+    },
+    {
+     "url": "https://henhousebrewing.com/beer/",
+     "ok": true,
+     "chars": 5909
+    },
+    {
+     "url": "https://henhousebrewing.com/beer-finder/",
+     "ok": true,
+     "chars": 1028
+    },
+    {
+     "url": "https://henhousebrewing.com/events/",
+     "ok": true,
+     "chars": 1052
+    }
+   ]
+  },
+  "Drake's Brewing Co.": {
+   "file": "drake-s-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://drinkdrakes.com/",
+     "ok": true,
+     "chars": 3304
+    },
+    {
+     "url": "https://drinkdrakes.com/beers/find/",
+     "ok": true,
+     "chars": 925
+    },
+    {
+     "url": "https://drinkdrakes.com/beer-library/",
+     "ok": true,
+     "chars": 1220
+    },
+    {
+     "url": "https://drinkdrakes.com/beer/best-coast-ipa/",
+     "ok": true,
+     "chars": 263
+    }
+   ]
+  },
+  "Beach Chalet": {
+   "file": "beach-chalet.txt",
+   "pages": [
+    {
+     "url": "https://www.beachchalet.com/",
+     "ok": true,
+     "chars": 3587
+    },
+    {
+     "url": "https://www.beachchalet.com/dinner-menu",
+     "ok": true,
+     "chars": 5808
+    },
+    {
+     "url": "https://www.beachchalet.com/drinks-menu",
+     "ok": true,
+     "chars": 4942
+    },
+    {
+     "url": "https://www.beachchalet.com/private-dining",
+     "ok": true,
+     "chars": 2103
+    }
+   ]
+  },
+  "Fort Point Beer Co.": {
+   "file": "fort-point-beer-co.txt",
+   "pages": [
+    {
+     "url": "https://fortpointbeer.com/",
+     "ok": true,
+     "chars": 2851
+    },
+    {
+     "url": "https://fortpointbeer.com/collections",
+     "ok": true,
+     "chars": 3476
+    },
+    {
+     "url": "https://fortpointbeer.com/collections/beer",
+     "ok": true,
+     "chars": 2539
+    },
+    {
+     "url": "https://fortpointbeer.com/collections/cider",
+     "ok": true,
+     "chars": 1529
+    }
+   ]
+  },
+  "Mad Fritz Brewing Co": {
+   "file": "mad-fritz-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.madfritz.com/",
+     "ok": true,
+     "chars": 440
+    },
+    {
+     "url": "https://www.madfritz.com/beer",
+     "ok": true,
+     "chars": 25000
+    },
+    {
+     "url": "https://www.madfritz.com/drink-mad-fritz-beer",
+     "ok": true,
+     "chars": 3251
+    },
+    {
+     "url": "https://www.madfritz.com/madevents",
+     "ok": true,
+     "chars": 323
+    }
+   ]
+  },
+  "Canyon Club Brewery": {
+   "file": "canyon-club-brewery.txt",
+   "pages": [
+    {
+     "url": "https://canyonclub.works/",
+     "ok": true,
+     "chars": 3278
+    },
+    {
+     "url": "https://canyonclub.works/beer-danville/",
+     "ok": true,
+     "chars": 2106
+    },
+    {
+     "url": "https://canyonclub.works/beer-moraga/",
+     "ok": true,
+     "chars": 7921
+    },
+    {
+     "url": "https://canyonclub.works/wp-content/uploads/2026/11/Canyon-Club-Celebration-of-Beer.pdf",
+     "ok": false,
+     "chars": 0
+    }
+   ]
+  },
+  "Canyon Lakes Brewery": {
+   "file": "canyon-lakes-brewery.txt",
+   "pages": [
+    {
+     "url": "https://www.canyonlakesbrewery.com/",
+     "ok": true,
+     "chars": 986
+    },
+    {
+     "url": "https://www.canyonlakesbrewery.com/happenings/",
+     "ok": true,
+     "chars": 410
+    },
+    {
+     "url": "https://www.canyonlakesbrewery.com/menus/",
+     "ok": true,
+     "chars": 3245
+    },
+    {
+     "url": "https://www.canyonlakesbrewery.com/private-events/",
+     "ok": true,
+     "chars": 1202
+    }
+   ]
+  },
+  "Fifty Vara": {
+   "file": "fifty-vara.txt",
+   "pages": [
+    {
+     "url": "https://www.fiftyvarasf.com/",
+     "ok": true,
+     "chars": 1970
+    },
+    {
+     "url": "https://www.fiftyvarasf.com/private-events",
+     "ok": true,
+     "chars": 4367
+    },
+    {
+     "url": "https://www.fiftyvarasf.com/menus",
+     "ok": true,
+     "chars": 2494
+    }
+   ]
+  },
+  "Fathers Brewing": {
+   "file": "fathers-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.fathersbrewing.com/",
+     "ok": true,
+     "chars": 4216
+    },
+    {
+     "url": "https://www.fathersbrewing.com/the-beer",
+     "ok": true,
+     "chars": 1790
+    },
+    {
+     "url": "https://www.fathersbrewing.com/store",
+     "ok": true,
+     "chars": 1443
+    },
+    {
+     "url": "https://www.fathersbrewing.com/find-fathers",
+     "ok": true,
+     "chars": 1160
+    }
+   ]
+  },
+  "Cooperage Brewing Co.": {
+   "file": "cooperage-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://cooperagebrewing.com/",
+     "ok": true,
+     "chars": 2481
+    },
+    {
+     "url": "https://cooperagebrewing.com/brewery/",
+     "ok": true,
+     "chars": 2560
+    }
+   ]
+  },
+  "Barebottle Brewing Co.": {
+   "file": "barebottle-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.barebottle.com/",
+     "ok": true,
+     "chars": 3074
+    },
+    {
+     "url": "https://www.barebottle.com/salesforce-park-beer-garden",
+     "ok": true,
+     "chars": 3027
+    },
+    {
+     "url": "https://www.barebottle.com/the-grand-beer-hall",
+     "ok": true,
+     "chars": 3133
+    },
+    {
+     "url": "https://www.barebottle.com/flagships",
+     "ok": true,
+     "chars": 3522
+    }
+   ]
+  },
+  "Steel Bonnet Brewing Co.": {
+   "file": "steel-bonnet-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://www.steelbon.net/",
+     "ok": true,
+     "chars": 7856
+    },
+    {
+     "url": "https://www.steelbon.net/beer",
+     "ok": true,
+     "chars": 4364
+    },
+    {
+     "url": "https://www.steelbon.net/events?view=calendar&month=12-2026",
+     "ok": true,
+     "chars": 19828
+    },
+    {
+     "url": "https://www.steelbon.net/events/2026/11/1/nov-amp-dec-taproom-artist-chris-harrell",
+     "ok": true,
+     "chars": 428
+    }
+   ]
+  },
+  "Taplands": {
+   "file": "taplands.txt",
+   "pages": [
+    {
+     "url": "https://www.taplands.com/#the-story",
+     "ok": true,
+     "chars": 5572
+    },
+    {
+     "url": "https://www.taplands.com/events",
+     "ok": true,
+     "chars": 464
+    }
+   ]
+  },
+  "Tannery Bend Beerworks": {
+   "file": "tannery-bend-beerworks.txt",
+   "pages": [
+    {
+     "url": "https://www.tannerybendbeerworks.com/",
+     "ok": true,
+     "chars": 2022
+    },
+    {
+     "url": "https://www.tannerybendbeerworks.com/location/tannery-garden/",
+     "ok": true,
+     "chars": 1573
+    },
+    {
+     "url": "https://www.tannerybendbeerworks.com/events/",
+     "ok": true,
+     "chars": 434
+    }
+   ]
+  },
+  "Danville Brewing Co.": {
+   "file": "danville-brewing-co.txt",
+   "pages": [
+    {
+     "url": "https://danvillebrewing.com/",
+     "ok": true,
+     "chars": 5363
+    },
+    {
+     "url": "https://danvillebrewing.com/food-menu",
+     "ok": true,
+     "chars": 5809
+    },
+    {
+     "url": "https://danvillebrewing.com/drink-menu",
+     "ok": true,
+     "chars": 3846
+    },
+    {
+     "url": "https://danvillebrewing.com/events",
+     "ok": true,
+     "chars": 583
+    }
+   ]
+  },
+  "Brewing With Brothas": {
+   "file": "brewing-with-brothas.txt",
+   "pages": [
+    {
+     "url": "https://www.bwbbrewing.com/",
+     "ok": true,
+     "chars": 25
+    },
+    {
+     "url": "https://www.bwbbrewing.com/menus",
+     "ok": true,
+     "chars": 1116
+    },
+    {
+     "url": "https://www.bwbbrewing.com/events",
+     "ok": true,
+     "chars": 1357
+    }
+   ]
+  },
+  "Match Point Brewing": {
+   "file": "match-point-brewing.txt",
+   "pages": [
+    {
+     "url": "https://www.matchpointbrewing.com/",
+     "ok": true,
+     "chars": 4186
+    },
+    {
+     "url": "https://www.matchpointbrewing.com/beers",
+     "ok": true,
+     "chars": 489
+    },
+    {
+     "url": "https://www.matchpointbrewing.com/events",
+     "ok": true,
+     "chars": 943
+    },
+    {
+     "url": "https://www.matchpointbrewing.com/beers/p/tiebreaker-series-jasmine-rice-lager",
+     "ok": true,
+     "chars": 558
+    }
+   ]
+  }
+ }
+}

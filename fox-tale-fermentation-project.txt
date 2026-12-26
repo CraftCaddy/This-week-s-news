@@ -1,0 +1,578 @@
+===== https://www.foxtalefermentationproject.com/
+Skip to Content
+Home
+Food
+Beer
+Mocktails
+Featured Artist
+Events
+About
+Shop
+Contact
+Allergen Guide
+0
+Place Holiday Pick Up Orders Here!
+Creating An Environment Where Culture Can Grow
+
+Established in 2022 in the heart of downtown San José, California, Fox Tale Fermentation Project marks a journey into unique beers and the art of fermentation. Rooted deeply in community values, it’s not just a spot to grab a drink but a friendly neighborhood community space. Recognized as the Best New Brewery of 2022, visitors are invited to share stories, savor moments with a book and beer, or join local gatherings. Here, everyone’s a friend.
+
+VIEW OUR BEER LIST
+EXPLORE OUR MENU
+
+“They want to create an inclusive space that supports local ingredients through beer, food, kombucha, cocktails, and more, where everyone from the community can come and be part of their magical world…Fox Tale Fermentation isn’t just breaking the rules, they’re fermenting them.”
+
+- Grace Weitz, Hop Culture
+
+Fermented Features
+READ THE ARTICLE
+
+Diners, Drive-Ins & Dives
+
+Check, Please! Bay Area
+
+Fox Tale, A Love Story
+
+At its heart, Fox Tale Fermentation Project is a tale of passion and partnership. Born from shared ambitions, it embodies our dedication to crafting products that resonate with both us and our community. Each detail carries a narrative, and we’re thrilled to have you alongside us in this journey.
+
+CONTINUE READING
+Track Our Tales
+
+@foxtalefermentationproject
+
+Visit Our Allergen Guide Here!
+FOX TALE FERMENTATION PROJECT
+Restaurantji
+
+VISIT US
+
+30 E. Santa Clara Street, Suite 120
+San Jose, CA 95113
+
+HOURS
+
+Monday/Tuesday: Closed
+
+Wednesday - Saturday: 12-10PM
+
+Sunday: 12-9
+
+CONTACT
+
+info@foxtalefermentationproject.com
+
+(408) 216-0158
+
+Website Age Checker & Age Verification Pop Up Script by AgeVerify.com
+
+[frame https://www.youtube.com/embed/_KI4YpV6ZLk?si=TMpjIX-L8jxKfTyJ]
+Buns, Burgers, and Bolognese
+Diners, Drive-Ins, and Dives
+Diners, Drive-Ins, and Dives
+11.3K subscribers
+Watch on
+
+[frame https://www.youtube.com/embed/u3i32nHeCp0?si=0pqXrwMDfv43L3n2]
+Fox Tale Fermentation Project, The Bywater, Pyeong Chang Tofu House | Check, Please! Bay Area
+KQED Food
+KQED Food
+52.1K subscribers
+Watch on
+
+[frame https://av.ageverify.co/iframesV9/opaque.html]
+
+  
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  
+    ga('create', 'UA-60009405-1', 'auto');
+    ga('send', 'pageview');
+  
+  
+
+[frame https://av.ageverify.co/iframes/AvalieIndex.html]
+
+	
+    	
+		Thank You! This AgeVerify Ad will close in 0 seconds.
+		
+        	
+			
+		
+	
+    
+    
+
+  var seconds;
+  var temp;
+ 
+  function countdown() {
+    seconds = document.getElementById('countdown').innerHTML;
+    seconds = parseInt(seconds, 10);
+ 
+    if (seconds == 1) {
+      temp = document.getElementById('countdown');
+      temp.innerHTML = "0";
+      return;
+    }
+ 
+    seconds--;
+    temp = document.getElementById('countdown');
+    temp.innerHTML = seconds;
+    timeoutMyOswego = setTimeout(countdown, 1000);
+  } 
+ 
+  countdown();
+
+[frame https://av.ageverify.co/avalie/index.html]
+
+	
+    
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6P64MZQYV3');
+
+[frame https://av.ageverify.co/avalie/current/ageverifyupgrade1.html]
+
+	
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6P64MZQYV3');
+
+
+
+===== https://www.foxtalefermentationproject.com/foodmenu
+Skip to Content
+Home
+Food
+Beer
+Mocktails
+Featured Artist
+Events
+About
+Shop
+Contact
+Allergen Guide
+0
+Order Online Here!
+Current Menu Selection
+
+Items are subject to availability, and change often depending on the day, ingredient availability, and supply.
+
+Please click the right side of the menu to see house ferments and specials
+
+Visit Our Allergen Guide Here!
+FOX TALE FERMENTATION PROJECT
+Restaurantji
+
+VISIT US
+
+30 E. Santa Clara Street, Suite 120
+San Jose, CA 95113
+
+HOURS
+
+Monday/Tuesday: Closed
+
+Wednesday - Saturday: 12-10PM
+
+Sunday: 12-9
+
+CONTACT
+
+info@foxtalefermentationproject.com
+
+(408) 216-0158
+
+Website Age Checker & Age Verification Pop Up Script by AgeVerify.com
+
+[frame https://www.canva.com/design/DAGR-7sfcuY/XGQDVSDotvjzUzem38KqWQ/view?embed]
+*Firebrand Soft Seeded Pretzel...$8
+
+served with Beet Beer Mustard or Vegan Cashew Queso (+$1)    **Pretzel is NOT Vegan** 
+
+Just Bread and.....$7
+
+Side of Bread and your Choice of  Garlic & Preserved Lemon Sunflower Spread OR One Fermented Item.
+
+Cultured Cashew Queso w/ Salsa Macha & Chips.....$10 (GF)
+
+Creamy Queso with Fermented Escabeche, Michelada Mix & Cashews. Topped with Pepita & Ancho Salsa Macha.
+
+Tzic de Seta Tostada.....$13 (GF)
+
+Oyster Mushrooms, Yucatan Style Recados, Radish, Cucumber & Lime. Served on a Tostada with Guacamole & Xni Pec 
+
+Mac & Cheeze...$15 (GFO)
+
+Curly Mac Pasta in a Rich Cultured Cashew Cheese Sauce. 
+
+Zhuzh it up with... S&P Sauerkraut ($3), Recados Oyster Mushrooms ($5) &/or Cacao & Black Sesame Chili Oil ($2)
+
+Smaller(ish) Bites
+
+Items listed in BOLD are Fermented or
+contain Fermented Ingredients
+
+Menu is Primarily Plant Based
+
+The Full Spread...$19 (GFO)
+
+Ultimate Ferment Tasing Experience. Your choice of 3 Fermented Items (see reverse) served with Preserved Meyer Lemon &
+Garlic Sunflower Spread, Firebrand Bread and Seasonal Crudite. (Half Spread- 1 ferment $10)
+
+Fox  Sando...$16
+
+Firebrand Ciabatta Roll, Seasonal Raw & Roasted Veg, Garlic  & Preserved Lemon Sunflower Spread and Your Choice of  One
+Fermented Item (see reverse)
+
+Funk Bowl.....$19 (GF)
+
+Black Rice, Mixed Greens, Seasonal Vegetables, Black Chickpeas, and Avocado. Topped with Cultured Seeds, 
+
+House Vinaigrette, and Served with Your Choice of Ferment. (see reverse)
+
+Poke Melon Bowl...$18
+
+Fermented & Sesame Marinated Watermelon on Black Rice with Spring Mix, Cucumber, Snap Peas, Watermelon Radish,
+Carrots, Avocado, Pickled Fresno Chiles, Crunchy Onions & Seaweed
+
+Autumn Blue Corn Polenta...$23 (GF)
+
+Creamy Blue Corn Polenta with Roast Rosemary Kabocha, Fennel and Sage Royal Corona Beans, Black Garlic Sea Salt,
+Cultured Sunflower Crema and Cacao & Black Sesame Chili Oil
+
+Funky Nachos...$22 (GF)
+
+Nachos with Sundried Tomato Mole, Black Beans, Cultured Cashew Queso, Pepita Salsa Macha, Habañero Crema, Jalapeño
+Garlic Kraut, & Guacamole (Half Portion $14)
+
+Cali Classic Burger...$19
+
+House made Rice & Bean Patty with Cultured Cashew Queso, Beet Beer Mustard, House Pickles, S&P Kraut, Avocado,
+Lettuce & Sunflower Crema. Served with Side Salad
+
+Kumiho Kimchi Pasta...$23
+
+Khorasian Wheat Radiatore Pasta in Creamy House Red Kimchi Sauce with Lobster Mushroom Conserva, Sweet Potatoes,
+Seaweed & Sesame Seeds
+
+Mushroom Stroganoff ... $23 (GF)
+
+Rich Velvety Mushroom Sauce smothered Pasta with Roast Broccolini & Crispy Shallots
+
+Soup of the Moment...Inquire for Daily Selection
+
+The Full Spread...$19 (GFO)
+
+Ultimate Ferment Tasing Experience. Your choice of 3 Fermented Items (see reverse) served with Preserved Meyer Lemon &
+Garlic Sunflower Spread, Firebrand Bread and Seasonal Crudite. (Half Spread- 1 ferment $10)
+
+Fox  Sando...$16
+
+Firebrand Ciabatta Roll, Seasonal Raw & Roasted Veg, Garlic  & Preserved Lemon Sunflower Spread and Your Choice of  One
+Fermented Item (see reverse)
+
+Funk Bowl.....$19 (GF)
+
+Black Rice, Mixed Greens, Seasonal Vegetables, Black Chickpeas, and Avocado. Topped with Cultured Seeds, 
+
+House Vinaigrette, and Served with Your Choice of Ferment. (see reverse)
+
+Poke Melon Bowl...$18
+
+Fermented & Sesame Marinated Watermelon on Black Rice with Spring Mix, Cucumber, Snap Peas, Watermelon Radish,
+Carrots, Avocado, Pickled Fresno Chiles, Crunchy Onions & Seaweed
+
+Autumn Blue Corn Polenta...$23 (GF)
+
+Creamy Blue Corn Polenta with Roast Rosemary Kabocha, Fennel and Sage Royal Corona Beans, Black Garlic Sea Salt,
+Cultured Sunflower Crema and Cacao & Black Sesame Chili Oil
+
+Funky Nachos...$22 (GF)
+
+Nachos with Sundried Tomato Mole, Black Beans, Cultured Cashew Queso, Pepita Salsa Macha, Habañero Crema, Jalapeño
+Garlic Kraut, & Guacamole (Half Portion $14)
+
+Cali Classic Burger...$19
+
+House made Rice & Bean Patty with Cultured Cashew Queso, Beet Beer Mustard, House Pickles, S&P Kraut, Avocado,
+Lettuce & Sunflower Crema. Served with Side Salad
+
+Kumiho Kimchi Pasta...$23
+
+Khorasian Wheat Radiatore Pasta in Creamy House Red Kimchi Sauce with Lobster Mushroom Conserva, Sweet Potatoes,
+Seaweed & Sesame Seeds
+
+Mushroom Stroganoff ... $23 (GF)
+
+Rich Velvety Mushroom Sauce smothered Pasta with Roast Broccolini & Crispy Shallots
+
+Soup of the Moment...Inquire for Daily Selection
+
+Mains
+
+Contains Sesame
+
+Contains Nuts
+
+1
+
+/
+
+3
+
+AAAAA
+Previous page
+Next page
+Zoom in and out
+More
+Enter full screen
+
+===== https://www.foxtalefermentationproject.com/beer
+Skip to Content
+Home
+Food
+Beer
+Mocktails
+Featured Artist
+Events
+About
+Shop
+Contact
+Allergen Guide
+0
+Current Beer Selection
+
+Current Selection available in House
+
+Visit Our Allergen Guide Here!
+FOX TALE FERMENTATION PROJECT
+Restaurantji
+
+VISIT US
+
+30 E. Santa Clara Street, Suite 120
+San Jose, CA 95113
+
+HOURS
+
+Monday/Tuesday: Closed
+
+Wednesday - Saturday: 12-10PM
+
+Sunday: 12-9
+
+CONTACT
+
+info@foxtalefermentationproject.com
+
+(408) 216-0158
+
+Website Age Checker & Age Verification Pop Up Script by AgeVerify.com
+
+[frame https://www.canva.com/design/DAFDWmDSlKU/6828ZEoMM6AEEu01dNQhaA/view?embed]
+Flagship Beers
+
+5 oz, 12 oz & Pitchers Available
+
+Specialty Beers
+
+5 oz, 12 oz & Pitchers. Kindly, no tastes
+
+Cucurbit Curiosity - 6.5%
+
+sour farmhouse ale w/ blue Hubbard squash & sage
+
+5 oz - $5
+
+12 oz - $12
+
+5 oz - $5
+
+12 oz - $10
+
+Pitcher: $42.50
+
+BUILD YOUR OWN FLIGHT - CHOOSE ANY 5 OZ BEER
+
+non-alcoholic beer - $7
+
+variety of 12 oz cans from brooklyn brewery
+
+- East IPA
+
+- Grapefruit IPA
+
+- pilsner
+
+- Amber
+
+Hazy IPA Hopped with Waimea & Citra Cryo
+
+Brain Wrap - 6.3%
+
+Fung Shui - 5.8%
+
+farmhouse ale with candy cap mushrooms
+
+Crimson Crusher - 4.8%
+
+sour farmhouse ale w/ fermented watermelon syrup
+& prickly pear juice
+
+Sour beers
+
+5 oz, 12 oz kindly, no tastes
+
+* Fox Tale beer is brewed to be gluten reduced using specialized enyzmes
+
+Fruit of the Bloom V2.5 - 6.7%
+
+Staff beer series: Joel!
+
+experimental IPA with carbonic macerated
+
+plums & krush hyperboost oil
+
+Anzani Hard Cider  7% - $12
+
+Small Batch Speciality Cider Company from Santa Cruz
+
+Peach (Draft)
+
+5 oz - $4
+
+16 oz - $9
+
+Pitcher $32
+
+Collaboration with meantime bar (Detroit, MI)
+
+Pale lager brewed with matled blue corn
+
+Los Tiburones - 4.5%
+
+west coast ipa Hopped with Waimea, Citra Cryo, grungeist
+
+Sonic bloom - 6.3%
+
+Cunning folk
+
+sour millet ale with fermented cucumber syrup &
+Borage flower
+
+to go bottle only $18
+
+Zoom in and out
+More
+Enter full screen
+
+===== https://www.foxtalefermentationproject.com/events-22
+Skip to Content
+Home
+Food
+Beer
+Mocktails
+Featured Artist
+Events
+About
+Shop
+Contact
+Allergen Guide
+0
+Creating an Environment where Culture Can Grow
+Thursdays
+
+  Open Mic Music / Poetry (1st & 3rd)
+
+Sundays
+
+COMEDY NIGHT
+
+Track Our Tales
+
+@foxtalefermentationproject
+
+Berliner Bash 2025
+
+Saturday February 22, 2025
+
+Join us for our 3rd Annual Berliner Bash
+
+An SF Beer Week Event. Releasing “Whirling Wind” Berliner Weisse.
+
+We will be serving Fermented Syrup Flight Tastings all day. Choose between the following flavors. We will also be doing a Non-Alcohlic flight with our base Kombucha called “Booch Bash”
+
+MEYER LEMON & VANILLA BEAN
+
+STRAWBERRY & LEMON VERBENA
+
+MENDOCINO GRAND FIR 
+
+TAMARIND & ASIAN PEAR
+
+BLUE HUBBARD SQUASH & SAGE
+
+PLUM & LEMON MYRTLE
+
+APRICOT & CHANTRELLE SHRUB
+
+Sunday February 23, 2025
+
+Join us for 
+Funky Brunch!
+
+An SF Beer Week Event. 
+
+Funky Brunch returns for SF Beer Week! Sunday February 23rd! 11AM to 4-ish.
+
+It’s that time of year again! Come down to Fox Tale Fermentation Project for Funky Brunch featuring a plant based fermentation forward brunch menu complete with funky iced coffee, micheladas, Berliner & Booch Bash syrup flights & more.
+
+Check slide 2 for the featured menu!
+
+Reservations encouraged, call ahead or send an email. Info on our website.
+
+Molokai Congee w/ Kimchi, Molokai Sweet Potato, Adzuki Beans, Black Garlic Miso, Sesame Oil, Black Sesame & Chili Threads
+
+Sourdough Waffles w/ Cultured Coconut Cream, Plum & Lemon Myrtle Jam & Fresh Berries
+
+Funk Bowl w/ Your Choice of Fermented Item
+
+Desert Rose Sweet Fonio w/ House Cultured Saffron Yogurt, Cara Cara Orange, Pistachios, Pomegranate, Golden Raisins & Spices
+
+Papas & Friends Hash Fermented Potatoes, Red Hominy, Roasted Peppers, Garlic Confit, Braised Greens, Epazote Crema & Avocado
+
+Plus more items to be announced!
+
+Visit Our Allergen Guide Here!
+FOX TALE FERMENTATION PROJECT
+Restaurantji
+
+VISIT US
+
+30 E. Santa Clara Street, Suite 120
+San Jose, CA 95113
+
+HOURS
+
+Monday/Tuesday: Closed
+
+Wednesday - Saturday: 12-10PM
+
+Sunday: 12-9
+
+CONTACT
+
+info@foxtalefermentationproject.com
+
+(408) 216-0158
+
+Website Age Checker & Age Verification Pop Up Script by AgeVerify.com
