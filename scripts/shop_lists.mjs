@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 import fs from 'fs';
 const pages = {  // shops' own pages only (never Untappd or BeerMenus)
   'raleighs': 'https://www.raleighspub.com/',
+  'ghost-town-shop': 'https://www.ghosttownbrewing.com/shop',  // brewery's own store (Tony, Dec 26, 2026): pick a pickup taproom so the beers load
 };
 fs.mkdirSync('shop-lists', {recursive: true});
 const b = await chromium.launch();
@@ -13,10 +14,15 @@ for (const [slug, url] of Object.entries(pages)) {
   const p = await ctx.newPage(); let text = '';
   try {
     await p.goto(url, {waitUntil: 'commit', timeout: 90000}); await p.waitForTimeout(12000);
+    for (const sel of ['text=PICKUP AT WEST OAKLAND', 'text=CONTINUE']) { const m = await p.$(sel); if (m) { try { await m.click(); await p.waitForTimeout(4000); } catch {} } }
     for (let i = 0; i < 25; i++) { await p.mouse.wheel(0, 2500); await p.waitForTimeout(700); }
     for (const sel of ['text=Show More', 'text=Load more', 'text=Show more beers']) { const m = await p.$(sel); if (m) { try { await m.click(); await p.waitForTimeout(3000); } catch {} } }
     try { await p.screenshot({path: `shop-lists/${slug}.png`, fullPage: true}); } catch {}  // tap lists that are pictures
     text = await p.innerText('body');
+    if (slug === 'ghost-town-shop') {  // product pictures and links, for release photos and buy links
+      const imgs = await p.$$eval('img', els => els.map(e => [e.alt || '', e.currentSrc || e.src, (e.closest('a') || {}).href || ''].join(' | ')));
+      text += '\n\n[images: alt | src | link]\n' + imgs.join('\n');
+    }
     for (const f of p.frames()) { if (f !== p.mainFrame()) { try { text += '\n\n[frame ' + f.url() + ']\n' + await f.innerText('body'); } catch {} } }
   } catch (e) { text = 'ERROR ' + String(e).slice(0, 300); }
   fs.writeFileSync(`shop-lists/${slug}.txt`, text); console.log(slug, text.length);
