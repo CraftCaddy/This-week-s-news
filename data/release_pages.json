@@ -1,69 +1,42 @@
 {
- "note": "TRIAL LIST (Dec 26, 2026): candidate release pages to test; not yet checked.",
+ "note": "Each brewery's own page with pictures of its latest beers (Tony asked on Dec 26, 2026). A page called latest releases, new arrivals or what's new where the brewery has one; otherwise its online beer shop or beer page. Read in a real browser by: gh api -X POST repos/CraftCaddy/This-week-s-news/actions/workflows/taproom-candidates.yml/dispatches -f ref=main -f 'inputs[source]=release-pages' (results on the taproom-candidates branch, release-pages/). Checked Dec 26, 2026: every page listed shows beer pictures.",
  "pages": {
-  "Russian River Brewing": "https://shop.russianriverbrewing.com/collections/new-arrivals-copy",
-  "Ghost Town Brewing": "https://www.ghosttownbrewing.com/shop",
-  "Wondrous Brewing": "https://wondrous-brewing-company.square.site/s/order",
-  "Sante Adairius Rustic Ales": "https://shop.rusticales.com/",
-  "Narrative Fermentations": [
-   "https://narrativefermentations.com/beers",
-   "https://narrativefermentations.com/beers/beer"
-  ],
-  "Fieldwork Brewing": "https://shop.fieldworkbrewing.com/",
-  "Alvarado Street Brewery": "https://asb.beer/collections/latest-releases",
-  "Humble Sea Brewing": "https://humblesea.com/collections/beer",
-  "Headlands Brewing": "https://www.headlandsbrewing.com/beer",
-  "East Brother Beer": "https://www.eastbrotherbeer.com/shop-beer",
-  "Moonlight Brewing": "https://moonlightbrewing.com/collections/cases",
-  "Faction Brewing": "https://www.factionbrewing.com/beer",
-  "Original Pattern Brewing": "https://originalpatternbeer.myshopify.com/pages/pick-up",
-  "Discretion Brewing": "https://www.discretionbrewing.com/menu/beer-menu/",
   "Altamont Beer Works": "https://www.altamontbeerworks.com/shop/cans-available/ILNJ76BYN6HM7NEBCFC7456L",
-  "Fruition Brewing": "https://www.fruitionbrewing.com/thestore",
-  "Standard Deviant Brewing": "https://standarddeviantbrewing.square.site/",
-  "Fox Tale Fermentation Project": "https://www.foxtalefermentationproject.com/beer",
-  "Otherwise Brewing": "https://www.otherwisebrewing.com/webstore",
+  "Alvarado Street Brewery": "https://asb.beer/collections/latest-releases",
+  "Beach Chalet": "https://www.beachchalet.com/brewery",
+  "Berryessa Brewing Co.": "https://www.berryessabrewingco.com/category/all-products",
+  "Blue Oak Brewing Co.": "https://store.blueoakbrewing.com/",
+  "CUVER Belgian Brewers": "https://www.cuverbrewing.com/our-brews",
+  "Cooperage Brewing Co.": "https://cooperagebrewing.square.site/",
+  "Devil's Canyon Brewing Co.": "https://www.devilscanyon.com/on-tap.html",
+  "Drake's Brewing Co.": "https://drinkdrakes.com/beer-library/",
+  "East Brother Beer": "https://www.eastbrotherbeer.com/shop-beer",
+  "Faction Brewing": "https://www.factionbrewing.com/beer",
+  "Fathers Brewing": "https://www.fathersbrewing.com/the-beer",
+  "Fieldwork Brewing": "https://shop.fieldworkbrewing.com/",
+  "Fort Point Beer Co.": "https://fortpointbeer.com/collections/beer",
+  "Ghost Town Brewing": "https://www.ghosttownbrewing.com/shop",
+  "Gilman Brewing Co.": "https://gilmanbrew.com/beers/",
   "Half Moon Bay Brewing Co.": "https://www.hmbbrewingco.com/beer",
+  "Headlands Brewing": "https://www.headlandsbrewing.com/beer",
+  "HenHouse Brewing Co.": "https://henhousebrewing.com/beer/",
+  "Humble Sea Brewing": "https://humblesea.com/collections/beer",
+  "Mad Fritz Brewing Co": "https://www.madfritz.com/beer",
+  "Match Point Brewing": "https://www.matchpointbrewing.com/beers",
+  "Moonlight Brewing": "https://moonlightbrewing.com/collections/cases",
+  "Original Pattern Brewing": "https://originalpatternbeer.myshopify.com/pages/pick-up",
+  "Otherwise Brewing": "https://www.otherwisebrewing.com/webstore",
   "Parliament Brewing Co.": [
    "https://www.parliamentbrewing.com/draftbeer",
    "https://www.parliamentbrewing.com/to-go-beer"
   ],
-  "Clandestine Brewing": "https://clandestine-brewing.square.site/",
-  "Hop Dogma Brewing Co.": [
-   "https://hopdogma.com/shop",
-   "https://hopdogma.com/beers-2"
-  ],
-  "Private Press Brewing": "https://shop.privatepressbrewing.com/",
-  "Five Suns Brewing": "https://www.fivesunsbrewing.com/store",
-  "Woodhouse Blending & Brewing": "https://www.woodhousebrews.com/beer",
-  "Berryessa Brewing Co.": "https://www.berryessabrewingco.com/category/all-products",
-  "Fort Point Beer Co.": "https://fortpointbeer.com/collections/beer",
-  "Alpha Acid Brewing Co.": "https://www.alphaacidbrewing.com/online-store",
-  "Hapa's Brewing Co.": "https://hapasbrewing.square.site/",
-  "Blue Oak Brewing Co.": [
-   "https://www.blueoakbrewing.com/whats-new",
-   "https://store.blueoakbrewing.com/"
-  ],
-  "Devil's Canyon Brewing Co.": [
-   "https://devilscanyon.square.site/",
-   "https://www.devilscanyon.com/on-tap.html"
-  ],
-  "HenHouse Brewing Co.": "https://henhousebrewing.com/beer/",
-  "Drake's Brewing Co.": "https://drinkdrakes.com/beer-library/",
-  "Mad Fritz Brewing Co": [
-   "https://www.purchasemadfritz.com/s/order",
-   "https://www.madfritz.com/beer"
-  ],
-  "Match Point Brewing": "https://www.matchpointbrewing.com/beers",
-  "Steel Bonnet Brewing Co.": [
-   "https://steelbonnet.square.site/s/order",
-   "https://www.steelbon.net/beer"
-  ],
-  "Cooperage Brewing Co.": "https://cooperagebrewing.square.site/",
   "Pond Farm Brewing": "https://www.pondfarmbrewing.com/beer",
-  "Fathers Brewing": "https://www.fathersbrewing.com/the-beer",
-  "Beach Chalet": "https://www.beachchalet.com/brewery",
-  "CUVER Belgian Brewers": "https://www.cuverbrewing.com/our-brews",
-  "Gilman Brewing Co.": "https://gilmanbrew.com/beers/"
+  "Russian River Brewing": "https://shop.russianriverbrewing.com/collections/new-arrivals-copy",
+  "Sante Adairius Rustic Ales": "https://shop.rusticales.com/",
+  "Steel Bonnet Brewing Co.": [
+   "https://www.steelbon.net/beer",
+   "https://steelbonnet.square.site/s/order"
+  ],
+  "Wondrous Brewing": "https://wondrous-brewing-company.square.site/s/order"
  }
 }
