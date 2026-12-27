@@ -189,7 +189,9 @@
  "Ghost Town Brewing|Ossuary": {
   "override": true,
   "file": "demo-photos/releases/ghost-town-ossuary.jpg",
-  "note": "picture supplied by Tony (source not given)"
+  "note": "picture supplied by Tony from K&L Wine Merchants",
+  "permalink": "https://www.klwines.com/Products?searchText=Ghost%20Town%20Ossuary",
+  "site": "K&L Wine Merchants"
  },
  "Ghost Town Brewing|Torture Garden": {
   "override": true,
