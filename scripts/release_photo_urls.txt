@@ -12,3 +12,5 @@ Ghost Town Brewing - Nose Goblin|https://www.ghosttownbrewing.com/shop/beer-6|ht
 Ghost Town Brewing - Imp God|https://www.ghosttownbrewing.com/shop/beer-23|https://geist-images.s3.amazonaws.com/beers/23/renders/4pack_1768672027459_0.00_0.25_0.50.png
 Ghost Town Brewing - Inhume|https://www.ghosttownbrewing.com/shop/beer-1|https://geist-images.s3.amazonaws.com/beers/1/renders/4pack_1772443329616_0.00_0.25_0.50.png
 Ghost Town Brewing - Ossuary|https://www.ghosttownbrewing.com/shop/beer-10|https://geist-images.s3.amazonaws.com/beers/10/renders/4pack_1767428537608_0.00_0.25_0.50.png
+Parliament Brewing Co. - Just Citra|https://www.parliamentbrewing.com/draftbeer|https://images.squarespace-cdn.com/content/v1/5d92eacef8daf82f3ef2e235/1e54a197-75b0-429a-93d0-dbc4beddf127/20240429_144521.jpg?format=1000w
+Parliament Brewing Co. - Vanessa and Crystal Make a Beer|https://www.parliamentbrewing.com/draftbeer|https://images.squarespace-cdn.com/content/v1/5d92eacef8daf82f3ef2e235/dc5ccb78-6e0f-4c0c-8280-9a450612a903/20240207_150812.jpg?format=1000w
