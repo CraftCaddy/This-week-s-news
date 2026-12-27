@@ -178,5 +178,12 @@
   "permalink": "https://www.totalwine.com/search/all?text=Ghost%20Town%20Inhume",
   "site": "Total Wine & More",
   "note": "picture supplied by Tony from Total Wine & More"
+ },
+ "Ghost Town Brewing|Devilment": {
+  "override": true,
+  "file": "demo-photos/releases/ghost-town-devilment.jpg",
+  "permalink": "https://www.instagram.com/ghosttownbrewing/",
+  "site": "Instagram",
+  "note": "picture supplied by Tony from an Instagram account"
  }
 }
