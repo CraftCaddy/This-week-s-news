@@ -3,6 +3,50 @@
  "updated": "2026-12-26",
  "releases": [
   {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Inhume",
+   "style": "West Coast IPA",
+   "abv": "7.0",
+   "format": "",
+   "description": "A West Coast IPA hopped with Citra, Centennial and Simcoe, listed as coming Jan 1.",
+   "release_date": "2027-01-01",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-1",
+   "source_url": "https://www.ghosttownbrewing.com/"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Ossuary",
+   "style": "Robust Porter",
+   "abv": "6.66",
+   "format": "",
+   "description": "A robust porter listed as coming Jan 1.",
+   "release_date": "2027-01-01",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-10",
+   "source_url": "https://www.ghosttownbrewing.com/"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Nose Goblin",
+   "style": "West Coast Double IPA",
+   "abv": "9.2",
+   "format": "",
+   "description": "A West Coast double IPA with Nelson Sauvin, Mosaic and Strata, listed as coming Jan 1.",
+   "release_date": "2027-01-01",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-6",
+   "source_url": "https://www.ghosttownbrewing.com/shop/beer-6"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Imp God",
+   "style": "West Coast Pale Ale",
+   "abv": "5.9",
+   "format": "",
+   "description": "A West Coast pale ale brewed with Yakima Chief Hops using Simcoe, Krush and Columbus Cryo, with mango and citrus notes; now pouring at West Oakland and Laurel.",
+   "release_date": "2026-12-24",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-23",
+   "source_url": "https://www.instagram.com/p/DhWFYQqtY0p/"
+  },
+  {
    "brewery": "Alvarado Street Brewery",
    "beer": "Cynara",
    "style": "Japanese-Style Rice Lager",
@@ -114,44 +158,11 @@
   },
   {
    "brewery": "Ghost Town Brewing",
-   "beer": "Inhume",
-   "style": "West Coast IPA",
-   "abv": "7.0",
-   "format": "",
-   "description": "A West Coast IPA hopped with Citra, Centennial and Simcoe, listed as coming Jan 1.",
-   "release_date": "2027-01-01",
-   "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/"
-  },
-  {
-   "brewery": "Ghost Town Brewing",
    "beer": "Devilment",
    "style": "West Coast IPA",
    "abv": "7.1",
    "format": "",
    "description": "A West Coast IPA hopped with Nelson Sauvin and Simcoe, listed as coming Jan 1.",
-   "release_date": "2027-01-01",
-   "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/"
-  },
-  {
-   "brewery": "Ghost Town Brewing",
-   "beer": "Ossuary",
-   "style": "Robust Porter",
-   "abv": "6.66",
-   "format": "",
-   "description": "A robust porter listed as coming Jan 1.",
-   "release_date": "2027-01-01",
-   "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/"
-  },
-  {
-   "brewery": "Ghost Town Brewing",
-   "beer": "Nose Goblin",
-   "style": "West Coast Double IPA",
-   "abv": "9.2",
-   "format": "",
-   "description": "A West Coast double IPA with Nelson Sauvin, Mosaic and Strata, listed as coming Jan 1.",
    "release_date": "2027-01-01",
    "buy_url": "",
    "source_url": "https://www.ghosttownbrewing.com/"
@@ -177,17 +188,6 @@
    "release_date": "2026-12-31",
    "buy_url": "",
    "source_url": "https://www.ghosttownbrewing.com/"
-  },
-  {
-   "brewery": "Ghost Town Brewing",
-   "beer": "Imp God",
-   "style": "West Coast Pale Ale",
-   "abv": "5.9",
-   "format": "",
-   "description": "A West Coast pale ale brewed with Yakima Chief Hops using Simcoe, Krush and Columbus Cryo, with mango and citrus notes; now pouring at West Oakland and Laurel.",
-   "release_date": "2026-12-24",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DhWFYQqtY0p/"
   },
   {
    "brewery": "Original Pattern Brewing",

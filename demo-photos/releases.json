@@ -197,5 +197,12 @@
   "override": true,
   "file": "demo-photos/releases/ghost-town-torture-garden.jpg",
   "note": "picture supplied by Tony (source not given)"
+ },
+ "Ghost Town Brewing|Nose Goblin": {
+  "override": true,
+  "file": "demo-photos/releases/ghost-town-nose-goblin.jpg",
+  "permalink": "https://www.ghosttownbrewing.com/shop/beer-6",
+  "site": "ghosttownbrewing.com",
+  "note": "found by name (Ghost Town shop page)"
  }
 }
