@@ -7,8 +7,9 @@ const pages = {  // shops' own pages only (never Untappd or BeerMenus)
   'raleighs': 'https://www.raleighspub.com/',
   'ghost-town-shop': 'https://www.ghosttownbrewing.com/shop',  // brewery's own store (Tony, Dec 26, 2026): pick a pickup taproom so the beers load
   'parliament-draftbeer': 'https://www.parliamentbrewing.com/draftbeer',  // brewery's own beer page with pictures (Tony, Dec 26, 2026)
+  'alvarado-latest': 'https://asb.beer/collections/latest-releases',  // brewery's own store, newest beers (Tony, Dec 26, 2026)
 };
-const imagePages = new Set(['ghost-town-shop', 'parliament-draftbeer']);  // also list their pictures (for release photos and buy links)
+const imagePages = new Set(['ghost-town-shop', 'parliament-draftbeer', 'alvarado-latest']);  // also list their pictures (for release photos and buy links)
 fs.mkdirSync('shop-lists', {recursive: true});
 const b = await chromium.launch();
 const ctx = await b.newContext({viewport: {width: 1280, height: 1200}, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'});
