@@ -156,8 +156,10 @@ def abs_url(u):
 CSS = """:root{--ink:#141a24;--paper:#f7f5f0;--line:#e3dfd6;--muted:#5d6470;--accent:#d9822b;--accent-soft:#fbeedd}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Quicksand",system-ui,-apple-system,sans-serif;font-weight:500}
 a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{background:#fff;border-bottom:3px solid var(--ink)}header .wrap{display:flex;align-items:center;gap:12px;padding:12px 18px}
-header img{height:44px;width:auto}header a{text-decoration:none;font:900 18px/1 "Archivo",sans-serif;letter-spacing:.04em}
+header{background:var(--accent-soft);border-bottom:2px solid var(--ink)}
+header a{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 12px;font:900 28px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--ink)}
+header img{flex:none;width:96px;height:96px}
+@media (max-width:640px){header a{font-size:clamp(18px,6vw,28px);line-height:1.08;letter-spacing:.06em;gap:12px;padding:8px 12px;text-align:left}header img{width:68px;height:68px}header span{max-width:8.8em}}
 .back{display:inline-block;margin:22px 0 14px;font:700 14px "Archivo",sans-serif;letter-spacing:.04em}
 .card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 22px;display:flex;gap:18px;box-shadow:5px 5px 0 var(--accent)}
 .date{flex:0 0 auto;text-align:center;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;min-width:70px;align-self:flex-start;background:var(--accent-soft)}
@@ -172,15 +174,9 @@ h1{font:900 26px/1.2 "Archivo",sans-serif;margin:6px 0 6px}.where{color:var(--mu
 .note{color:var(--muted);font-size:14px;margin:18px 0 40px}
 @media(max-width:520px){.card{flex-direction:column}}"""
 
-# The round logo and site title, as at the top of the home page (index.html, .region-name): used by the topic pages
-BADGE_CSS = """header.badged{background:var(--accent-soft);border-bottom:2px solid var(--ink)}
-header.badged a{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 12px;font:900 28px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--ink)}
-header.badged img{flex:none;width:96px;height:96px}
-@media (max-width:640px){header.badged a{font-size:clamp(18px,6vw,28px);line-height:1.08;letter-spacing:.06em;gap:12px;padding:8px 12px;text-align:left}header.badged img{width:68px;height:68px}header.badged span{max-width:8.8em}}"""
-
-
 def badge_header(up):
-    return (f'<header class="badged"><a href="{up}"><img src="{up}assets/logo-badge.png" alt="" width="96" height="96">'
+    """The round logo and site title, as at the top of the home page (index.html, .region-name)."""
+    return (f'<header><a href="{up}"><img src="{up}assets/logo-badge.png" alt="" width="96" height="96">'
             '<span>Bay Area Beer Weekly</span></a></header>')
 
 
@@ -260,7 +256,7 @@ def page(e, brew, state):
 {head_extra}
 </head>
 <body>
-<header><div class="wrap"><a href="../../">Bay Area Beer Weekly</a></div></header>
+{badge_header("../../")}
 <main class="wrap">
 <a class="back" href="../../#events">&larr; This week&rsquo;s Bay Area beer events</a>
 {banner}

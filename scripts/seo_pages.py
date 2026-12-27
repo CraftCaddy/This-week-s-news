@@ -14,7 +14,7 @@ from datetime import timedelta
 from urllib.parse import quote_plus
 from utm import tag, signup, SIGNUP_CSS, FOLLOW  # tracking tags on links to breweries
 
-from event_pages import (SITE, TODAY, MONTHS, CSS, BADGE_CSS, badge_header, esc, slugify, event_slug, parse_date, abs_url, _abv, _clean_loc)
+from event_pages import (SITE, TODAY, MONTHS, CSS, badge_header, esc, slugify, event_slug, parse_date, abs_url, _abv, _clean_loc)
 
 REGIONS = [("sf", "San Francisco"), ("eb", "East Bay"), ("nb", "North Bay"),
            ("sb", "Peninsula & South Bay"), ("sc", "Santa Cruz & Monterey")]
@@ -44,11 +44,9 @@ h2{font:900 21px/1.2 "Archivo",sans-serif;margin:30px 0 12px}
 .locs b{display:block}.locs span{color:var(--muted);font-size:14px}"""
 
 
-def shell(title, desc, path, body, depth, badge=False):
+def shell(title, desc, path, body, depth):
     up = "../" * depth
     url = SITE + path
-    # badge=True: the round logo on top, as on the home page (so far the topic pages only)
-    header = badge_header(up) if badge else (f'<header><div class="wrap"><a href="{up}" style="font:900 18px/1 Archivo,sans-serif;letter-spacing:.04em;text-decoration:none">Bay Area Beer Weekly</a></div></header>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -72,7 +70,7 @@ def shell(title, desc, path, body, depth, badge=False):
 <style>{CSS}{LIST_CSS}{SIGNUP_CSS}</style>
 </head>
 <body>
-{header}
+{badge_header(up)}
 <main class="wrap">
 <a class="back" href="{up}">&larr; All Bay Area releases and events</a>
 {body}

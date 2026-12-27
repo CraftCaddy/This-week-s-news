@@ -115,7 +115,7 @@ def _event_topic(path, title, h1, lede, noun, kind, desc, evs, brew_slugs, brewe
 
 
 def _page(title, desc, path, body, listed):
-    html = sp.shell(title, desc, path, body, 1, badge=True).replace("</style>", CSS + sp.BADGE_CSS + "</style>", 1)
+    html = sp.shell(title, desc, path, body, 1).replace("</style>", CSS + "</style>", 1)
     return html if listed else html.replace("<link rel=\"canonical\"", '<meta name="robots" content="noindex,follow">\n<link rel="canonical"', 1)
 
 
