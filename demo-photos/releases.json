@@ -140,7 +140,11 @@
   "note": "picture sent by Tony (a pour from the taps; the Instagram post shows the Festivus event flyer)"
  },
  "Parliament Brewing Co.|Just Citra": {
-  "slide": 2
+  "override": true,
+  "file": "demo-photos/releases/parliament-just-citra.jpg",
+  "permalink": "https://www.parliamentbrewing.com/draftbeer",
+  "site": "parliamentbrewing.com",
+  "note": "replaced at Tony's request, Dec 26, 2026 (Instagram slide showed a food truck and tacos); picture from Parliament's draft beer page"
  },
  "Alvarado Street Brewery|CNJ": {
   "slide": 2
@@ -206,5 +210,12 @@
   "permalink": "https://www.ghosttownbrewing.com/shop/beer-6",
   "site": "ghosttownbrewing.com",
   "note": "found by name (Ghost Town shop page)"
+ },
+ "Parliament Brewing Co.|Vanessa and Crystal Make a Beer": {
+  "override": true,
+  "file": "demo-photos/releases/parliament-vanessa-and-crystal-make-a-beer.jpg",
+  "permalink": "https://www.parliamentbrewing.com/draftbeer",
+  "site": "parliamentbrewing.com",
+  "note": "replaced at Tony's request, Dec 26, 2026 (Instagram picture was a staff photo); picture from Parliament's draft beer page"
  }
 }
