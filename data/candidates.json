@@ -1,36 +1,6 @@
 {
  "candidates": [
   {
-   "brewery": "Del Cielo Brewing",
-   "title": "Salsa Night with Julio Bravo",
-   "date": "2026-12-26",
-   "time": "6 - 9 pm",
-   "location": "Del Cielo Martinez",
-   "description": "Live salsa music and dancing.",
-   "url": "https://www.delcielobrewing.com/martinez-events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Martinez"
-   ]
-  },
-  {
-   "brewery": "Headlands Brewing",
-   "title": "Ozzie's Pound Puppies Adoptions",
-   "date": "2026-12-26",
-   "time": "12 - 2:30 pm",
-   "location": "Walnut Creek taproom",
-   "description": "A dog adoption day at the beer garden.",
-   "url": "https://www.headlandsbrewing.com/events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Walnut Creek"
-   ]
-  },
-  {
    "brewery": "San Francisco Brewing Co.",
    "title": "49ers Watch Party",
    "date": "2026-12-27",
@@ -400,18 +370,6 @@
   {
    "type": "event",
    "brewery": "Discretion Brewing",
-   "title": "Live music: Junebug Bayer",
-   "date": "2026-12-26",
-   "time": "3–5 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Live music at the taproom.",
-   "url": "https://www.discretionbrewing.com/events/",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Discretion Brewing",
    "title": "Live music: RnD Band",
    "date": "2026-12-27",
    "time": "3–5 pm",
@@ -461,21 +419,6 @@
    "status": "candidate",
    "location_names": [
     "Martinez",
-    "Livermore"
-   ]
-  },
-  {
-   "type": "event",
-   "brewery": "Del Cielo Brewing",
-   "title": "Música Norteña with Mentados de Richmond",
-   "date": "2026-12-26",
-   "time": "6–9 pm",
-   "location": "Del Cielo Livermore",
-   "description": "Live norteño music.",
-   "url": "https://www.delcielobrewing.com/livermore-events/live-msica-nortea-ft-mentados-de-richmond",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
     "Livermore"
    ]
   },
@@ -818,18 +761,6 @@
    "source_url": "https://asb.beer/collections/latest-releases",
    "found": "2026-12-11",
    "status": "published"
-  },
-  {
-   "type": "event",
-   "brewery": "Otherwise Brewing",
-   "title": "Holiday Craft Tamales pop-up",
-   "date": "2026-12-26",
-   "time": "after 2 pm",
-   "location": "Otherwise Brewing taproom parklet, 1402 Grant Ave, San Francisco (North Beach)",
-   "description": "Chef Wilder serves gluten-free holiday tamales, including new flavors, until sold out.",
-   "url": "https://www.instagram.com/p/Dgvg5lvJhsb/",
-   "found": "2026-12-11",
-   "status": "candidate"
   },
   {
    "type": "release",
@@ -1820,7 +1751,7 @@
    "format": "Can",
    "description": "A tropical West Coast IPA double dry-hopped with Mosaic Lupomax, Simcoe Cryo and Citra, back in 4-packs and on draft.",
    "release_date": "2026-12-18",
-   "buy_url": "",
+   "buy_url": "https://www.altamontbeerworks.com/product/waui-nugs-4-pack/97",
    "source_url": "https://www.instagram.com/p/DhGWpQxK8UD/",
    "found": "2026-12-19",
    "status": "published"
@@ -1888,18 +1819,6 @@
    "location": "Alameda Brewing, 1716 Park St, Alameda",
    "description": "Ticketed speed-dating sessions for two age groups at the brewpub.",
    "url": "https://www.alamedabrewing.co/events/speed-dating-alameda-brewing-jan-8th"
-  },
-  {
-   "type": "event",
-   "time": "5–8 pm",
-   "found": "2026-12-20",
-   "status": "candidate",
-   "brewery": "Pond Farm Brewing",
-   "title": "Live music: The Beat Meters",
-   "date": "2026-12-26",
-   "location": "Pond Farm taproom, San Rafael",
-   "description": "Saturday live music at the taproom.",
-   "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
    "type": "event",
@@ -2300,18 +2219,6 @@
   {
    "type": "event",
    "brewery": "Steel Bonnet Brewing Co.",
-   "title": "Boxing Day Pajama Party with Common People",
-   "date": "2026-12-26",
-   "time": "4–6 pm",
-   "location": "Steel Bonnet Brewing Co., Scotts Valley",
-   "description": "English holiday songs from Common People; pajamas and ugly sweaters welcome.",
-   "url": "https://www.steelbon.net/",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Steel Bonnet Brewing Co.",
    "title": "Hogmanay (Scottish New Year)",
    "date": "2026-12-31",
    "time": "2–6 pm",
@@ -2366,18 +2273,6 @@
    "location": "Steel Bonnet Brewing Co., Scotts Valley",
    "description": "Live music from singer-songwriter Yuko Uno.",
    "url": "https://www.steelbon.net/",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Tannery Bend Beerworks",
-   "title": "The Bay Area Young Dead All Stars",
-   "date": "2026-12-26",
-   "time": "",
-   "location": "The Garden by Tannery Bend Beerworks, Napa",
-   "description": "Live music from The Bay Area Young Dead All Stars.",
-   "url": "https://www.tannerybendbeerworks.com/events/",
    "found": "2026-12-21",
    "status": "candidate"
   },
@@ -3031,18 +2926,6 @@
    "location": "Devil's Canyon Brewing, San Carlos",
    "description": "The brewery's weekly Friday open house with food trucks and live music.",
    "url": "https://www.devilscanyon.com/beer-fridays.html"
-  },
-  {
-   "type": "event",
-   "time": "5–8 pm",
-   "found": "2026-12-23",
-   "status": "candidate",
-   "brewery": "Beach Chalet",
-   "title": "Live music",
-   "date": "2026-12-26",
-   "location": "Beach Chalet, Ocean Beach, San Francisco",
-   "description": "Weekly Saturday live music.",
-   "url": "https://www.beachchalet.com/"
   },
   {
    "type": "event",
@@ -3775,14 +3658,38 @@
   },
   {
    "type": "event",
-   "brewery": "Rockaway Beach Brewery",
-   "title": "Live music: Natalia Alexandra",
-   "date": "2026-12-26",
-   "time": "4–7:30 pm",
-   "location": "Rockaway Beach Brewery, 4627 Highway 1, Pacifica",
-   "description": "Natalia Alexandra plays keys indoors at the taproom.",
-   "url": "https://www.instagram.com/p/DhZyACvx4Hz/",
-   "found": "2026-12-26",
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Ballo Liscio",
+   "date": "2026-12-30",
+   "time": "6–9 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "Santa Cruz community dance band playing mandolin-led waltzes and polkas at the year's last show; free.",
+   "url": "https://www.woodhousebrews.com/calendar",
+   "found": "2026-12-27",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "New Year's Eve Pregame",
+   "date": "2026-12-31",
+   "time": "5–9 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An early New Year's Eve party with country sets from The Henry Warde Band and Kentucky Mule; $10.",
+   "url": "https://www.woodhousebrews.com/calendar",
+   "found": "2026-12-27",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Papiba & Friends",
+   "date": "2027-01-02",
+   "time": "7–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An evening of percussion-driven live music with Papiba and guests; free.",
+   "url": "https://www.woodhousebrews.com/calendar",
+   "found": "2026-12-27",
    "status": "candidate"
   }
  ]

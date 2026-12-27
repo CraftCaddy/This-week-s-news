@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "releases": [
   {
    "brewery": "Ghost Town Brewing",
@@ -144,6 +144,17 @@
    "release_date": "2026-12-18",
    "buy_url": "https://www.altamontbeerworks.com/product/waui-water-coastal-spritz/XFWGNYW7ULSDDDHX6RQJ5HA6",
    "source_url": "https://www.instagram.com/p/DhGm185mIbT/"
+  },
+  {
+   "brewery": "Altamont Beer Works",
+   "beer": "Waui Nugs",
+   "style": "West Coast IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A tropical West Coast IPA double dry-hopped with Mosaic Lupomax, Simcoe Cryo and Citra, back in 4-packs and on draft.",
+   "release_date": "2026-12-18",
+   "buy_url": "https://www.altamontbeerworks.com/product/waui-nugs-4-pack/97",
+   "source_url": "https://www.instagram.com/p/DhGWpQxK8UD/"
   },
   {
    "brewery": "Blue Oak Brewing Co.",
@@ -443,17 +454,6 @@
    "source_url": "https://www.instagram.com/p/DhGVY_qybJb/"
   },
   {
-   "brewery": "Altamont Beer Works",
-   "beer": "Waui Nugs",
-   "style": "West Coast IPA",
-   "abv": "",
-   "format": "Can",
-   "description": "A tropical West Coast IPA double dry-hopped with Mosaic Lupomax, Simcoe Cryo and Citra, back in 4-packs and on draft.",
-   "release_date": "2026-12-18",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DhGWpQxK8UD/"
-  },
-  {
    "brewery": "Blue Oak Brewing Co.",
    "beer": "Breakfast in Bed",
    "style": "Stout with coffee, vanilla and maple",
@@ -466,105 +466,6 @@
   }
  ],
  "events": [
-  {
-   "brewery": "Tannery Bend Beerworks",
-   "title": "The Bay Area Young Dead All Stars",
-   "date": "2026-12-26",
-   "time": "",
-   "location": "The Garden by Tannery Bend Beerworks, Napa",
-   "description": "Live music from The Bay Area Young Dead All Stars.",
-   "url": "https://www.tannerybendbeerworks.com/events/"
-  },
-  {
-   "brewery": "Headlands Brewing",
-   "title": "Ozzie's Pound Puppies Adoptions",
-   "date": "2026-12-26",
-   "time": "12 - 2:30 pm",
-   "location": "Walnut Creek taproom",
-   "location_names": [
-    "Walnut Creek"
-   ],
-   "description": "A dog adoption day at the beer garden.",
-   "url": "https://www.headlandsbrewing.com/events"
-  },
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Live music: Junebug Bayer",
-   "date": "2026-12-26",
-   "time": "3–5 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Live music at the taproom.",
-   "url": "https://www.discretionbrewing.com/events/"
-  },
-  {
-   "brewery": "Steel Bonnet Brewing Co.",
-   "title": "Boxing Day Pajama Party with Common People",
-   "date": "2026-12-26",
-   "time": "4–6 pm",
-   "location": "Steel Bonnet Brewing Co., Scotts Valley",
-   "description": "English holiday songs from Common People; pajamas and ugly sweaters welcome.",
-   "url": "https://www.steelbon.net/"
-  },
-  {
-   "brewery": "Rockaway Beach Brewery",
-   "title": "Live music: Natalia Alexandra",
-   "date": "2026-12-26",
-   "time": "4–7:30 pm",
-   "location": "Rockaway Beach Brewery, 4627 Highway 1, Pacifica",
-   "description": "Natalia Alexandra plays keys indoors at the taproom.",
-   "url": "https://www.instagram.com/p/DhZyACvx4Hz/"
-  },
-  {
-   "brewery": "Pond Farm Brewing",
-   "title": "Live music: The Beat Meters",
-   "date": "2026-12-26",
-   "time": "5–8 pm",
-   "location": "Pond Farm taproom, San Rafael",
-   "description": "Saturday live music at the taproom.",
-   "url": "https://www.pondfarmbrewing.com/music-events"
-  },
-  {
-   "brewery": "Beach Chalet",
-   "title": "Live music",
-   "date": "2026-12-26",
-   "time": "5–8 pm",
-   "location": "Beach Chalet, Ocean Beach, San Francisco",
-   "description": "Weekly Saturday live music.",
-   "url": "https://www.beachchalet.com/"
-  },
-  {
-   "brewery": "Del Cielo Brewing",
-   "title": "Salsa Night with Julio Bravo",
-   "date": "2026-12-26",
-   "time": "6 - 9 pm",
-   "location": "Del Cielo Martinez",
-   "location_names": [
-    "Martinez"
-   ],
-   "description": "Live salsa music and dancing.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
-  },
-  {
-   "brewery": "Del Cielo Brewing",
-   "title": "Música Norteña with Mentados de Richmond",
-   "date": "2026-12-26",
-   "time": "6–9 pm",
-   "location": "Del Cielo Livermore",
-   "location_names": [
-    "Livermore"
-   ],
-   "description": "Live norteño music.",
-   "url": "https://www.delcielobrewing.com/livermore-events/live-msica-nortea-ft-mentados-de-richmond"
-  },
-  {
-   "brewery": "Otherwise Brewing",
-   "title": "Holiday Craft Tamales pop-up",
-   "date": "2026-12-26",
-   "time": "after 2 pm",
-   "location": "Otherwise Brewing taproom parklet, 1402 Grant Ave, San Francisco (North Beach)",
-   "description": "Chef Wilder serves gluten-free holiday tamales, including new flavors, until sold out.",
-   "url": "https://www.instagram.com/p/Dgvg5lvJhsb/"
-  },
   {
    "brewery": "Headlands Brewing",
    "title": "Puzzle Swap Society",
@@ -894,6 +795,15 @@
    "url": "https://www.armisticebrewing.com/richmondeventscalendar"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Ballo Liscio",
+   "date": "2026-12-30",
+   "time": "6–9 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "Santa Cruz community dance band playing mandolin-led waltzes and polkas at the year's last show; free.",
+   "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
    "brewery": "Altamont Beer Works",
    "title": "Taproom release day",
    "date": "2026-12-31",
@@ -972,6 +882,15 @@
    "url": "https://www.tannerybendbeerworks.com/event/new-years-eve/"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "New Year's Eve Pregame",
+   "date": "2026-12-31",
+   "time": "5–9 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An early New Year's Eve party with country sets from The Henry Warde Band and Kentucky Mule; $10.",
+   "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "First Friday with Local Honey",
    "date": "2027-01-01",
@@ -1027,6 +946,15 @@
    ],
    "description": "Live Latin guitar music at the Martinez taproom.",
    "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Papiba & Friends",
+   "date": "2027-01-02",
+   "time": "7–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An evening of percussion-driven live music with Papiba and guests; free.",
+   "url": "https://www.woodhousebrews.com/calendar"
   },
   {
    "brewery": "Pond Farm Brewing",
