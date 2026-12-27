@@ -157,6 +157,16 @@ go, drink = cards_of("go", evs), cards_of("drink", rels)
 if len(go) != 4 or len(drink) != 4:
     wait_or_stop(f"the edition has {len(go)} usable event cards and {len(drink)} usable beer cards instead of 4 and 4.")
 
+def credit(name, f):   # who the photo comes from: a shop or website it was taken from, else the brewery's Instagram account
+    hand = next((v for v in photo_by_hand.values() if isinstance(v, dict) and v.get("file") == f), None) \
+        or next((v for v in taprooms.values() if isinstance(v, dict) and v.get("file") == f), None) or {}
+    site = hand.get("site")
+    if hand.get("instagram"):
+        return hand["instagram"] if hand["instagram"].startswith("@") else "@" + hand["instagram"]
+    if site and site != "Instagram":
+        return site
+    return "@" + handle(name) if handle(name) else everyday(name)
+
 stories = []
 for key, cards in (("go", go), ("drink", drink)):
     for c, x in cards:
@@ -282,7 +292,7 @@ def pages():
     for s in in_slides:
         if s["photo"]:
             top = (f'<img class="ph" src="{data_uri(open(s["photo"], "rb").read(), "jpeg")}" style="object-position:50% {s["focus"] * 100:.0f}%">'
-                   f'<div class="cr">Photo: {esc("@" + handle(s["brewery"]) if handle(s["brewery"]) else everyday(s["brewery"]))}</div>')
+                   f'<div class="cr">Photo: {esc(credit(s["brewery"], s["photo"]))}</div>')
         else:
             back, inside = logo_tile(s["brewery"], 720, 440, True)
             top = f'<div class="lg" style="background:{back}">{inside}</div>'
