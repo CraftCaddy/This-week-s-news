@@ -753,7 +753,7 @@
    "format": "Can",
    "description": "A tropical West Coast IPA double dry-hopped with Mosaic Lupomax, Simcoe Cryo and Citra, back in 4-packs and on draft.",
    "release_date": "2026-12-18",
-   "buy_url": "",
+   "buy_url": "https://www.altamontbeerworks.com/product/waui-nugs-4-pack/97",
    "source_url": "https://www.instagram.com/p/DhGWpQxK8UD/",
    "first_seen": "2026-12-19"
   },
@@ -3288,6 +3288,15 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Papiba & Friends",
+   "date": "2027-01-02",
+   "time": "7–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An evening of percussion-driven live music with Papiba and guests; free.",
+   "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
    "brewery": "Del Cielo Brewing",
    "title": "Latin Guitars with David Correa Trio",
    "date": "2027-01-02",
@@ -3405,6 +3414,15 @@
    "url": "https://www.cuverbrewing.com/"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "New Year's Eve Pregame",
+   "date": "2026-12-31",
+   "time": "5–9 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An early New Year's Eve party with country sets from The Henry Warde Band and Kentucky Mule; $10.",
+   "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
    "brewery": "Steel Bonnet Brewing Co.",
    "title": "Hogmanay (Scottish New Year)",
    "date": "2026-12-31",
@@ -3442,6 +3460,15 @@
    "location": "Blue Oak Brewing, San Carlos",
    "description": "Weekly trivia at the taproom.",
    "url": "https://www.blueoakbrewing.com/events"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Ballo Liscio",
+   "date": "2026-12-30",
+   "time": "6–9 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "Santa Cruz community dance band playing mandolin-led waltzes and polkas at the year's last show; free.",
+   "url": "https://www.woodhousebrews.com/calendar"
   },
   {
    "brewery": "HenHouse Brewing Co.",
