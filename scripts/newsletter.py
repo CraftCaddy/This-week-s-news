@@ -287,7 +287,12 @@ else:       # no intro this week: the plain summary
 out.append(f'<h2 {H2}>New releases</h2>')
 for r in rels[:MAX_RELEASES]:
     pic = picture(r)
-    img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
+    logo = logo_file(r["brewery"]) if r.get("brewery") in said_no else ""   # a brewery that said no: its logo (Tony, Dec 27, 2026)
+    if logo and os.path.exists(logo):
+        img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
+               f'<img src="{SITE}{logo}" alt="{h(r.get("brewery"))}" width="112" style="display:block;width:112px;height:auto;border-radius:8px"></td>')
+    else:
+        img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
            f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="112" style="display:block;width:112px;height:112px;object-fit:cover;border-radius:8px">'
            f'<div style="font-size:11px;line-height:1.3;color:{MUTED};margin-top:4px">{h(credit(r.get("brewery"), picture_file(r)))}</div></td>') if pic else ""
     meta = " · ".join(h(b) for b in [r.get("style"), (str(r.get("abv")) + "% ABV") if r.get("abv") else "", r.get("format")] if b)
