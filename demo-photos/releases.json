@@ -190,5 +190,10 @@
   "override": true,
   "file": "demo-photos/releases/ghost-town-ossuary.jpg",
   "note": "picture supplied by Tony (source not given)"
+ },
+ "Ghost Town Brewing|Torture Garden": {
+  "override": true,
+  "file": "demo-photos/releases/ghost-town-torture-garden.jpg",
+  "note": "picture supplied by Tony (source not given)"
  }
 }
