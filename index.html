@@ -371,6 +371,7 @@ header.top .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
       <h4>About Bay Area Beer Weekly</h4>
       <p>This site gathers news from brewery websites, online stores and Instagram. Releases sell out and plans change, so check with the brewery before you go.</p>
       <p>"Guild member" marks members of the <a class="guild-link" href="https://drinkbay.beer/" target="_blank" rel="noopener">Bay Area Brewers Guild</a>.</p>
+      <p>Brewery owner? <a href="mailto:tony@coastlinecommercepartners.com?subject=Brewery%20listing">Email us</a> to change or remove anything.</p>
       <p class="credit">Run by Coastline Commerce Partners LLC.</p>
     </div>
     <div>
@@ -525,9 +526,11 @@ function renderGlance(rel, ev7, evAll) {
 // or a hand-picked one from demo-photos/releases.json ("slide": n, or "override": true with "file", or "file": null = no picture)
 const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
 const photoLink = (href, file, brewery, credit, label) => `<a class="photo" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${label} from ${esc(brewery)}"><img src="${esc(file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${credit ? `<span class="credit">Photo: ${esc(credit)}</span>` : ''}</a>`;
-const igPhoto = (u, brewery, slide) => { const c = igCode(u), f = c && S.photos && S.photos[slide > 1 ? c + '-' + slide : c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
+// data/photo-ok.json "said_no": breweries that asked not to have their photos used get their logo instead
+const saidNo = n => ((S.photoOk && S.photoOk.said_no) || []).includes(n);
+const igPhoto = (u, brewery, slide) => { if (saidNo(brewery)) return ''; const c = igCode(u), f = c && S.photos && S.photos[slide > 1 ? c + '-' + slide : c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return photoLink(u, f, brewery, h ? '@' + h : '', 'Instagram post'); };
-const handPhoto = (t, brewery) => { if (!t || !t.file) return ''; const h = String(t.instagram || '').replace(/^@/, '') || (igCode(t.permalink) && String((S.brew(brewery) || {}).instagram || '').replace(/^@/, ''));
+const handPhoto = (t, brewery) => { if (!t || !t.file || saidNo(brewery)) return ''; const h = String(t.instagram || '').replace(/^@/, '') || (igCode(t.permalink) && String((S.brew(brewery) || {}).instagram || '').replace(/^@/, ''));
   return photoLink(t.permalink || '', t.file, brewery, h ? '@' + h : (t.site || ''), igCode(t.permalink) ? 'Instagram post' : 'Website'); };
 // Fallback when a release or event has no picture: the brewery's logo, centered on a plain panel (no photo credit)
 const logoPhoto = name => { const b = S.brew(name); const u = b && CC.logoSrc(b); if (!u) return '';
@@ -723,7 +726,7 @@ function setRegion(r, push) {
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
   const opt = p => fetch(p, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  [S.photos, S.releasePhotos, S.taprooms, S.archive, S.eventFix] = await Promise.all([opt('demo-photos/index.json'), opt('demo-photos/releases.json'), opt('demo-photos/taprooms.json'), opt('data/archive.json'), opt('demo-photos/events.json')]);
+  [S.photos, S.releasePhotos, S.taprooms, S.archive, S.eventFix, S.photoOk] = await Promise.all([opt('demo-photos/index.json'), opt('demo-photos/releases.json'), opt('demo-photos/taprooms.json'), opt('data/archive.json'), opt('demo-photos/events.json'), opt('data/photo-ok.json')]);
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
   const d = parseDate(S.edition.date);
   const upd = e => { const u = e && e.updated && e.updated !== e.date && parseDate(e.updated); return u ? ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''; };

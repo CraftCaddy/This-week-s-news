@@ -119,6 +119,12 @@ for i, b in enumerate(breweries):
                     err(f"{n}: every retailer in \"places\" needs a name and a type (\"shop\" or \"bar\")")
                     break
 
+# Breweries that asked not to have their photos used: a misspelled name would leave the photos up
+_ok = load_json("data/photo-ok.json", required=False) or {}
+for n in _ok.get("said_no", []):
+    if str(n) not in {b.get("name") for b in breweries if isinstance(b, dict)}:
+        err(f"`data/photo-ok.json` said_no: '{n}' is not a name in data/breweries.json, so its photos would stay up")
+
 # 4. Edition list and editions
 ed_list = load_json("data/editions.json")
 editions = (ed_list or {}).get("editions") if isinstance(ed_list, dict) else None

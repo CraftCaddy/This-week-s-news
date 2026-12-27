@@ -1245,14 +1245,16 @@ const dirBtn = (href, brewery, cls) => `<a class="${cls || 'btn ghost'} dir" hre
 // Breweries with more than one taproom: data/breweries.json "locations"; events carry "location_names"
 // Demo only: pictures from the brewery's own Instagram post (saved by scripts/demo_photos.py)
 const igCode = u => { const m = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([A-Za-z0-9_-]+)/.exec(u || ''); return m && m[1]; };
-const photoFor = (u, brewery, slide) => { const c = igCode(u), f = c && S.photos && S.photos[slide > 1 ? c + '-' + slide : c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
+// data/photo-ok.json "said_no": breweries that asked not to have their photos used get their logo instead
+const saidNo = n => ((S.photoOk && S.photoOk.said_no) || []).includes(n);
+const photoFor = (u, brewery, slide) => { if (saidNo(brewery)) return ''; const c = igCode(u), f = c && S.photos && S.photos[slide > 1 ? c + '-' + slide : c]; if (!f) return ''; const h = String((S.brew(brewery) || {}).instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Instagram post from ${esc(brewery)}"><img src="../${esc(f)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h ? `<span class="credit">Photo: @${esc(h)}</span>` : ''}</a>`; };
 // Demo only: a taproom picture from the brewery's Instagram or website, used when the event post has no picture
 // Fallback when a release or event has no picture: the brewery's logo, centered on a plain panel (no photo credit)
 const logoPhoto = name => { const b = S.brew(name); const u = b && CC.logoSrc(b); if (!u) return '';
   return `<div class="photo logofill${b.logo_dark ? ' dark' : ''}" aria-hidden="true"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>`; };
 const taproomPhoto = brewery => sitePhoto(S.taprooms && S.taprooms[brewery], brewery);
-const sitePhoto = (t, brewery) => { if (!t) return ''; const h = String(t.instagram || '').replace(/^@/, '');
+const sitePhoto = (t, brewery) => { if (!t || saidNo(brewery)) return ''; const h = String(t.instagram || '').replace(/^@/, '');
   return `<a class="photo" href="${esc(t.permalink)}" target="_blank" rel="noopener" aria-label="${h ? 'Instagram post' : 'Website'} from ${esc(brewery)}"><img src="../${esc(t.file)}" alt="" loading="lazy" onerror="this.parentNode.remove()">${h || t.site ? `<span class="credit">Photo: ${h ? '@' + esc(h) : esc(t.site)}</span>` : ''}</a>`; };
 // Demo only: "Details & where to find" (brewery post, shops' published beer lists, taprooms)
 const normBeer = x => String(x || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
@@ -1536,6 +1538,7 @@ function setRegion(r, push) {
   S.releasePhotos = await fetch('../demo-photos/releases.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.taprooms = await fetch('../demo-photos/taprooms.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.photos = await fetch('../demo-photos/index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  S.photoOk = await fetch('../data/photo-ok.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.eventFix = await fetch('../demo-photos/events.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.archive = await fetch('data/archive.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const data = await CC.load();

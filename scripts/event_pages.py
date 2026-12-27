@@ -143,7 +143,7 @@ def place(e, brew):
     return brewery, f"{brewery}, {brew.get('city', '')}, CA", postal("", brew.get("city", ""))
 
 
-from utm import tag, signup, SIGNUP_CSS, FOLLOW  # tracking tags on links to breweries
+from utm import tag, signup, SIGNUP_CSS, FOLLOW, OWNER  # tracking tags on links to breweries
 
 
 def abs_url(u):
@@ -272,6 +272,7 @@ def page(e, brew, state):
 </article>
 {signup("event")}
 <p class="note">Listed by Bay Area Beer Weekly, which tracks new releases and taproom events from Bay Area craft breweries every morning. Plans change, so check with {esc(brewery)} before you go.</p>
+{OWNER}
 {FOLLOW}
 </main>
 </body>

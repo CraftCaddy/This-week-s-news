@@ -20,6 +20,8 @@ FOLLOW = (f'<p class="note">Follow Bay Area Beer Weekly on <a href="{FACEBOOK}" 
           f'and <a href="{INSTAGRAM}" rel="noopener">Instagram</a>. '
           '<a href="https://bayareabeerweekly.com/privacy/">Privacy</a></p>')
 
+OWNER = '<p class="note">Brewery owner? <a href="mailto:tony@coastlinecommercepartners.com?subject=Brewery%20listing">Email us</a> to change or remove anything.</p>'   # bottom of the pages built for Google
+
 SIGNUP_CSS = """
 .signup{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;margin:22px 0;box-shadow:4px 4px 0 var(--accent)}
 .signup label{display:block;font:900 18px/1.25 "Archivo",sans-serif}.signup p{margin:4px 0 10px;font-size:15px}

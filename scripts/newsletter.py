@@ -89,7 +89,10 @@ event_fix = load("demo-photos/events.json", {}).get("events", {})   # "skip_post
 def post_picture(x):
     return None if (event_fix.get(f"{x['brewery']}|{x.get('date')}|{x.get('title')}") or {}).get("skip_post") else saved.get(code(x.get("url")))
 by_hand = load("demo-photos/releases.json", {})
+said_no = set(load("data/photo-ok.json", {}).get("said_no", []))   # breweries that asked not to have their photos used
 def picture_file(r):
+    if r.get("brewery") in said_no:
+        return None
     c, hand = code(r.get("source_url")), by_hand.get(f"{r.get('brewery')}|{r.get('beer')}") or {}
     if hand.get("slide") and c and f"{c}-{hand['slide']}" in saved:
         return saved[f"{c}-{hand['slide']}"]
@@ -148,6 +151,17 @@ def cards_of(key):  # [(card, its listing, its picture file)]; a card that match
             print(f"Card skipped, not in this edition's listings: {c.get('brewery')} / {c.get('beer') or c.get('event')}")
     return found
 
+def card_source(c, x):   # the photo a card is cut from; None = no photo, so the card shows the brewery's logo
+    if x["brewery"] in said_no:
+        return None
+    return c.get("photo") or (picture_file(x) if x.get("beer") else post_picture(x) or (taprooms.get(x["brewery"]) or {}).get("file"))  # events: own post picture first (Tony, Dec 26, 2026)
+def credit(name, f):   # who the photo comes from: the shop or website it was taken from, else the brewery
+    if not f or not os.path.exists(f):
+        return ""        # no photo (the logo is shown)
+    hand = next((v for v in [*by_hand.values(), *taprooms.values()] if isinstance(v, dict) and v.get("file") == f), {})
+    site = hand.get("site")
+    return "Photo: " + (site if site and site != "Instagram" else everyday(name))
+
 logos = {b["name"]: b.get("logo") for b in load("data/breweries.json", []) if b.get("name")}
 light_logos = {b["name"] for b in load("data/breweries.json", []) if b.get("logo_dark")}   # logos the site shows on a dark background
 def logo_file(name):   # the ready logo picture of a brewery
@@ -182,7 +196,7 @@ if CARDS:
             logo_picture(name, 420).save(logo_file(name), quality=88)
     for key, _, _, _, height in SECTIONS:
         for c, x, f in cards_of(key):
-            src = c.get("photo") or (picture_file(x) if x.get("beer") else post_picture(x) or (taprooms.get(x["brewery"]) or {}).get("file"))  # events: own post picture first (Tony, Dec 26, 2026)
+            src = card_source(c, x)
             try:
                 im = ImageOps.exif_transpose(Image.open(src or "")).convert("RGB")
             except OSError:
@@ -204,12 +218,16 @@ def on_site(f):   # is this picture on the live site?
             live[f] = False
     return live[f]
 def shown(x, f):   # the picture a card uses: its own, or as a last resort the brewery's logo; None if there is neither
+    if x["brewery"] in said_no:   # also when the card was cut before the brewery said no
+        f = logo_file(x["brewery"])
     if SENDING and LAST_TRY:
         return next((p for p in (f, logo_file(x["brewery"])) if os.path.exists(p) and on_site(p)), None)
     return next((p for p in (f, logo_file(x["brewery"])) if os.path.exists(p)), None)
 
 def card(c, x, f):
-    f = shown(x, f)
+    own, f = f, shown(x, f)
+    by = credit(x["brewery"], card_source(c, x)) if f and f == own else ""
+    by = f'<div style="font-size:11px;line-height:1.4;color:{MUTED};margin-top:4px">{h(by)}</div>' if by else ""
     if x.get("beer"):
         over = " · ".join(b for b in [everyday(x["brewery"]), cities.get(x["brewery"])] if b)
     else:
@@ -218,7 +236,7 @@ def card(c, x, f):
     title, url = c.get("headline") or x.get("beer") or x.get("title"), go_link(x)
     img = (f'<a href="{h(url)}"><img src="{SITE}{f}" alt="{h(title)}" width="294" style="display:block;width:100%;height:auto;border:0;border-radius:10px"></a>'
            if f else "")
-    return (f'{img}<div style="font-size:11px;line-height:1.4;letter-spacing:.05em;text-transform:uppercase;font-weight:bold;color:{MUTED};margin-top:8px">{h(over)}</div>'
+    return (f'{img}{by}<div style="font-size:11px;line-height:1.4;letter-spacing:.05em;text-transform:uppercase;font-weight:bold;color:{MUTED};margin-top:8px">{h(over)}</div>'
             f'<div style="font-size:16px;line-height:1.25;margin-top:2px">{link(url, title, INK)}</div>'
             + (f'<div style="font-size:14px;line-height:1.4;color:{MUTED};margin-top:2px">{h(c.get("text"))}</div>' if c.get("text") else ""))
 def section(key, head, items, also):
@@ -270,7 +288,8 @@ out.append(f'<h2 {H2}>New releases</h2>')
 for r in rels[:MAX_RELEASES]:
     pic = picture(r)
     img = (f'<td width="112" valign="top" style="width:112px;padding:0 14px 0 0">'
-           f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="112" style="display:block;width:112px;height:112px;object-fit:cover;border-radius:8px"></td>') if pic else ""
+           f'<img src="{h(pic)}" alt="{h(r.get("beer"))}" width="112" style="display:block;width:112px;height:112px;object-fit:cover;border-radius:8px">'
+           f'<div style="font-size:11px;line-height:1.3;color:{MUTED};margin-top:4px">{h(credit(r.get("brewery"), picture_file(r)))}</div></td>') if pic else ""
     meta = " · ".join(h(b) for b in [r.get("style"), (str(r.get("abv")) + "% ABV") if r.get("abv") else "", r.get("format")] if b)
     buttons = (btn(tag(r["buy_url"], "email", "friday_email", "buy_direct"), "Buy direct", True) if r.get("buy_url") else "") + (btn(tag(r["source_url"], "email", "friday_email", "release_details"), "Details", False) if r.get("source_url") else "")
     out.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid {LINE}">'
