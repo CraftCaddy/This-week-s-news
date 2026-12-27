@@ -185,5 +185,10 @@
   "permalink": "https://www.instagram.com/ghosttownbrewing/",
   "site": "Instagram",
   "note": "picture supplied by Tony from Ghost Town's Instagram (@ghosttownbrewing)"
+ },
+ "Ghost Town Brewing|Ossuary": {
+  "override": true,
+  "file": "demo-photos/releases/ghost-town-ossuary.jpg",
+  "note": "picture supplied by Tony (source not given)"
  }
 }
