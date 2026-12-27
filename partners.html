@@ -16,10 +16,11 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Quicksand",system-ui,sans-serif;font-weight:500}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:#fff;border-bottom:3px solid var(--ink)}
-header .wrap{display:flex;align-items:center;gap:20px;padding-top:16px;padding-bottom:14px;flex-wrap:wrap;justify-content:space-between}
-header img{height:72px;display:block}
-header a.back{font:700 14px "Archivo",sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:10px;padding:7px 12px}
+/* the round logo and site title, as at the top of the home page */
+header{background:var(--accent-soft);border-bottom:2px solid var(--ink)}
+header a{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 12px;font:900 28px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;text-decoration:none}
+header img{flex:none;width:96px;height:96px}
+a.back{display:inline-block;margin-top:22px;background:#fff;font:700 14px "Archivo",sans-serif;text-decoration:none;border:2px solid var(--ink);border-radius:10px;padding:7px 12px}
 h1{font:900 34px/1.1 "Archivo",sans-serif;margin:30px 0 6px}
 .lead{color:var(--muted);max-width:760px;margin:0 0 10px}
 section{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 22px;margin:22px 0}
@@ -48,21 +49,22 @@ table.feeds td{overflow-wrap:anywhere;padding:8px 10px;border-top:1px solid var(
 footer{margin-top:30px;background:var(--ink);color:#d8dbe1;padding:22px 0;font-size:14px}
 footer a{color:#fff}
 @media (max-width:820px){.cols{grid-template-columns:1fr}}
-@media (max-width:640px){h1{font-size:27px}section{padding:16px 14px}header img{height:56px}.emailprev{padding:8px}}
+@media (max-width:640px){h1{font-size:27px}section{padding:16px 14px}header a{font-size:clamp(18px,6vw,28px);line-height:1.08;letter-spacing:.06em;gap:12px;padding:8px 12px;text-align:left}header img{width:68px;height:68px}header span{max-width:8.8em}.emailprev{padding:8px}}
 @media (max-width:640px){
  /* 16px text stops iPhones zooming in on tap; bigger tap targets */
  .opts select{font-size:16px;min-height:44px}
  .opts label.cb{min-height:40px}
  .opts input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ink)}
- .btn,header a.back{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
+ .btn,a.back{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px}
  textarea{font-size:16px}
  .frame{padding:8px}
 }
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="back" href="./">Back to this week's news</a></div></header>
+<header><a href="./"><img src="assets/logo-badge.png" alt="" width="96" height="96"><span>Bay Area Beer Weekly</span></a></header>
 <main class="wrap">
+  <a class="back" href="./">Back to this week's news</a>
   <h1>Bay Area Beer Weekly for your site or newsletter</h1>
   <p class="lead">Show this week's Bay Area craft beer releases and taproom events on your own website or in your email newsletter. It updates every morning, links straight to each brewery, and can be narrowed to one area or to Bay Area Brewers Guild members.</p>
 
