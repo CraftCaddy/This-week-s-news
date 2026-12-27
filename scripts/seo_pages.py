@@ -4,6 +4,7 @@ Built during every publish by scripts/event_pages.py (not saved in the repositor
   this-weekend/          Bay Area brewery events this weekend, plus this week's releases
   region/<region>/       one page per site region (San Francisco, East Bay, ...)
   city/<city>/           one page per city with at least two breweries (Oakland, San Jose, ...)
+  trivia-nights/, live-music/, new-ipa-releases/   topic pages (scripts/topic_pages.py)
   breweries/<brewery>/   one page per brewery: its upcoming events, this week's releases, taprooms and links
 
 Each page has its own search-friendly title and description and is listed in sitemap.xml.
@@ -17,7 +18,8 @@ from event_pages import (SITE, TODAY, MONTHS, CSS, esc, slugify, event_slug, par
 
 REGIONS = [("sf", "San Francisco"), ("eb", "East Bay"), ("nb", "North Bay"),
            ("sb", "Peninsula & South Bay"), ("sc", "Santa Cruz & Monterey")]
-DIRS = ["this-weekend", "region", "city", "breweries"]
+TOPICS = [("trivia-nights", "Trivia nights"), ("live-music", "Live music"), ("new-ipa-releases", "New IPA releases")]
+DIRS = ["this-weekend", "region", "city", "breweries"] + [p for p, _ in TOPICS]
 MIN_BREWERIES_PER_CITY = 2
 
 LIST_CSS = """
@@ -56,6 +58,10 @@ def shell(title, desc, path, body, depth):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">
+<meta property="og:image" content="{SITE}assets/share-picture.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}icons/favicon-32.png">
 <meta name="theme-color" content="#141a24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,8 +123,10 @@ def section(heading, items, empty):
 def browse_block(up, cities):
     regions = "".join(f'<a href="{up}region/{slugify(n)}/">{esc(n)}</a>' for _, n in REGIONS)
     city_links = "".join(f'<a href="{up}city/{slugify(c)}/">{esc(c)}</a>' for c in cities)
+    topics = "".join(f'<a href="{up}{p}/">{esc(n)}</a>' for p, n in TOPICS)
     return (f'<nav class="browse" aria-label="Browse"><h2>This weekend</h2><div class="links">'
             f'<a href="{up}this-weekend/">Bay Area brewery events this weekend</a></div>'
+            f'<h2>Browse by topic</h2><div class="links">{topics}</div>'
             f'<h2>Browse by region</h2><div class="links">{regions}</div>'
             f'<h2>Browse by city</h2><div class="links">{city_links}</div></nav>')
 
@@ -172,6 +180,13 @@ def build(edition, breweries):
                                 f"{len(wk)} Bay Area craft brewery events this weekend, {span}: taproom parties, trivia, live music and release events, plus this week's new beers.",
                                 "this-weekend/", body, 1))
     paths.append("this-weekend/")
+
+    # topics: trivia nights, live music, new IPAs. Never stops the other pages.
+    try:
+        import topic_pages
+        paths += topic_pages.build(upcoming, releases, breweries, brew_slugs, cities)
+    except Exception as ex:
+        print(f"Topic pages skipped: {ex}")
 
     # regions and cities
     def area_page(kind, name, brew_names, match_loc):
