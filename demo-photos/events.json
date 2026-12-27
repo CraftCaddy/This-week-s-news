@@ -1,0 +1,9 @@
+{
+ "note": "Event picture corrections (Tony, Dec 26, 2026). Key: \"<brewery>|<date>|<title>\" exactly as in the edition. \"skip_post\": true = don't use the picture of the event's own Instagram post (for example a flyer for another date); the taproom picture or logo is used instead.",
+ "events": {
+  "Altamont Beer Works|2026-12-31|Taproom release day": {
+   "skip_post": true,
+   "note": "the post's picture is the Dec 11 release flyer"
+  }
+ }
+}

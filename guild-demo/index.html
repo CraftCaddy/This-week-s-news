@@ -1401,7 +1401,8 @@ function renderReleases() {
 
 function eventCard(e) {
   const d = parseDate(e.date), link = url(e.url);
-  const pic = photoFor(e.url, e.brewery) || taproomPhoto(e.brewery) || logoPhoto(e.brewery);  // the event's own post picture first, then the taproom picture (Tony, Dec 26, 2026)
+  const skip = (((S.eventFix && S.eventFix.events) || {})[[e.brewery, e.date, e.title].join('|')] || {}).skip_post;  // demo-photos/events.json
+  const pic = (!skip && photoFor(e.url, e.brewery)) || taproomPhoto(e.brewery) || logoPhoto(e.brewery);  // the event's own post picture first, then the taproom picture (Tony, Dec 26, 2026)
   return `<article class="event${pic ? ' has-photo' : ''}" data-brewery="${esc(e.brewery)}">
     <div class="date">${d ? `<div class="mo">${MONTHS[d.getMonth()]}</div><div class="d">${d.getDate()}</div><div class="dow">${DAYS[d.getDay()]}</div>` : '<div class="d">?</div>'}</div>
     <div>
@@ -1535,6 +1536,7 @@ function setRegion(r, push) {
   S.releasePhotos = await fetch('../demo-photos/releases.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.taprooms = await fetch('../demo-photos/taprooms.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.photos = await fetch('../demo-photos/index.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  S.eventFix = await fetch('../demo-photos/events.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   S.archive = await fetch('data/archive.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});

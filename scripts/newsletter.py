@@ -85,6 +85,9 @@ if not PREVIEW and not CARDS and not CHECK and not FORCE:
 
 # Pictures: the same ones the site shows (demo-photos/, plus hand-picked ones in demo-photos/releases.json)
 saved = load("demo-photos/index.json", {})
+event_fix = load("demo-photos/events.json", {}).get("events", {})   # "skip_post": the event's post picture is wrong
+def post_picture(x):
+    return None if (event_fix.get(f"{x['brewery']}|{x.get('date')}|{x.get('title')}") or {}).get("skip_post") else saved.get(code(x.get("url")))
 by_hand = load("demo-photos/releases.json", {})
 def picture_file(r):
     c, hand = code(r.get("source_url")), by_hand.get(f"{r.get('brewery')}|{r.get('beer')}") or {}
@@ -179,7 +182,7 @@ if CARDS:
             logo_picture(name, 420).save(logo_file(name), quality=88)
     for key, _, _, _, height in SECTIONS:
         for c, x, f in cards_of(key):
-            src = c.get("photo") or (picture_file(x) if x.get("beer") else (taprooms.get(x["brewery"]) or {}).get("file") or saved.get(code(x.get("url"))))
+            src = c.get("photo") or (picture_file(x) if x.get("beer") else post_picture(x) or (taprooms.get(x["brewery"]) or {}).get("file"))  # events: own post picture first (Tony, Dec 26, 2026)
             try:
                 im = ImageOps.exif_transpose(Image.open(src or "")).convert("RGB")
             except OSError:

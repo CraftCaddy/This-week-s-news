@@ -123,6 +123,7 @@ def place(x):   # the city of an event, or "" if it isn't certain
     return named(set(base_city.values())) or (base_city.get(x["brewery"], "") if one_place else named(l.get("name", "") for l in b.get("locations") or []))
 
 photo_index = load("demo-photos/index.json", {})
+event_fix = load("demo-photos/events.json", {}).get("events", {})   # "skip_post": the event's post picture is wrong
 photo_by_hand = load("demo-photos/releases.json", {})
 taprooms = load("demo-photos/taprooms.json", {})
 taprooms = taprooms.get("taprooms", taprooms)
@@ -136,7 +137,8 @@ def photo(card, x):   # the brewery's photo file, only if the brewery agreed
         usual = (photo_index.get(f"{code}-{hand['slide']}") if hand.get("slide") else None) or (hand.get("file") if hand.get("override") else None) \
             or photo_index.get(code) or hand.get("file")
     else:
-        usual = (taprooms.get(x["brewery"]) or {}).get("file") or photo_index.get(code)
+        skip = (event_fix.get(f"{x['brewery']}|{x.get('date')}|{x.get('title')}") or {}).get("skip_post")
+        usual = (None if skip else photo_index.get(code)) or (taprooms.get(x["brewery"]) or {}).get("file")  # events: own post picture first (Tony, Dec 26, 2026)
     f = card.get("photo") or usual
     return f if f and os.path.exists(f) else None
 

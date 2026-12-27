@@ -582,7 +582,9 @@ function renderReleases() {
 
 // Event pictures (same as the Guild demo): the picture from the event's own Instagram post first (Tony, Dec 26, 2026);
 // otherwise the brewery's taproom picture (demo-photos/taprooms.json)
-const eventPhoto = e => igPhoto(e.url, e.brewery) || handPhoto(S.taprooms && S.taprooms[e.brewery], e.brewery);
+// demo-photos/events.json "skip_post": that event's post picture is wrong (e.g. a flyer for another date), so skip it
+const skipPost = e => ((S.eventFix && S.eventFix.events) || {})[[e.brewery, e.date, e.title].join('|')]?.skip_post;
+const eventPhoto = e => (!skipPost(e) && igPhoto(e.url, e.brewery)) || handPhoto(S.taprooms && S.taprooms[e.brewery], e.brewery);
 // Address of the event's own page (events/<slug>/, built by scripts/event_pages.py); must match its slugify()
 const slugify = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/^-+|-+$/g, '');
 const evSlug = e => [e.date, slugify(e.brewery), slugify(e.title)].filter(Boolean).join('-');
@@ -721,7 +723,7 @@ function setRegion(r, push) {
   const data = await CC.load();
   Object.assign(S, {breweries: data.breweries, edition: data.edition, brew: data.brew, failed: data.failed});
   const opt = p => fetch(p, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  [S.photos, S.releasePhotos, S.taprooms, S.archive] = await Promise.all([opt('demo-photos/index.json'), opt('demo-photos/releases.json'), opt('demo-photos/taprooms.json'), opt('data/archive.json')]);
+  [S.photos, S.releasePhotos, S.taprooms, S.archive, S.eventFix] = await Promise.all([opt('demo-photos/index.json'), opt('demo-photos/releases.json'), opt('demo-photos/taprooms.json'), opt('data/archive.json'), opt('demo-photos/events.json')]);
   if (data.failed) { const m = document.querySelector('main') || document.body; m.insertAdjacentHTML('afterbegin', '<div class="empty cc-delayed" role="status" style="margin:16px 0"><strong>This week’s update is delayed</strong>New releases and events will be back shortly. Please check again soon.</div>'); }
   const d = parseDate(S.edition.date);
   const upd = e => { const u = e && e.updated && e.updated !== e.date && parseDate(e.updated); return u ? ' · Updated ' + u.toLocaleDateString('en-US', {month:'short', day:'numeric'}) : ''; };
