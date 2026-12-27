@@ -9,10 +9,8 @@ a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is li
   python3 scripts/social_post.py post            publishes, only if SOCIAL_POSTING=on and every check passes
 
 The 8 stories are the picture cards of the Friday email: the edition's "intro" (see scripts/newsletter.py).
-PHOTOS: a brewery's photo is used only if the brewery is in data/photo-ok.json, or if the edition's date is in that
-file's "editions": then every brewery's photo is used (Tony chose this for Jan 1, 2027 only). No photo = the logo.
-A brewery in "said_no" always gets its logo.
-All others get their logo, or their name if there is no logo.
+PHOTOS: every brewery's photo is used ("every_brewery": true in data/photo-ok.json; Tony decided on Dec 26, 2026 not to
+ask breweries first). A brewery in "said_no" always gets its logo. No photo = the logo, or the brewery's name if it has no logo.
 
 By hand: SOCIAL_NOW=2026-12-25 posts that edition now, with the stories in data/social-extra/2026-12-25.json. Only when Tony asks.
 
@@ -83,7 +81,7 @@ people = {b["name"]: b for b in load("data/breweries.json", []) if b.get("name")
 base_city = {n: re.split(r"\s*[(+]", b.get("city") or "")[0].strip() for n, b in people.items()}
 photo_ok = load("data/photo-ok.json", {})
 allowed = set(photo_ok.get("breweries", []))
-if ed_date in photo_ok.get("editions", []):
+if photo_ok.get("every_brewery") or ed_date in photo_ok.get("editions", []):   # Tony, Dec 26, 2026: use every brewery's photo
     allowed |= set(people)
 refused = set(photo_ok.get("said_no", []))   # a no always wins
 allowed -= refused
