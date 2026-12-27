@@ -172,6 +172,18 @@ h1{font:900 26px/1.2 "Archivo",sans-serif;margin:6px 0 6px}.where{color:var(--mu
 .note{color:var(--muted);font-size:14px;margin:18px 0 40px}
 @media(max-width:520px){.card{flex-direction:column}}"""
 
+# The round logo and site title, as at the top of the home page (index.html, .region-name): used by the topic pages
+BADGE_CSS = """header.badged{background:var(--accent-soft);border-bottom:2px solid var(--ink)}
+header.badged a{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 12px;font:900 28px/1 "Archivo",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--ink)}
+header.badged img{flex:none;width:96px;height:96px}
+@media (max-width:640px){header.badged a{font-size:clamp(18px,6vw,28px);line-height:1.08;letter-spacing:.06em;gap:12px;padding:8px 12px;text-align:left}header.badged img{width:68px;height:68px}header.badged span{max-width:8.8em}}"""
+
+
+def badge_header(up):
+    return (f'<header class="badged"><a href="{up}"><img src="{up}assets/logo-badge.png" alt="" width="96" height="96">'
+            '<span>Bay Area Beer Weekly</span></a></header>')
+
+
 
 def page(e, brew, state):
     """state: 'upcoming', 'ended' or 'removed'"""
