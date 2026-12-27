@@ -44,10 +44,10 @@ if (mode === 'probe') {
   const result = {};
   const queue = breweries.slice();
   async function worker() {
-    const p = await ctx.newPage();
     for (let br; (br = queue.shift());) {
       const r = {website: full(br.website), store: full(br.store), links: [], pages: {}};
       for (const start of [r.website, r.store].filter(Boolean)) {
+        const p = await ctx.newPage();  // a fresh tab for every site: a late redirect on the last site can't interrupt this one
         try {
           await open(p, start);
           const host = new URL(p.url()).hostname.replace(/^www\./, '');
@@ -60,11 +60,11 @@ if (mode === 'probe') {
           const prod = await p.$$eval('a[href] img', els => els.filter(e => /product|item|beer|menu/i.test((e.closest('a') || {}).href || '')).length);
           r.pages[p.url()] = {host, images: imgs, product_images: prod, title: (await p.title()).slice(0, 80)};
         } catch (e) { r.pages[start] = {error: String(e).slice(0, 160)}; }
+        await p.close().catch(() => {});
       }
       const seen = new Set(); r.links = r.links.filter(([t, h]) => !seen.has(h) && seen.add(h)).slice(0, 40);
       result[br.name] = r; console.log(br.name, r.links.length);
     }
-    await p.close();
   }
   await Promise.all([worker(), worker(), worker(), worker()]);
   fs.writeFileSync(`${OUT}/probe.json`, JSON.stringify(result, null, 1));
@@ -73,9 +73,9 @@ if (mode === 'probe') {
   const index = {};
   const queue = Object.entries(pages).filter(([, u]) => u && !BLOCKED.test(u));
   async function worker() {
-    const p = await ctx.newPage();
     for (let item; (item = queue.shift());) {
       const [brewery, url] = item, s = slug(brewery); let text = '';
+      const p = await ctx.newPage();  // a fresh tab for every page
       try {
         await open(p, url);
         for (let i = 0; i < 20; i++) { await p.mouse.wheel(0, 2500); await p.waitForTimeout(600); }
@@ -87,8 +87,8 @@ if (mode === 'probe') {
         index[brewery] = {url, final_url: p.url(), file: `${OUT}/${s}.txt`, screenshot: `${OUT}/${s}.png`, chars: text.length};
       } catch (e) { text = 'ERROR ' + String(e).slice(0, 300); index[brewery] = {url, error: text}; }
       fs.writeFileSync(`${OUT}/${s}.txt`, `===== ${url}\n` + text); console.log(brewery, text.length);
+      await p.close().catch(() => {});
     }
-    await p.close();
   }
   await Promise.all([worker(), worker(), worker()]);
   fs.writeFileSync(`${OUT}/index.json`, JSON.stringify(index, null, 1));
