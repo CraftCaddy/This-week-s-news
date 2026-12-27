@@ -3691,6 +3691,18 @@
    "url": "https://www.woodhousebrews.com/calendar",
    "found": "2026-12-27",
    "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Beach Chalet",
+   "title": "New Year's Eve 30th Anniversary Dinner",
+   "date": "2026-12-31",
+   "time": "Seatings 4–8 pm",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "A prix-fixe New Year's Eve dinner marking 30 years since the brewery opened, with returning dishes from its early menus; reservations required.",
+   "url": "https://www.instagram.com/p/Dhb9Wc5DjtD/",
+   "found": "2026-12-27",
+   "status": "candidate"
   }
  ]
 }
