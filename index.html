@@ -580,9 +580,9 @@ function renderReleases() {
   return all;
 }
 
-// Event pictures (same as the Guild demo): the brewery's taproom picture (demo-photos/taprooms.json) first,
-// because event posts are often flyers; otherwise the picture from the event's own Instagram post
-const eventPhoto = e => handPhoto(S.taprooms && S.taprooms[e.brewery], e.brewery) || igPhoto(e.url, e.brewery);
+// Event pictures (same as the Guild demo): the picture from the event's own Instagram post first (Tony, Dec 26, 2026);
+// otherwise the brewery's taproom picture (demo-photos/taprooms.json)
+const eventPhoto = e => igPhoto(e.url, e.brewery) || handPhoto(S.taprooms && S.taprooms[e.brewery], e.brewery);
 // Address of the event's own page (events/<slug>/, built by scripts/event_pages.py); must match its slugify()
 const slugify = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/^-+|-+$/g, '');
 const evSlug = e => [e.date, slugify(e.brewery), slugify(e.title)].filter(Boolean).join('-');
