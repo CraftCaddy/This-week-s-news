@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: "instagram, websites, releases, logos, finders, finder-data or shop-lists"
+        description: "instagram, websites, releases, logos, finders, finder-data, shop-lists, release-pages or release-probe"
         default: instagram
       skip_vt:
         description: "finder-data: skip the VTinfo finders"
@@ -33,10 +33,12 @@ jobs:
         run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium && node scripts/shop_lists.mjs
       - if: inputs.source == 'releases'
         run: python scripts/site_photo_candidates.py scripts/release_photo_urls.txt
+      - if: inputs.source == 'release-pages' || inputs.source == 'release-probe'
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium && node scripts/release_pages.mjs ${{ inputs.source == 'release-probe' && 'probe' || 'read' }}
       - name: Save to the taproom-candidates branch (not the live site)
         run: |
           git config user.name "Site bot"; git config user.email "actions@users.noreply.github.com"
           git checkout --orphan taproom-candidates
-          git rm -rq --cached . && git add $(ls -d sheets candidates site logocheck finder finder-data shop-lists 2>/dev/null)
+          git rm -rq --cached . && git add $(ls -d sheets candidates site logocheck finder finder-data shop-lists release-pages 2>/dev/null)
           git commit -qm "Taproom photo candidates"
           git push -f origin taproom-candidates
