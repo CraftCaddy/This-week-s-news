@@ -171,5 +171,12 @@
  },
  "Steel Bonnet Brewing Co.|Numpty Wee Heavy": {
   "slide": 4
+ },
+ "Ghost Town Brewing|Inhume": {
+  "override": true,
+  "file": "demo-photos/releases/ghost-town-inhume.jpg",
+  "permalink": "https://www.totalwine.com/search/all?text=Ghost%20Town%20Inhume",
+  "site": "Total Wine & More",
+  "note": "picture supplied by Tony from Total Wine & More"
  }
 }
