@@ -71,10 +71,11 @@ if (mode === 'probe') {
 } else {
   const pages = load('data/release_pages.json', {}).pages || {};
   const index = {};
-  const queue = Object.entries(pages).filter(([, u]) => u && !BLOCKED.test(u));
+  // a brewery can have one page or a list of pages
+  const queue = Object.entries(pages).flatMap(([n, u]) => (Array.isArray(u) ? u : [u]).map((x, i) => [n, x, i])).filter(([, u]) => u && !BLOCKED.test(u));
   async function worker() {
     for (let item; (item = queue.shift());) {
-      const [brewery, url] = item, s = slug(brewery); let text = '';
+      const [brewery, url, n] = item, s = slug(brewery) + (n ? '-' + (n + 1) : ''); let text = '';
       const p = await ctx.newPage();  // a fresh tab for every page
       try {
         await open(p, url);
@@ -84,8 +85,8 @@ if (mode === 'probe') {
         text = await p.innerText('body');
         const imgs = await p.$$eval('img', els => els.map(e => [e.alt || '', e.currentSrc || e.src || e.dataset.src || '', (e.closest('a') || {}).href || '', Math.round(e.getBoundingClientRect().top + window.scrollY)].join(' | ')));
         text += '\n\n[images: alt | src | link | y position on page]\n' + imgs.join('\n');
-        index[brewery] = {url, final_url: p.url(), file: `${OUT}/${s}.txt`, screenshot: `${OUT}/${s}.png`, chars: text.length};
-      } catch (e) { text = 'ERROR ' + String(e).slice(0, 300); index[brewery] = {url, error: text}; }
+        (index[brewery] = index[brewery] || []).push({url, final_url: p.url(), file: `${OUT}/${s}.txt`, screenshot: `${OUT}/${s}.png`, chars: text.length});
+      } catch (e) { text = 'ERROR ' + String(e).slice(0, 300); (index[brewery] = index[brewery] || []).push({url, error: text}); }
       fs.writeFileSync(`${OUT}/${s}.txt`, `===== ${url}\n` + text); console.log(brewery, text.length);
       await p.close().catch(() => {});
     }
