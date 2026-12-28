@@ -342,11 +342,11 @@
    "beer": "Trader Suede's Party Punch",
    "style": "Fruited Sour",
    "abv": "5.2",
-   "format": "",
+   "format": "Draft",
    "description": "A fruit-forward, tart sour ale with punch-bowl and citrus character, brewed at the Monterey brewpub.",
    "release_date": "2026-12-23",
    "buy_url": "",
-   "source_url": "https://asb.beer/",
+   "source_url": "https://www.instagram.com/p/Dhd_JHqmP1M/",
    "first_seen": "2026-12-24"
   },
   {
@@ -2470,6 +2470,18 @@
    "url": "https://www.factionbrewing.com/events"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Puzzle Swap Society",
+   "date": "2027-03-28",
+   "time": "11:30 am–12:30 pm",
+   "location": "Headlands Walnut Creek",
+   "location_names": [
+    "Walnut Creek"
+   ],
+   "description": "A free monthly jigsaw puzzle swap.",
+   "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
    "brewery": "Parliament Brewing Co.",
    "title": "4th Annual Cheesesteak Invitational",
    "date": "2027-03-20",
@@ -2490,6 +2502,18 @@
    ],
    "description": "The annual two-week release of the triple IPA runs March 19 to April 1.",
    "url": "https://www.russianriverbrewing.com/pliny-the-younger-release/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Puzzle Swap Society",
+   "date": "2027-02-28",
+   "time": "11:30 am–12:30 pm",
+   "location": "Headlands Walnut Creek",
+   "location_names": [
+    "Walnut Creek"
+   ],
+   "description": "A free monthly jigsaw puzzle swap.",
+   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Canyon Club Brewery",
@@ -2556,6 +2580,18 @@
    "url": "https://drinkdrakes.com/"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Puzzle Swap Society",
+   "date": "2027-01-31",
+   "time": "11:30 am–12:30 pm",
+   "location": "Headlands Walnut Creek",
+   "location_names": [
+    "Walnut Creek"
+   ],
+   "description": "A free monthly jigsaw puzzle swap.",
+   "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
    "brewery": "Pond Farm Brewing",
    "title": "Live music: Rosewood",
    "date": "2027-01-30",
@@ -2590,6 +2626,18 @@
    "location": "Devil's Canyon Brewing Co., 935 Washington St, San Carlos",
    "description": "A hands-on volunteer session with FOR The Bay, packing meal kits for families abroad. Open to all ages; registration required.",
    "url": "https://www.devilscanyon.com/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Drag Bingo",
+   "date": "2027-01-28",
+   "time": "6–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "Free monthly drag bingo night with prizes, held the last Thursday of each month.",
+   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -3174,6 +3222,18 @@
    "url": "https://henhousebrewing.com/events/"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Trivia Wednesdays",
+   "date": "2027-01-06",
+   "time": "6–8 pm",
+   "location": "Headlands Lafayette",
+   "location_names": [
+    "Lafayette"
+   ],
+   "description": "Weekly trivia at the Lafayette beer garden.",
+   "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
    "brewery": "Morgan Territory Brewing",
    "title": "Trivia Wednesdays",
    "date": "2027-01-06",
@@ -3184,6 +3244,18 @@
    ],
    "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
    "url": "https://www.morganterritorybrewing.com/events/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Bar Jeopardy",
+   "date": "2027-01-05",
+   "time": "7–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "A Jeopardy-style quiz night with prizes.",
+   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Alameda Brewing Co.",
@@ -3555,6 +3627,15 @@
    "url": "https://hopdogma.com/events"
   },
   {
+   "brewery": "Sugoi Brewing Co.",
+   "title": "NYE Beer Drop pickup",
+   "date": "2026-12-30",
+   "time": "2–5 pm",
+   "location": "Sugoi Station, 2931 16th St, San Francisco",
+   "description": "Pickup for pre-reserved New Year's Eve bottles, sold as pairs or cases; reservations close Dec 29.",
+   "url": "https://www.instagram.com/p/Dhd5LMXGJqF/"
+  },
+  {
    "brewery": "Parliament Brewing Co.",
    "title": "Trivia Night",
    "date": "2026-12-30",
@@ -3656,6 +3737,15 @@
    "location": "Beach Chalet, Ocean Beach, San Francisco",
    "description": "Monday live jazz with the prime rib dinner.",
    "url": "https://www.beachchalet.com/"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Movie Mondays",
+   "date": "2026-12-28",
+   "time": "5:45 pm",
+   "location": "Discretion Brewing taproom, Soquel",
+   "description": "A Monday movie night at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
   },
   {
    "brewery": "Original Pattern Brewing",
