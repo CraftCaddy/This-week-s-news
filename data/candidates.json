@@ -297,7 +297,7 @@
    "brewery": "Alameda Brewing Co.",
    "title": "Gameday: Raiders vs Cardinals",
    "date": "2027-01-03",
-   "time": "1:05 pm",
+   "time": "1:05–4:05 pm",
    "location": "Alameda Brewing Co., Alameda",
    "description": "Watch the game at the taproom.",
    "url": "https://www.alamedabrewing.co/events/lv-gameday-raiders-vs-cardinals-jan-3rd",
@@ -309,7 +309,7 @@
    "brewery": "Alameda Brewing Co.",
    "title": "SF Gameday: 49ers vs Eagles",
    "date": "2027-01-03",
-   "time": "5:20 pm",
+   "time": "5:20–9:20 pm",
    "location": "Alameda Brewing Co., Alameda",
    "description": "Watch the game at the taproom.",
    "url": "https://www.alamedabrewing.co/events/sf-gameday-49ers-vs-eagles-jan-3rd",
@@ -1104,9 +1104,9 @@
    "brewery": "Faction Brewing",
    "title": "Alameda's Angels drag show",
    "date": "2027-01-08",
-   "time": "",
+   "time": "8–10 pm",
    "location": "Faction Brewing, Alameda",
-   "description": "The Alameda's Angels drag queens return to Faction for a ticketed show to start the new year.",
+   "description": "The Alameda's Angels drag queens return to Faction for a ticketed show to start the new year, hosted by Summer Lynn Spears.",
    "url": "https://www.instagram.com/p/Dg02rpiDeZt/",
    "found": "2026-12-12",
    "status": "candidate"
@@ -1604,9 +1604,9 @@
    "brewery": "Alameda Brewing Co.",
    "title": "Next Stop Comedy",
    "date": "2027-01-08",
-   "time": "Doors 6:30 pm, show 7 pm",
+   "time": "7–9 pm",
    "location": "Alameda Brewing, 1716 Park St, Alameda",
-   "description": "A stand-up comedy night with Justin Foster, Alfred Robinson and Connor Lonsdale; tickets required.",
+   "description": "A stand-up comedy night with Justin Foster, Alfred Robinson and Connor Lonsdale; doors 6:30 pm, tickets required.",
    "url": "https://www.instagram.com/p/DhD_JAElNFb/",
    "found": "2026-12-18",
    "status": "candidate"
@@ -1715,9 +1715,9 @@
    "brewery": "Altamont Beer Works",
    "title": "Chili Cookoff",
    "date": "2027-01-10",
-   "time": "",
+   "time": "12–5 pm",
    "location": "Altamont Beer Works, Livermore",
-   "description": "A ticketed chili cookoff in the taproom; bringing a toy gets half off a ticket at the door.",
+   "description": "A $20 ticketed chili cookoff in the taproom; bringing a toy gets half off a ticket at the door.",
    "url": "https://www.altamontbeerworks.com/product/chili-cookoff/4WBIK66KJ6VW2TPJCO64PTAE",
    "found": "2026-12-19",
    "status": "candidate"
@@ -1752,14 +1752,14 @@
   },
   {
    "type": "event",
-   "time": "6:30 pm (ages 50–69), 8:15 pm (ages 28–47)",
+   "time": "6:30–9:30 pm",
    "found": "2026-12-20",
    "status": "candidate",
    "brewery": "Alameda Brewing Co.",
    "title": "Speed Dating",
    "date": "2027-01-08",
    "location": "Alameda Brewing, 1716 Park St, Alameda",
-   "description": "Ticketed speed-dating sessions for two age groups at the brewpub.",
+   "description": "Ticketed speed-dating sessions for two age groups at the brewpub: ages 50–69 at 6:30 pm, ages 28–47 at 8:15 pm.",
    "url": "https://www.alamedabrewing.co/events/speed-dating-alameda-brewing-jan-8th"
   },
   {
@@ -1860,7 +1860,7 @@
   },
   {
    "type": "event",
-   "time": "6:30 pm",
+   "time": "6:30–7:30 pm",
    "found": "2026-12-20",
    "status": "candidate",
    "brewery": "Discretion Brewing",
@@ -1927,7 +1927,7 @@
    "title": "Do-Over Music: Heft / Boisen / Hobbs / Caudillo / Glenn",
    "date": "2027-01-07",
    "location": "Shapeshifters Cinema & Brewery, Oakland",
-   "description": "An evening of live experimental music in two sets.",
+   "description": "An evening of live experimental music in two sets, with Mimi Heft, Myles Boisen, Jeff Hobbs, Gianna Caudillo and Jordan Glenn; $10, with a discount for members.",
    "url": "https://shapeshifterscinema.com/"
   },
   {
@@ -2643,7 +2643,7 @@
   },
   {
    "type": "event",
-   "time": "",
+   "time": "6–8 pm",
    "found": "2026-12-23",
    "status": "candidate",
    "brewery": "Blue Oak Brewing Co.",
@@ -3097,7 +3097,7 @@
    "date": "2027-01-07",
    "time": "6–8:30 pm",
    "location": "Faction Brewing, Alameda",
-   "description": "A talk by UC Santa Cruz professor Michael Chemers on the history of werewolf lore; tickets sold online.",
+   "description": "A talk by UC Santa Cruz professor Michael Chemers on the history of werewolf lore; $17 at the door, or $13.50 plus fees in advance online.",
    "url": "https://www.factionbrewing.com/events",
    "found": "2026-12-24",
    "status": "candidate"
@@ -3121,7 +3121,7 @@
    "date": "2027-01-23",
    "time": "2–8 pm",
    "location": "Faction Brewing, Alameda",
-   "description": "An afternoon of bands, live art, local vendors and food trucks; suggested donation.",
+   "description": "An afternoon of bands, live art, local vendors and food trucks, with Lost Puppy Forever, 37 Houses, Starstrut, Godgifu, Arcane Lullaby, Katherine Park and Tracie Reames; suggested donation.",
    "url": "https://www.factionbrewing.com/events",
    "found": "2026-12-24",
    "status": "candidate"
@@ -3145,7 +3145,7 @@
    "date": "2027-04-03",
    "time": "10 am–6 pm",
    "location": "Faction Brewing, Alameda",
-   "description": "A flea market with live bands and DJs; small entry fee, kids 12 and under free.",
+   "description": "A flea market with live bands and DJs, including The Avengers, Kepi Ghoulie Electric, The Zack Static Sect and The Ultra Sounds; $5 entry, kids 12 and under free.",
    "url": "https://www.factionbrewing.com/events",
    "found": "2026-12-24",
    "status": "candidate"
@@ -3578,7 +3578,7 @@
    "date": "2026-12-31",
    "time": "Seatings 4–8 pm",
    "location": "Beach Chalet, Ocean Beach, San Francisco",
-   "description": "A prix-fixe New Year's Eve dinner marking 30 years since the brewery opened, with returning dishes from its early menus; reservations required.",
+   "description": "A prix-fixe New Year's Eve dinner marking 30 years since the brewery opened, with returning dishes from its early menus; $95 per person, $40 for children 12 and under, reservations required.",
    "url": "https://www.instagram.com/p/Dhb9Wc5DjtD/",
    "found": "2026-12-27",
    "status": "candidate"
@@ -3647,7 +3647,7 @@
    "location_names": [
     "UC Berkeley campus"
    ],
-   "description": "Free monthly drag bingo night with prizes, held the last Thursday of each month.",
+   "description": "Free monthly drag bingo night with prizes, hosted by Thee Leggy Pee and held the last Thursday of each month.",
    "url": "https://www.headlandsbrewing.com/events",
    "found": "2026-12-28",
    "status": "candidate"

@@ -17,7 +17,7 @@ Run from the repository root:  python3 scripts/event_pages.py
 The site address comes from the SITE environment variable (set in the workflow).
 """
 import html, json, os, re, shutil, unicodedata
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import quote_plus
 from zoneinfo import ZoneInfo
 
@@ -83,6 +83,43 @@ def parse_time(t):
 def iso(d, hm):
     dt = datetime(d.year, d.month, d.day, hm[0] % 24, hm[1], tzinfo=TZ)
     return dt.isoformat(timespec="minutes")
+
+
+# ---------- price and performers, for Google's event code: only what the brewery published, never guessed ----------
+def load_details():
+    """data/event_details.json: prices and performers checked on the breweries' own pages."""
+    try:
+        d = json.load(open("data/event_details.json", encoding="utf-8")).get("events")
+        return d if isinstance(d, dict) else {}
+    except Exception as ex:  # never stop the event pages because of the extra details
+        print(f"Event details skipped: {ex}")
+        return {}
+
+
+DETAILS = load_details()
+# Listing wordings that can only mean one thing. Anything else ("free pizza", "$2 off") is left alone.
+PRICE = re.compile(r";\s*(?:\$(\d+(?:\.\d{2})?)|(free))(?: (?:entry|admission))?\.?\s*$", re.I)
+ACT = re.compile(r"^live (?:music|at the backyard):\s*(.+)$", re.I)
+NOT_AN_ACT = re.compile(r"\b(?:tba|tbd|night|open mic|jam|with|feat|ft|festival|party|series|beers?)\b", re.I)
+
+
+def offers(e):
+    """Ticket prices as Google Offers, or [] when no price was published."""
+    found = (DETAILS.get(event_slug(e)) or {}).get("offers")
+    if not found:
+        m = PRICE.search(str(e.get("description") or ""))
+        found = [{"price": float(m[1]) if m[1] else 0}] if m else []
+    return [{"@type": "Offer", **({"name": o["name"]} if o.get("name") else {}),
+             "price": f"{o['price']:.2f}", "priceCurrency": "USD"} for o in found]
+
+
+def performers(e):
+    """Named acts, or [] when nobody was named. "Live music: Love Creek" names Love Creek."""
+    found = (DETAILS.get(event_slug(e)) or {}).get("performers")
+    if not found:
+        m = ACT.match(str(e.get("title") or "").strip())
+        found = [{"name": m[1].strip()}] if m and not NOT_AN_ACT.search(m[1]) else []
+    return [{"@type": p.get("type", "PerformingGroup"), "name": p["name"]} for p in found]
 
 
 # ---------- places ----------
@@ -216,7 +253,15 @@ def page(e, brew, state):
             "organizer": {"@type": "Organization", "name": brewery, **({"url": site_link} if site_link else {})},
         }
         if times and times[1]:
-            ld["endDate"] = iso(d, times[1])
+            ends_next_day = times[1] <= times[0]  # "9 pm - 1 am"
+            ld["endDate"] = iso(d + timedelta(days=1) if ends_next_day else d, times[1])
+        elif str(e.get("time") or "").strip().lower() == "all day":
+            ld["endDate"] = d.isoformat()
+        try:
+            if offers(e): ld["offers"] = offers(e)
+            if performers(e): ld["performer"] = performers(e)
+        except Exception as ex:  # a mistake in event_details.json must not cost the event its page
+            print(f"Price and performers skipped for {slug}: {ex}")
         head_extra = ('<script type="application/ld+json">' +
                       json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         robots = "index,follow"

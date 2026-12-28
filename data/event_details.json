@@ -1,0 +1,364 @@
+{
+ "note": "Extra facts for Google's event code (scripts/event_pages.py), keyed by the event page's folder name. Only what the brewery itself published (see source) and what the listing also says: ticket prices in dollars (0 = free) and who performs. Never guess; leave an event out if the brewery doesn't say.",
+ "events": {
+  "2026-12-30-woodhouse-blending-brewing-ballo-liscio": {
+   "offers": [
+    {
+     "price": 0
+    }
+   ],
+   "performers": [
+    {
+     "name": "Ballo Liscio Santa Cruz",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.woodhousebrews.com/calendar"
+  },
+  "2026-12-31-beach-chalet-new-year-s-eve-30th-anniversary-dinner": {
+   "offers": [
+    {
+     "price": 95,
+     "name": "Per person"
+    },
+    {
+     "price": 40,
+     "name": "Children 12 and under"
+    }
+   ],
+   "source": "https://www.instagram.com/p/Dhb9Wc5DjtD/"
+  },
+  "2026-12-31-steel-bonnet-brewing-co-hogmanay-scottish-new-year": {
+   "performers": [
+    {
+     "name": "The Kerry Sheepdogs",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.steelbon.net/"
+  },
+  "2026-12-31-tannery-bend-beerworks-new-year-s-eve": {
+   "performers": [
+    {
+     "name": "DJ Flip",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.tannerybendbeerworks.com/event/new-years-eve/"
+  },
+  "2026-12-31-woodhouse-blending-brewing-new-year-s-eve-pregame": {
+   "offers": [
+    {
+     "price": 10
+    }
+   ],
+   "performers": [
+    {
+     "name": "The Henry Warde Band",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Kentucky Mule",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.woodhousebrews.com/calendar"
+  },
+  "2027-01-01-discretion-brewing-first-friday-with-local-honey": {
+   "performers": [
+    {
+     "name": "Local Honey",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.discretionbrewing.com/events/"
+  },
+  "2027-01-02-del-cielo-brewing-latin-guitars-with-david-correa-trio": {
+   "performers": [
+    {
+     "name": "David Correa Trio",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.delcielobrewing.com/martinez-events"
+  },
+  "2027-01-02-woodhouse-blending-brewing-papiba-friends": {
+   "offers": [
+    {
+     "price": 0
+    }
+   ],
+   "performers": [
+    {
+     "name": "Papiba & Friends",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.woodhousebrews.com/calendar"
+  },
+  "2027-01-03-shapeshifters-cinema-brewery-film-screening-dinner-with-friends-sasha-leigh-henry": {
+   "offers": [
+    {
+     "price": 15
+    }
+   ],
+   "source": "https://shapeshifterscinema.com/"
+  },
+  "2027-01-04-steel-bonnet-brewing-co-celtic-circle-with-jay-salter": {
+   "performers": [
+    {
+     "name": "Jay Salter",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.steelbon.net/"
+  },
+  "2027-01-07-faction-brewing-profs-and-pints-a-night-of-werewolves": {
+   "offers": [
+    {
+     "price": 17,
+     "name": "At the door"
+    }
+   ],
+   "performers": [
+    {
+     "name": "Michael Chemers",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.factionbrewing.com/events"
+  },
+  "2027-01-07-shapeshifters-cinema-brewery-do-over-music-heft-boisen-hobbs-caudillo-glenn": {
+   "offers": [
+    {
+     "price": 10
+    }
+   ],
+   "performers": [
+    {
+     "name": "Mimi Heft",
+     "type": "Person"
+    },
+    {
+     "name": "Myles Boisen",
+     "type": "Person"
+    },
+    {
+     "name": "Jeff Hobbs",
+     "type": "Person"
+    },
+    {
+     "name": "Gianna Caudillo",
+     "type": "Person"
+    },
+    {
+     "name": "Jordan Glenn",
+     "type": "Person"
+    }
+   ],
+   "source": "https://shapeshifterscinema.com/"
+  },
+  "2027-01-08-alameda-brewing-co-next-stop-comedy": {
+   "performers": [
+    {
+     "name": "Justin Foster",
+     "type": "Person"
+    },
+    {
+     "name": "Alfred Robinson",
+     "type": "Person"
+    },
+    {
+     "name": "Connor Lonsdale",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.alamedabrewing.co/events"
+  },
+  "2027-01-08-faction-brewing-alameda-s-angels-drag-show": {
+   "performers": [
+    {
+     "name": "Alameda's Angels",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Summer Lynn Spears",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.factionbrewing.com/events"
+  },
+  "2027-01-08-steel-bonnet-brewing-co-mojoe-bac-birthday-with-harry-burks-shady-rest-band": {
+   "performers": [
+    {
+     "name": "Harry Burks",
+     "type": "Person"
+    },
+    {
+     "name": "Shady Rest Band",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.steelbon.net/"
+  },
+  "2027-01-09-steel-bonnet-brewing-co-yuko-uno": {
+   "performers": [
+    {
+     "name": "Yuko Uno",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.steelbon.net/"
+  },
+  "2027-01-10-altamont-beer-works-chili-cookoff": {
+   "offers": [
+    {
+     "price": 20
+    }
+   ],
+   "source": "https://www.altamontbeerworks.com/product/chili-cookoff/4WBIK66KJ6VW2TPJCO64PTAE"
+  },
+  "2027-01-15-woodhouse-blending-brewing-marinero-trianna-groobolen": {
+   "offers": [
+    {
+     "price": 0
+    }
+   ],
+   "performers": [
+    {
+     "name": "Marinero",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Trianna",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Groobolen",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.woodhousebrews.com/calendar"
+  },
+  "2027-01-23-discretion-brewing-live-music-grateful-dead-night-with-joel-martin": {
+   "performers": [
+    {
+     "name": "Joel Martin",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.discretionbrewing.com/events/"
+  },
+  "2027-01-23-faction-brewing-she-shreds-women-s-music-festival": {
+   "performers": [
+    {
+     "name": "Lost Puppy Forever",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "37 Houses",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Starstrut",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Godgifu",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Arcane Lullaby",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Katherine Park",
+     "type": "Person"
+    },
+    {
+     "name": "Tracie Reames",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.factionbrewing.com/events"
+  },
+  "2027-01-28-headlands-brewing-drag-bingo": {
+   "offers": [
+    {
+     "price": 0
+    }
+   ],
+   "performers": [
+    {
+     "name": "Thee Leggy Pee",
+     "type": "Person"
+    }
+   ],
+   "source": "https://www.headlandsbrewing.com/events"
+  },
+  "2027-01-31-headlands-brewing-puzzle-swap-society": {
+   "offers": [
+    {
+     "price": 0
+    }
+   ],
+   "source": "https://www.headlandsbrewing.com/events"
+  },
+  "2027-02-05-gilman-brewing-co-kenny-vs-spenny-live": {
+   "performers": [
+    {
+     "name": "Kenny vs. Spenny",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.instagram.com/p/DgdSodtE4kK/"
+  },
+  "2027-02-28-headlands-brewing-puzzle-swap-society": {
+   "offers": [
+    {
+     "price": 0
+    }
+   ],
+   "source": "https://www.headlandsbrewing.com/events"
+  },
+  "2027-03-28-headlands-brewing-puzzle-swap-society": {
+   "offers": [
+    {
+     "price": 0
+    }
+   ],
+   "source": "https://www.headlandsbrewing.com/events"
+  },
+  "2027-04-03-faction-brewing-rock-and-roll-flea-market": {
+   "offers": [
+    {
+     "price": 5,
+     "name": "Entry"
+    },
+    {
+     "price": 0,
+     "name": "Ages 12 and under"
+    }
+   ],
+   "performers": [
+    {
+     "name": "The Avengers",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "Kepi Ghoulie Electric",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "The Zack Static Sect",
+     "type": "PerformingGroup"
+    },
+    {
+     "name": "The Ultra Sounds",
+     "type": "PerformingGroup"
+    }
+   ],
+   "source": "https://www.factionbrewing.com/events"
+  }
+ }
+}
