@@ -2186,11 +2186,14 @@
    "title": "Fresh Pasta Making Class",
    "date": "2027-01-14",
    "time": "6–8:30 pm",
-   "location": "Drake's Brewing Co. (taproom not stated)",
+   "location": "Drake's Dealership, Oakland",
    "description": "A hands-on fresh pasta making class.",
    "url": "https://drinkdrakes.com/",
    "found": "2026-12-21",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's Dealership"
+   ]
   },
   {
    "type": "event",
@@ -2198,11 +2201,14 @@
    "title": "Bluegrass Jam",
    "date": "2027-01-31",
    "time": "4–6 pm",
-   "location": "Drake's Brewing Co. (taproom not stated)",
+   "location": "Drake's Dealership, Oakland",
    "description": "An open bluegrass jam session.",
    "url": "https://drinkdrakes.com/",
    "found": "2026-12-21",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Drake's Dealership"
+   ]
   },
   {
    "type": "event",
