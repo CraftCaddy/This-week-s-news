@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "releases": [
   {
    "brewery": "Ghost Town Brewing",
@@ -326,11 +326,11 @@
    "beer": "Trader Suede's Party Punch",
    "style": "Fruited Sour",
    "abv": "5.2",
-   "format": "",
+   "format": "Draft",
    "description": "A fruit-forward, tart sour ale with punch-bowl and citrus character, brewed at the Monterey brewpub.",
    "release_date": "2026-12-23",
    "buy_url": "",
-   "source_url": "https://asb.beer/"
+   "source_url": "https://www.instagram.com/p/Dhd_JHqmP1M/"
   },
   {
    "brewery": "Alvarado Street Brewery",
@@ -467,108 +467,6 @@
  ],
  "events": [
   {
-   "brewery": "Headlands Brewing",
-   "title": "Puzzle Swap Society",
-   "date": "2026-12-27",
-   "time": "11:30 am–12:30 pm",
-   "location": "Headlands Walnut Creek",
-   "location_names": [
-    "Walnut Creek"
-   ],
-   "description": "Bring a jigsaw puzzle to trade for another.",
-   "url": "https://www.headlandsbrewing.com/events/thepuzzleswapsociety-8"
-  },
-  {
-   "brewery": "Faction Brewing",
-   "title": "Pilates and Pints",
-   "date": "2026-12-27",
-   "time": "11:30 am–12:30 pm",
-   "location": "Faction Brewing, Alameda",
-   "description": "A Pilates class with Kerri Baker Pilates, followed by a beer.",
-   "url": "https://www.factionbrewing.com/events"
-  },
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "Gameday: Raiders vs Titans",
-   "date": "2026-12-27",
-   "time": "1:05 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Watch the game at the taproom.",
-   "url": "https://www.alamedabrewing.co/events/lv-gameday-raiders-vs-titans-dec-27th"
-  },
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "SF Gameday: 49ers vs Chiefs",
-   "date": "2026-12-27",
-   "time": "1:25 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Watch the game at the taproom.",
-   "url": "https://www.alamedabrewing.co/events/sf-gameday-49ers-vs-cheifs-dec-27th"
-  },
-  {
-   "brewery": "San Francisco Brewing Co.",
-   "title": "49ers Watch Party",
-   "date": "2026-12-27",
-   "time": "1:30–5:00pm",
-   "location": "San Francisco Brewing Co., Ghirardelli Square",
-   "location_names": [
-    "Ghirardelli Square"
-   ],
-   "description": "The 49ers game with the sound on.",
-   "url": "https://ghirardelli.sfbrewingco.com/events"
-  },
-  {
-   "brewery": "Armistice Brewing Co.",
-   "title": "Live Music Sundays",
-   "date": "2026-12-27",
-   "time": "2–4 pm",
-   "location": "Armistice Richmond",
-   "location_names": [
-    "Richmond"
-   ],
-   "description": "An afternoon of live music at the Richmond taproom.",
-   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
-  },
-  {
-   "brewery": "Gilman Brewing Co.",
-   "title": "Counter Form Presents: Daft Daze",
-   "date": "2026-12-27",
-   "time": "2–9 pm",
-   "location": "Gilman Brewing, Berkeley taproom (912 Gilman St)",
-   "location_names": [
-    "Berkeley brewery & taproom"
-   ],
-   "description": "A 21+ afternoon-into-evening party at the Berkeley taproom.",
-   "url": "https://gilmanbrew.com/event/counter-form-presents-daft-daze-2026-12-27/"
-  },
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Live music: RnD Band",
-   "date": "2026-12-27",
-   "time": "3–5 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "Live music at the taproom.",
-   "url": "https://www.discretionbrewing.com/events/"
-  },
-  {
-   "brewery": "Drake's Brewing Co.",
-   "title": "Bluegrass Jam",
-   "date": "2026-12-27",
-   "time": "4–6 pm",
-   "location": "Drake's Brewing Co. (taproom not stated)",
-   "description": "An open bluegrass jam session.",
-   "url": "https://drinkdrakes.com/"
-  },
-  {
-   "brewery": "Otherwise Brewing",
-   "title": "Jazz Sunday: Wyatt Button",
-   "date": "2026-12-27",
-   "time": "6–8 pm",
-   "location": "Otherwise Brewing, 1402 Grant Ave, North Beach, SF",
-   "description": "The year's last Jazz Sunday in the taproom, with a set by Wyatt Button.",
-   "url": "https://www.instagram.com/p/DhRMiOFHjxD/"
-  },
-  {
    "brewery": "Blue Oak Brewing Co.",
    "title": "Already Clocked Out Comedy",
    "date": "2026-12-28",
@@ -630,6 +528,15 @@
    "location": "Tenma Beer Project, Oakland",
    "description": "A day of drawing in the taproom.",
    "url": "https://tenmabeer.com/events/"
+  },
+  {
+   "brewery": "Discretion Brewing",
+   "title": "Movie Mondays",
+   "date": "2026-12-28",
+   "time": "5:45 pm",
+   "location": "Discretion Brewing taproom, Soquel",
+   "description": "A Monday movie night at the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -802,6 +709,15 @@
    "location": "Woodhouse Blending & Brewing, Santa Cruz",
    "description": "Santa Cruz community dance band playing mandolin-led waltzes and polkas at the year's last show; free.",
    "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
+   "brewery": "Sugoi Brewing Co.",
+   "title": "NYE Beer Drop pickup",
+   "date": "2026-12-30",
+   "time": "2–5 pm",
+   "location": "Sugoi Station, 2931 16th St, San Francisco",
+   "description": "Pickup for pre-reserved New Year's Eve bottles, sold as pairs or cases; reservations close Dec 29.",
+   "url": "https://www.instagram.com/p/Dhd5LMXGJqF/"
   },
   {
    "brewery": "Altamont Beer Works",
@@ -1068,6 +984,18 @@
    "url": "https://www.alamedabrewing.co/events"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Bar Jeopardy",
+   "date": "2027-01-05",
+   "time": "7–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "A Jeopardy-style quiz night with prizes.",
+   "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
    "brewery": "Morgan Territory Brewing",
    "title": "Trivia Wednesdays",
    "date": "2027-01-06",
@@ -1099,6 +1027,18 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Watch the game at the taproom.",
    "url": "https://www.alamedabrewing.co/events"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Trivia Wednesdays",
+   "date": "2027-01-06",
+   "time": "6–8 pm",
+   "location": "Headlands Lafayette",
+   "location_names": [
+    "Lafayette"
+   ],
+   "description": "Weekly trivia at the Lafayette beer garden.",
+   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Discretion Brewing",
@@ -1671,6 +1611,18 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Drag Bingo",
+   "date": "2027-01-28",
+   "time": "6–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "Free monthly drag bingo night with prizes, held the last Thursday of each month.",
+   "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
    "brewery": "Parliament Brewing Co.",
    "title": "Vitalant blood drive",
    "date": "2027-01-30",
@@ -1714,6 +1666,18 @@
    "location": "Drake's Brewing Co. (taproom not stated)",
    "description": "An open bluegrass jam session.",
    "url": "https://drinkdrakes.com/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Puzzle Swap Society",
+   "date": "2027-01-31",
+   "time": "11:30 am–12:30 pm",
+   "location": "Headlands Walnut Creek",
+   "location_names": [
+    "Walnut Creek"
+   ],
+   "description": "A free monthly jigsaw puzzle swap.",
+   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Gilman Brewing Co.",
@@ -1771,6 +1735,18 @@
    "url": "https://www.instagram.com/p/DhLr82oStq3/"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Puzzle Swap Society",
+   "date": "2027-02-28",
+   "time": "11:30 am–12:30 pm",
+   "location": "Headlands Walnut Creek",
+   "location_names": [
+    "Walnut Creek"
+   ],
+   "description": "A free monthly jigsaw puzzle swap.",
+   "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
    "brewery": "Russian River Brewing",
    "title": "Pliny the Younger 2027 release",
    "date": "2027-03-19",
@@ -1791,6 +1767,18 @@
    "location": "Parliament Brewing, Rohnert Park",
    "description": "Cheesesteak vendors compete for Sonoma County's best, with live music, artisan vendors and a collaboration beer.",
    "url": "https://www.instagram.com/reel/DgyNcKFy3EK/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Puzzle Swap Society",
+   "date": "2027-03-28",
+   "time": "11:30 am–12:30 pm",
+   "location": "Headlands Walnut Creek",
+   "location_names": [
+    "Walnut Creek"
+   ],
+   "description": "A free monthly jigsaw puzzle swap.",
+   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Faction Brewing",
