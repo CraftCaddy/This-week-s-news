@@ -1699,11 +1699,16 @@
    "title": "Drinking Bird Yoga",
    "date": "2027-01-10",
    "time": "11 am",
-   "location": "Gilman Brewing (taproom not stated)",
+   "location": "All Gilman taprooms (Berkeley, Pleasanton, Santa Cruz)",
    "description": "A yoga class with Twelve Petals Yoga; $18 includes a beer, $12 includes a non-alcoholic drink.",
    "url": "https://www.instagram.com/p/DhGelcHHcv9/",
    "found": "2026-12-19",
-   "status": "candidate"
+   "status": "candidate",
+   "location_names": [
+    "Berkeley brewery & taproom",
+    "Pleasanton",
+    "Santa Cruz"
+   ]
   },
   {
    "type": "event",
