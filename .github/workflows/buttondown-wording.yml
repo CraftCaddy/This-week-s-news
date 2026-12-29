@@ -1,0 +1,28 @@
+name: Find wording in Buttondown (read only, manual)
+
+# Run by hand only (Tony asked on Dec 29, 2026): lists every place in Buttondown (newsletter settings, emails,
+# automations such as a welcome email) that contains a word, "Friday" by default. It only reads; it changes nothing
+# and never reads subscribers. See scripts/buttondown_wording.py.
+on:
+  workflow_dispatch:
+    inputs:
+      word:
+        description: "Word to look for"
+        default: "Friday"
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Look for the word
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          FIND_WORD: ${{ inputs.word }}
+        run: python3 scripts/buttondown_wording.py | tee -a "$GITHUB_STEP_SUMMARY"
