@@ -3466,7 +3466,10 @@
    "title": "Photo Exhibit closing night & raffle drawing",
    "date": "2027-01-09",
    "time": "8 pm drawing",
-   "location": "Other Brother Beer Co. taproom",
+   "location": "Other Brother Seaside taproom",
+   "location_names": [
+    "Seaside brewery & taproom"
+   ],
    "description": "Closing night of the annual local photography exhibit, with raffle winners announced to benefit The Weston Collective.",
    "url": "https://www.instagram.com/p/DhgT_MwnZJW/",
    "found": "2026-12-29",
