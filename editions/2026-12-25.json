@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "releases": [
   {
    "brewery": "Ghost Town Brewing",
@@ -45,6 +45,17 @@
    "release_date": "2026-12-24",
    "buy_url": "https://www.ghosttownbrewing.com/shop/beer-23",
    "source_url": "https://www.instagram.com/p/DhWFYQqtY0p/"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "It Is What It Is",
+   "style": "Hazy IPA",
+   "abv": "6.7",
+   "format": "",
+   "description": "An easy-drinking hazy IPA with stone fruit, pineapple and melon notes from El Dorado, Amarillo and Centennial.",
+   "release_date": "2026-12-24",
+   "buy_url": "https://originalpatternbeer.myshopify.com/pages/pick-up",
+   "source_url": "https://www.instagram.com/p/DhTTOPSBeDr/"
   },
   {
    "brewery": "Alvarado Street Brewery",
@@ -201,23 +212,56 @@
    "source_url": "https://www.ghosttownbrewing.com/"
   },
   {
+   "brewery": "Wondrous Brewing",
+   "beer": "Deluxe Supreme",
+   "style": "West Coast Session IPA",
+   "abv": "4.4",
+   "format": "Can",
+   "description": "A light West Coast session IPA hopped with Strata, Mosaic and Nelson, canned fresh for the taproom.",
+   "release_date": "2026-12-28",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/"
+  },
+  {
+   "brewery": "Wondrous Brewing",
+   "beer": "Wonder Cut",
+   "style": "West Coast IPA",
+   "abv": "6.4",
+   "format": "Can",
+   "description": "A West Coast IPA built on Motueka, NZ Cascade, Nelson and Citra hops.",
+   "release_date": "2026-12-28",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/"
+  },
+  {
+   "brewery": "Wondrous Brewing",
+   "beer": "DDH Creek Park",
+   "style": "Double Dry Hopped West Coast IPA",
+   "abv": "6.9",
+   "format": "Can",
+   "description": "A double dry hopped take on Creek Park with Nelson, Citra, Riwaka and Columbus Cryo.",
+   "release_date": "2026-12-28",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/"
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
+   "beer": "Inverted Lines",
+   "style": "Hazy Pale Ale",
+   "abv": "6.0",
+   "format": "Can",
+   "description": "The hazy pale returns with a reworked hop bill of 2026 Mosaic and Citra in place of Galaxy, on draft and in 4-packs.",
+   "release_date": "2026-12-28",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhgN2r1D4GP/"
+  },
+  {
    "brewery": "Original Pattern Brewing",
    "beer": "'Za Bones",
    "style": "Pale Ale",
    "abv": "5.6",
    "format": "",
    "description": "A pale ale hopped with Nelson Sauvin, Comet and Mosaic, made with pizza nights in mind.",
-   "release_date": "2026-12-24",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DhTTOPSBeDr/"
-  },
-  {
-   "brewery": "Original Pattern Brewing",
-   "beer": "It Is What It Is",
-   "style": "Hazy IPA",
-   "abv": "6.7",
-   "format": "",
-   "description": "An easy-drinking hazy IPA with stone fruit, pineapple and melon notes from El Dorado, Amarillo and Centennial.",
    "release_date": "2026-12-24",
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DhTTOPSBeDr/"
@@ -463,81 +507,20 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://www.blueoakbrewing.com/beer"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "beer": "Mono Choco Oatmeal Stout",
+   "style": "Oatmeal Stout",
+   "abv": "5.8",
+   "format": "",
+   "description": "A chocolate-leaning oatmeal stout, this week's new beer at the Martinez taproom.",
+   "release_date": "",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhgHU65lTbR/"
   }
  ],
  "events": [
-  {
-   "brewery": "Blue Oak Brewing Co.",
-   "title": "Already Clocked Out Comedy",
-   "date": "2026-12-28",
-   "time": "6–8 pm",
-   "location": "Blue Oak Brewing, San Carlos",
-   "description": "A comedy night at the taproom.",
-   "url": "https://www.blueoakbrewing.com/events"
-  },
-  {
-   "brewery": "Original Pattern Brewing",
-   "title": "Beer Tasting: Novato",
-   "date": "2026-12-28",
-   "time": "3–6 pm",
-   "location": "Whole Foods, Novato",
-   "description": "Original Pattern beers to taste, with a member of the brewery team on hand.",
-   "url": "https://www.originalpatternbeer.com/off-site-events/2026/3/16/whole-foods-whole-foods-novato-254r4-ybjk3"
-  },
-  {
-   "brewery": "Original Pattern Brewing",
-   "title": "Beer Tasting: New Leaf Capitola",
-   "date": "2026-12-28",
-   "time": "4–7 pm",
-   "location": "New Leaf Community Market, Capitola",
-   "description": "Original Pattern beers to taste, with a member of the brewery team on hand.",
-   "url": "https://www.originalpatternbeer.com/off-site-events/tastingsteven-7d6he-3bb95-gtd27-s4t96"
-  },
-  {
-   "brewery": "Beach Chalet",
-   "title": "Live jazz & Prime Rib Night",
-   "date": "2026-12-28",
-   "time": "5–7 pm",
-   "location": "Beach Chalet, Ocean Beach, San Francisco",
-   "description": "Monday live jazz with the prime rib dinner.",
-   "url": "https://www.beachchalet.com/"
-  },
-  {
-   "brewery": "Original Pattern Brewing",
-   "title": "OP on Tap: The Junction",
-   "date": "2026-12-28",
-   "time": "7–9 pm",
-   "location": "The Junction Beer Garden, Mill Valley",
-   "description": "Original Pattern beers on tap, with a member of the brewery team on hand.",
-   "url": "https://www.originalpatternbeer.com/off-site-events/allietrivia-54yaj-s49jw-hb4fe-djwxd"
-  },
-  {
-   "brewery": "Pond Farm Brewing",
-   "title": "Trivia Night",
-   "date": "2026-12-28",
-   "time": "7–9 pm",
-   "location": "Pond Farm taproom, San Rafael",
-   "description": "Monday trivia; the top three teams win Pond Farm gift cards.",
-   "url": "https://www.pondfarmbrewing.com/music-events"
-  },
-  {
-   "brewery": "Tenma Beer Project",
-   "title": "Sketch & Sip",
-   "date": "2026-12-28",
-   "time": "All day",
-   "location": "Tenma Beer Project, Oakland",
-   "description": "A day of drawing in the taproom.",
-   "url": "https://tenmabeer.com/events/"
-  },
-  {
-   "brewery": "Discretion Brewing",
-   "title": "Movie Mondays",
-   "date": "2026-12-28",
-   "time": "5:45 pm",
-   "location": "Discretion Brewing taproom, Soquel",
-   "description": "A Monday movie night at the taproom.",
-   "url": "https://www.discretionbrewing.com/events/"
-  },
   {
    "brewery": "Del Cielo Brewing",
    "title": "Trivia Night",
@@ -816,6 +799,15 @@
    "url": "https://www.instagram.com/p/Dhb9Wc5DjtD/"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Thirsty Thursday growler fills",
+   "date": "2026-12-31",
+   "time": "12–4 pm",
+   "location": "Alameda Brewing Co., Alameda",
+   "description": "Discounted growler fills of the Ship Happens hazy IPA ahead of New Year's Eve.",
+   "url": "https://www.instagram.com/p/DhgT4OkCVH3/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "First Friday with Local Honey",
    "date": "2027-01-01",
@@ -937,6 +929,18 @@
    ],
    "description": "The 49ers game on the screens with the sound on.",
    "url": "https://ghirardelli.sfbrewingco.com/events"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "Family Bingo",
+   "date": "2027-01-03",
+   "time": "3:30–5 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "An afternoon round of family-friendly bingo at the Martinez taproom.",
+   "url": "https://www.instagram.com/p/DhgHU65lTbR/"
   },
   {
    "brewery": "Beach Chalet",
@@ -1191,6 +1195,15 @@
    "url": "https://www.instagram.com/p/DhD_JAElNFb/"
   },
   {
+   "brewery": "Fruition Brewing",
+   "title": "Second Friday",
+   "date": "2027-01-08",
+   "time": "",
+   "location": "Fruition Brewing, Watsonville",
+   "description": "The monthly art-and-music night moves to the second Friday this January, with local artists and a DJ.",
+   "url": "https://www.instagram.com/p/Dhg52frIbQ1/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: The Bourbon Brothers",
    "date": "2027-01-09",
@@ -1237,6 +1250,24 @@
    ],
    "description": "Live music at the Old Caz Backyard.",
    "url": "https://www.oldcaz.com/"
+  },
+  {
+   "brewery": "Other Brother Beer Co.",
+   "title": "Photo Exhibit closing night & raffle drawing",
+   "date": "2027-01-09",
+   "time": "8 pm drawing",
+   "location": "Other Brother Beer Co. taproom",
+   "description": "Closing night of the annual local photography exhibit, with raffle winners announced to benefit The Weston Collective.",
+   "url": "https://www.instagram.com/p/DhgT_MwnZJW/"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Milk Frog",
+   "date": "2027-01-09",
+   "time": "",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "Santa Cruz musicians play an evening of Grateful Dead-inspired music.",
+   "url": "https://www.woodhousebrews.com/events"
   },
   {
    "brewery": "Altamont Beer Works",
@@ -1310,6 +1341,15 @@
    "url": "https://www.alamedabrewing.co/events"
   },
   {
+   "brewery": "Balefire Brewing Co.",
+   "title": "Trivia with Sarah",
+   "date": "2027-01-12",
+   "time": "7 pm",
+   "location": "Balefire Brewing, East Cliff Village, Santa Cruz",
+   "description": "A trivia night at the Live Oak taproom.",
+   "url": "https://www.balefirebrewing.com/"
+  },
+  {
    "brewery": "Alameda Brewing Co.",
    "title": "Gameday: Warriors vs Hornets",
    "date": "2027-01-13",
@@ -1349,6 +1389,15 @@
    ]
   },
   {
+   "brewery": "Steel Bonnet Brewing Co.",
+   "title": "Bingo with Bryce",
+   "date": "2027-01-14",
+   "time": "6–8 pm",
+   "location": "Steel Bonnet Brewing Co., Scotts Valley",
+   "description": "A new family-friendly Thursday bingo night with Scottish treats and gift cards as prizes.",
+   "url": "https://www.steelbon.net/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Chiseled",
    "date": "2027-01-15",
@@ -1383,6 +1432,15 @@
    "location": "Pond Farm taproom, San Rafael",
    "description": "Saturday live music at the taproom.",
    "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Balefire Brewing Co.",
+   "title": "Live music: Leroy and Friends",
+   "date": "2027-01-16",
+   "time": "",
+   "location": "Balefire Brewing, East Cliff Village, Santa Cruz",
+   "description": "Live music from Leroy and Friends at the taproom.",
+   "url": "https://www.balefirebrewing.com/"
   },
   {
    "brewery": "Faction Brewing",
@@ -1431,6 +1489,15 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Weekly trivia night.",
    "url": "https://www.alamedabrewing.co/events"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "New Year Vision Board Party with Sonja Brunner",
+   "date": "2027-01-19",
+   "time": "",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "A creative evening of making vision boards for the new year, led by Sonja Brunner.",
+   "url": "https://www.woodhousebrews.com/events"
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -1589,6 +1656,15 @@
    "url": "https://www.alamedabrewing.co/events"
   },
   {
+   "brewery": "Balefire Brewing Co.",
+   "title": "Trivia with Sarah",
+   "date": "2027-01-26",
+   "time": "7 pm",
+   "location": "Balefire Brewing, East Cliff Village, Santa Cruz",
+   "description": "A trivia night at the Live Oak taproom.",
+   "url": "https://www.balefirebrewing.com/"
+  },
+  {
    "brewery": "Del Cielo Brewing",
    "title": "Karaoke Night: Y2K Throwbacks",
    "date": "2027-01-27",
@@ -1629,6 +1705,15 @@
    ],
    "description": "Free monthly drag bingo night with prizes, hosted by Thee Leggy Pee and held the last Thursday of each month.",
    "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
+   "brewery": "Balefire Brewing Co.",
+   "title": "Live music: Dick DiSalvo",
+   "date": "2027-01-29",
+   "time": "",
+   "location": "Balefire Brewing, East Cliff Village, Santa Cruz",
+   "description": "An evening of live music from Dick DiSalvo.",
+   "url": "https://www.balefirebrewing.com/"
   },
   {
    "brewery": "Parliament Brewing Co.",
@@ -1713,6 +1798,15 @@
    ],
    "description": "Live music at the Old Caz Backyard.",
    "url": "https://www.oldcaz.com/"
+  },
+  {
+   "brewery": "Balefire Brewing Co.",
+   "title": "Grind the Cause fundraiser",
+   "date": "2027-02-06",
+   "time": "",
+   "location": "Balefire Brewing, East Cliff Village, Santa Cruz",
+   "description": "A fundraiser at the taproom with three bands on the bill.",
+   "url": "https://www.balefirebrewing.com/"
   },
   {
    "brewery": "Wondrous Brewing",
