@@ -217,5 +217,10 @@
   "permalink": "https://www.parliamentbrewing.com/draftbeer",
   "site": "parliamentbrewing.com",
   "note": "replaced at Tony's request, Dec 26, 2026 (Instagram picture was a staff photo); picture from Parliament's draft beer page"
+ },
+ "Del Cielo Brewing|Mono Choco Oatmeal Stout": {
+  "override": true,
+  "file": null,
+  "note": "weekly events flyer; the can is only a small part"
  }
 }

@@ -212,6 +212,17 @@
    "source_url": "https://www.ghosttownbrewing.com/"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "beer": "Mono Choco Oatmeal Stout",
+   "style": "Oatmeal Stout",
+   "abv": "5.8",
+   "format": "",
+   "description": "A chocolate-leaning oatmeal stout released Dec. 29 at the Martinez taproom.",
+   "release_date": "2026-12-29",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhgHU65lTbR/"
+  },
+  {
    "brewery": "Wondrous Brewing",
    "beer": "Deluxe Supreme",
    "style": "West Coast Session IPA",
@@ -507,17 +518,6 @@
    "release_date": "",
    "buy_url": "",
    "source_url": "https://www.blueoakbrewing.com/beer"
-  },
-  {
-   "brewery": "Del Cielo Brewing",
-   "beer": "Mono Choco Oatmeal Stout",
-   "style": "Oatmeal Stout",
-   "abv": "5.8",
-   "format": "",
-   "description": "A chocolate-leaning oatmeal stout, this week's new beer at the Martinez taproom.",
-   "release_date": "",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DhgHU65lTbR/"
   }
  ],
  "events": [
