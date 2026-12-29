@@ -4,6 +4,7 @@ on:
   schedule:
     # Times are UTC and do not follow daylight saving time.
     - cron: "17 12 * * *"   # every day, 4:17 am PST / 5:17 am PDT (before the 5:41 am daily update)
+    - cron: "17 18 * * 4"   # Thursdays, 10:17 am PST / 11:17 am PDT (before the new week's edition, which starts Thursday late morning from Jan 7, 2027)
   workflow_dispatch: {}
 
 permissions:

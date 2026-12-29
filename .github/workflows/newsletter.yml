@@ -9,6 +9,8 @@ on:
   schedule:
     - cron: "17 16 * * 5"   # Fridays 8:17 am PST / 9:17 am PDT
     - cron: "17 19 * * 5"   # second try, 11:17 am PST
+    - cron: "3 21 * * 4"    # from Thursday, Jan 7, 2027: Thursdays 1:03 pm PST / 2:03 pm PDT
+    - cron: "3 23 * * 4"    # second try, Thursdays 3:03 pm PST
   workflow_dispatch:
     inputs:
       force:
@@ -27,7 +29,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Thursday switch (Tony, Dec 29, 2026): the Friday times are used through Friday, January 1, 2027,
+  # and the Thursday times from Thursday, January 7, 2027. This job skips the run on the other days.
+  # Once January 7 has passed, the Friday lines and this gate can be removed.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.day.outputs.go }}
+    steps:
+      - id: day
+        env:
+          SCHED: ${{ github.event.schedule }}
+        run: |
+          today=$(TZ=America/Los_Angeles date +%F)
+          go=1
+          case "$SCHED" in
+            "17 16 * * 5"|"17 19 * * 5") [[ "$today" > "2027-01-01" ]] && go=0 ;;
+            "3 21 * * 4"|"3 23 * * 4") [[ "$today" < "2027-01-07" ]] && go=0 ;;
+          esac
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "Pacific date $today, schedule '$SCHED', go=$go"
   draft:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +66,7 @@ jobs:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           NEWSLETTER_FORCE: ${{ inputs.force }}
           NEWSLETTER_STATUS: ${{ github.event_name == 'schedule' && 'about_to_send' || 'draft' }}
-          NEWSLETTER_LAST_TRY: ${{ github.event.schedule == '17 19 * * 5' && '1' || '' }}
+          NEWSLETTER_LAST_TRY: ${{ (github.event.schedule == '17 19 * * 5' || github.event.schedule == '3 23 * * 4') && '1' || '' }}
         run: python3 scripts/newsletter.py ${{ inputs.check == '1' && '--check' || '' }}
       - name: Remember which edition has an email
         if: always()
