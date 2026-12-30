@@ -653,7 +653,7 @@
   "x": "",
   "store": "asb.beer/collections/latest-releases",
   "guild_member": true,
-  "notes": "",
+  "notes": "Dayton Street tasting room in Salinas (1315 Dayton St) closed after its Last Call on Jan 2, 2027.",
   "logo": "logos/alvarado-street-brewery.png",
   "logo_dark": true,
   "region": "sc",
@@ -681,13 +681,6 @@
     "aliases": [
      "Alvarado on Main",
      "Oldtown Salinas"
-    ]
-   },
-   {
-    "name": "Salinas production brewery & tasting room",
-    "address": "1315 Dayton St, Salinas, CA",
-    "aliases": [
-     "Dayton"
     ]
    }
   ],
