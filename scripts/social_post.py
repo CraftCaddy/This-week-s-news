@@ -10,7 +10,8 @@ a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is li
 
 The 8 stories are the picture cards of the Friday email: the edition's "intro" (see scripts/newsletter.py).
 PHOTOS: every brewery's photo is used ("every_brewery": true in data/photo-ok.json; Tony decided on Dec 26, 2026 not to
-ask breweries first). A brewery in "said_no" always gets its logo. No photo = the logo, or the brewery's name if it has no logo.
+ask breweries first). A brewery in "said_no" always gets its logo.
+From the edition date in "logos_from" on, every brewery gets its logo (Tony, Dec 29, 2026). No photo = the logo, or the brewery's name if it has no logo.
 
 By hand: SOCIAL_NOW=2026-12-25 posts that edition now, with the stories in data/social-extra/2026-12-25.json. Only when Tony asks.
 
@@ -85,7 +86,7 @@ if photo_ok.get("every_brewery") or ed_date in photo_ok.get("editions", []):   #
     allowed |= set(people)
 refused = set(photo_ok.get("said_no", []))   # a no always wins
 allowed -= refused
-if ed_date in photo_ok.get("logo_dates", []):   # Tony, Dec 29, 2026: this edition shows logos, no brewery photos
+if photo_ok.get("logos_from") and ed_date >= photo_ok["logos_from"]:   # Tony, Dec 29, 2026: from this edition on, logos and no brewery photos
     allowed = set()
 for n in (allowed | refused) - set(people):
     print(f"data/photo-ok.json: '{n}' is not a name in data/breweries.json, so it has no effect.")

@@ -90,7 +90,8 @@ def post_picture(x):
     return None if (event_fix.get(f"{x['brewery']}|{x.get('date')}|{x.get('title')}") or {}).get("skip_post") else saved.get(code(x.get("url")))
 by_hand = load("demo-photos/releases.json", {})
 said_no = set(load("data/photo-ok.json", {}).get("said_no", []))   # breweries that asked not to have their photos used
-logos_only = ed_date in load("data/photo-ok.json", {}).get("logo_dates", [])   # Tony, Dec 29, 2026: this edition shows logos, no brewery photos
+logos_from = load("data/photo-ok.json", {}).get("logos_from")   # Tony, Dec 29, 2026: from this edition on, logos and no brewery photos
+logos_only = bool(logos_from) and ed_date >= logos_from
 if logos_only:
     said_no |= {b.get("name") for b in load("data/breweries.json", [])} | {x.get("brewery") for x in ed.get("releases", []) + ed.get("events", [])}
 def picture_file(r):
