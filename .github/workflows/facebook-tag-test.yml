@@ -1,0 +1,25 @@
+name: Facebook tag test (by hand, hidden post)
+
+# Tests whether our app may tag another Page (Tony approved one test on Dec 29, 2026). It makes one hidden post,
+# checks the tag and deletes the post. It never runs on its own and publishes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      page:
+        description: "The Page's name in its Facebook address, for example otherwisebrewing"
+        required: true
+      page_id:
+        description: "The Page's number, if Meta won't look it up"
+        default: ""
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          TAG_PAGE: ${{ inputs.page }}
+          TAG_PAGE_ID: ${{ inputs.page_id }}
+        run: python3 scripts/facebook_tag_test.py
