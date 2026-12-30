@@ -769,6 +769,18 @@
    "url": "https://www.instagram.com/p/DhgT4OkCVH3/"
   },
   {
+   "brewery": "San Francisco Brewing Co.",
+   "title": "New Year's Eve",
+   "date": "2026-12-31",
+   "time": "11 am–8 pm",
+   "location": "SF Brewing Co. Mission Bay, 100 Hooper St, San Francisco",
+   "location_names": [
+    "Mission Bay"
+   ],
+   "description": "A New Year's Eve celebration at the Mission Bay brewery.",
+   "url": "https://missionbay.sfbrewingco.com/events"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "First Friday with Local Honey",
    "date": "2027-01-01",
@@ -785,6 +797,18 @@
    "location": "Beach Chalet, Ocean Beach, San Francisco",
    "description": "Beach Chalet marks 30 years as a restaurant and brewery with live music and 1997 throwback prices, Dec. 31 through Jan. 3.",
    "url": "https://www.instagram.com/p/Dhg0WmiGz2m/"
+  },
+  {
+   "brewery": "San Francisco Brewing Co.",
+   "title": "Texas Longhorns Watch Party",
+   "date": "2027-01-01",
+   "time": "5–9 pm",
+   "location": "SF Brewing Co. Ghirardelli Square, 3150 Polk St, San Francisco",
+   "location_names": [
+    "Ghirardelli Square"
+   ],
+   "description": "A watch party for the Texas Longhorns' Rose Bowl playoff game.",
+   "url": "https://ghirardelli.sfbrewingco.com/events"
   },
   {
    "brewery": "Discretion Brewing",
@@ -1906,6 +1930,18 @@
    "url": "https://www.oldcaz.com/"
   },
   {
+   "brewery": "San Francisco Brewing Co.",
+   "title": "Valentine's Day",
+   "date": "2027-02-14",
+   "time": "11 am–9 pm",
+   "location": "SF Brewing Co. Mission Bay, 100 Hooper St, San Francisco",
+   "location_names": [
+    "Mission Bay"
+   ],
+   "description": "A Valentine's Day evening at the Mission Bay brewery.",
+   "url": "https://missionbay.sfbrewingco.com/events"
+  },
+  {
    "brewery": "Canyon Club Brewery",
    "title": "SF Beer Week Opening Gala",
    "date": "2027-02-19",
@@ -1926,6 +1962,18 @@
    ],
    "description": "A free monthly jigsaw puzzle swap.",
    "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
+   "brewery": "San Francisco Brewing Co.",
+   "title": "St. Patrick's Day",
+   "date": "2027-03-17",
+   "time": "11 am–8 pm",
+   "location": "SF Brewing Co. Mission Bay, 100 Hooper St, San Francisco",
+   "location_names": [
+    "Mission Bay"
+   ],
+   "description": "A St. Patrick's Day celebration at the Mission Bay brewery.",
+   "url": "https://missionbay.sfbrewingco.com/events"
   },
   {
    "brewery": "Russian River Brewing",
