@@ -45,9 +45,12 @@ const queue = breweries.filter(x => x.website);
 async function worker() {
   while (queue.length) {
     const br = queue.shift();
-    const start = /^https?:/.test(br.website) ? br.website : 'https://' + br.website;
+    // "site_pages" (optional): more start pages for a brewery whose news is on other sites, e.g. one site per location
+    const starts = [br.website, ...(Array.isArray(br.site_pages) ? br.site_pages : [])].map(u => /^https?:/.test(u) ? u : 'https://' + u);
+    const pages = [];
+    for (const start of starts) {
     const home = await read(start);
-    const pages = [home];
+    pages.push(home);
     if (home.ok) {
       const seen = new Set([home.url.split('#')[0]]), extra = [];
       for (const [href, label] of home.links) {
@@ -59,6 +62,7 @@ async function worker() {
         if (extra.length >= EXTRA_PAGES) break;
       }
       for (const u of extra) pages.push(await read(u));
+    }
     }
     const out = pages.map(pg => pg.ok ? `===== ${pg.url}\n${pg.text}` : `===== ${pg.url}\nCOULD NOT BE READ: ${pg.error}`).join('\n\n');
     const file = slug(br.name) + '.txt';

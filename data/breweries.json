@@ -1880,7 +1880,7 @@
  {
   "name": "Rockaway Beach Brewery",
   "city": "Pacifica",
-  "website": "rockawaybeachbrewery.com",
+  "website": "rockawaybrewery.com",
   "instagram": "@rockawaybeachbrewery",
   "facebook": "",
   "threads": "",
@@ -2042,6 +2042,10 @@
   "name": "San Francisco Brewing Co.",
   "city": "San Francisco",
   "website": "sfbrewingco.com",
+  "site_pages": [
+   "https://ghirardelli.sfbrewingco.com/",
+   "https://missionbay.sfbrewingco.com/"
+  ],
   "instagram": "@sfbrewingco",
   "facebook": "",
   "threads": "",
