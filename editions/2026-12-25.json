@@ -226,7 +226,7 @@
    "brewery": "Parliament Brewing Co.",
    "beer": "Birds in Paradise",
    "style": "Kettle Sour",
-   "abv": "",
+   "abv": "6.4",
    "format": "Can",
    "description": "A POG-style kettle sour with passion fruit and orange juice, back in 4-packs.",
    "release_date": "2026-12-29",
@@ -239,7 +239,7 @@
    "style": "Hazy IPA",
    "abv": "",
    "format": "Can",
-   "description": "A hazy IPA with Galaxy, Mosaic and Nelson Sauvin hops, on draft and in cans at the Santa Rosa, Petaluma and Novato tasting rooms.",
+   "description": "A hazy IPA with Galaxy, Mosaic and Cryo Cascade hops, on draft and in cans at the Santa Rosa, Petaluma and Novato tasting rooms.",
    "release_date": "2026-12-29",
    "buy_url": "",
    "source_url": "https://www.instagram.com/reel/Dhi08s_RAOT/"
