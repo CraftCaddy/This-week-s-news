@@ -1,0 +1,9 @@
+# Keeps the stored brewery photos out of search results (Tony, Dec 29, 2026). The logo pictures used in the weekly email stay readable.
+# Do not add the demo page here: search engines must be able to read its own "noindex" rule for that rule to work.
+User-agent: *
+Allow: /demo-photos/email/logos/
+Disallow: /demo-photos/
+
+User-agent: Googlebot-Image
+Allow: /demo-photos/email/logos/
+Disallow: /demo-photos/
