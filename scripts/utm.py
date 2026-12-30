@@ -34,7 +34,8 @@ def signup(page):
     page: the kind of page, stored with the subscriber in Buttondown, so it shows which pages bring sign-ups."""
     return (f'<form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/bayareabeerweekly" method="post" target="_blank">'
             f'<label for="nl-email">Get next week\'s beer events and releases</label>'
-            f'<p>One free email every Friday, covering breweries across the Bay Area.</p>'
+            # Wording chosen by Tony, Dec 29, 2026: keep "before the weekend"; do not change it to "every Friday" or "every Thursday".
+            f'<p>One free email before the weekend, covering breweries across the Bay Area.</p>'
             f'<div class="row"><input type="email" name="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>'
             f'<button class="btn main" type="submit">Subscribe</button></div>'
             f'<input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="public site">'
