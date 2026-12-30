@@ -74,6 +74,30 @@
    "first_seen": "2026-12-22"
   },
   {
+   "brewery": "Parliament Brewing Co.",
+   "beer": "Birds in Paradise",
+   "style": "Kettle Sour",
+   "abv": "",
+   "format": "Can",
+   "description": "A POG-style kettle sour with passion fruit and orange juice, back in 4-packs.",
+   "release_date": "2026-12-29",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dhi7zAIPmhG/",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "brewery": "HenHouse Brewing Co.",
+   "beer": "Flavor Maxxing",
+   "style": "Hazy IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A hazy IPA with Galaxy, Mosaic and Nelson Sauvin hops, on draft and in cans at the Santa Rosa, Petaluma and Novato tasting rooms.",
+   "release_date": "2026-12-29",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/Dhi08s_RAOT/",
+   "first_seen": "2026-12-30"
+  },
+  {
    "brewery": "Del Cielo Brewing",
    "beer": "Mono Choco Oatmeal Stout",
    "style": "Oatmeal Stout",
@@ -2664,6 +2688,18 @@
    "url": "https://www.headlandsbrewing.com/events"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "title": "Latin Hits with DJ Rich",
+   "date": "2027-01-30",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A Latin hits DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
    "brewery": "Pond Farm Brewing",
    "title": "Live music: Rosewood",
    "date": "2027-01-30",
@@ -2698,6 +2734,18 @@
    "location": "Devil's Canyon Brewing Co., 935 Washington St, San Carlos",
    "description": "A hands-on volunteer session with FOR The Bay, packing meal kits for families abroad. Open to all ages; registration required.",
    "url": "https://www.devilscanyon.com/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "Soul & R&B with Juke Joint",
+   "date": "2027-01-29",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "Live soul and R&B music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Balefire Brewing Co.",
@@ -2829,6 +2877,18 @@
    "url": "https://gilmanbrew.com/event/saturday-knight-live-battle-for-the-bay-2027-01-23/"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "title": "Cumbia Night with Los Bahianatos",
+   "date": "2027-01-23",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "Live cumbia and vallenato music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
    "brewery": "Old Caz Beer",
    "title": "Live at the Backyard: Callie Watts Band",
    "date": "2027-01-23",
@@ -2916,6 +2976,18 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Bar Jeopardy",
+   "date": "2027-01-19",
+   "time": "7–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "A free Jeopardy-style quiz night with prizes.",
+   "url": "https://www.headlandsbrewing.com/events"
+  },
+  {
    "brewery": "Alameda Brewing Co.",
    "title": "Trivia Tuesday",
    "date": "2027-01-19",
@@ -2973,6 +3045,18 @@
    "url": "https://www.factionbrewing.com/events"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with Valmonster",
+   "date": "2027-01-16",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
    "brewery": "Pond Farm Brewing",
    "title": "Live music: Midlife Riot",
    "date": "2027-01-16",
@@ -3007,6 +3091,18 @@
    "location": "Woodhouse Blending & Brewing, Santa Cruz",
    "description": "A free live music night with three acts.",
    "url": "https://www.woodhousebrews.com/calendar"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "Blues Riffs with Justin Garns",
+   "date": "2027-01-15",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "Live blues music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Discretion Brewing",
@@ -3114,6 +3210,15 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "Shapeshifters Cinema & Brewery",
+   "title": "Film screening: Dinner with Friends (Sasha Leigh Henry)",
+   "date": "2027-01-10",
+   "time": "2 pm",
+   "location": "Shapeshifters Cinema, 567 5th St, Oakland",
+   "description": "A $15 film screening, with a discount for members.",
+   "url": "https://shapeshifterscinema.com/"
+  },
+  {
    "brewery": "Altamont Beer Works",
    "title": "Chili Cookoff",
    "date": "2027-01-10",
@@ -3147,6 +3252,18 @@
    ],
    "description": "Closing night of the annual local photography exhibit, with raffle winners announced to benefit The Weston Collective.",
    "url": "https://www.instagram.com/p/DhgT_MwnZJW/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with 888Thieves",
+   "date": "2027-01-09",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Old Caz Beer",
@@ -3222,6 +3339,18 @@
    "location": "Alameda Brewing, 1716 Park St, Alameda",
    "description": "A stand-up comedy night with Justin Foster, Alfred Robinson and Connor Lonsdale; doors 6:30 pm, tickets required.",
    "url": "https://www.instagram.com/p/DhD_JAElNFb/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with Bobby Raw",
+   "date": "2027-01-08",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Old Caz Beer",
@@ -3467,6 +3596,15 @@
    "url": "https://www.beachchalet.com/"
   },
   {
+   "brewery": "Discretion Brewing",
+   "title": "Movie Monday",
+   "date": "2027-01-04",
+   "time": "5:45 pm",
+   "location": "Discretion Brewing, Soquel",
+   "description": "A movie night in the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
    "brewery": "San Francisco Brewing Co.",
    "title": "49ers Watch Party",
    "date": "2027-01-03",
@@ -3593,6 +3731,18 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "Alvarado Street Brewery",
+   "title": "Last Call at the Dayton Street Tasting Room",
+   "date": "2027-01-02",
+   "time": "",
+   "location": "Alvarado Street Dayton Street tasting room, Salinas",
+   "location_names": [
+    "Salinas production brewery & tasting room"
+   ],
+   "description": "A farewell gathering on the last day of the Dayton Street tasting room in Salinas.",
+   "url": "https://www.instagram.com/reel/Dhjhrw_t7b3/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "First Friday with Local Honey",
    "date": "2027-01-01",
@@ -3600,6 +3750,15 @@
    "location": "Discretion taproom, Soquel",
    "description": "Live music at the taproom.",
    "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Beach Chalet",
+   "title": "30th Anniversary Weekend",
+   "date": "2027-01-01",
+   "time": "",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "Beach Chalet marks 30 years as a restaurant and brewery with live music and 1997 throwback prices, Dec. 31 through Jan. 3.",
+   "url": "https://www.instagram.com/p/Dhg0WmiGz2m/"
   },
   {
    "brewery": "Beach Chalet",
@@ -3789,6 +3948,15 @@
    ],
    "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
    "url": "https://www.morganterritorybrewing.com/events/"
+  },
+  {
+   "brewery": "Headyworks",
+   "title": "Music Bingo",
+   "date": "2026-12-30",
+   "time": "6 pm",
+   "location": "Headyworks, Livermore",
+   "description": "Music bingo night in the taproom.",
+   "url": "https://www.instagram.com/p/DhimPrATzbV/"
   },
   {
    "brewery": "Del Cielo Brewing",
