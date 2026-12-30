@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "releases": [
   {
    "brewery": "Ghost Town Brewing",
@@ -221,6 +221,28 @@
    "release_date": "2026-12-29",
    "buy_url": "",
    "source_url": "https://www.instagram.com/p/DhgHU65lTbR/"
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
+   "beer": "Birds in Paradise",
+   "style": "Kettle Sour",
+   "abv": "",
+   "format": "Can",
+   "description": "A POG-style kettle sour with passion fruit and orange juice, back in 4-packs.",
+   "release_date": "2026-12-29",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dhi7zAIPmhG/"
+  },
+  {
+   "brewery": "HenHouse Brewing Co.",
+   "beer": "Flavor Maxxing",
+   "style": "Hazy IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A hazy IPA with Galaxy, Mosaic and Nelson Sauvin hops, on draft and in cans at the Santa Rosa, Petaluma and Novato tasting rooms.",
+   "release_date": "2026-12-29",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/Dhi08s_RAOT/"
   },
   {
    "brewery": "Wondrous Brewing",
@@ -522,64 +544,6 @@
  ],
  "events": [
   {
-   "brewery": "Del Cielo Brewing",
-   "title": "Trivia Night",
-   "date": "2026-12-29",
-   "time": "6:30–8:30 pm",
-   "location": "Del Cielo Martinez and Livermore",
-   "location_names": [
-    "Martinez",
-    "Livermore"
-   ],
-   "description": "Weekly team trivia at both taprooms.",
-   "url": "https://www.delcielobrewing.com/martinez-events/trivia-night-dec29"
-  },
-  {
-   "brewery": "Cooperage Brewing Co.",
-   "title": "Trivia with Kris",
-   "date": "2026-12-29",
-   "time": "6–8 pm",
-   "location": "Cooperage brewery & beer garden, Airway Ct, Santa Rosa",
-   "location_names": [
-    "Brewery & beer garden (Airway Ct)"
-   ],
-   "description": "Trivia night at the brewery taproom.",
-   "url": "https://cooperagebrewing.com/brewery/"
-  },
-  {
-   "brewery": "Armistice Brewing Co.",
-   "title": "Bingo",
-   "date": "2026-12-29",
-   "time": "7–8:30 pm",
-   "location": "Armistice Richmond",
-   "location_names": [
-    "Richmond"
-   ],
-   "description": "Bingo night at the Richmond taproom.",
-   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
-  },
-  {
-   "brewery": "Alameda Brewing Co.",
-   "title": "Trivia Tuesday",
-   "date": "2026-12-29",
-   "time": "7–9 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Weekly trivia night.",
-   "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-29th"
-  },
-  {
-   "brewery": "Headlands Brewing",
-   "title": "Bar Jeopardy",
-   "date": "2026-12-29",
-   "time": "7–9 pm",
-   "location": "Headlands On Campus, UC Berkeley",
-   "location_names": [
-    "UC Berkeley campus"
-   ],
-   "description": "A Jeopardy-style quiz night.",
-   "url": "https://www.headlandsbrewing.com/events/bar-jeopardy-dec29"
-  },
-  {
    "brewery": "Parliament Brewing Co.",
    "title": "Trivia Night",
    "date": "2026-12-30",
@@ -640,18 +604,6 @@
    "url": "https://www.fruitionbrewing.com/calendar/2026/12/30/trivia-night"
   },
   {
-   "brewery": "Headlands Brewing",
-   "title": "Trivia Wednesdays",
-   "date": "2026-12-30",
-   "time": "6–8 pm",
-   "location": "Headlands Lafayette",
-   "location_names": [
-    "Lafayette"
-   ],
-   "description": "Weekly trivia at the Lafayette beer garden.",
-   "url": "https://www.headlandsbrewing.com/events/trivia-wednesdays-dec30"
-  },
-  {
    "brewery": "HenHouse Brewing Co.",
    "title": "Trivia Night – Novato",
    "date": "2026-12-30",
@@ -701,6 +653,15 @@
    "location": "Sugoi Station, 2931 16th St, San Francisco",
    "description": "Pickup for pre-reserved New Year's Eve bottles, sold as pairs or cases; reservations close Dec 29.",
    "url": "https://www.instagram.com/p/Dhd5LMXGJqF/"
+  },
+  {
+   "brewery": "Headyworks",
+   "title": "Music Bingo",
+   "date": "2026-12-30",
+   "time": "6 pm",
+   "location": "Headyworks, Livermore",
+   "description": "Music bingo night in the taproom.",
+   "url": "https://www.instagram.com/p/DhimPrATzbV/"
   },
   {
    "brewery": "Altamont Beer Works",
@@ -817,6 +778,15 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "Beach Chalet",
+   "title": "30th Anniversary Weekend",
+   "date": "2027-01-01",
+   "time": "",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "Beach Chalet marks 30 years as a restaurant and brewery with live music and 1997 throwback prices, Dec. 31 through Jan. 3.",
+   "url": "https://www.instagram.com/p/Dhg0WmiGz2m/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Love Creek",
    "date": "2027-01-02",
@@ -874,6 +844,18 @@
    "url": "https://www.woodhousebrews.com/calendar"
   },
   {
+   "brewery": "Alvarado Street Brewery",
+   "title": "Last Call at the Dayton Street Tasting Room",
+   "date": "2027-01-02",
+   "time": "",
+   "location": "Alvarado Street Dayton Street tasting room, Salinas",
+   "location_names": [
+    "Salinas production brewery & tasting room"
+   ],
+   "description": "A farewell gathering on the last day of the Dayton Street tasting room in Salinas.",
+   "url": "https://www.instagram.com/reel/Dhjhrw_t7b3/"
+  },
+  {
    "brewery": "Pond Farm Brewing",
    "title": "Dan the Record Man",
    "date": "2027-01-03",
@@ -890,15 +872,6 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Watch the game at the taproom.",
    "url": "https://www.alamedabrewing.co/events/lv-gameday-raiders-vs-cardinals-jan-3rd"
-  },
-  {
-   "brewery": "Shapeshifters Cinema & Brewery",
-   "title": "Film screening: Dinner with Friends (Sasha Leigh Henry)",
-   "date": "2027-01-03",
-   "time": "2 pm",
-   "location": "Shapeshifters Cinema, 567 5th St, Oakland",
-   "description": "A $15 film screening, with a discount for members.",
-   "url": "https://shapeshifterscinema.com/"
   },
   {
    "brewery": "Discretion Brewing",
@@ -971,6 +944,15 @@
   },
   {
    "brewery": "Discretion Brewing",
+   "title": "Movie Monday",
+   "date": "2027-01-04",
+   "time": "5:45 pm",
+   "location": "Discretion Brewing, Soquel",
+   "description": "A movie night in the taproom.",
+   "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Discretion Brewing",
    "title": "Trivia Tuesday",
    "date": "2027-01-05",
    "time": "6:30–7:30 pm",
@@ -986,18 +968,6 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Weekly trivia night.",
    "url": "https://www.alamedabrewing.co/events"
-  },
-  {
-   "brewery": "Headlands Brewing",
-   "title": "Bar Jeopardy",
-   "date": "2027-01-05",
-   "time": "7–9 pm",
-   "location": "Headlands On Campus, UC Berkeley",
-   "location_names": [
-    "UC Berkeley campus"
-   ],
-   "description": "A Jeopardy-style quiz night with prizes.",
-   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Morgan Territory Brewing",
@@ -1204,6 +1174,18 @@
    "url": "https://www.instagram.com/p/Dhg52frIbQ1/"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with Bobby Raw",
+   "date": "2027-01-08",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: The Bourbon Brothers",
    "date": "2027-01-09",
@@ -1271,6 +1253,27 @@
    "location": "Woodhouse Blending & Brewing, Santa Cruz",
    "description": "Santa Cruz musicians play an evening of Grateful Dead-inspired music.",
    "url": "https://www.woodhousebrews.com/events"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with 888Thieves",
+   "date": "2027-01-09",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
+   "brewery": "Shapeshifters Cinema & Brewery",
+   "title": "Film screening: Dinner with Friends (Sasha Leigh Henry)",
+   "date": "2027-01-10",
+   "time": "2 pm",
+   "location": "Shapeshifters Cinema, 567 5th St, Oakland",
+   "description": "A $15 film screening, with a discount for members.",
+   "url": "https://shapeshifterscinema.com/"
   },
   {
    "brewery": "Altamont Beer Works",
@@ -1419,6 +1422,18 @@
    "url": "https://www.woodhousebrews.com/calendar"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "title": "Blues Riffs with Justin Garns",
+   "date": "2027-01-15",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "Live blues music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Alecia Haselton",
    "date": "2027-01-16",
@@ -1444,6 +1459,18 @@
    "location": "Balefire Brewing, East Cliff Village, Santa Cruz",
    "description": "Live music from Leroy and Friends at the taproom.",
    "url": "https://www.balefirebrewing.com/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with Valmonster",
+   "date": "2027-01-16",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Faction Brewing",
@@ -1501,6 +1528,18 @@
    "location": "Woodhouse Blending & Brewing, Santa Cruz",
    "description": "A creative evening of making vision boards for the new year, led by Sonja Brunner.",
    "url": "https://www.woodhousebrews.com/events"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Bar Jeopardy",
+   "date": "2027-01-19",
+   "time": "7–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "A free Jeopardy-style quiz night with prizes.",
+   "url": "https://www.headlandsbrewing.com/events"
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -1600,6 +1639,18 @@
    ],
    "description": "A ticketed variety show with armored knight combat, comedy roasts, pro wrestling and burlesque.",
    "url": "https://gilmanbrew.com/event/saturday-knight-live-battle-for-the-bay-2027-01-23/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "Cumbia Night with Los Bahianatos",
+   "date": "2027-01-23",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "Live cumbia and vallenato music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Faction Brewing",
@@ -1719,6 +1770,18 @@
    "url": "https://www.balefirebrewing.com/"
   },
   {
+   "brewery": "Del Cielo Brewing",
+   "title": "Soul & R&B with Juke Joint",
+   "date": "2027-01-29",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "Live soul and R&B music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
+  },
+  {
    "brewery": "Parliament Brewing Co.",
    "title": "Vitalant blood drive",
    "date": "2027-01-30",
@@ -1753,6 +1816,18 @@
    "location": "Pond Farm taproom, San Rafael",
    "description": "Saturday live music at the taproom.",
    "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "Latin Hits with DJ Rich",
+   "date": "2027-01-30",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A Latin hits DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Drake's Brewing Co.",

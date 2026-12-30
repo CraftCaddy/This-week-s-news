@@ -45,18 +45,6 @@
   {
    "type": "event",
    "brewery": "Alameda Brewing Co.",
-   "title": "Trivia Tuesday",
-   "date": "2026-12-29",
-   "time": "7–9 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Weekly trivia night.",
-   "url": "https://www.alamedabrewing.co/events/triviatuesday-dec-29th",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Alameda Brewing Co.",
    "title": "Gameday: Raiders vs Cardinals",
    "date": "2027-01-03",
    "time": "1:05–4:05 pm",
@@ -107,22 +95,6 @@
   },
   {
    "type": "event",
-   "brewery": "Del Cielo Brewing",
-   "title": "Trivia Night",
-   "date": "2026-12-29",
-   "time": "6:30–8:30 pm",
-   "location": "Del Cielo Martinez and Livermore",
-   "description": "Weekly team trivia at both taprooms.",
-   "url": "https://www.delcielobrewing.com/martinez-events/trivia-night-dec29",
-   "found": "2026-12-07",
-   "status": "candidate",
-   "location_names": [
-    "Martinez",
-    "Livermore"
-   ]
-  },
-  {
-   "type": "event",
    "brewery": "Fruition Brewing",
    "title": "Trivia Night",
    "date": "2026-12-30",
@@ -137,27 +109,13 @@
    "type": "event",
    "brewery": "Shapeshifters Cinema & Brewery",
    "title": "Film screening: Dinner with Friends (Sasha Leigh Henry)",
-   "date": "2027-01-03",
+   "date": "2027-01-10",
    "time": "2 pm",
    "location": "Shapeshifters Cinema, 567 5th St, Oakland",
    "description": "A $15 film screening, with a discount for members.",
    "url": "https://shapeshifterscinema.com/",
    "found": "2026-12-07",
    "status": "candidate"
-  },
-  {
-   "brewery": "Danville Brewing Co.",
-   "beer": "Oatmeal Raisin Cookie",
-   "style": "",
-   "abv": "",
-   "format": "Can",
-   "description": "A dessert-friendly beer with notes of cinnamon, brown sugar and raisin. Available in cans to go at the brewery.",
-   "release_date": "",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DgiZoZLv2w5/",
-   "type": "release",
-   "found": "2026-12-08",
-   "status": "published"
   },
   {
    "type": "release",
@@ -1673,36 +1631,6 @@
   },
   {
    "type": "event",
-   "time": "7–9 pm",
-   "found": "2026-12-20",
-   "status": "candidate",
-   "brewery": "Headlands Brewing",
-   "title": "Bar Jeopardy",
-   "date": "2026-12-29",
-   "location": "Headlands On Campus, UC Berkeley",
-   "location_names": [
-    "UC Berkeley campus"
-   ],
-   "description": "A Jeopardy-style quiz night.",
-   "url": "https://www.headlandsbrewing.com/events/bar-jeopardy-dec29"
-  },
-  {
-   "type": "event",
-   "time": "6–8 pm",
-   "found": "2026-12-20",
-   "status": "candidate",
-   "brewery": "Headlands Brewing",
-   "title": "Trivia Wednesdays",
-   "date": "2026-12-30",
-   "location": "Headlands Lafayette",
-   "location_names": [
-    "Lafayette"
-   ],
-   "description": "Weekly trivia at the Lafayette beer garden.",
-   "url": "https://www.headlandsbrewing.com/events/trivia-wednesdays-dec30"
-  },
-  {
-   "type": "event",
    "time": "",
    "found": "2026-12-20",
    "status": "candidate",
@@ -1755,21 +1683,6 @@
    "location_names": [],
    "description": "Canyon Club pours at the ticketed opening gala of SF Beer Week, near Lake Merritt BART.",
    "url": "https://www.instagram.com/p/DhLr82oStq3/",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Armistice Brewing Co.",
-   "title": "Bingo",
-   "date": "2026-12-29",
-   "time": "7–8:30 pm",
-   "location": "Armistice Richmond",
-   "location_names": [
-    "Richmond"
-   ],
-   "description": "Bingo night at the Richmond taproom.",
-   "url": "https://www.armisticebrewing.com/richmondeventscalendar",
    "found": "2026-12-21",
    "status": "candidate"
   },
@@ -2354,21 +2267,6 @@
    "location": "Blue Oak Brewing, San Carlos",
    "description": "Weekly trivia at the taproom.",
    "url": "https://www.blueoakbrewing.com/events"
-  },
-  {
-   "type": "event",
-   "time": "6–8 pm",
-   "found": "2026-12-23",
-   "status": "candidate",
-   "brewery": "Cooperage Brewing Co.",
-   "title": "Trivia with Kris",
-   "date": "2026-12-29",
-   "location": "Cooperage brewery & beer garden, Airway Ct, Santa Rosa",
-   "description": "Trivia night at the brewery taproom.",
-   "url": "https://cooperagebrewing.com/brewery/",
-   "location_names": [
-    "Brewery & beer garden (Airway Ct)"
-   ]
   },
   {
    "type": "event",
@@ -3276,21 +3174,6 @@
   {
    "type": "event",
    "brewery": "Headlands Brewing",
-   "title": "Bar Jeopardy",
-   "date": "2027-01-05",
-   "time": "7–9 pm",
-   "location": "Headlands On Campus, UC Berkeley",
-   "location_names": [
-    "UC Berkeley campus"
-   ],
-   "description": "A Jeopardy-style quiz night with prizes.",
-   "url": "https://www.headlandsbrewing.com/events",
-   "found": "2026-12-28",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Headlands Brewing",
    "title": "Trivia Wednesdays",
    "date": "2027-01-06",
    "time": "6–8 pm",
@@ -3582,6 +3465,205 @@
    "url": "https://www.woodhousebrews.com/events",
    "found": "2026-12-29",
    "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Headyworks",
+   "title": "Music Bingo",
+   "date": "2026-12-30",
+   "time": "6 pm",
+   "location": "Headyworks, Livermore",
+   "description": "Music bingo night in the taproom.",
+   "url": "https://www.instagram.com/p/DhimPrATzbV/",
+   "found": "2026-12-30",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Alvarado Street Brewery",
+   "title": "Last Call at the Dayton Street Tasting Room",
+   "date": "2027-01-02",
+   "time": "",
+   "location": "Alvarado Street Dayton Street tasting room, Salinas",
+   "description": "A farewell gathering on the last day of the Dayton Street tasting room in Salinas.",
+   "url": "https://www.instagram.com/reel/Dhjhrw_t7b3/",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Salinas production brewery & tasting room"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Beach Chalet",
+   "title": "30th Anniversary Weekend",
+   "date": "2027-01-01",
+   "time": "",
+   "location": "Beach Chalet, Ocean Beach, San Francisco",
+   "description": "Beach Chalet marks 30 years as a restaurant and brewery with live music and 1997 throwback prices, Dec. 31 through Jan. 3.",
+   "url": "https://www.instagram.com/p/Dhg0WmiGz2m/",
+   "found": "2026-12-30",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Discretion Brewing",
+   "title": "Movie Monday",
+   "date": "2027-01-04",
+   "time": "5:45 pm",
+   "location": "Discretion Brewing, Soquel",
+   "description": "A movie night in the taproom.",
+   "url": "https://www.discretionbrewing.com/events/",
+   "found": "2026-12-30",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Headlands Brewing",
+   "title": "Bar Jeopardy",
+   "date": "2027-01-19",
+   "time": "7–9 pm",
+   "location": "Headlands On Campus, UC Berkeley",
+   "description": "A free Jeopardy-style quiz night with prizes.",
+   "url": "https://www.headlandsbrewing.com/events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "UC Berkeley campus"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with Bobby Raw",
+   "date": "2027-01-08",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with 888Thieves",
+   "date": "2027-01-09",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "Blues Riffs with Justin Garns",
+   "date": "2027-01-15",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "description": "Live blues music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "DJ Night with Valmonster",
+   "date": "2027-01-16",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "description": "A dance-mix DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "Cumbia Night with Los Bahianatos",
+   "date": "2027-01-23",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "description": "Live cumbia and vallenato music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "Soul & R&B with Juke Joint",
+   "date": "2027-01-29",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "description": "Live soul and R&B music at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
+  },
+  {
+   "type": "event",
+   "brewery": "Del Cielo Brewing",
+   "title": "Latin Hits with DJ Rich",
+   "date": "2027-01-30",
+   "time": "6–9 pm",
+   "location": "Del Cielo Martinez",
+   "description": "A Latin hits DJ night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events",
+   "found": "2026-12-30",
+   "status": "candidate",
+   "location_names": [
+    "Martinez"
+   ]
+  },
+  {
+   "type": "release",
+   "brewery": "Parliament Brewing Co.",
+   "beer": "Birds in Paradise",
+   "style": "Kettle Sour",
+   "abv": "",
+   "format": "Can",
+   "description": "A POG-style kettle sour with passion fruit and orange juice, back in 4-packs.",
+   "release_date": "2026-12-29",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/Dhi7zAIPmhG/",
+   "found": "2026-12-30",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "HenHouse Brewing Co.",
+   "beer": "Flavor Maxxing",
+   "style": "Hazy IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A hazy IPA with Galaxy, Mosaic and Nelson Sauvin hops, on draft and in cans at the Santa Rosa, Petaluma and Novato tasting rooms.",
+   "release_date": "2026-12-29",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/Dhi08s_RAOT/",
+   "found": "2026-12-30",
+   "status": "published"
   }
  ]
 }
