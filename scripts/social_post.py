@@ -85,6 +85,8 @@ if photo_ok.get("every_brewery") or ed_date in photo_ok.get("editions", []):   #
     allowed |= set(people)
 refused = set(photo_ok.get("said_no", []))   # a no always wins
 allowed -= refused
+if ed_date in photo_ok.get("logo_dates", []):   # Tony, Dec 29, 2026: this edition shows logos, no brewery photos
+    allowed = set()
 for n in (allowed | refused) - set(people):
     print(f"data/photo-ok.json: '{n}' is not a name in data/breweries.json, so it has no effect.")
 

@@ -1,5 +1,8 @@
 {
- "note": "Brewery photos and tags. \"every_brewery\": true = every brewery's photo is used without asking first (Tony decided this on Dec 26, 2026; if a brewery objects, he removes it). \"said_no\": breweries that asked not to have their photos used; write each name exactly as in data/breweries.json; their logo is used instead on the website, in the Guild demo, in the Friday email and in the Instagram and Facebook posts (Tony, Dec 27, 2026). \"breweries\" and \"editions\" are older settings (a list of breweries that agreed, and edition dates that show every brewery's photo) and no longer matter while \"every_brewery\" is true. \"no_tags\": dates of editions that name breweries without tagging them; Tony chose this for every Friday through February 28, 2027.",
+ "note": "Brewery photos and tags. \"every_brewery\": true = every brewery's photo is used without asking first (Tony decided this on Dec 26, 2026; if a brewery objects, he removes it). \"said_no\": breweries that asked not to have their photos used; write each name exactly as in data/breweries.json; their logo is used instead on the website, in the Guild demo, in the Friday email and in the Instagram and Facebook posts (Tony, Dec 27, 2026). \"breweries\" and \"editions\" are older settings (a list of breweries that agreed, and edition dates that show every brewery's photo) and no longer matter while \"every_brewery\" is true. \"no_tags\": dates of editions that name breweries without tagging them; Tony chose this for every Friday through February 28, 2027. \"logo_dates\": dates of editions whose email and Instagram and Facebook posts show logos instead of every brewery's photo (Tony chose this for January 1, 2027, on Dec 29, 2026); it does not change the website.",
+ "logo_dates": [
+  "2027-01-01"
+ ],
  "every_brewery": true,
  "breweries": [],
  "said_no": [],

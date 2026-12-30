@@ -90,6 +90,9 @@ def post_picture(x):
     return None if (event_fix.get(f"{x['brewery']}|{x.get('date')}|{x.get('title')}") or {}).get("skip_post") else saved.get(code(x.get("url")))
 by_hand = load("demo-photos/releases.json", {})
 said_no = set(load("data/photo-ok.json", {}).get("said_no", []))   # breweries that asked not to have their photos used
+logos_only = ed_date in load("data/photo-ok.json", {}).get("logo_dates", [])   # Tony, Dec 29, 2026: this edition shows logos, no brewery photos
+if logos_only:
+    said_no |= {b.get("name") for b in load("data/breweries.json", [])} | {x.get("brewery") for x in ed.get("releases", []) + ed.get("events", [])}
 def picture_file(r):
     if r.get("brewery") in said_no:
         return None
@@ -201,6 +204,9 @@ if CARDS:
                 im = ImageOps.exif_transpose(Image.open(src or "")).convert("RGB")
             except OSError:
                 logo_picture(x["brewery"], height).save(f, quality=88)
+                if x["brewery"] in said_no:
+                    print(f"{f}  logo, on purpose (data/photo-ok.json): {x['brewery']}. Don't look for a photo.")
+                    continue
                 print(f"{f}  LOGO USED, no photo found: {x['brewery']} / {x.get('beer') or x.get('title')}. "
                       "This is the last resort: first look for a real photo, or choose another event or beer that has one.")
                 continue
