@@ -3722,6 +3722,90 @@
    "url": "https://missionbay.sfbrewingco.com/events",
    "found": "2026-12-30",
    "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-06",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-07",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-09",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-10",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Food Truck Friday: Chef Gissella",
+   "date": "2027-01-08",
+   "time": "4–7 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "Chef Gissella serves food at the taproom.",
+   "url": "https://www.cuverbrewing.com/",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Food Truck Friday: Lila's Streetside Eats",
+   "date": "2027-01-15",
+   "time": "4–7 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "Lila's Streetside Eats serves food at the taproom.",
+   "url": "https://www.cuverbrewing.com/",
+   "found": "2026-12-31",
+   "status": "candidate"
   }
  ]
 }
