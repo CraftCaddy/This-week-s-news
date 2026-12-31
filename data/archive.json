@@ -3138,6 +3138,15 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Food Truck Friday: Lila's Streetside Eats",
+   "date": "2027-01-15",
+   "time": "4–7 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "Lila's Streetside Eats serves food at the taproom.",
+   "url": "https://www.cuverbrewing.com/"
+  },
+  {
    "brewery": "Drake's Brewing Co.",
    "title": "Fresh Pasta Making Class",
    "date": "2027-01-14",
@@ -3266,6 +3275,18 @@
    "url": "https://www.instagram.com/p/DhGelcHHcv9/"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-10",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus"
+  },
+  {
    "brewery": "Other Brother Beer Co.",
    "title": "Photo Exhibit closing night & raffle drawing",
    "date": "2027-01-09",
@@ -3347,6 +3368,18 @@
    "url": "https://www.woodhousebrews.com/events"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-09",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus"
+  },
+  {
    "brewery": "Faction Brewing",
    "title": "Alameda's Angels drag show",
    "date": "2027-01-08",
@@ -3414,6 +3447,15 @@
    "location": "Steel Bonnet Brewing Co., Scotts Valley",
    "description": "A birthday show for KPIG's MoJoe Bac, with Harry Burks at 5 pm and the Shady Rest Band at 6:30 pm.",
    "url": "https://www.steelbon.net/"
+  },
+  {
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Food Truck Friday: Chef Gissella",
+   "date": "2027-01-08",
+   "time": "4–7 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "Chef Gissella serves food at the taproom.",
+   "url": "https://www.cuverbrewing.com/"
   },
   {
    "brewery": "Devil's Canyon Brewing Co.",
@@ -3518,6 +3560,18 @@
    "url": "https://www.discretionbrewing.com/events/"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-07",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus"
+  },
+  {
    "brewery": "Alameda Brewing Co.",
    "title": "Gameday: Warriors vs Knicks",
    "date": "2027-01-06",
@@ -3561,6 +3615,18 @@
    ],
    "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
    "url": "https://www.morganterritorybrewing.com/events/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-06",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "location_names": [
+    "UC Berkeley campus"
+   ],
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus"
   },
   {
    "brewery": "Headlands Brewing",
