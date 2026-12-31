@@ -16,9 +16,12 @@ SKIP = re.compile(r"(^|\.)(instagram\.com|facebook\.com|fb\.me|x\.com|twitter\.c
 # index.html and partners.html have the same two links in their footers.
 FACEBOOK = "https://www.facebook.com/BayAreaBeerWeekly/"
 INSTAGRAM = "https://www.instagram.com/bay_area_beer_weekly/"
+# Tony, Dec 31, 2026: this line goes at the bottom of every public page and of the email, word for word.
+INDEPENDENT = "Bay Area Beer Weekly is independent and is not affiliated with SF Beer Week or the Bay Area Brewers Guild."
 FOLLOW = (f'<p class="note">Follow Bay Area Beer Weekly on <a href="{FACEBOOK}" rel="noopener">Facebook</a> '
           f'and <a href="{INSTAGRAM}" rel="noopener">Instagram</a>. '
-          '<a href="https://bayareabeerweekly.com/privacy/">Privacy</a></p>')
+          '<a href="https://bayareabeerweekly.com/privacy/">Privacy</a></p>'
+          f'<p class="note">{INDEPENDENT}</p>')
 
 OWNER = '<p class="note">Brewery owner? <a href="mailto:tony@coastlinecommercepartners.com?subject=Brewery%20listing">Email us</a> to change or remove anything.</p>'   # bottom of the pages built for Google
 
