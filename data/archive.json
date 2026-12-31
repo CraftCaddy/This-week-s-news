@@ -3000,6 +3000,24 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Square Dance Santa Cruz",
+   "date": "2027-01-21",
+   "time": "5:30–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "The monthly free square dance, starting with an old-time music jam for anyone who brings an instrument.",
+   "url": "https://www.woodhousebrews.com/events"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Line Dancing",
+   "date": "2027-01-20",
+   "time": "6–9:30 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "Surf City Line Dancing leads a line dancing night for all levels.",
+   "url": "https://www.woodhousebrews.com/events"
+  },
+  {
    "brewery": "Headlands Brewing",
    "title": "Bar Jeopardy",
    "date": "2027-01-19",
@@ -3051,6 +3069,15 @@
    "url": "https://www.pondfarmbrewing.com/music-events"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Figure Drawing",
+   "date": "2027-01-18",
+   "time": "6–7:50 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An evening figure drawing session at the brewery.",
+   "url": "https://www.woodhousebrews.com/events"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Bob O'Neill's Absent Minds",
    "date": "2027-01-17",
@@ -3067,6 +3094,15 @@
    "location": "Faction Brewing, Alameda",
    "description": "A record swap with LPs, CDs, cassettes and memorabilia in all genres, plus food trucks.",
    "url": "https://www.factionbrewing.com/events"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Los Pendejos Imbeciles Band",
+   "date": "2027-01-16",
+   "time": "7–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "A Santa Cruz band plays classic rock covers at the brewery.",
+   "url": "https://www.woodhousebrews.com/events"
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -3617,6 +3653,15 @@
    "url": "https://www.morganterritorybrewing.com/events/"
   },
   {
+   "brewery": "Parliament Brewing Co.",
+   "title": "Trivia Night with Los Flippin Tacos",
+   "date": "2027-01-06",
+   "time": "4–8 pm",
+   "location": "Parliament Brewing, Rohnert Park",
+   "description": "Trivia night at the taproom, with Los Flippin Tacos serving food.",
+   "url": "https://www.parliamentbrewing.com/"
+  },
+  {
    "brewery": "Headlands Brewing",
    "title": "Cal basketball game day",
    "date": "2027-01-06",
@@ -3819,6 +3864,15 @@
    "location": "Discretion taproom, Soquel",
    "description": "Live music at the taproom.",
    "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Fruition Brewing",
+   "title": "New Year brunch",
+   "date": "2027-01-02",
+   "time": "",
+   "location": "Fruition Brewing, Watsonville",
+   "description": "The taproom starts January with a special Saturday brunch.",
+   "url": "https://www.instagram.com/p/DhjDEuYk4R3/"
   },
   {
    "brewery": "Alvarado Street Brewery",
