@@ -1,21 +1,6 @@
 {
  "candidates": [
   {
-   "brewery": "Del Cielo Brewing",
-   "title": "Holiday Karaoke Extravaganza",
-   "date": "2026-12-30",
-   "time": "6 - 9 pm",
-   "location": "Del Cielo Martinez",
-   "description": "A holiday-themed karaoke night.",
-   "url": "https://www.delcielobrewing.com/martinez-events",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate",
-   "location_names": [
-    "Martinez"
-   ]
-  },
-  {
    "brewery": "Tannery Bend Beerworks",
    "title": "New Year's Eve",
    "date": "2026-12-31",
@@ -95,18 +80,6 @@
   },
   {
    "type": "event",
-   "brewery": "Fruition Brewing",
-   "title": "Trivia Night",
-   "date": "2026-12-30",
-   "time": "6–8 pm",
-   "location": "Fruition Brewing, Watsonville",
-   "description": "Trivia in the taproom.",
-   "url": "https://www.fruitionbrewing.com/calendar/2026/12/30/trivia-night",
-   "found": "2026-12-07",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
    "brewery": "Shapeshifters Cinema & Brewery",
    "title": "Film screening: Dinner with Friends (Sasha Leigh Henry)",
    "date": "2027-01-10",
@@ -116,90 +89,6 @@
    "url": "https://shapeshifterscinema.com/",
    "found": "2026-12-07",
    "status": "candidate"
-  },
-  {
-   "type": "release",
-   "brewery": "Sante Adairius Rustic Ales",
-   "beer": "Particular Places",
-   "style": "Mixed-fermentation ale (stainless aged)",
-   "abv": "",
-   "format": "Bottle",
-   "description": "A collaboration with Highland Park Brewery made with Pilsner malt, malted wheat and NZ Cascade hops, aged in stainless steel.",
-   "release_date": "2026-12-11",
-   "buy_url": "https://shop.rusticales.com/",
-   "source_url": "https://www.instagram.com/p/DgtPb95H8ec/",
-   "found": "2026-12-09",
-   "status": "published"
-  },
-  {
-   "type": "release",
-   "brewery": "Sante Adairius Rustic Ales",
-   "beer": "Recency Effect",
-   "style": "Gin barrel-aged ale",
-   "abv": "",
-   "format": "Bottle",
-   "description": "The return of the beer that started the brewery's use of Venus Spirits gin barrels, with a botanical character.",
-   "release_date": "2026-12-11",
-   "buy_url": "https://shop.rusticales.com/",
-   "source_url": "https://www.instagram.com/p/DgtPb95H8ec/",
-   "found": "2026-12-09",
-   "status": "published"
-  },
-  {
-   "type": "release",
-   "brewery": "East Brother Beer",
-   "beer": "Munich Dunkel",
-   "style": "Munich Dunkel lager",
-   "abv": "",
-   "format": "Draft",
-   "description": "A dark, malty lager with toasted bread and caramel notes and a clean finish, on tap in Richmond and at the Rec Room in SF.",
-   "release_date": "2026-12-08",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/Dgs1sE_EreV/",
-   "found": "2026-12-09",
-   "status": "published"
-  },
-  {
-   "type": "release",
-   "brewery": "Rockaway Beach Brewery",
-   "beer": "Xoco Loco",
-   "style": "Mexican chocolate imperial porter",
-   "abv": "9.0",
-   "format": "",
-   "description": "A winter seasonal porter brewed with cacao, vanilla, almonds, cinnamon and a little guajillo chili (contains tree nuts).",
-   "release_date": "2026-12-07",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DgrLSIfFpEx/",
-   "found": "2026-12-09",
-   "status": "published"
-  },
-  {
-   "type": "release",
-   "brewery": "Rockaway Beach Brewery",
-   "beer": "Rockaway Rustica",
-   "style": "German-style rustic lager",
-   "abv": "5.3",
-   "format": "",
-   "description": "An unfiltered lager with wildflower and citrus aromas.",
-   "release_date": "2026-12-07",
-   "buy_url": "",
-   "source_url": "https://www.instagram.com/p/DgrLSIfFpEx/",
-   "found": "2026-12-09",
-   "status": "published"
-  },
-  {
-   "type": "release",
-   "brewery": "Headlands Brewing",
-   "beer": "Extended Sabbatical",
-   "style": "Bourbon barrel-aged Russian imperial stout",
-   "abv": "10",
-   "format": "Bottle",
-   "description": "Headlands' first in-house bourbon barrel-aged imperial stout, made with Sabbatical distillery, arriving for the holidays.",
-   "release_date": "",
-   "buy_url": "",
-   "source_url": "https://headlandsbrewing.com",
-   "found": "2026-12-09",
-   "status": "published"
   },
   {
    "type": "release",
@@ -1689,21 +1578,6 @@
   {
    "type": "event",
    "brewery": "Armistice Brewing Co.",
-   "title": "Trivia",
-   "date": "2026-12-30",
-   "time": "7–8:30 pm",
-   "location": "Armistice Richmond",
-   "location_names": [
-    "Richmond"
-   ],
-   "description": "Trivia night at the Richmond taproom.",
-   "url": "https://www.armisticebrewing.com/richmondeventscalendar",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Armistice Brewing Co.",
    "title": "Game Night",
    "date": "2026-12-31",
    "time": "6–10 pm",
@@ -1713,30 +1587,6 @@
    ],
    "description": "Game night at the Richmond taproom.",
    "url": "https://www.armisticebrewing.com/richmondeventscalendar",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Hop Dogma Brewing Co.",
-   "title": "Shmash'd Burger pop-up",
-   "date": "2026-12-30",
-   "time": "5–8 pm",
-   "location": "Hop Dogma Brewing, Half Moon Bay",
-   "description": "Smash burgers from Shmash'd at the taproom.",
-   "url": "https://hopdogma.com/events",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Parliament Brewing Co.",
-   "title": "Trivia Night",
-   "date": "2026-12-30",
-   "time": "",
-   "location": "Parliament Brewing, Rohnert Park",
-   "description": "Trivia night, with food from The Spot food truck.",
-   "url": "https://www.parliamentbrewing.com/",
    "found": "2026-12-21",
    "status": "candidate"
   },
@@ -2258,18 +2108,6 @@
   },
   {
    "type": "event",
-   "time": "7 pm",
-   "found": "2026-12-23",
-   "status": "candidate",
-   "brewery": "Blue Oak Brewing Co.",
-   "title": "Trivia Night",
-   "date": "2026-12-30",
-   "location": "Blue Oak Brewing, San Carlos",
-   "description": "Weekly trivia at the taproom.",
-   "url": "https://www.blueoakbrewing.com/events"
-  },
-  {
-   "type": "event",
    "time": "6:30 pm",
    "found": "2026-12-23",
    "status": "candidate",
@@ -2279,21 +2117,6 @@
    "location": "CUVER Belgian Brewers, Windsor",
    "description": "The weekly chess club meets at the taproom.",
    "url": "https://www.cuverbrewing.com/"
-  },
-  {
-   "type": "event",
-   "time": "6–8 pm",
-   "found": "2026-12-23",
-   "status": "candidate",
-   "brewery": "HenHouse Brewing Co.",
-   "title": "Trivia Night – Novato",
-   "date": "2026-12-30",
-   "location": "HenHouse Novato (Record Room)",
-   "location_names": [
-    "Novato (Record Room)"
-   ],
-   "description": "Weekly trivia at the Novato Record Room.",
-   "url": "https://henhousebrewing.com/events/"
   },
   {
    "type": "event",
@@ -2339,21 +2162,6 @@
    ],
    "description": "Weekly trivia at the Petaluma Palace of Barrels.",
    "url": "https://henhousebrewing.com/events/"
-  },
-  {
-   "type": "event",
-   "time": "6:30–8:30 pm",
-   "found": "2026-12-23",
-   "status": "candidate",
-   "brewery": "Morgan Territory Brewing",
-   "title": "Trivia Wednesdays",
-   "date": "2026-12-30",
-   "location": "Morgan Territory Tracy brewery",
-   "location_names": [
-    "Tracy brewery"
-   ],
-   "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
-   "url": "https://www.morganterritorybrewing.com/events/"
   },
   {
    "type": "event",
@@ -2653,18 +2461,6 @@
    "source_url": "https://asb.beer/",
    "found": "2026-12-24",
    "status": "published"
-  },
-  {
-   "type": "event",
-   "brewery": "Faction Brewing",
-   "title": "Putts and Pints",
-   "date": "2026-12-30",
-   "time": "6:30–9 pm",
-   "location": "Faction Brewing, Alameda",
-   "description": "Wednesday-night disc golf putting league, open to all skill levels; bring two putters.",
-   "url": "https://www.factionbrewing.com/events",
-   "found": "2026-12-24",
-   "status": "candidate"
   },
   {
    "type": "event",
@@ -3114,18 +2910,6 @@
   {
    "type": "event",
    "brewery": "Woodhouse Blending & Brewing",
-   "title": "Ballo Liscio",
-   "date": "2026-12-30",
-   "time": "6–9 pm",
-   "location": "Woodhouse Blending & Brewing, Santa Cruz",
-   "description": "Santa Cruz community dance band playing mandolin-led waltzes and polkas at the year's last show; free.",
-   "url": "https://www.woodhousebrews.com/calendar",
-   "found": "2026-12-27",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Woodhouse Blending & Brewing",
    "title": "New Year's Eve Pregame",
    "date": "2026-12-31",
    "time": "5–9 pm",
@@ -3157,18 +2941,6 @@
    "description": "A three-course New Year's Eve dinner with a live jazz quartet, marking 30 years since Beach Chalet opened on Dec. 31, 1996; $95 per guest, $40 for children 12 and under, reservations on OpenTable.",
    "url": "https://www.beachchalet.com/new-years-eve",
    "found": "2026-12-27",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Sugoi Brewing Co.",
-   "title": "NYE Beer Drop pickup",
-   "date": "2026-12-30",
-   "time": "2–5 pm",
-   "location": "Sugoi Station, 2931 16th St, San Francisco",
-   "description": "Pickup for pre-reserved New Year's Eve bottles, sold as pairs or cases; reservations close Dec 29.",
-   "url": "https://www.instagram.com/p/Dhd5LMXGJqF/",
-   "found": "2026-12-28",
    "status": "candidate"
   },
   {
@@ -3464,18 +3236,6 @@
    "description": "A creative evening of making vision boards for the new year, led by Sonja Brunner.",
    "url": "https://www.woodhousebrews.com/events",
    "found": "2026-12-29",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Headyworks",
-   "title": "Music Bingo",
-   "date": "2026-12-30",
-   "time": "6 pm",
-   "location": "Headyworks, Livermore",
-   "description": "Music bingo night in the taproom.",
-   "url": "https://www.instagram.com/p/DhimPrATzbV/",
-   "found": "2026-12-30",
    "status": "candidate"
   },
   {
@@ -3804,6 +3564,78 @@
    "location": "CUVER Belgian Brewers, Windsor",
    "description": "Lila's Streetside Eats serves food at the taproom.",
    "url": "https://www.cuverbrewing.com/",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Fruition Brewing",
+   "title": "New Year brunch",
+   "date": "2027-01-02",
+   "time": "",
+   "location": "Fruition Brewing, Watsonville",
+   "description": "The taproom starts January with a special Saturday brunch.",
+   "url": "https://www.instagram.com/p/DhjDEuYk4R3/",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Parliament Brewing Co.",
+   "title": "Trivia Night with Los Flippin Tacos",
+   "date": "2027-01-06",
+   "time": "4–8 pm",
+   "location": "Parliament Brewing, Rohnert Park",
+   "description": "Trivia night at the taproom, with Los Flippin Tacos serving food.",
+   "url": "https://www.parliamentbrewing.com/",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Los Pendejos Imbeciles Band",
+   "date": "2027-01-16",
+   "time": "7–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "A Santa Cruz band plays classic rock covers at the brewery.",
+   "url": "https://www.woodhousebrews.com/events",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Figure Drawing",
+   "date": "2027-01-18",
+   "time": "6–7:50 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An evening figure drawing session at the brewery.",
+   "url": "https://www.woodhousebrews.com/events",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Line Dancing",
+   "date": "2027-01-20",
+   "time": "6–9:30 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "Surf City Line Dancing leads a line dancing night for all levels.",
+   "url": "https://www.woodhousebrews.com/events",
+   "found": "2026-12-31",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Square Dance Santa Cruz",
+   "date": "2027-01-21",
+   "time": "5:30–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "The monthly free square dance, starting with an old-time music jam for anyone who brings an instrument.",
+   "url": "https://www.woodhousebrews.com/events",
    "found": "2026-12-31",
    "status": "candidate"
   }

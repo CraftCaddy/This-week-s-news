@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "releases": [
   {
    "brewery": "Ghost Town Brewing",
@@ -544,126 +544,6 @@
  ],
  "events": [
   {
-   "brewery": "Parliament Brewing Co.",
-   "title": "Trivia Night",
-   "date": "2026-12-30",
-   "time": "",
-   "location": "Parliament Brewing, Rohnert Park",
-   "description": "Trivia night, with food from The Spot food truck.",
-   "url": "https://www.parliamentbrewing.com/"
-  },
-  {
-   "brewery": "Hop Dogma Brewing Co.",
-   "title": "Shmash'd Burger pop-up",
-   "date": "2026-12-30",
-   "time": "5–8 pm",
-   "location": "Hop Dogma Brewing, Half Moon Bay",
-   "description": "Smash burgers from Shmash'd at the taproom.",
-   "url": "https://hopdogma.com/events"
-  },
-  {
-   "brewery": "Del Cielo Brewing",
-   "title": "Holiday Karaoke Extravaganza",
-   "date": "2026-12-30",
-   "time": "6 - 9 pm",
-   "location": "Del Cielo Martinez",
-   "location_names": [
-    "Martinez"
-   ],
-   "description": "A holiday-themed karaoke night.",
-   "url": "https://www.delcielobrewing.com/martinez-events"
-  },
-  {
-   "brewery": "Morgan Territory Brewing",
-   "title": "Trivia Wednesdays",
-   "date": "2026-12-30",
-   "time": "6:30–8:30 pm",
-   "location": "Morgan Territory Tracy brewery",
-   "location_names": [
-    "Tracy brewery"
-   ],
-   "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
-   "url": "https://www.morganterritorybrewing.com/events/"
-  },
-  {
-   "brewery": "Faction Brewing",
-   "title": "Putts and Pints",
-   "date": "2026-12-30",
-   "time": "6:30–9 pm",
-   "location": "Faction Brewing, Alameda",
-   "description": "Wednesday-night disc golf putting league, open to all skill levels; bring two putters.",
-   "url": "https://www.factionbrewing.com/events"
-  },
-  {
-   "brewery": "Fruition Brewing",
-   "title": "Trivia Night",
-   "date": "2026-12-30",
-   "time": "6–8 pm",
-   "location": "Fruition Brewing, Watsonville",
-   "description": "Trivia in the taproom.",
-   "url": "https://www.fruitionbrewing.com/calendar/2026/12/30/trivia-night"
-  },
-  {
-   "brewery": "HenHouse Brewing Co.",
-   "title": "Trivia Night – Novato",
-   "date": "2026-12-30",
-   "time": "6–8 pm",
-   "location": "HenHouse Novato (Record Room)",
-   "location_names": [
-    "Novato (Record Room)"
-   ],
-   "description": "Weekly trivia at the Novato Record Room.",
-   "url": "https://henhousebrewing.com/events/"
-  },
-  {
-   "brewery": "Blue Oak Brewing Co.",
-   "title": "Trivia Night",
-   "date": "2026-12-30",
-   "time": "7 pm",
-   "location": "Blue Oak Brewing, San Carlos",
-   "description": "Weekly trivia at the taproom.",
-   "url": "https://www.blueoakbrewing.com/events"
-  },
-  {
-   "brewery": "Armistice Brewing Co.",
-   "title": "Trivia",
-   "date": "2026-12-30",
-   "time": "7–8:30 pm",
-   "location": "Armistice Richmond",
-   "location_names": [
-    "Richmond"
-   ],
-   "description": "Trivia night at the Richmond taproom.",
-   "url": "https://www.armisticebrewing.com/richmondeventscalendar"
-  },
-  {
-   "brewery": "Woodhouse Blending & Brewing",
-   "title": "Ballo Liscio",
-   "date": "2026-12-30",
-   "time": "6–9 pm",
-   "location": "Woodhouse Blending & Brewing, Santa Cruz",
-   "description": "Santa Cruz community dance band playing mandolin-led waltzes and polkas at the year's last show; free.",
-   "url": "https://www.woodhousebrews.com/calendar"
-  },
-  {
-   "brewery": "Sugoi Brewing Co.",
-   "title": "NYE Beer Drop pickup",
-   "date": "2026-12-30",
-   "time": "2–5 pm",
-   "location": "Sugoi Station, 2931 16th St, San Francisco",
-   "description": "Pickup for pre-reserved New Year's Eve bottles, sold as pairs or cases; reservations close Dec 29.",
-   "url": "https://www.instagram.com/p/Dhd5LMXGJqF/"
-  },
-  {
-   "brewery": "Headyworks",
-   "title": "Music Bingo",
-   "date": "2026-12-30",
-   "time": "6 pm",
-   "location": "Headyworks, Livermore",
-   "description": "Music bingo night in the taproom.",
-   "url": "https://www.instagram.com/p/DhimPrATzbV/"
-  },
-  {
    "brewery": "Altamont Beer Works",
    "title": "Taproom release day",
    "date": "2026-12-31",
@@ -878,6 +758,15 @@
    "url": "https://www.instagram.com/reel/Dhjhrw_t7b3/"
   },
   {
+   "brewery": "Fruition Brewing",
+   "title": "New Year brunch",
+   "date": "2027-01-02",
+   "time": "",
+   "location": "Fruition Brewing, Watsonville",
+   "description": "The taproom starts January with a special Saturday brunch.",
+   "url": "https://www.instagram.com/p/DhjDEuYk4R3/"
+  },
+  {
    "brewery": "Pond Farm Brewing",
    "title": "Dan the Record Man",
    "date": "2027-01-03",
@@ -1037,6 +926,27 @@
    "url": "https://www.headlandsbrewing.com/events"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-06",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "location_names": [
+    "UC Berkeley campus"
+   ]
+  },
+  {
+   "brewery": "Parliament Brewing Co.",
+   "title": "Trivia Night with Los Flippin Tacos",
+   "date": "2027-01-06",
+   "time": "4–8 pm",
+   "location": "Parliament Brewing, Rohnert Park",
+   "description": "Trivia night at the taproom, with Los Flippin Tacos serving food.",
+   "url": "https://www.parliamentbrewing.com/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Ryan Price",
    "date": "2027-01-07",
@@ -1119,6 +1029,18 @@
    "location": "Shapeshifters Cinema & Brewery, Oakland",
    "description": "An evening of live experimental music in two sets, with Mimi Heft, Myles Boisen, Jeff Hobbs, Gianna Caudillo and Jordan Glenn; $10, with a discount for members.",
    "url": "https://shapeshifterscinema.com/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-07",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "location_names": [
+    "UC Berkeley campus"
+   ]
   },
   {
    "brewery": "Faction Brewing",
@@ -1208,6 +1130,15 @@
    "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Food Truck Friday: Chef Gissella",
+   "date": "2027-01-08",
+   "time": "4–7 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "Chef Gissella serves food at the taproom.",
+   "url": "https://www.cuverbrewing.com/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: The Bourbon Brothers",
    "date": "2027-01-09",
@@ -1289,6 +1220,18 @@
    "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-09",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "location_names": [
+    "UC Berkeley campus"
+   ]
+  },
+  {
    "brewery": "Shapeshifters Cinema & Brewery",
    "title": "Film screening: Dinner with Friends (Sasha Leigh Henry)",
    "date": "2027-01-10",
@@ -1328,6 +1271,18 @@
    "location": "Discretion taproom, Soquel",
    "description": "Live music at the taproom.",
    "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Headlands Brewing",
+   "title": "Cal basketball game day",
+   "date": "2027-01-10",
+   "time": "",
+   "location": "Headlands On Campus, UC Berkeley",
+   "description": "The campus taproom opens during its winter break for Cal basketball, with the game on six screens.",
+   "url": "https://www.headlandsbrewing.com/oncampus",
+   "location_names": [
+    "UC Berkeley campus"
+   ]
   },
   {
    "brewery": "Pond Farm Brewing",
@@ -1456,6 +1411,15 @@
    "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
+   "brewery": "CUVER Belgian Brewers",
+   "title": "Food Truck Friday: Lila's Streetside Eats",
+   "date": "2027-01-15",
+   "time": "4–7 pm",
+   "location": "CUVER Belgian Brewers, Windsor",
+   "description": "Lila's Streetside Eats serves food at the taproom.",
+   "url": "https://www.cuverbrewing.com/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Alecia Haselton",
    "date": "2027-01-16",
@@ -1495,6 +1459,15 @@
    "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Los Pendejos Imbeciles Band",
+   "date": "2027-01-16",
+   "time": "7–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "A Santa Cruz band plays classic rock covers at the brewery.",
+   "url": "https://www.woodhousebrews.com/events"
+  },
+  {
    "brewery": "Faction Brewing",
    "title": "Alameda Record Swap",
    "date": "2027-01-17",
@@ -1520,6 +1493,15 @@
    "location": "Pond Farm taproom, San Rafael",
    "description": "Monday trivia; the top three teams win gift cards.",
    "url": "https://www.pondfarmbrewing.com/music-events"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Figure Drawing",
+   "date": "2027-01-18",
+   "time": "6–7:50 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "An evening figure drawing session at the brewery.",
+   "url": "https://www.woodhousebrews.com/events"
   },
   {
    "brewery": "Del Cielo Brewing",
@@ -1564,6 +1546,15 @@
    "url": "https://www.headlandsbrewing.com/events"
   },
   {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Line Dancing",
+   "date": "2027-01-20",
+   "time": "6–9:30 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "Surf City Line Dancing leads a line dancing night for all levels.",
+   "url": "https://www.woodhousebrews.com/events"
+  },
+  {
    "brewery": "Pond Farm Brewing",
    "title": "Beer Run Club",
    "date": "2027-01-21",
@@ -1580,6 +1571,15 @@
    "location": "Alameda Brewing Co., Alameda",
    "description": "Watch the game at the taproom.",
    "url": "https://www.alamedabrewing.co/events"
+  },
+  {
+   "brewery": "Woodhouse Blending & Brewing",
+   "title": "Square Dance Santa Cruz",
+   "date": "2027-01-21",
+   "time": "5:30–10 pm",
+   "location": "Woodhouse Blending & Brewing, Santa Cruz",
+   "description": "The monthly free square dance, starting with an old-time music jam for anyone who brings an instrument.",
+   "url": "https://www.woodhousebrews.com/events"
   },
   {
    "brewery": "Discretion Brewing",
