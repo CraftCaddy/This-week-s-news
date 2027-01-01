@@ -1,18 +1,6 @@
 {
  "candidates": [
   {
-   "brewery": "Tannery Bend Beerworks",
-   "title": "New Year's Eve",
-   "date": "2026-12-31",
-   "time": "9:00 pm",
-   "location": "The Garden by Tannery Bend Beerworks, Napa",
-   "description": "A ticketed New Year's Eve party with DJ Flip and drink specials.",
-   "url": "https://www.tannerybendbeerworks.com/event/new-years-eve/",
-   "type": "event",
-   "found": "2026-11-29",
-   "status": "candidate"
-  },
-  {
    "type": "event",
    "brewery": "Gilman Brewing Co.",
    "title": "Kenny vs. Spenny Live",
@@ -523,18 +511,6 @@
    "source_url": "https://www.instagram.com/p/DgyVV2JP3zK/",
    "found": "2026-12-11",
    "status": "published"
-  },
-  {
-   "type": "event",
-   "brewery": "Altamont Beer Works",
-   "title": "Taproom release day",
-   "date": "2026-12-31",
-   "time": "",
-   "location": "Altamont Beer Works, Livermore",
-   "description": "New beer released at the taproom.",
-   "url": "https://www.instagram.com/p/DgxuHpamAzj/",
-   "found": "2026-12-11",
-   "status": "candidate"
   },
   {
    "type": "event",
@@ -1577,33 +1553,6 @@
   },
   {
    "type": "event",
-   "brewery": "Armistice Brewing Co.",
-   "title": "Game Night",
-   "date": "2026-12-31",
-   "time": "6–10 pm",
-   "location": "Armistice Richmond",
-   "location_names": [
-    "Richmond"
-   ],
-   "description": "Game night at the Richmond taproom.",
-   "url": "https://www.armisticebrewing.com/richmondeventscalendar",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Steel Bonnet Brewing Co.",
-   "title": "Hogmanay (Scottish New Year)",
-   "date": "2026-12-31",
-   "time": "2–6 pm",
-   "location": "Steel Bonnet Brewing Co., Scotts Valley",
-   "description": "Scottish New Year at 4 pm, with oysters from Parker Presents and Celtic music from The Kerry Sheepdogs.",
-   "url": "https://www.steelbon.net/",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
    "brewery": "Steel Bonnet Brewing Co.",
    "title": "Celtic Circle with Jay Salter",
    "date": "2027-01-04",
@@ -1693,18 +1642,6 @@
    ]
   },
   {
-   "type": "event",
-   "brewery": "CUVER Belgian Brewers",
-   "title": "Chess Club",
-   "date": "2026-12-31",
-   "time": "6:30 pm",
-   "location": "CUVER Belgian Brewers, Windsor",
-   "description": "Weekly chess club for all ages and skill levels.",
-   "url": "https://www.cuverbrewing.com/",
-   "found": "2026-12-21",
-   "status": "candidate"
-  },
-  {
    "type": "release",
    "brewery": "Alvarado Street Brewery",
    "beer": "Cynara",
@@ -1784,7 +1721,7 @@
    "description": "A West Coast IPA hopped with Citra, Centennial and Simcoe, listed as coming Jan 1.",
    "release_date": "2027-01-01",
    "buy_url": "https://www.ghosttownbrewing.com/shop/beer-1",
-   "source_url": "https://www.ghosttownbrewing.com/",
+   "source_url": "https://www.ghosttownbrewing.com/shop/beer-1",
    "found": "2026-12-22",
    "status": "published"
   },
@@ -1801,18 +1738,6 @@
    "source_url": "https://www.ghosttownbrewing.com/",
    "found": "2026-12-22",
    "status": "published"
-  },
-  {
-   "type": "event",
-   "brewery": "Pond Farm Brewing",
-   "title": "Beer Run Club",
-   "date": "2026-12-31",
-   "time": "6–8 pm",
-   "location": "Pond Farm taproom, San Rafael",
-   "description": "A group run or walk from the taproom, with $1 off beers for participants.",
-   "url": "https://www.pondfarmbrewing.com/music-events",
-   "found": "2026-12-22",
-   "status": "candidate"
   },
   {
    "type": "event",
@@ -2140,21 +2065,6 @@
    "status": "candidate",
    "brewery": "HenHouse Brewing Co.",
    "title": "Trivia Night – Petaluma",
-   "date": "2026-12-31",
-   "location": "HenHouse Petaluma (Palace of Barrels)",
-   "location_names": [
-    "Petaluma (Palace of Barrels)"
-   ],
-   "description": "Weekly trivia at the Petaluma Palace of Barrels.",
-   "url": "https://henhousebrewing.com/events/"
-  },
-  {
-   "type": "event",
-   "time": "6–8 pm",
-   "found": "2026-12-23",
-   "status": "candidate",
-   "brewery": "HenHouse Brewing Co.",
-   "title": "Trivia Night – Petaluma",
    "date": "2027-01-07",
    "location": "HenHouse Petaluma (Palace of Barrels)",
    "location_names": [
@@ -2177,18 +2087,6 @@
    ],
    "description": "Brain Beast Trivia hosts trivia at the Tracy brewery.",
    "url": "https://www.morganterritorybrewing.com/events/"
-  },
-  {
-   "type": "event",
-   "time": "7 pm",
-   "found": "2026-12-23",
-   "status": "candidate",
-   "brewery": "Alpha Acid Brewing Co.",
-   "title": "Trivia with Bo Lotti",
-   "date": "2026-12-31",
-   "location": "Alpha Acid Brewing, Belmont",
-   "description": "Weekly Thursday trivia at the taproom.",
-   "url": "https://www.alphaacidbrewing.com/"
   },
   {
    "type": "event",
@@ -2690,8 +2588,8 @@
    "format": "",
    "description": "A West Coast IPA hopped with Nelson Sauvin and Simcoe, listed as coming Jan 1.",
    "release_date": "2027-01-01",
-   "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-56",
+   "source_url": "https://www.ghosttownbrewing.com/shop/beer-56",
    "found": "2026-12-25",
    "status": "published"
   },
@@ -2732,8 +2630,8 @@
    "format": "",
    "description": "A returning West Coast pilsner hopped with Nectaron and Mosaic, listed as coming Jan 1.",
    "release_date": "2027-01-01",
-   "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-61",
+   "source_url": "https://www.ghosttownbrewing.com/shop/beer-61",
    "found": "2026-12-25",
    "status": "published"
   },
@@ -2910,36 +2808,12 @@
   {
    "type": "event",
    "brewery": "Woodhouse Blending & Brewing",
-   "title": "New Year's Eve Pregame",
-   "date": "2026-12-31",
-   "time": "5–9 pm",
-   "location": "Woodhouse Blending & Brewing, Santa Cruz",
-   "description": "An early New Year's Eve party with country sets from The Henry Warde Band and Kentucky Mule; $10.",
-   "url": "https://www.woodhousebrews.com/calendar",
-   "found": "2026-12-27",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Woodhouse Blending & Brewing",
    "title": "Papiba & Friends",
    "date": "2027-01-02",
    "time": "7–10 pm",
    "location": "Woodhouse Blending & Brewing, Santa Cruz",
    "description": "An evening of percussion-driven live music with Papiba and guests; free.",
    "url": "https://www.woodhousebrews.com/calendar",
-   "found": "2026-12-27",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "Beach Chalet",
-   "title": "New Year's Eve 30th Anniversary Dinner",
-   "date": "2026-12-31",
-   "time": "Seatings 4–8 pm",
-   "location": "Beach Chalet, Ocean Beach, San Francisco",
-   "description": "A three-course New Year's Eve dinner with a live jazz quartet, marking 30 years since Beach Chalet opened on Dec. 31, 1996; $95 per guest, $40 for children 12 and under, reservations on OpenTable.",
-   "url": "https://www.beachchalet.com/new-years-eve",
    "found": "2026-12-27",
    "status": "candidate"
   },
@@ -3027,7 +2901,7 @@
    "format": "Can",
    "description": "A light West Coast session IPA hopped with Strata, Mosaic and Nelson, canned fresh for the taproom.",
    "release_date": "2026-12-28",
-   "buy_url": "",
+   "buy_url": "https://wondrous-brewing-company.square.site/s/order",
    "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/",
    "found": "2026-12-29",
    "status": "published"
@@ -3041,7 +2915,7 @@
    "format": "Can",
    "description": "A West Coast IPA built on Motueka, NZ Cascade, Nelson and Citra hops.",
    "release_date": "2026-12-28",
-   "buy_url": "",
+   "buy_url": "https://wondrous-brewing-company.square.site/s/order",
    "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/",
    "found": "2026-12-29",
    "status": "published"
@@ -3055,7 +2929,7 @@
    "format": "Can",
    "description": "A double dry hopped take on Creek Park with Nelson, Citra, Riwaka and Columbus Cryo.",
    "release_date": "2026-12-28",
-   "buy_url": "",
+   "buy_url": "https://wondrous-brewing-company.square.site/s/order",
    "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/",
    "found": "2026-12-29",
    "status": "published"
@@ -3102,18 +2976,6 @@
    "location_names": [
     "Martinez"
    ]
-  },
-  {
-   "type": "event",
-   "brewery": "Alameda Brewing Co.",
-   "title": "Thirsty Thursday growler fills",
-   "date": "2026-12-31",
-   "time": "12–4 pm",
-   "location": "Alameda Brewing Co., Alameda",
-   "description": "Discounted growler fills of the Ship Happens hazy IPA ahead of New Year's Eve.",
-   "url": "https://www.instagram.com/p/DhgT4OkCVH3/",
-   "found": "2026-12-29",
-   "status": "candidate"
   },
   {
    "type": "event",
@@ -3426,21 +3288,6 @@
   {
    "type": "event",
    "brewery": "San Francisco Brewing Co.",
-   "title": "New Year's Eve",
-   "date": "2026-12-31",
-   "time": "11 am–8 pm",
-   "location": "SF Brewing Co. Mission Bay, 100 Hooper St, San Francisco",
-   "location_names": [
-    "Mission Bay"
-   ],
-   "description": "A New Year's Eve celebration at the Mission Bay brewery.",
-   "url": "https://missionbay.sfbrewingco.com/events",
-   "found": "2026-12-30",
-   "status": "candidate"
-  },
-  {
-   "type": "event",
-   "brewery": "San Francisco Brewing Co.",
    "title": "Texas Longhorns Watch Party",
    "date": "2027-01-01",
    "time": "5–9 pm",
@@ -3649,7 +3496,193 @@
    "description": "A party in Richmond marking ten years of East Brother brewing in the city; more details are still to come.",
    "url": "https://www.eastbrotherbeer.com/blog-1/ten-years-east-brother-letter-from-founders",
    "found": "2027-01-01",
+   "status": "candidate",
+   "location_names": [
+    "Richmond brewery & taproom"
+   ]
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Never Look Back",
+   "style": "French Pilsner",
+   "abv": "4.8%",
+   "format": "Can",
+   "description": "A pilsner hopped only with French Aramis, with soft floral aroma, a hint of citrus and a clean, dry finish.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Still Gone Fishin'",
+   "style": "Pale Ale",
+   "abv": "5.5%",
+   "format": "Can",
+   "description": "Simcoe and Nelson Sauvin (plus their Cryo versions) give this pale ale white grape, citrus and a touch of pine.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Azzlie Dazzlie",
+   "style": "Sour",
+   "abv": "5.8%",
+   "format": "Can",
+   "description": "A bright, tart sour made with raspberry and key lime.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Run the Gauntlet",
+   "style": "IPA",
+   "abv": "7.0%",
+   "format": "Can",
+   "description": "An IPA built on Nelson Sauvin, Nectaron and Citra: citrus, floral and dank.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Transcending Universes",
+   "style": "IPA",
+   "abv": "7.0%",
+   "format": "Can",
+   "description": "An IPA hopped with Idaho 7, Mosaic and Simcoe.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "You Gotta Be Green",
+   "style": "IPA",
+   "abv": "7.1%",
+   "format": "Can",
+   "description": "A loud, dry IPA with Simcoe, Mosaic (including Dynaboost), Columbus Cryo and Nelson Sauvin.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Master of Disaster",
+   "style": "Double IPA",
+   "abv": "8.1%",
+   "format": "Can",
+   "description": "A West Coast double IPA with Citra, Simcoe and Comet, balancing fruit and pine.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Diabolical Mischief",
+   "style": "Hazy Double IPA",
+   "abv": "8.1%",
+   "format": "Can",
+   "description": "A hazy double IPA with NZ Rakau, NZ Motueka and Mosaic.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "release",
+   "brewery": "Cooperage Brewing Co.",
+   "beer": "Czech Pilsner",
+   "style": "Czech Pilsner",
+   "abv": "",
+   "format": "Draft",
+   "description": "Cooperage's Czech-style pilsner is back on draft at both Santa Rosa locations.",
+   "release_date": "2026-12-30",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/DhlwpsYBYCn/",
+   "found": "2027-01-01",
+   "status": "published"
+  },
+  {
+   "type": "event",
+   "brewery": "Rockaway Beach Brewery",
+   "title": "Live music: Rick Sanders",
+   "date": "2027-01-02",
+   "time": "4–7 pm",
+   "location": "Rockaway Beach Brewery, 4627 Highway 1, Pacifica",
+   "description": "The first Saturday of the year starts with an afternoon of live music by Rick Sanders in the taproom.",
+   "url": "https://www.instagram.com/p/DhnphHAR5r_/",
+   "found": "2027-01-01",
    "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Humble Sea Brewing",
+   "title": "New Year's Day: $2 off full pours",
+   "date": "2027-01-01",
+   "time": "Hours vary by taproom",
+   "location": "Humble Sea taprooms: Santa Cruz (Swift St), Felton Tavern, Pacifica, San Francisco (Pier 39) and Alameda",
+   "location_names": [
+    "Santa Cruz (Swift St)",
+    "Felton (Humble Sea Tavern)",
+    "Pacifica",
+    "San Francisco (Pier 39)",
+    "Alameda"
+   ],
+   "description": "Full pours are $2 off all day on New Year's Day at Humble Sea's open taprooms.",
+   "url": "https://www.instagram.com/p/DhjJAnOSRHr/",
+   "found": "2027-01-01",
+   "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "Humble Sea Brewing",
+   "title": "Hang 10: 10th Anniversary Party",
+   "date": "2027-03-20",
+   "time": "",
+   "location": "Humble Sea Brewing (location to be announced)",
+   "description": "Humble Sea turns 10 in 2027 and is planning an anniversary party; details to come.",
+   "url": "https://www.instagram.com/reel/DhlL55dy0RC/",
+   "found": "2027-01-01",
+   "status": "candidate"
+  },
+  {
+   "type": "release",
+   "brewery": "Original Pattern Brewing",
+   "beer": "Anything Hazy Bro",
+   "style": "Hazy IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A new hazy IPA in 16 oz four-packs, released Dec. 31 for pickup at the Oakland taproom or shipping.",
+   "release_date": "2026-12-31",
+   "buy_url": "https://originalpatternbeer.myshopify.com/pages/pick-up",
+   "source_url": "https://originalpatternbeer.myshopify.com/pages/pick-up",
+   "found": "2027-01-01",
+   "status": "published"
   }
  ]
 }

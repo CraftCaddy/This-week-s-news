@@ -1,6 +1,10 @@
 {
  "editions": [
   {
+   "date": "2027-01-01",
+   "file": "editions/2027-01-01.json"
+  },
+  {
    "date": "2026-12-25",
    "file": "editions/2026-12-25.json"
   },
