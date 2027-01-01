@@ -19,6 +19,9 @@ on:
     - cron: "34 1 * * 5"   # second try, Thursdays 5:34 pm PST (Friday in UTC)
   workflow_dispatch:       # run by hand: only tests the key and the slides, unless publish_edition is filled in
     inputs:
+      reel_now:
+        description: "POST this week's Reel now (Instagram only), exactly like the first scheduled Reel try (1 = yes). It still waits until 2 hours after the slide post (Tony, Jan 1, 2027)."
+        default: ""
       post_now:
         description: "POST this week's slides now, exactly like the first scheduled try (1 = yes). Used by the Claude task that starts the post on time (Tony, Jan 1, 2027)."
         default: ""
@@ -51,10 +54,12 @@ jobs:
       - id: day
         env:
           SCHED: ${{ github.event.schedule }}
+          REEL_NOW: ${{ inputs.reel_now }}
         run: |
           today=$(TZ=America/Los_Angeles date +%F)
           go=1
           reel=0
+          [ "$REEL_NOW" = "1" ] && reel=1   # started directly for the Reel (workflow_dispatch with reel_now=1)
           case "$SCHED" in
             "3 17 * * 5"|"3 20 * * 5") [[ "$today" > "2027-01-01" ]] && go=0 ;;
             "33 21 * * 4"|"33 23 * * 4") [[ "$today" < "2027-01-07" ]] && go=0 ;;
