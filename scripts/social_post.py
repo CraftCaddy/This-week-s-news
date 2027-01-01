@@ -1,4 +1,7 @@
-"""Friday Instagram and Facebook post, made from the newest edition (Tony approved the look on Dec 26, 2026).
+"""Weekly Instagram and Facebook post, made from the newest edition (Tony approved the look on Dec 26, 2026).
+KEEP THIS TEMPLATE (Tony, Dec 31, 2026, about the Dec 25 post): the same cover (logo grid, date range, "Where To Go &
+What To Drink", counts), the same slides and the same caption layout (intro line, WHERE TO GO, WHAT TO DRINK, "See everything
+and find where to buy", hashtags). Only each week's beers and events change. Don't redesign it unless Tony asks.
 
 Runs on GitHub Actions (.github/workflows/social.yml) after the Friday email. Needs the META_PAGE_TOKEN secret:
 a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is linked to @bay_area_beer_weekly.
