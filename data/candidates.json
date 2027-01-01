@@ -3638,6 +3638,18 @@
    "url": "https://www.woodhousebrews.com/events",
    "found": "2026-12-31",
    "status": "candidate"
+  },
+  {
+   "type": "event",
+   "brewery": "East Brother Beer",
+   "title": "Ten-Year Anniversary Party",
+   "date": "2027-02-28",
+   "time": "",
+   "location": "Richmond",
+   "description": "A party in Richmond marking ten years of East Brother brewing in the city; more details are still to come.",
+   "url": "https://www.eastbrotherbeer.com/blog-1/ten-years-east-brother-letter-from-founders",
+   "found": "2027-01-01",
+   "status": "candidate"
   }
  ]
 }
