@@ -1,0 +1,17 @@
+{
+ "note": "The weekly Instagram Reel (Tony, Dec 31, 2026): the same slides as the weekly post, as a video, with a song from Instagram's own music library, posted 2 hours after the slide post. Instagram only (Facebook gets the slide post). The song is searched with each of song_searches in turn and must match every word list in must_match; if Instagram's library doesn't offer it to the account, no Reel is posted and Tony gets an alert listing what it offered. Instagram's publishing tool has no setting for where the song starts. Switched off on Dec 31, 2026: Instagram's music search returned no songs at all to the posting tool (not even trending music), so a Reel with a library song can't be posted automatically yet. The Reel video is still made each week (reel.mp4 on the social-slides branch).",
+ "on": false,
+ "must_match": [
+  "if they move",
+  "primal scream"
+ ],
+ "gap_hours": 2,
+ "song_searches": [
+  "If They Move, Kill 'Em",
+  "If They Move Kill Em",
+  "Primal Scream"
+ ],
+ "ideas": [
+  "Tony, Dec 31, 2026: put photos of the Bay Area between the beer and event slides, using Tony's own photos (he will send them; keep them in social-assets/bay-area/ and rotate through them week to week)."
+ ]
+}

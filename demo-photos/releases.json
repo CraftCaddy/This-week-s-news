@@ -220,7 +220,16 @@
  },
  "Del Cielo Brewing|Mono Choco Oatmeal Stout": {
   "override": true,
-  "file": null,
-  "note": "weekly events flyer; the can is only a small part"
+  "file": "demo-photos/releases/del-cielo-mono-choco-oatmeal-stout.jpg",
+  "permalink": "https://www.instagram.com/reel/DhjxEPtO1Ve/",
+  "site": "Instagram",
+  "note": "found by name (Instagram)"
+ },
+ "Original Pattern Brewing|Anything Hazy Bro": {
+  "override": true,
+  "file": "demo-photos/releases/original-pattern-anything-hazy-bro.jpg",
+  "permalink": "https://originalpatternbeer.myshopify.com/pages/pick-up",
+  "site": "originalpatternbeer.com",
+  "note": "found by name (Original Pattern online store)"
  }
 }
