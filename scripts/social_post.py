@@ -213,8 +213,8 @@ def caption(instagram):
         else:
             line = f"{s['title']} from {w}"
         lines.append(f"{line}: {s['text']}" if s["text"] else line)
-    end = ["", "See everything and find where to buy: " + ("link in bio." if instagram else "https://bayareabeerweekly.com"),
-           "Get this list by email every Friday: sign up at bayareabeerweekly.com"]
+    end = ["", "See everything and find where to buy: " + ("bayareabeerweekly.com (link in bio)." if instagram else "https://bayareabeerweekly.com"),
+           "Get this list by email every Thursday: sign up at bayareabeerweekly.com"]
     shown = list(dict.fromkeys(everyday(s["brewery"]) for s in stories if s["photo"]))   # tagged above already: saves tags
     if shown:
         end += ["", "Photos: " + ", ".join(shown)]
@@ -459,7 +459,7 @@ def post_facebook(page_id):
 # ---- The Reel (Tony, Dec 31, 2026) ----------------------------------------------------------------------------------
 REEL_CFG = load("data/social-reel.json", {})
 REEL_CAPTION = "\n".join([f"{REEL_MARK}, {long(d0)} to {long(last_day)}: {len(evs)} events and {len(rels)} new releases.", "",
-                           "The full list, with where to buy: link in bio.", "", "#bayareabeer #craftbeer #bayareabreweries"])
+                           "The full list, with where to buy: bayareabeerweekly.com (link in bio).", "", "#bayareabeer #craftbeer #bayareabreweries"])
 def audio_name(a):
     bits = [str(a.get(k)) for k in ("title", "name", "song_name", "display_artist", "artist", "artist_name") if a.get(k)]
     return " · ".join(bits) or json.dumps(a, ensure_ascii=False)[:160]
@@ -477,11 +477,14 @@ def find_song():   # (audio id, what Instagram offered): the song must be in Ins
         trending = meta("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID}).get("data", [])
         print(f"    trending music with no search: {len(trending)} results" + (f", first: {json.dumps(trending[0], ensure_ascii=False)[:300]}" if trending else ""))
     return None, offered
-def prepare_reel(audio_id):   # hands Instagram the video, song and caption; nothing is visible until media_publish
+MUSIC = REEL_CFG.get("music", True)   # False: the Reel goes out with no song (Tony, Jan 1, 2027: the account can't use licensed music)
+def prepare_reel(audio_id):   # hands Instagram the video, song (if any) and caption; nothing is visible until media_publish
     if not os.path.exists(f"{OUT}/reel.mp4") or load(f"{OUT}/edition.json", {}).get("date") != ed_date:
         stop("The Reel was NOT posted: its video was not made.")
-    c = meta("POST", f"{IG_ID}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": REEL_CAPTION, "share_to_feed": "true",
-                                        "audio_configuration": json.dumps({"audio_id": audio_id, "audio_volume": 100, "video_volume": 0})})["id"]
+    fields = {"media_type": "REELS", "upload_type": "resumable", "caption": REEL_CAPTION, "share_to_feed": "true"}
+    if audio_id:
+        fields["audio_configuration"] = json.dumps({"audio_id": audio_id, "audio_volume": 100, "video_volume": 0})
+    c = meta("POST", f"{IG_ID}/media", fields)["id"]
     raw = open(f"{OUT}/reel.mp4", "rb").read()
     up = urllib.request.Request(f"https://rupload.facebook.com/ig-api-upload/{API.rstrip('/').rsplit('/', 1)[-1]}/{c}", data=raw, method="POST",
                                 headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(raw)), "User-Agent": "bayareabeerweekly"})
@@ -514,7 +517,9 @@ if MODE == "check":   # publishes nothing
         meta("DELETE", i)
         return "accepted unpublished, then deleted"
     test("Facebook accepts a slide", hidden_photo)
-    if REEL_CFG.get("on"):
+    if REEL_CFG.get("on") and not MUSIC:
+        test("Instagram accepts the Reel video with no song (not published; Instagram drops it after 24 hours)", lambda: prepare_reel(None))
+    elif REEL_CFG.get("on"):
         song = {}
         def song_test():
             song["id"], offered = find_song()
@@ -559,11 +564,13 @@ if MODE == "reel":   # the Reel, 2 hours after this week's slide post on Instagr
     if wait > 0:
         print(f"Waiting {wait / 60:.0f} minutes, so the Reel goes out 2 hours after the slide post.")
         time.sleep(wait)
-    try:
-        audio_id, offered = find_song()
-    except (Refused, Unclear) as e:
-        wait_or_stop(f"Instagram's music library could not be searched. The Reel was NOT posted. Meta says: {e}")
-    if not audio_id:
+    audio_id, offered = None, []
+    if MUSIC:
+        try:
+            audio_id, offered = find_song()
+        except (Refused, Unclear) as e:
+            wait_or_stop(f"Instagram's music library could not be searched. The Reel was NOT posted. Meta says: {e}")
+    if MUSIC and not audio_id:
         stop(f"This week's Reel was NOT posted: Instagram's music library did not offer the song '{SONG}' to the account. "
              "It offered: " + ("; ".join(audio_name(a) for a in offered[:10]) or "nothing") + ". Tell Claude which song to use instead.")
     try:
