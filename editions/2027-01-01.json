@@ -61,7 +61,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "Anything Hazy Bro",
    "style": "Hazy IPA",
-   "abv": "",
+   "abv": "6.6",
    "format": "Can",
    "description": "A new hazy IPA in 16 oz four-packs, released Dec. 31 for pickup at the Oakland taproom or shipping.",
    "release_date": "2026-12-31",
@@ -105,7 +105,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "Never Look Back",
    "style": "French Pilsner",
-   "abv": "4.8%",
+   "abv": "4.8",
    "format": "Can",
    "description": "A pilsner hopped only with French Aramis, with soft floral aroma, a hint of citrus and a clean, dry finish.",
    "release_date": "2026-12-31",
@@ -116,7 +116,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "Still Gone Fishin'",
    "style": "Pale Ale",
-   "abv": "5.5%",
+   "abv": "5.5",
    "format": "Can",
    "description": "Simcoe and Nelson Sauvin (plus their Cryo versions) give this pale ale white grape, citrus and a touch of pine.",
    "release_date": "2026-12-31",
@@ -125,9 +125,9 @@
   },
   {
    "brewery": "Original Pattern Brewing",
-   "beer": "Azzlie Dazzlie",
+   "beer": "Razzlie Dazzlie",
    "style": "Sour",
-   "abv": "5.8%",
+   "abv": "5.8",
    "format": "Can",
    "description": "A bright, tart sour made with raspberry and key lime.",
    "release_date": "2026-12-31",
@@ -138,7 +138,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "Run the Gauntlet",
    "style": "IPA",
-   "abv": "7.0%",
+   "abv": "7.0",
    "format": "Can",
    "description": "An IPA built on Nelson Sauvin, Nectaron and Citra: citrus, floral and dank.",
    "release_date": "2026-12-31",
@@ -149,7 +149,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "Transcending Universes",
    "style": "IPA",
-   "abv": "7.0%",
+   "abv": "7.0",
    "format": "Can",
    "description": "An IPA hopped with Idaho 7, Mosaic and Simcoe.",
    "release_date": "2026-12-31",
@@ -160,7 +160,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "You Gotta Be Green",
    "style": "IPA",
-   "abv": "7.1%",
+   "abv": "7.1",
    "format": "Can",
    "description": "A loud, dry IPA with Simcoe, Mosaic (including Dynaboost), Columbus Cryo and Nelson Sauvin.",
    "release_date": "2026-12-31",
@@ -171,7 +171,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "Master of Disaster",
    "style": "Double IPA",
-   "abv": "8.1%",
+   "abv": "8.1",
    "format": "Can",
    "description": "A West Coast double IPA with Citra, Simcoe and Comet, balancing fruit and pine.",
    "release_date": "2026-12-31",
@@ -182,7 +182,7 @@
    "brewery": "Original Pattern Brewing",
    "beer": "Diabolical Mischief",
    "style": "Hazy Double IPA",
-   "abv": "8.1%",
+   "abv": "8.1",
    "format": "Can",
    "description": "A hazy double IPA with NZ Rakau, NZ Motueka and Mosaic.",
    "release_date": "2026-12-31",
@@ -193,7 +193,7 @@
    "brewery": "Cooperage Brewing Co.",
    "beer": "Czech Pilsner",
    "style": "Czech Pilsner",
-   "abv": "",
+   "abv": "5.0",
    "format": "Draft",
    "description": "Cooperage's Czech-style pilsner is back on draft at both Santa Rosa locations.",
    "release_date": "2026-12-30",
@@ -1659,5 +1659,179 @@
    "description": "The brewery's yearly holiday market with local makers and food vendors.",
    "url": "https://www.instagram.com/p/Dg8h-vPEyhW/"
   }
- ]
+ ],
+ "intro": {
+  "welcome": "Welcome to Bay Area Beer Weekly. Happy New Year: 22 breweries have events this week and 7 have new beers, led by Ghost Town's New Year's Day cans and a big year-end batch from Original Pattern.",
+  "go": {
+   "cards": [
+    {
+     "brewery": "Beach Chalet",
+     "event": "30th Anniversary Weekend",
+     "date": "2027-01-01",
+     "headline": "Beach Chalet turns 30",
+     "text": "Live music and 1997 prices in San Francisco."
+    },
+    {
+     "brewery": "Rockaway Beach Brewery",
+     "event": "Live music: Rick Sanders",
+     "date": "2027-01-02",
+     "headline": "Rick Sanders at Rockaway Beach",
+     "text": "A Saturday afternoon set in Pacifica."
+    },
+    {
+     "brewery": "Alvarado Street Brewery",
+     "event": "Last Call at the Dayton Street Tasting Room",
+     "date": "2027-01-02",
+     "headline": "Last call at Alvarado's Dayton Street",
+     "text": "A farewell to the Salinas tasting room."
+    },
+    {
+     "brewery": "Faction Brewing",
+     "event": "Alameda's Angels drag show",
+     "date": "2027-01-08",
+     "headline": "Drag night at Faction",
+     "text": "Alameda's Angels take the stage in Alameda."
+    }
+   ],
+   "more": [
+    {
+     "label": "Live music",
+     "items": [
+      {
+       "brewery": "Discretion Brewing",
+       "note": "Soquel"
+      },
+      {
+       "brewery": "Pond Farm Brewing",
+       "note": "San Rafael"
+      },
+      {
+       "brewery": "Del Cielo Brewing",
+       "note": "Martinez"
+      },
+      {
+       "brewery": "Woodhouse Blending & Brewing",
+       "note": "Santa Cruz"
+      },
+      {
+       "brewery": "Steel Bonnet Brewing Co.",
+       "note": "Scotts Valley"
+      },
+      {
+       "brewery": "Shapeshifters Cinema & Brewery",
+       "note": "Oakland"
+      },
+      {
+       "brewery": "Old Caz Beer",
+       "note": "Petaluma"
+      }
+     ]
+    },
+    {
+     "label": "Something different",
+     "items": [
+      {
+       "brewery": "Humble Sea Brewing",
+       "note": "New Year's Day deal"
+      },
+      {
+       "brewery": "Fruition Brewing",
+       "note": "Watsonville brunch"
+      },
+      {
+       "brewery": "Devil's Canyon Brewing Co.",
+       "note": "San Carlos"
+      }
+     ]
+    },
+    {
+     "label": "Trivia and games",
+     "items": [
+      {
+       "brewery": "HenHouse Brewing Co.",
+       "note": "Novato and Petaluma"
+      },
+      {
+       "brewery": "Morgan Territory Brewing",
+       "note": "Tracy"
+      },
+      {
+       "brewery": "Headlands Brewing",
+       "note": "Lafayette"
+      },
+      {
+       "brewery": "Parliament Brewing Co.",
+       "note": "Rohnert Park"
+      },
+      {
+       "brewery": "CUVER Belgian Brewers",
+       "note": "Windsor"
+      },
+      {
+       "brewery": "Alpha Acid Brewing Co.",
+       "note": "Belmont"
+      }
+     ]
+    },
+    {
+     "label": "Game watch parties",
+     "items": [
+      {
+       "brewery": "San Francisco Brewing Co.",
+       "note": "San Francisco"
+      },
+      {
+       "brewery": "Alameda Brewing Co.",
+       "note": "Alameda"
+      }
+     ]
+    }
+   ]
+  },
+  "drink": {
+   "cards": [
+    {
+     "brewery": "Cooperage Brewing Co.",
+     "beer": "Czech Pilsner",
+     "text": "A crisp Czech-style pilsner, back on draft."
+    },
+    {
+     "brewery": "Ghost Town Brewing",
+     "beer": "Nose Goblin",
+     "text": "A 9.2% West Coast double IPA."
+    },
+    {
+     "brewery": "Original Pattern Brewing",
+     "beer": "Razzlie Dazzlie",
+     "text": "A raspberry and key lime sour."
+    },
+    {
+     "brewery": "HenHouse Brewing Co.",
+     "beer": "Flavor Maxxing",
+     "text": "A hazy IPA with Galaxy and Mosaic."
+    }
+   ],
+   "more": [
+    {
+     "label": "Hoppy",
+     "items": [
+      {
+       "brewery": "Wondrous Brewing"
+      },
+      {
+       "brewery": "Parliament Brewing Co."
+      }
+     ]
+    },
+    {
+     "label": "Dark",
+     "items": [
+      {
+       "brewery": "Del Cielo Brewing"
+      }
+     ]
+    }
+   ]
+  }
+ }
 }
