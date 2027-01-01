@@ -463,12 +463,19 @@ REEL_CAPTION = "\n".join([f"{REEL_MARK}, {long(d0)} to {long(last_day)}: {len(ev
 def audio_name(a):
     bits = [str(a.get(k)) for k in ("title", "name", "song_name", "display_artist", "artist", "artist_name") if a.get(k)]
     return " · ".join(bits) or json.dumps(a, ensure_ascii=False)[:160]
+SONG = (REEL_CFG.get("song_searches") or [""])[0]
 def find_song():   # (audio id, what Instagram offered): the song must be in Instagram's library for this account
-    offered = meta("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID, "search_query": REEL_CFG.get("song_search", "")}).get("data", [])
-    want = [w.lower() for w in REEL_CFG.get("must_match", [])]
-    for a in offered:
-        if want and all(w in json.dumps(a, ensure_ascii=False).lower().replace("\u2019", "'") for w in want):
-            return a.get("audio_id") or a.get("id"), offered
+    want, offered = [w.lower() for w in REEL_CFG.get("must_match", [])], []
+    for q in REEL_CFG.get("song_searches", []):
+        found = meta("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID, "search_query": q}).get("data", [])
+        print(f"    music search '{q}': {len(found)} results" + (f", first: {json.dumps(found[0], ensure_ascii=False)[:300]}" if found else ""))
+        offered += found
+        for a in found:
+            if want and all(w in json.dumps(a, ensure_ascii=False).lower().replace("\u2019", "'") for w in want):
+                return a.get("audio_id") or a.get("id"), offered
+    if not offered:   # does the search give this account anything at all?
+        trending = meta("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID}).get("data", [])
+        print(f"    trending music with no search: {len(trending)} results" + (f", first: {json.dumps(trending[0], ensure_ascii=False)[:300]}" if trending else ""))
     return None, offered
 def prepare_reel(audio_id):   # hands Instagram the video, song and caption; nothing is visible until media_publish
     if not os.path.exists(f"{OUT}/reel.mp4") or load(f"{OUT}/edition.json", {}).get("date") != ed_date:
@@ -512,7 +519,7 @@ if MODE == "check":   # publishes nothing
         def song_test():
             song["id"], offered = find_song()
             if not song["id"]:
-                raise Refused(f"Instagram's music library did not offer '{REEL_CFG.get('song_search')}'. It offered: " + ("; ".join(audio_name(a) for a in offered[:10]) or "nothing"))
+                raise Refused(f"Instagram's music library did not offer '{SONG}'. It offered: " + ("; ".join(audio_name(a) for a in offered[:10]) or "nothing"))
             return f"found ({song['id']})"
         test("the Reel's song is in Instagram's music library", song_test)
         if song.get("id"):
@@ -557,7 +564,7 @@ if MODE == "reel":   # the Reel, 2 hours after this week's slide post on Instagr
     except (Refused, Unclear) as e:
         wait_or_stop(f"Instagram's music library could not be searched. The Reel was NOT posted. Meta says: {e}")
     if not audio_id:
-        stop(f"This week's Reel was NOT posted: Instagram's music library did not offer the song '{REEL_CFG.get('song_search')}' to the account. "
+        stop(f"This week's Reel was NOT posted: Instagram's music library did not offer the song '{SONG}' to the account. "
              "It offered: " + ("; ".join(audio_name(a) for a in offered[:10]) or "nothing") + ". Tell Claude which song to use instead.")
     try:
         rid = meta("POST", f"{IG_ID}/media_publish", {"creation_id": prepare_reel(audio_id)})["id"]

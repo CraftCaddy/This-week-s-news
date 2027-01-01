@@ -1,7 +1,14 @@
 {
- "note": "The weekly Instagram Reel (Tony, Dec 31, 2026): the same slides as the weekly post, as a video, with a song from Instagram's own music library, posted 2 hours after the slide post. Instagram only (Facebook gets the slide post). The song is searched by song_search and must match every word list in must_match; if Instagram's library doesn't offer it to the account, no Reel is posted and Tony gets an alert listing what it offered. Instagram's publishing tool has no setting for where the song starts.",
+ "note": "The weekly Instagram Reel (Tony, Dec 31, 2026): the same slides as the weekly post, as a video, with a song from Instagram's own music library, posted 2 hours after the slide post. Instagram only (Facebook gets the slide post). The song is searched with each of song_searches in turn and must match every word list in must_match; if Instagram's library doesn't offer it to the account, no Reel is posted and Tony gets an alert listing what it offered. Instagram's publishing tool has no setting for where the song starts.",
  "on": true,
- "song_search": "If They Move, Kill 'Em Primal Scream",
- "must_match": ["if they move", "primal scream"],
- "gap_hours": 2
+ "must_match": [
+  "if they move",
+  "primal scream"
+ ],
+ "gap_hours": 2,
+ "song_searches": [
+  "If They Move, Kill 'Em",
+  "If They Move Kill Em",
+  "Primal Scream"
+ ]
 }
