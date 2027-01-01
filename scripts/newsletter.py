@@ -350,9 +350,11 @@ key = os.environ.get("BUTTONDOWN_API_KEY", "").strip()
 if not key:
     stop("BUTTONDOWN_API_KEY is not set. Add it as a GitHub secret.")
 DRAFTS = "Open it at https://buttondown.com/emails"
-def api(method, url, data=None):   # (answer, None) or (None, what went wrong)
+def api(method, url, data=None, extra=None):   # (answer, None) or (None, what went wrong)
+    headers = {"Authorization": f"Token {key}", "Content-Type": "application/json", "User-Agent": "bayareabeerweekly"}
+    headers.update(extra or {})
     req = urllib.request.Request(url, method=method, data=json.dumps(data).encode() if data is not None else None,
-                                 headers={"Authorization": f"Token {key}", "Content-Type": "application/json", "User-Agent": "bayareabeerweekly"})
+                                 headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=60) as resp:
             return json.load(resp), None
@@ -416,7 +418,8 @@ if SENDING:
     remember(res["id"])
     if why:
         stop("The Friday email was saved as a draft and NOT sent, because " + "; ".join(why) + f". {DRAFTS}, check it and publish it there if it looks right.")
-    _, err = api("PATCH", f"{API}/{res['id']}", {"status": "about_to_send"})
+    # Buttondown's one-time "yes, really send" confirmation for API keys on newer API versions (Tony, Jan 1, 2027)
+    _, err = api("PATCH", f"{API}/{res['id']}", {"status": "about_to_send"}, {"X-Buttondown-Live-Dangerously": "true"})
     if err:   # no clear answer: ask Buttondown what happened instead of trying again
         now, _ = api("GET", f"{API}/{res['id']}")
         if (now or {}).get("status") in (None, "draft"):
