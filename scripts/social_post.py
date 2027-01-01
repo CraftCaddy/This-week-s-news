@@ -14,6 +14,8 @@ a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is li
 The 8 stories are the picture cards of the Friday email: the edition's "intro" (see scripts/newsletter.py).
 PHOTOS (Tony, Dec 29 and Dec 31, 2026): only breweries that said yes ("breweries" in data/photo-ok.json) get their photo;
 every other brewery gets its logo. A brewery in "said_no" always gets its logo. No photo = the logo, or the brewery's name if it has no logo.
+REEL (Tony, Dec 31, 2026): 2 hours after the slide post, the same slides go to Instagram as a Reel with a song from Instagram's own
+music library (data/social-reel.json). "python3 scripts/social_post.py reel" posts it; "check" also tests the song and the Reel upload.
 
 By hand: SOCIAL_NOW=2026-12-25 posts that edition now, with the stories in data/social-extra/2026-12-25.json. Only when Tony asks.
 
@@ -34,7 +36,8 @@ SLIDES_URL = os.environ.get("SLIDES_URL", "").rstrip("/")
 LAST_TRY = os.environ.get("SOCIAL_LAST_TRY") == "1"
 ON = os.environ.get("SOCIAL_POSTING", "off") == "on"
 NOW = os.environ.get("SOCIAL_NOW", "").strip()   # a post by hand that Tony asked for: the date of the edition to post
-FRIDAY = (os.environ.get("SOCIAL_FRIDAY") == "1" or MODE == "post") and not NOW   # the scheduled run: only this week's edition counts
+FRIDAY = (os.environ.get("SOCIAL_FRIDAY") == "1" or MODE in ("post", "reel")) and not NOW
+REEL = os.environ.get("SOCIAL_REEL") == "1" or MODE == "reel"   # the weekly Reel, 2 hours after the slide post (data/social-reel.json)   # the scheduled run: only this week's edition counts
 TEST = os.environ.get("SOCIAL_TEST") == "1" or MODE == "check"      # a test by hand: may use stand-in stories
 IG_NAME, IG_ID, PAGE_NAME = "bay_area_beer_weekly", "17841457406074388", "Bay Area Beer Weekly"
 OUT, STATE = "social-out", "data/social.json"
@@ -101,7 +104,7 @@ if FRIDAY:
     if ed_date != today.isoformat():
         wait_or_stop(f"the newest edition on the site is from {ed_date}, not today ({today}).")
 
-    if MODE == "slides" and set(load(STATE, {}).get("posts", {}).get(ed_date, {})) >= {"instagram", "facebook"}:
+    if MODE == "slides" and not REEL and set(load(STATE, {}).get("posts", {}).get(ed_date, {})) >= {"instagram", "facebook"}:
         print(f"The post for {ed_date} is already on Instagram and Facebook. Nothing to do.")
         sys.exit(0)
 
@@ -329,8 +332,31 @@ def make_slides():
     open(f"{OUT}/caption-facebook.txt", "w").write(CAPTION_FB + "\n")
     json.dump({"date": ed_date}, open(f"{OUT}/edition.json", "w"))
 
+def make_reel():   # the 10 slides as a 9:16 video (Tony, Dec 31, 2026); no sound: Instagram adds the song from its library
+    from PIL import Image
+    tmp = os.path.abspath(f"{OUT}/reel-frames")
+    os.makedirs(tmp, exist_ok=True)
+    secs = [3.2] + [2.4] * 8 + [3.4]
+    args = []
+    for i in range(1, 11):
+        frame = Image.new("RGB", (1080, 1920), "#141a24")
+        frame.paste(Image.open(f"{OUT}/slide-{i:02d}.jpg").convert("RGB"), (0, 230))   # above the middle: Instagram covers the bottom with its caption
+        frame.save(f"{tmp}/{i:02d}.png")
+        args += ["-loop", "1", "-t", str(secs[i - 1]), "-framerate", "30", "-i", f"{tmp}/{i:02d}.png"]
+    chain, prev, at = [], "[0:v]", 0.0
+    for i in range(1, 10):
+        at += secs[i - 1] - 0.4
+        chain.append(f"{prev}[{i}:v]xfade=transition=slideleft:duration=0.4:offset={at:.2f}[v{i}]")
+        prev = f"[v{i}]"
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args, "-filter_complex", ";".join(chain), "-map", "[v9]", "-c:v", "libx264", "-preset", "veryfast",
+                        "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", f"{OUT}/reel.mp4"], capture_output=True, text=True, timeout=300)
+    shutil.rmtree(tmp, ignore_errors=True)
+    if r.returncode or not os.path.exists(f"{OUT}/reel.mp4"):
+        print("The Reel video could not be made: " + (r.stderr or "")[-500:])
+
 if MODE == "slides":
     make_slides()
+    make_reel()
     print(f"10 slides and 2 captions for {ed_date} are in {OUT}/. Photos: {', '.join(s['brewery'] for s in stories if s['photo']) or 'none (logos only)'}")
     sys.exit(0)
 
@@ -381,22 +407,29 @@ def who_am_i():   # the Page this token belongs to; stops if it is the wrong kin
     if ig.get("id") != IG_ID:
         stop(f"NOT published: the key is for the Page '{page.get('name')}', which is linked to the Instagram account '{ig.get('username') or 'none'}', not to {IG_NAME}.")
     return page
-def earlier_posts(page_id):   # this week's post if an account already has it: {"instagram": id, "facebook": id}
+REEL_MARK = "This week in Bay Area beer"   # the first words of the Reel's caption: how an earlier Reel is recognised
+def earlier_posts(page_id):   # this week's posts if the accounts already have them: {"instagram": id, "facebook": id, "instagram_reel": id}
     found = {}
     d = date.fromisoformat(ed_date)
     start = datetime(d.year, d.month, d.day, tzinfo=ZoneInfo("America/Los_Angeles"))
     for name, path, text, when in (("instagram", f"{IG_ID}/media", "caption", "timestamp"), ("facebook", f"{page_id}/published_posts", "message", "created_time")):
-        for p in meta("GET", path, {"fields": f"id,{text},{when}", "limit": 25}).get("data", []):
+        extra_field = ",media_product_type" if name == "instagram" else ""
+        for p in meta("GET", path, {"fields": f"id,{text},{when}{extra_field}", "limit": 25}).get("data", []):
             made = datetime.strptime(p[when], "%Y-%m-%dT%H:%M:%S%z")
-            if made >= start and all(m in (p.get(text) or "") for m in MARKS):
+            if made < start:
+                continue
+            if p.get("media_product_type") == "REELS":
+                if (p.get(text) or "").startswith(REEL_MARK):
+                    found["instagram_reel"] = p["id"]
+            elif all(m in (p.get(text) or "") for m in MARKS):
                 found[name] = p["id"]
     return found
 def slide_files():
     if load(f"{OUT}/edition.json", {}).get("date") != ed_date or not SLIDES_URL:
         stop("NOT published: the slides for this edition were not made or have no public address.")
     return [f"slide-{i:02d}.jpg" for i in range(1, 11)]
-def finished(container):   # wait until Instagram has processed a picture or the post
-    for _ in range(36):
+def finished(container, tries=36):   # wait until Instagram has processed a picture, the post or the Reel
+    for _ in range(tries):
         s = meta("GET", container, {"fields": "status_code,status"})
         if s.get("status_code") == "FINISHED":
             return container
@@ -423,6 +456,39 @@ def post_facebook(page_id):
     ids = [meta("POST", f"{page_id}/photos", {"published": "false"}, picture=f"{OUT}/{f}")["id"] for f in slide_files()]
     return meta("POST", f"{page_id}/feed", {"message": CAPTION_FB, **{f"attached_media[{i}]": json.dumps({"media_fbid": p}) for i, p in enumerate(ids)}})["id"]
 
+# ---- The Reel (Tony, Dec 31, 2026) ----------------------------------------------------------------------------------
+REEL_CFG = load("data/social-reel.json", {})
+REEL_CAPTION = "\n".join([f"{REEL_MARK}, {long(d0)} to {long(last_day)}: {len(evs)} events and {len(rels)} new releases.", "",
+                           "The full list, with where to buy: link in bio.", "", "#bayareabeer #craftbeer #bayareabreweries"])
+def audio_name(a):
+    bits = [str(a.get(k)) for k in ("title", "name", "song_name", "display_artist", "artist", "artist_name") if a.get(k)]
+    return " · ".join(bits) or json.dumps(a, ensure_ascii=False)[:160]
+def find_song():   # (audio id, what Instagram offered): the song must be in Instagram's library for this account
+    offered = meta("GET", "ig_audio", {"audio_type": "music", "user_id": IG_ID, "search_query": REEL_CFG.get("song_search", "")}).get("data", [])
+    want = [w.lower() for w in REEL_CFG.get("must_match", [])]
+    for a in offered:
+        if want and all(w in json.dumps(a, ensure_ascii=False).lower().replace("\u2019", "'") for w in want):
+            return a.get("audio_id") or a.get("id"), offered
+    return None, offered
+def prepare_reel(audio_id):   # hands Instagram the video, song and caption; nothing is visible until media_publish
+    if not os.path.exists(f"{OUT}/reel.mp4") or load(f"{OUT}/edition.json", {}).get("date") != ed_date:
+        stop("The Reel was NOT posted: its video was not made.")
+    c = meta("POST", f"{IG_ID}/media", {"media_type": "REELS", "upload_type": "resumable", "caption": REEL_CAPTION, "share_to_feed": "true",
+                                        "audio_configuration": json.dumps({"audio_id": audio_id, "audio_volume": 100, "video_volume": 0})})["id"]
+    raw = open(f"{OUT}/reel.mp4", "rb").read()
+    up = urllib.request.Request(f"https://rupload.facebook.com/ig-api-upload/{API.rstrip('/').rsplit('/', 1)[-1]}/{c}", data=raw, method="POST",
+                                headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(raw)), "User-Agent": "bayareabeerweekly"})
+    try:
+        with urllib.request.urlopen(up, timeout=300) as r:
+            answer = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise Refused(f"the video upload was refused (HTTP {e.code}): {e.read().decode(errors='replace')[:300]}".replace(TOKEN, "[key]"))
+    except (OSError, ValueError) as e:
+        raise Unclear(f"the video upload got no clear answer: {e}".replace(TOKEN, "[key]"))
+    if answer.get("success") is False:
+        raise Refused(f"the video upload was refused: {answer}")
+    return finished(c, tries=120)
+
 if MODE == "check":   # publishes nothing
     page = who_am_i()
     print(f"OK  the key works for the Page '{page['name']}', linked to @{page['instagram_business_account'].get('username')}")
@@ -441,8 +507,75 @@ if MODE == "check":   # publishes nothing
         meta("DELETE", i)
         return "accepted unpublished, then deleted"
     test("Facebook accepts a slide", hidden_photo)
+    if REEL_CFG.get("on"):
+        song = {}
+        def song_test():
+            song["id"], offered = find_song()
+            if not song["id"]:
+                raise Refused(f"Instagram's music library did not offer '{REEL_CFG.get('song_search')}'. It offered: " + ("; ".join(audio_name(a) for a in offered[:10]) or "nothing"))
+            return f"found ({song['id']})"
+        test("the Reel's song is in Instagram's music library", song_test)
+        if song.get("id"):
+            test("Instagram accepts the Reel video with the song (not published; Instagram drops it after 24 hours)", lambda: prepare_reel(song["id"]))
     if bad:
         stop("The test of the Instagram and Facebook post found a problem (nothing was published):\n\n- " + "\n- ".join(bad))
+    sys.exit(0)
+
+if MODE == "reel":   # the Reel, 2 hours after this week's slide post on Instagram (Tony, Dec 31, 2026)
+    if not REEL_CFG.get("on"):
+        print("The weekly Reel is switched off (data/social-reel.json). Nothing posted.")
+        sys.exit(0)
+    if not ON:
+        print("Automatic posting is switched off (SOCIAL_POSTING in .github/workflows/social.yml). Nothing posted.")
+        sys.exit(0)
+    page = who_am_i()
+    state = load(STATE, {"note": "Friday posts that are already on Instagram and Facebook, by edition.", "posts": {}})
+    done = state["posts"].setdefault(ed_date, {})
+    def save():
+        with open(STATE, "w") as f:
+            json.dump(state, f, indent=1)
+            f.write("\n")
+    try:
+        done.update(earlier_posts(page["id"]))
+        save()
+    except (Refused, Unclear, KeyError) as e:
+        wait_or_stop(f"the Instagram account could not be read, so it was not certain that this week's Reel isn't there already. Meta says: {e}")
+    if done.get("instagram_reel"):
+        print("This week's Reel is already on Instagram. Nothing to do.")
+        sys.exit(0)
+    if not done.get("instagram"):
+        wait_or_stop("this week's slide post is not on Instagram yet, and the Reel goes out 2 hours after it. The Reel was NOT posted.")
+    went = datetime.strptime(meta("GET", done["instagram"], {"fields": "timestamp"})["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+    wait = (went + timedelta(hours=float(REEL_CFG.get("gap_hours", 2))) - datetime.now(went.tzinfo)).total_seconds()
+    if wait > 3600:
+        wait_or_stop(f"the slide post went out at {went.astimezone(ZoneInfo('America/Los_Angeles')):%-I:%M %p}, so it is not yet 2 hours later. The Reel was NOT posted yet.")
+    if wait > 0:
+        print(f"Waiting {wait / 60:.0f} minutes, so the Reel goes out 2 hours after the slide post.")
+        time.sleep(wait)
+    try:
+        audio_id, offered = find_song()
+    except (Refused, Unclear) as e:
+        wait_or_stop(f"Instagram's music library could not be searched. The Reel was NOT posted. Meta says: {e}")
+    if not audio_id:
+        stop(f"This week's Reel was NOT posted: Instagram's music library did not offer the song '{REEL_CFG.get('song_search')}' to the account. "
+             "It offered: " + ("; ".join(audio_name(a) for a in offered[:10]) or "nothing") + ". Tell Claude which song to use instead.")
+    try:
+        rid = meta("POST", f"{IG_ID}/media_publish", {"creation_id": prepare_reel(audio_id)})["id"]
+    except (Refused, Unclear) as e:
+        time.sleep(POLL * 4)
+        try:
+            rid = earlier_posts(page["id"]).get("instagram_reel")
+        except (Refused, Unclear, KeyError):
+            rid = None
+        if not rid:
+            wait_or_stop(f"Instagram did not take the Reel. Meta says: {e}")
+    done["instagram_reel"] = rid
+    save()
+    try:
+        print(f"instagram reel: posted ({rid}) {meta('GET', rid, {'fields': 'permalink'}).get('permalink')}")
+    except (Refused, Unclear):
+        print(f"instagram reel: posted ({rid})")
+    output("posted", "1")
     sys.exit(0)
 
 page = who_am_i()

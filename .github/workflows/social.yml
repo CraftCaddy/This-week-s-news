@@ -10,6 +10,11 @@ on:
     - cron: "3 20 * * 5"   # second try, 12:03 pm PST
     - cron: "33 21 * * 4"   # from Thursday, Jan 7, 2027: Thursdays 1:33 pm PST / 2:33 pm PDT
     - cron: "33 23 * * 4"   # second try, Thursdays 3:33 pm PST
+    # The Reel (Tony, Dec 31, 2026): 2 hours after the slide post, Instagram only (scripts/social_post.py reel, data/social-reel.json)
+    - cron: "4 19 * * 5"   # Fridays 11:04 am PST (through Jan 1, 2027)
+    - cron: "4 22 * * 5"   # second try, Fridays 2:04 pm PST
+    - cron: "34 23 * * 4"   # from Thursday, Jan 7, 2027: Thursdays 3:34 pm PST
+    - cron: "34 1 * * 5"   # second try, Thursdays 5:34 pm PST (Friday in UTC)
   workflow_dispatch:       # run by hand: only tests the key and the slides, unless publish_edition is filled in
     inputs:
       publish_edition:
@@ -36,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.day.outputs.go }}
+      reel: ${{ steps.day.outputs.reel }}
     steps:
       - id: day
         env:
@@ -43,11 +49,15 @@ jobs:
         run: |
           today=$(TZ=America/Los_Angeles date +%F)
           go=1
+          reel=0
           case "$SCHED" in
             "3 17 * * 5"|"3 20 * * 5") [[ "$today" > "2027-01-01" ]] && go=0 ;;
             "33 21 * * 4"|"33 23 * * 4") [[ "$today" < "2027-01-07" ]] && go=0 ;;
+            "4 19 * * 5"|"4 22 * * 5") reel=1; [[ "$today" > "2027-01-01" ]] && go=0 ;;
+            "34 23 * * 4"|"34 1 * * 5") reel=1; [[ "$today" < "2027-01-07" ]] && go=0 ;;
           esac
           echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "reel=$reel" >> "$GITHUB_OUTPUT"
           echo "Pacific date $today, schedule '$SCHED', go=$go"
   post:
     needs: gate
@@ -63,21 +73,22 @@ jobs:
       - name: Install what the slides need
         run: |
           pip install --quiet pillow
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter ffmpeg
       - name: Is there anything to do?
         id: plan
         env:
-          MODE: ${{ (github.event_name == 'schedule' || inputs.publish_edition != '') && 'post' || 'check' }}
+          MODE: ${{ needs.gate.outputs.reel == '1' && 'reel' || ((github.event_name == 'schedule' || inputs.publish_edition != '') && 'post' || 'check') }}
         run: |
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-          if [ "$MODE" = post ] && [ "$SOCIAL_POSTING" != on ]; then echo "Automatic posting is switched off."; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+          if { [ "$MODE" = post ] || [ "$MODE" = reel ]; } && [ "$SOCIAL_POSTING" != on ]; then echo "Automatic posting is switched off."; else echo "go=1" >> "$GITHUB_OUTPUT"; fi
       - name: Make the slides
         id: slides
         if: steps.plan.outputs.go == '1'
         env:
-          SOCIAL_FRIDAY: ${{ steps.plan.outputs.mode == 'post' && '1' || '' }}
+          SOCIAL_FRIDAY: ${{ (steps.plan.outputs.mode == 'post' || steps.plan.outputs.mode == 'reel') && '1' || '' }}
+          SOCIAL_REEL: ${{ steps.plan.outputs.mode == 'reel' && '1' || '' }}
           SOCIAL_TEST: ${{ steps.plan.outputs.mode == 'check' && '1' || '' }}
-          SOCIAL_LAST_TRY: ${{ (github.event.schedule == '3 20 * * 5' || github.event.schedule == '33 23 * * 4' || inputs.publish_edition != '') && '1' || '' }}
+          SOCIAL_LAST_TRY: ${{ (github.event.schedule == '3 20 * * 5' || github.event.schedule == '33 23 * * 4' || github.event.schedule == '4 22 * * 5' || github.event.schedule == '34 1 * * 5' || inputs.publish_edition != '') && '1' || '' }}
         run: python3 scripts/social_post.py slides
       # Instagram fetches the slides from a public address. They go on their own branch, not on the website.
       - name: Put the slides on a public address
@@ -100,7 +111,8 @@ jobs:
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           SLIDES_URL: ${{ steps.public.outputs.url }}
-          SOCIAL_LAST_TRY: ${{ (github.event.schedule == '3 20 * * 5' || github.event.schedule == '33 23 * * 4' || inputs.publish_edition != '') && '1' || '' }}
+          SOCIAL_REEL: ${{ steps.plan.outputs.mode == 'reel' && '1' || '' }}
+          SOCIAL_LAST_TRY: ${{ (github.event.schedule == '3 20 * * 5' || github.event.schedule == '33 23 * * 4' || github.event.schedule == '4 22 * * 5' || github.event.schedule == '34 1 * * 5' || inputs.publish_edition != '') && '1' || '' }}
         run: python3 scripts/social_post.py ${{ steps.plan.outputs.mode }}
       - name: Remember what was posted
         if: always()
