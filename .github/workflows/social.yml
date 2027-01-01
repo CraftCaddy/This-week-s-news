@@ -8,6 +8,8 @@ on:
   schedule:
     - cron: "3 17 * * 5"   # Fridays 9:03 am PST / 10:03 am PDT
     - cron: "3 20 * * 5"   # second try, 12:03 pm PST
+    # On time (Tony, Jan 1, 2027): a Claude scheduled task starts the slide post directly at 1:33 pm Pacific on
+    # Thursdays (workflow_dispatch with post_now=1). The Thursday lines stay as backups; a post never goes out twice.
     - cron: "33 21 * * 4"   # from Thursday, Jan 7, 2027: Thursdays 1:33 pm PST / 2:33 pm PDT
     - cron: "33 23 * * 4"   # second try, Thursdays 3:33 pm PST
     # The Reel (Tony, Dec 31, 2026): 2 hours after the slide post, Instagram only (scripts/social_post.py reel, data/social-reel.json)
@@ -17,6 +19,9 @@ on:
     - cron: "34 1 * * 5"   # second try, Thursdays 5:34 pm PST (Friday in UTC)
   workflow_dispatch:       # run by hand: only tests the key and the slides, unless publish_edition is filled in
     inputs:
+      post_now:
+        description: "POST this week's slides now, exactly like the first scheduled try (1 = yes). Used by the Claude task that starts the post on time (Tony, Jan 1, 2027)."
+        default: ""
       publish_edition:
         description: "PUBLISH this edition now, for example 2026-12-25 (needs data/social-extra/<date>.json). Empty = only test."
         default: ""
@@ -77,7 +82,7 @@ jobs:
       - name: Is there anything to do?
         id: plan
         env:
-          MODE: ${{ needs.gate.outputs.reel == '1' && 'reel' || ((github.event_name == 'schedule' || inputs.publish_edition != '') && 'post' || 'check') }}
+          MODE: ${{ needs.gate.outputs.reel == '1' && 'reel' || ((github.event_name == 'schedule' || inputs.publish_edition != '' || inputs.post_now == '1') && 'post' || 'check') }}
         run: |
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           if { [ "$MODE" = post ] || [ "$MODE" = reel ]; } && [ "$SOCIAL_POSTING" != on ]; then echo "Automatic posting is switched off."; else echo "go=1" >> "$GITHUB_OUTPUT"; fi

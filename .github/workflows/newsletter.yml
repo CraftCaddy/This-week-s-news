@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: "17 16 * * 5"   # Fridays 8:17 am PST / 9:17 am PDT
     - cron: "17 19 * * 5"   # second try, 11:17 am PST
+    # On time (Tony, Jan 1, 2027): GitHub often starts scheduled runs 30-60 minutes late, so a Claude scheduled task
+    # starts this job directly at 1:03 pm Pacific on Thursdays (workflow_dispatch with send=1). The Thursday lines
+    # below stay as backups: an edition is never sent twice, so a late backup run finds nothing to do.
     - cron: "3 21 * * 4"    # from Thursday, Jan 7, 2027: Thursdays 1:03 pm PST / 2:03 pm PDT
     - cron: "3 23 * * 4"    # second try, Thursdays 3:03 pm PST
   workflow_dispatch:
@@ -18,6 +21,9 @@ on:
         default: ""
       check:
         description: "Only run the checks; save and send nothing (1 = yes)"
+        default: ""
+      send:
+        description: "SEND this week's email now, exactly like the first scheduled try (1 = yes). Used by the Claude task that starts the email on time (Tony, Jan 1, 2027)."
         default: ""
 
 permissions:
@@ -65,7 +71,7 @@ jobs:
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           NEWSLETTER_FORCE: ${{ inputs.force }}
-          NEWSLETTER_STATUS: ${{ github.event_name == 'schedule' && 'about_to_send' || 'draft' }}
+          NEWSLETTER_STATUS: ${{ (github.event_name == 'schedule' || inputs.send == '1') && 'about_to_send' || 'draft' }}
           NEWSLETTER_LAST_TRY: ${{ (github.event.schedule == '17 19 * * 5' || github.event.schedule == '3 23 * * 4') && '1' || '' }}
         run: python3 scripts/newsletter.py ${{ inputs.check == '1' && '--check' || '' }}
       - name: Remember which edition has an email
