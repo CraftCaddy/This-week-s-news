@@ -110,7 +110,7 @@ if FRIDAY:
 
 def everyday(name):   # as in scripts/newsletter.py: "Faction Brewing" -> "Faction"
     n = re.sub(r"(\s+(Brewing|Brewery|Brewers|Belgian|Beer|Beerworks|Works|Project|Co\.?))+$", "", name.strip())
-    return re.sub(r"\s+Co\.?$", "", name.strip()) if n in base_city.values() else n
+    return re.sub(r"\s+Co\.?$", "", name.strip()) if n in base_city.values() or n.endswith("&") else n
 def handle(name):   # "" = no tag: the brewery's plain name is used
     if ed_date in photo_ok.get("no_tags", []):
         return ""

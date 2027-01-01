@@ -140,7 +140,7 @@ taprooms = load("demo-photos/taprooms.json", {})
 taprooms = taprooms.get("taprooms", taprooms)
 def everyday(name):  # "Faction Brewing" -> "Faction", but "Alameda Brewing Co." -> "Alameda Brewing" (Alameda is a city)
     n = re.sub(r"(\s+(Brewing|Brewery|Brewers|Belgian|Beer|Beerworks|Works|Project|Co\.?))+$", "", name.strip())
-    return re.sub(r"\s+Co\.?$", "", name.strip()) if n in cities.values() else n
+    return re.sub(r"\s+Co\.?$", "", name.strip()) if n in cities.values() or n.endswith("&") else n
 def find(c):  # the listing that a card is about
     if c.get("beer"):
         return next((r for r in rels if r["brewery"] == c.get("brewery") and r["beer"] == c["beer"]), None)
