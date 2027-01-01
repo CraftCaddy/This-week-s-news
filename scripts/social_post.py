@@ -9,9 +9,8 @@ a long-lived access token of the Facebook PAGE Bay Area Beer Weekly, which is li
   python3 scripts/social_post.py post            publishes, only if SOCIAL_POSTING=on and every check passes
 
 The 8 stories are the picture cards of the Friday email: the edition's "intro" (see scripts/newsletter.py).
-PHOTOS: every brewery's photo is used ("every_brewery": true in data/photo-ok.json; Tony decided on Dec 26, 2026 not to
-ask breweries first). A brewery in "said_no" always gets its logo.
-From the edition date in "logos_from" on, every brewery gets its logo (Tony, Dec 29, 2026). No photo = the logo, or the brewery's name if it has no logo.
+PHOTOS (Tony, Dec 29 and Dec 31, 2026): only breweries that said yes ("breweries" in data/photo-ok.json) get their photo;
+every other brewery gets its logo. A brewery in "said_no" always gets its logo. No photo = the logo, or the brewery's name if it has no logo.
 
 By hand: SOCIAL_NOW=2026-12-25 posts that edition now, with the stories in data/social-extra/2026-12-25.json. Only when Tony asks.
 

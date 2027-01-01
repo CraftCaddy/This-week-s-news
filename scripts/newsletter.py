@@ -90,9 +90,13 @@ def post_picture(x):
     return None if (event_fix.get(f"{x['brewery']}|{x.get('date')}|{x.get('title')}") or {}).get("skip_post") else saved.get(code(x.get("url")))
 by_hand = load("demo-photos/releases.json", {})
 said_no = set(load("data/photo-ok.json", {}).get("said_no", []))   # breweries that asked not to have their photos used
-logos_from = load("data/photo-ok.json", {}).get("logos_from")   # Tony, Dec 29, 2026: from this edition on, logos and no brewery photos
-logos_only = bool(logos_from) and ed_date >= logos_from
-if logos_only:
+# Tony, Dec 29 and Dec 31, 2026: only breweries that said yes ("breweries" in data/photo-ok.json) get their photos; every other brewery gets its logo
+_ok = load("data/photo-ok.json", {})
+said_yes = set(_ok.get("breweries", [])) - said_no
+if not _ok.get("every_brewery"):
+    said_no |= ({b.get("name") for b in load("data/breweries.json", [])} | {x.get("brewery") for x in ed.get("releases", []) + ed.get("events", [])}) - said_yes
+logos_from = _ok.get("logos_from")   # older setting: from this edition on, logos for every brewery
+if bool(logos_from) and ed_date >= logos_from:
     said_no |= {b.get("name") for b in load("data/breweries.json", [])} | {x.get("brewery") for x in ed.get("releases", []) + ed.get("events", [])}
 def picture_file(r):
     if r.get("brewery") in said_no:
