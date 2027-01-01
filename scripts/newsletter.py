@@ -34,7 +34,7 @@ uses if a card's own picture is still missing at the second Friday run.
 data/newsletter.json remembers which editions already have an email, so an edition gets only one.
 """
 import html, json, os, re, sys, urllib.request, urllib.error
-from utm import tag, FACEBOOK, INSTAGRAM  # tracking tags on links to breweries; our own pages
+from utm import tag, FACEBOOK, INSTAGRAM, INDEPENDENT  # tracking tags on links to breweries; our own pages
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 
@@ -336,6 +336,7 @@ if len(evs) > MAX_EVENTS:
 out.append(f'<p style="margin:28px 0 0;font-size:13px;color:{MUTED}">Releases sell out and plans change, so check with the brewery before you go.</p>')
 out.append(f'<p style="margin:16px 0 0;font-size:15px;color:{MUTED}">Follow Bay Area Beer Weekly on {link(FACEBOOK, "Facebook")} and {link(INSTAGRAM, "Instagram")}.</p>')
 out.append(f'<p style="margin:16px 0 0;font-size:15px;color:{MUTED}">Did someone forward you this? {link(SITE, "Subscribe to this newsletter")}.</p>')
+out.append(f'<p style="margin:16px 0 0;font-size:13px;color:{MUTED}">{h(INDEPENDENT)}</p>')
 body = "\n".join(out)
 subject = f"This week in Bay Area craft beer: {len(evs)} events, {len(rels)} new releases ({d0.strftime('%b')} {d0.day})"
 

@@ -272,6 +272,8 @@ def page(e, brew, state):
         msg = "This event has ended." if state == "ended" else "This event is no longer listed. It may have been cancelled or changed."
         banner = f'<div class="ended">{msg} <a href="../../#events">See what&rsquo;s happening this week</a></div>'
 
+    # An organizer that isn't in the brewery list (the Brewers Guild) has no brewery page to link to
+    who = f'<a href="../../breweries/{slugify(brewery)}/" style="text-decoration:none">{esc(brewery)}</a>' if brew else esc(brewery)
     actions = []
     if state == "upcoming" and details:
         actions.append(f'<a class="btn main" href="{esc(tag(details, "referral", "google_pages", "event"))}" rel="noopener">Event details from {esc(brewery)}</a>')
@@ -308,7 +310,7 @@ def page(e, brew, state):
 <article class="card">
   <div class="date"><div class="mo">{MONTHS[d.month - 1]}</div><div class="d">{d.day}</div><div class="dow">{d.strftime('%a')}</div></div>
   <div>
-    <div class="who"><img src="{esc(logo_src)}" alt=""><span><a href="../../breweries/{slugify(brewery)}/" style="text-decoration:none">{esc(brewery)}</a></span></div>
+    <div class="who"><img src="{esc(logo_src)}" alt=""><span>{who}</span></div>
     <h1>{esc(title)}</h1>
     <p class="where">{esc(when)}{(' · ' + esc(where_line)) if where_line else ''}</p>
     <p>{esc(desc)}</p>
