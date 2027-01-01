@@ -9,8 +9,8 @@
    "format": "",
    "description": "A returning West Coast pilsner hopped with Nectaron and Mosaic, listed as coming Jan 1.",
    "release_date": "2027-01-01",
-   "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-61",
+   "source_url": "https://www.ghosttownbrewing.com/shop/beer-61",
    "first_seen": "2026-12-25"
   },
   {
@@ -46,7 +46,7 @@
    "description": "A West Coast IPA hopped with Citra, Centennial and Simcoe, listed as coming Jan 1.",
    "release_date": "2027-01-01",
    "buy_url": "https://www.ghosttownbrewing.com/shop/beer-1",
-   "source_url": "https://www.ghosttownbrewing.com/",
+   "source_url": "https://www.ghosttownbrewing.com/shop/beer-1",
    "first_seen": "2026-12-22"
   },
   {
@@ -57,9 +57,117 @@
    "format": "",
    "description": "A West Coast IPA hopped with Nelson Sauvin and Simcoe, listed as coming Jan 1.",
    "release_date": "2027-01-01",
-   "buy_url": "",
-   "source_url": "https://www.ghosttownbrewing.com/",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-56",
+   "source_url": "https://www.ghosttownbrewing.com/shop/beer-56",
    "first_seen": "2026-12-25"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "You Gotta Be Green",
+   "style": "IPA",
+   "abv": "7.1%",
+   "format": "Can",
+   "description": "A loud, dry IPA with Simcoe, Mosaic (including Dynaboost), Columbus Cryo and Nelson Sauvin.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Transcending Universes",
+   "style": "IPA",
+   "abv": "7.0%",
+   "format": "Can",
+   "description": "An IPA hopped with Idaho 7, Mosaic and Simcoe.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Still Gone Fishin'",
+   "style": "Pale Ale",
+   "abv": "5.5%",
+   "format": "Can",
+   "description": "Simcoe and Nelson Sauvin (plus their Cryo versions) give this pale ale white grape, citrus and a touch of pine.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Run the Gauntlet",
+   "style": "IPA",
+   "abv": "7.0%",
+   "format": "Can",
+   "description": "An IPA built on Nelson Sauvin, Nectaron and Citra: citrus, floral and dank.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Never Look Back",
+   "style": "French Pilsner",
+   "abv": "4.8%",
+   "format": "Can",
+   "description": "A pilsner hopped only with French Aramis, with soft floral aroma, a hint of citrus and a clean, dry finish.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Master of Disaster",
+   "style": "Double IPA",
+   "abv": "8.1%",
+   "format": "Can",
+   "description": "A West Coast double IPA with Citra, Simcoe and Comet, balancing fruit and pine.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Diabolical Mischief",
+   "style": "Hazy Double IPA",
+   "abv": "8.1%",
+   "format": "Can",
+   "description": "A hazy double IPA with NZ Rakau, NZ Motueka and Mosaic.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Azzlie Dazzlie",
+   "style": "Sour",
+   "abv": "5.8%",
+   "format": "Can",
+   "description": "A bright, tart sour made with raspberry and key lime.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhlVY9SBaJN/",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "brewery": "Original Pattern Brewing",
+   "beer": "Anything Hazy Bro",
+   "style": "Hazy IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A new hazy IPA in 16 oz four-packs, released Dec. 31 for pickup at the Oakland taproom or shipping.",
+   "release_date": "2026-12-31",
+   "buy_url": "https://originalpatternbeer.myshopify.com/pages/pick-up",
+   "source_url": "https://originalpatternbeer.myshopify.com/pages/pick-up",
+   "first_seen": "2027-01-01"
   },
   {
    "brewery": "Ghost Town Brewing",
@@ -72,6 +180,18 @@
    "buy_url": "",
    "source_url": "https://www.ghosttownbrewing.com/",
    "first_seen": "2026-12-22"
+  },
+  {
+   "brewery": "Cooperage Brewing Co.",
+   "beer": "Czech Pilsner",
+   "style": "Czech Pilsner",
+   "abv": "",
+   "format": "Draft",
+   "description": "Cooperage's Czech-style pilsner is back on draft at both Santa Rosa locations.",
+   "release_date": "2026-12-30",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/reel/DhlwpsYBYCn/",
+   "first_seen": "2027-01-01"
   },
   {
    "brewery": "Parliament Brewing Co.",
@@ -117,7 +237,7 @@
    "format": "Can",
    "description": "A West Coast IPA built on Motueka, NZ Cascade, Nelson and Citra hops.",
    "release_date": "2026-12-28",
-   "buy_url": "",
+   "buy_url": "https://wondrous-brewing-company.square.site/s/order",
    "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/",
    "first_seen": "2026-12-29"
   },
@@ -129,7 +249,7 @@
    "format": "Can",
    "description": "A light West Coast session IPA hopped with Strata, Mosaic and Nelson, canned fresh for the taproom.",
    "release_date": "2026-12-28",
-   "buy_url": "",
+   "buy_url": "https://wondrous-brewing-company.square.site/s/order",
    "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/",
    "first_seen": "2026-12-29"
   },
@@ -141,7 +261,7 @@
    "format": "Can",
    "description": "A double dry hopped take on Creek Park with Nelson, Citra, Riwaka and Columbus Cryo.",
    "release_date": "2026-12-28",
-   "buy_url": "",
+   "buy_url": "https://wondrous-brewing-company.square.site/s/order",
    "source_url": "https://www.instagram.com/reel/DhgFwzNhivH/",
    "first_seen": "2026-12-29"
   },
@@ -2575,6 +2695,15 @@
    "url": "https://www.instagram.com/reel/DgyNcKFy3EK/"
   },
   {
+   "brewery": "Humble Sea Brewing",
+   "title": "Hang 10: 10th Anniversary Party",
+   "date": "2027-03-20",
+   "time": "",
+   "location": "Humble Sea Brewing (location to be announced)",
+   "description": "Humble Sea turns 10 in 2027 and is planning an anniversary party; details to come.",
+   "url": "https://www.instagram.com/reel/DhlL55dy0RC/"
+  },
+  {
    "brewery": "Russian River Brewing",
    "title": "Pliny the Younger 2027 release",
    "date": "2027-03-19",
@@ -2617,6 +2746,9 @@
    "date": "2027-02-28",
    "time": "",
    "location": "Richmond",
+   "location_names": [
+    "Richmond brewery & taproom"
+   ],
    "description": "A party in Richmond marking ten years of East Brother brewing in the city; more details are still to come.",
    "url": "https://www.eastbrotherbeer.com/blog-1/ten-years-east-brother-letter-from-founders"
   },
@@ -3866,6 +3998,15 @@
    "url": "https://www.alamedabrewing.co/events"
   },
   {
+   "brewery": "Rockaway Beach Brewery",
+   "title": "Live music: Rick Sanders",
+   "date": "2027-01-02",
+   "time": "4–7 pm",
+   "location": "Rockaway Beach Brewery, 4627 Highway 1, Pacifica",
+   "description": "The first Saturday of the year starts with an afternoon of live music by Rick Sanders in the taproom.",
+   "url": "https://www.instagram.com/p/DhnphHAR5r_/"
+  },
+  {
    "brewery": "Discretion Brewing",
    "title": "Live music: Love Creek",
    "date": "2027-01-02",
@@ -3894,6 +4035,22 @@
    ],
    "description": "A farewell gathering on the last day of the Dayton Street tasting room in Salinas.",
    "url": "https://www.instagram.com/reel/Dhjhrw_t7b3/"
+  },
+  {
+   "brewery": "Humble Sea Brewing",
+   "title": "New Year's Day: $2 off full pours",
+   "date": "2027-01-01",
+   "time": "Hours vary by taproom",
+   "location": "Humble Sea taprooms: Santa Cruz (Swift St), Felton Tavern, Pacifica, San Francisco (Pier 39) and Alameda",
+   "location_names": [
+    "Santa Cruz (Swift St)",
+    "Felton (Humble Sea Tavern)",
+    "Pacifica",
+    "San Francisco (Pier 39)",
+    "Alameda"
+   ],
+   "description": "Full pours are $2 off all day on New Year's Day at Humble Sea's open taprooms.",
+   "url": "https://www.instagram.com/p/DhjJAnOSRHr/"
   },
   {
    "brewery": "San Francisco Brewing Co.",
