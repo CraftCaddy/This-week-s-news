@@ -3,6 +3,78 @@
  "releases": [
   {
    "brewery": "Ghost Town Brewing",
+   "beer": "Raided",
+   "style": "West Coast IPA",
+   "abv": "6.6",
+   "format": "",
+   "description": "A West Coast IPA with Eclipse, Simcoe and Mosaic hops, listed by the brewery as coming back Jan. 8.",
+   "release_date": "2027-01-08",
+   "buy_url": "",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Purgatory",
+   "style": "West Coast IPA",
+   "abv": "7.1",
+   "format": "",
+   "description": "A West Coast IPA with Nelson Sauvin, Krush and Simcoe hops, listed by the brewery as coming back Jan. 8.",
+   "release_date": "2027-01-08",
+   "buy_url": "",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Gloomfang",
+   "style": "Hazy IPA",
+   "abv": "",
+   "format": "",
+   "description": "A hazy IPA with Krush hops, listed by the brewery as coming Jan. 8.",
+   "release_date": "2027-01-08",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-492",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
+   "beer": "Geisterfaust",
+   "style": "German Pilsner",
+   "abv": "5.2",
+   "format": "",
+   "description": "A German-style pilsner hopped with Hallertau Mittelfrüh, listed by the brewery as coming Jan. 8.",
+   "release_date": "2027-01-08",
+   "buy_url": "https://www.ghosttownbrewing.com/shop/beer-17",
+   "source_url": "https://www.ghosttownbrewing.com/",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "brewery": "Russian River Brewing",
+   "beer": "Citra Flash Mob",
+   "style": "IPA",
+   "abv": "",
+   "format": "Bottle",
+   "description": "The Citra-hopped IPA returned on New Year's Day in bottles and on draft at both pubs, with shipping from the online store and wider distribution the following week.",
+   "release_date": "2027-01-01",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhqgM9WPJ1I/",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "brewery": "Humble Sea Brewing",
+   "beer": "Shred Zone",
+   "style": "Hop-Fused West Coast IPA",
+   "abv": "7",
+   "format": "Can",
+   "description": "A West Coast IPA with Centennial Cryo, Mosaic and Tangier hops, in 16 oz four-packs at the taprooms and for California shipping.",
+   "release_date": "2027-01-01",
+   "buy_url": "https://humblesea.com/collections/beer",
+   "source_url": "https://www.instagram.com/p/DhodR8wD1cc/",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "brewery": "Ghost Town Brewing",
    "beer": "Torture Garden",
    "style": "West Coast Pilsner",
    "abv": "5.3",
@@ -60,6 +132,18 @@
    "buy_url": "https://www.ghosttownbrewing.com/shop/beer-56",
    "source_url": "https://www.ghosttownbrewing.com/shop/beer-56",
    "first_seen": "2026-12-25"
+  },
+  {
+   "brewery": "Sonoma Springs Brewing Co.",
+   "beer": "Valley of Ghosts",
+   "style": "West Coast IPA",
+   "abv": "",
+   "format": "Can",
+   "description": "A West Coast IPA brewed with Ghost Town Brewing, on tap and in cans at the Sonoma taproom.",
+   "release_date": "2026-12-31",
+   "buy_url": "",
+   "source_url": "https://www.instagram.com/p/DhoSB96mSLU/",
+   "first_seen": "2027-01-02"
   },
   {
    "brewery": "Original Pattern Brewing",
@@ -2765,6 +2849,15 @@
    "url": "https://www.eastbrotherbeer.com/blog-1/ten-years-east-brother-letter-from-founders"
   },
   {
+   "brewery": "Alameda Brewing Co.",
+   "title": "Alameda Shorts Festival II",
+   "date": "2027-02-21",
+   "time": "6–10 pm",
+   "location": "Alameda Brewing, 1716 Park St, Alameda",
+   "description": "An evening of short films by independent filmmakers, from comedy and drama to animation and documentary.",
+   "url": "https://www.alamedabrewing.co/events"
+  },
+  {
    "brewery": "Canyon Club Brewery",
    "title": "SF Beer Week Opening Gala",
    "date": "2027-02-19",
@@ -2797,6 +2890,18 @@
    ],
    "description": "Live music at the Old Caz Backyard.",
    "url": "https://www.oldcaz.com/"
+  },
+  {
+   "brewery": "Del Cielo Brewing",
+   "title": "Pitch-a-Friend",
+   "date": "2027-02-11",
+   "time": "6:30–8:30 pm",
+   "location": "Del Cielo Martinez",
+   "location_names": [
+    "Martinez"
+   ],
+   "description": "A pitch-a-friend night at the Martinez taproom.",
+   "url": "https://www.delcielobrewing.com/martinez-events"
   },
   {
    "brewery": "Wondrous Brewing",
@@ -4026,6 +4131,20 @@
    "location": "Discretion taproom, Soquel",
    "description": "Live music at the taproom.",
    "url": "https://www.discretionbrewing.com/events/"
+  },
+  {
+   "brewery": "Humble Sea Brewing",
+   "title": "Barrel-aged bottle cellar sale",
+   "date": "2027-01-02",
+   "time": "",
+   "location": "Humble Sea Santa Cruz (Swift St), Alameda and Pacifica taprooms",
+   "location_names": [
+    "Santa Cruz (Swift St)",
+    "Alameda",
+    "Pacifica"
+   ],
+   "description": "A small number of past limited barrel-aged bottles are for sale in person at three taprooms this weekend.",
+   "url": "https://www.instagram.com/p/DhodR8wD1cc/"
   },
   {
    "brewery": "Fruition Brewing",
