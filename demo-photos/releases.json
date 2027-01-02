@@ -231,5 +231,22 @@
   "permalink": "https://originalpatternbeer.myshopify.com/pages/pick-up",
   "site": "originalpatternbeer.com",
   "note": "found by name (Original Pattern online store)"
+ },
+ "Humble Sea Brewing|Shred Zone": {
+  "slide": 2
+ },
+ "Ghost Town Brewing|Geisterfaust": {
+  "override": true,
+  "file": "demo-photos/releases/ghost-town-geisterfaust.jpg",
+  "permalink": "https://www.ghosttownbrewing.com/shop/beer-17",
+  "site": "ghosttownbrewing.com",
+  "note": "found by name (Ghost Town shop page)"
+ },
+ "Ghost Town Brewing|Gloomfang": {
+  "override": true,
+  "file": "demo-photos/releases/ghost-town-gloomfang.jpg",
+  "permalink": "https://www.ghosttownbrewing.com/shop/beer-492",
+  "site": "ghosttownbrewing.com",
+  "note": "found by name (Ghost Town shop page)"
  }
 }
